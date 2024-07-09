@@ -38,7 +38,8 @@ function TabBarIcon (props: TTabIconProps){
 const TabBarLabel = (props: TTabLabelProps) => (
     <Text style={{
         fontWeight: props.focused? "bold" : "normal",
-        fontSize: 14,
+        fontFamily: props.focused ?  "Poppins-SemiBold" : "Poppins-Regular",
+        fontSize: props.focused ? 14 : 13,
         color: props.focused ? Colors.light.activeTabLabel : Colors.light.inactiveTabLabel
         // color: props.focused ? "#111111" : "#8E8E8F"
     }}>
@@ -132,9 +133,12 @@ export default function MainBottomTab(): React.JSX.Element {
 const styles = StyleSheet.create({
     iconFocused: {
         backgroundColor: Colors.light.activeTabIconBackground,
-        paddingHorizontal: 20,
-        paddingVertical: 1.5,
+        paddingHorizontal: 17,
+        paddingVertical: 1,
         borderRadius: 40,
+        marginTop: 2.2,
+        marginBottom: "auto"
+
     },
     tabBarLabel: {
         fontSize: 12
