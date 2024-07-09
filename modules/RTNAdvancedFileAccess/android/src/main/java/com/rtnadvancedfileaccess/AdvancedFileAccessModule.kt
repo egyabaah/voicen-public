@@ -30,8 +30,8 @@ import java.util.LinkedList
 import java.util.Queue
 
 
-class CustomMediaStoreModule(val reactContext: ReactApplicationContext) :
-    NativeCustomMediaStoreSpec(reactContext), ActivityEventListener {
+class AdvancedFileAccessModule(val reactContext: ReactApplicationContext) :
+    NativeAdvancedFileAccessSpec(reactContext), ActivityEventListener {
 
     private val sdkVersionInt: Int = Build.VERSION.SDK_INT;
     private var permissionPromise: Promise? = null;
@@ -141,6 +141,7 @@ class CustomMediaStoreModule(val reactContext: ReactApplicationContext) :
             val currentDir = queue.poll()
 
             currentDir?.listFiles()?.forEach { file ->
+//                Log.i("FILENAME", file.name)
                 if (file.isDirectory) {
                     queue.add(file)
                 } else if (file.extension.equals("pdf", ignoreCase = true) && !mediaStorePdfURIs.contains(file.absolutePath)) {
