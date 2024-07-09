@@ -1,0 +1,73 @@
+import React, { useRef } from "react";
+import { StyleSheet, View, Text, Pressable, TextInput } from "react-native";
+import Colors from "../ui/colors";
+import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
+
+
+type TSearchBarProps = {
+    onFocus?: ()=>{},
+    onBlur?: ()=>{},
+}
+export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
+    const textInputRef = useRef<TextInput>(null)
+    function focusOnTextInput(){
+        if (textInputRef.current) {
+            textInputRef.current.blur()
+            textInputRef.current.focus();
+        }
+    }
+    return (
+        <Pressable onPress={focusOnTextInput} style={styles.mainView}>
+            <View style={styles.searchIconView}>
+                <MaterialCommunityIcon name="magnify" iconColor={"black"}/>
+                {/* <Text style={{color: "#777777"}}>Enter Text here</Text> */}
+                <TextInput
+                    ref={textInputRef}
+                    onFocus={props.onFocus}
+                    onBlur={props.onBlur}
+                    style={styles.textInput}
+                    placeholder="Search..."
+                    // value={query}
+                    // onChangeText={text => {
+                    //     setQuery(text);
+                    //     setShowSuggestions(text.length > 0);
+                    // }}
+                />
+            </View>
+            {/* <Text>Enter Text here</Text> */}
+
+        </Pressable>
+    )
+}
+
+const styles = StyleSheet.create({
+    mainView: {
+        width: 230,
+        height: 48,
+        backgroundColor: Colors.light.searchBackground,
+        borderRadius: 50,
+        marginLeft: 20,
+        borderColor: Colors.light.primaryColor,
+        // borderWidth: 1,
+        flexDirection: "row",
+        alignItems: "center"
+    },
+    searchIconView: {
+        // justifyContent: "center",
+        height: "100%",
+        marginLeft: 20,
+        // marginHorizontal: 10,
+        // backgroundColor: "red",
+        alignItems: "center",
+        flexDirection: "row",
+        flex: 1
+    },
+    searchText: {
+        
+    },
+    textInput: {
+        // width: "100%"
+        flex: 1,
+        paddingRight: 20
+    },
+})
