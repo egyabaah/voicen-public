@@ -1,0 +1,10 @@
+export const add_text_title = "Text";
+export const add_text_subtitle = "Type or paste text to listen";
+export const add_link_title = "Paste a Web Link";
+export const add_link_subtitle = "Listen to the content of any website";
+export const add_document_title = "Add a PDF file";
+export const add_document_subtitle = "Add a PDF file from your device";
+export const add_list_documents_title = "All PDF files on your device";
+export const add_list_documents_subtitle = "List all PDF files on your device";
+export const add_scan_title = "Paste a Web Link";
+export const add_scan_subtitle = "Paste a link to any website to listen to it's content";
