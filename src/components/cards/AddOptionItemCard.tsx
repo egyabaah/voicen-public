@@ -1,0 +1,101 @@
+import React, { useState } from "react";
+import Colors from "../ui/colors";
+import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground } from "react-native";
+import RippleEffectView from "../utils/RippleEffectView";
+import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
+import { TAddOptionItemCardProps } from "../types/props";
+// import pText from "../pdf/helpers/text_processor/textProcessor";
+
+export default function AddOptionItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
+    const [isPressedIn, setIsPressedIn] = useState(false);
+
+    function handlePressIn(){
+        setIsPressedIn(true);
+        // pText
+    }
+    function handlePressOut(){
+        setIsPressedIn(false);
+    }
+    return (
+        <Pressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+            <View style={styles.listItemView}>
+                <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                    <View style={styles.iconView}>
+                        <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                    </View>
+                </ImageBackground>
+                {/* <View style={styles.imageView}></View> */}
+                <View style={styles.textView}>
+                    <Text style={{color: "black"}}>{props.title}</Text>
+                    <Text style={styles.text}>{props.subtitle}</Text>
+
+
+                </View>
+                
+            </View>
+            <RippleEffectView isPressedIn={isPressedIn}/>
+        </Pressable>
+    )
+}
+
+const styles = StyleSheet.create({
+    listItemPressable: {
+        height: 80,
+        backgroundColor: Colors.general.white,
+        alignSelf: "center",
+        marginVertical: 4,
+        borderRadius: 12,
+        justifyContent: "center",
+        marginHorizontal: 10,
+        width: "95%"
+    },
+    listItemView: {
+        flexDirection: "row",
+        marginVertical: 10,
+        paddingHorizontal: 10,
+        paddingLeft: 14,
+        width: "100%"
+    },
+    imageView: {
+        width: 60,
+        height: 60,
+        marginTop: "auto",
+        marginBottom: "auto",
+        marginRight: 10,
+        borderRadius: 10,
+        // alignContent: "center",
+        justifyContent: "center"
+    },
+    image: {
+        width: 60,
+        height: 60,
+        borderRadius: 12
+    },
+    iconView: {
+        alignItems: "center",
+        // backgroundColor: "red"
+    },
+    textView: {
+        justifyContent: "center"
+    },
+    text: {
+        marginBottom: 10
+    },
+    morePressable: {
+        marginLeft: "auto",
+        justifyContent: "center",
+    },
+    moreTouchableHighlight: {
+        borderRadius: 30,
+        // width: "100%",
+        // height: "100%",
+        padding: 4
+    },
+    documentIcon: {
+        // backgroundColor: "green",
+        // alignSelf: "center",
+        // marginLeft: "auto"
+        padding: 0,
+        margin: 0
+    }
+})

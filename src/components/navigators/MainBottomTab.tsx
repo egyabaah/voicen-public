@@ -8,6 +8,7 @@ import Colors from '../ui/colors';
 import { StyleSheet, Text } from 'react-native';
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
 import TextScreen from '../screens/Text';
+import AddScreen from '../screens/add';
 
 const Tab = createBottomTabNavigator();
 type TTabLabelProps = {
@@ -60,7 +61,7 @@ export default function MainBottomTab(): React.JSX.Element {
         >
             <Tab.Screen 
                 name="Add" 
-                component={HomeScreen} 
+                component={AddScreen} 
                 options={{
                     tabBarIcon: ({focused}) => {
                         return <TabBarIcon focused={focused} activeName={"plus-circle"} inactiveName={"plus-circle-outline"}/>
@@ -87,10 +88,14 @@ export default function MainBottomTab(): React.JSX.Element {
             />
             <Tab.Screen 
                 name="Home" 
-                component={HomeScreen2} 
+                component={HomeScreen} 
                 options={{
                     tabBarIcon: ({focused}) => {
                         return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
+                    },
+                    header: (props)=>{return <MainHeader {...props}/>},
+                    headerStyle: {
+                        height: 56,
                     },
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="home-variant-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
