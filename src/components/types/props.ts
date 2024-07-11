@@ -3,3 +3,10 @@ export type TAddOptionItemCardProps = {
     subtitle: string,
     iconName?: string
 }
+
+export type HomeCardSquareProps = {
+    iconName?: string,
+    backgroundColor?: string,
+    title: string,
+    subtitle?: string
+}
