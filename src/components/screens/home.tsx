@@ -5,6 +5,8 @@ import MaterialIcon from "../icons/DefMaterialIcon";
 import FileListItem from "../list-items/FileListItem";
 import SearchView from "../views/SearchView";
 import FileListItemCard from "../cards/FileListItemCard";
+import HomeSquareCardGrid from "../grid/homeSquareCardGrid";
+import ParallaxBanner from "../carousels/parallax";
 
 export default function HomeScreen(): React.JSX.Element {
 
@@ -24,6 +26,10 @@ export default function HomeScreen(): React.JSX.Element {
             <FileListItem/>
             <FileListItem/>
             <FileListItem/> */}
+            <FileListItem/>
+            <FileListItem/>
+            {/* <HomeSquareCardGrid/> */}
+            <ParallaxBanner/>
             <FileListItemCard />
             <FileListItemCard />
             <FileListItemCard />
@@ -46,6 +52,7 @@ export default function HomeScreen(): React.JSX.Element {
 
 const styles = StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground,
+        // backgroundColor: Colors.light.primaryBackground,
+        // backgroundColor: "white",
     },
 })
