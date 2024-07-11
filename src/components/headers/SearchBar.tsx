@@ -1,7 +1,8 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { StyleSheet, View, Text, Pressable, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
+import { FontStyles } from "../ui/styles";
 
 
 type TSearchBarProps = {
@@ -16,6 +17,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
             textInputRef.current.focus();
         }
     }
+    const [searchTerm, setSearchTerm] = useState("")
     return (
         <Pressable onPress={focusOnTextInput} style={styles.mainView}>
             <View style={styles.searchIconView}>
@@ -25,13 +27,13 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
                     ref={textInputRef}
                     onFocus={props.onFocus}
                     onBlur={props.onBlur}
-                    style={styles.textInput}
+                    style={[styles.textInput, searchTerm ? styles.searchText : styles.placeholder]}
                     placeholder="Search..."
-                    // value={query}
-                    // onChangeText={text => {
-                    //     setQuery(text);
-                    //     setShowSuggestions(text.length > 0);
-                    // }}
+                    value={searchTerm}
+                    onChangeText={text => {
+                        setSearchTerm(text);
+                        // setShowSuggestions(text.length > 0);
+                    }}
                 />
             </View>
             {/* <Text>Enter Text here</Text> */}
@@ -63,11 +65,16 @@ const styles = StyleSheet.create({
         flex: 1
     },
     searchText: {
-        
+        fontFamily: FontStyles.searchText.fontName,
+        fontSize: FontStyles.searchText.fontSize,
     },
     textInput: {
         // width: "100%"
         flex: 1,
         paddingRight: 20
+    },
+    placeholder: {
+        fontFamily: FontStyles.placeholder.fontName,
+        fontSize: FontStyles.placeholder.fontSize,
     },
 })
