@@ -2,3 +2,66 @@ const Styles = {
     listDividerBottomWidthIOS: 0.17,
     listDividerBottomWidthAndroid: 1
 }
+
+type TFontName = {
+    Bold: string,
+    SemiBold: string,
+    Medium: string,
+    Regular: string,
+    Light: string,
+}
+
+const PoppinsFont : TFontName = {
+    Bold: "Poppins-Bold",
+    SemiBold: "Poppins-SemiBold",
+    Medium: "Poppins-Medium",
+    Regular: "Poppins-Regular",
+    Light: "Poppins-Light",
+}
+
+export const FontStyles = {
+    header: {
+        fontName: PoppinsFont.Bold,
+        fontSize: 24
+    },
+    subheader: {
+        fontName: PoppinsFont.SemiBold,
+        fontSize: 20
+    },
+    body: {
+        fontName: PoppinsFont.Regular,
+        fontSize: 16
+    },
+    caption: {
+        fontName: PoppinsFont.Light,
+        fontSize: 14
+    },
+    button: {
+        fontName: PoppinsFont.Medium,
+        fontSize: 18
+    },
+    navigationTab: {
+        fontName: PoppinsFont.Medium,
+        fontSize: 16
+    },
+    noteInput: {
+        fontName: PoppinsFont.Regular,
+        fontSize: 16
+    },
+    placeholder: {
+        fontName: PoppinsFont.Light,
+        fontSize: 14
+    },
+    searchText: {
+        fontName: PoppinsFont.Regular,
+        fontSize: 16
+    },
+    pdfName: {
+        fontName: PoppinsFont.Medium,
+        fontSize: 16
+    },
+    pdfMetadata: {
+        fontName: PoppinsFont.Regular,
+        fontSize: 14
+    }
+};
