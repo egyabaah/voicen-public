@@ -4,6 +4,7 @@ import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground 
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { TAddOptionItemCardProps } from "../types/props";
+import GeneralStyles from "../ui/styles/generalStyles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function AddOptionItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
@@ -26,8 +27,8 @@ export default function AddOptionItemCard(props : TAddOptionItemCardProps): Reac
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
-                    <Text style={{color: "black"}}>{props.title}</Text>
-                    <Text style={styles.text}>{props.subtitle}</Text>
+                    <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>
+                    <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text>
 
 
                 </View>
@@ -76,7 +77,13 @@ const styles = StyleSheet.create({
         // backgroundColor: "red"
     },
     textView: {
-        justifyContent: "center"
+        // alignItems: "flex-start",
+        justifyContent: "center",
+        width: "100%",
+        flexWrap: "wrap",
+        overflow: "hidden",
+        flex: 1,
+        
     },
     text: {
         marginBottom: 10
@@ -97,5 +104,9 @@ const styles = StyleSheet.create({
         // marginLeft: "auto"
         padding: 0,
         margin: 0
+    },
+    subtitle: {
+        marginTop: 2,
+        lineHeight: 16
     }
 })

@@ -3,7 +3,8 @@ import Colors from "../ui/colors";
 import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
-import { FontStyles } from "../ui/styles";
+import { FontStyles } from "../ui/styles/styles";
+import GeneralStyles from "../ui/styles/generalStyles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function FileListItem(): React.JSX.Element {
@@ -26,8 +27,8 @@ export default function FileListItem(): React.JSX.Element {
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
-                    <Text style={styles.title}>Hello World.pdf</Text>
-                    <Text style={styles.metadata}>2MB • 20% Read • 10 Apr 24</Text>
+                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>Hello kldal; kaladlka lkadklm jkzlklk World.pdf</Text>
+                    <Text style={GeneralStyles.subtitleText}>2MB • 20% Read • 10 Apr 24</Text>
 
 
                 </View>
@@ -81,7 +82,8 @@ const styles = StyleSheet.create({
         // backgroundColor: "red"
     },
     textView: {
-        justifyContent: "center"
+        justifyContent: "center",
+        flex: 1
     },
     text: {
         marginBottom: 10
@@ -103,15 +105,7 @@ const styles = StyleSheet.create({
         padding: 0,
         margin: 0
     },
-    title: {
-        fontFamily: FontStyles.pdfName.fontName,
-        fontSize: FontStyles.pdfName.fontSize,
-        color: Colors.general.black
-    },
-    metadata: {
-        fontFamily: FontStyles.pdfMetadata.fontName,
-        fontSize: FontStyles.pdfMetadata.fontSize,
-        color: Colors.general.black,
-        opacity: 0.8
-    },
+    titleText: {
+        marginBottom: 4
+    }
 })

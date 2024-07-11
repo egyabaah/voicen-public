@@ -22,7 +22,7 @@ const PoppinsFont : TFontName = {
 export const FontStyles = {
     header: {
         fontName: PoppinsFont.Bold,
-        fontSize: 24
+        fontSize: 18
     },
     subheader: {
         fontName: PoppinsFont.SemiBold,
@@ -56,12 +56,16 @@ export const FontStyles = {
         fontName: PoppinsFont.Regular,
         fontSize: 16
     },
-    pdfName: {
+    title: {
         fontName: PoppinsFont.Medium,
-        fontSize: 16
+        fontSize: 15
     },
-    pdfMetadata: {
+    subtitle: {
         fontName: PoppinsFont.Regular,
         fontSize: 14
+    },
+    bannerSubtitle: {
+        fontName: PoppinsFont.Regular,
+        fontSize: 16
     }
 };

@@ -2,7 +2,7 @@ import React, { useRef, useState } from "react";
 import { StyleSheet, View, Text, Pressable, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import { FontStyles } from "../ui/styles";
+import { FontStyles } from "../ui/styles/styles";
 
 
 type TSearchBarProps = {

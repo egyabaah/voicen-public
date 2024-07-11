@@ -13,8 +13,10 @@ type TColorObject = {
     mainBackground: ColorValue,
     inactiveTabLabel: ColorValue,
     activeTabLabel: ColorValue,
-    searchPlaceHolderText: "#777777",
-    searchText: "#333333",
+    searchPlaceHolderText: ColorValue,
+    searchText: ColorValue,
+    titleText: ColorValue,
+    subtitleText: ColorValue
 };
 
 type TGeneralColorObject = {
@@ -57,6 +59,8 @@ const Colors : TColorModeObject = {
         activeTabLabel: "#111111",
         searchPlaceHolderText: "#777777",
         searchText: "#333333",
+        titleText: "#333333",
+        subtitleText: "#666666"
         // primaryText: "red",
         // // background: "",
         // mainText: "",
@@ -86,6 +90,8 @@ const Colors : TColorModeObject = {
         activeTabLabel: "",
         searchPlaceHolderText: "#777777",
         searchText: "#333333",
+        titleText: "#333333",
+        subtitleText: "#666666"
 
     },
     general: {

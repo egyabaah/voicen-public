@@ -3,6 +3,7 @@ import Colors from "../ui/colors";
 import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
+import GeneralStyles from "../ui/styles/generalStyles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function FileListItemCard(): React.JSX.Element {
@@ -25,8 +26,8 @@ export default function FileListItemCard(): React.JSX.Element {
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
-                    <Text style={styles.text}>Hello World.pdf</Text>
-                    <Text style={{color: "black"}}>2MB • 20% Read • 10 Apr 24</Text>
+                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>Hello jkmdalkjm lkafjkdlk lkdajlkadj World.pdf</Text>
+                    <Text style={GeneralStyles.subtitleText}>2MB • 20% Read • 10 Apr 24</Text>
 
 
                 </View>
@@ -83,10 +84,11 @@ const styles = StyleSheet.create({
         // backgroundColor: "red"
     },
     textView: {
-        justifyContent: "center"
+        justifyContent: "center",
+        flex: 1
     },
     text: {
-        marginBottom: 10
+        marginBottom: 10,
     },
     morePressable: {
         marginLeft: "auto",
@@ -104,5 +106,8 @@ const styles = StyleSheet.create({
         // marginLeft: "auto"
         padding: 0,
         margin: 0
-    }
+    },
+    titleText: {
+        marginBottom: 4
+    },
 })
