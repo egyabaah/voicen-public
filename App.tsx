@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import MainBottomTab from './src/components/navigators/MainBottomTab';
 import getStoragePermission from './src/components/permissions/getStoragePermissions';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 
 function App(): React.JSX.Element {
@@ -22,7 +23,10 @@ function App(): React.JSX.Element {
 
   return (
     <NavigationContainer>
-      <MainBottomTab/>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+
+        <MainBottomTab/>
+      </GestureHandlerRootView>
     </NavigationContainer>
   );
 }
