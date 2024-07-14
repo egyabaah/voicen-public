@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { StyleSheet, View, Text, Pressable, TextInput } from "react-native";
+import { StyleSheet, View, Text, Pressable, TextInput, Platform } from "react-native";
 import Colors from "../ui/colors";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { FontStyles } from "../ui/styles/styles";
@@ -9,6 +9,7 @@ type TSearchBarProps = {
     onFocus?: ()=>{},
     onBlur?: ()=>{},
 }
+const isIOS = Platform.OS === "ios"
 export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
     const textInputRef = useRef<TextInput>(null)
     function focusOnTextInput(){
@@ -34,6 +35,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
                         setSearchTerm(text);
                         // setShowSuggestions(text.length > 0);
                     }}
+                    enterKeyHint="search"
                 />
             </View>
             {/* <Text>Enter Text here</Text> */}
@@ -45,14 +47,15 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
 const styles = StyleSheet.create({
     mainView: {
         width: 230,
-        height: 48,
+        height: 44,
         backgroundColor: Colors.light.searchBackground,
-        borderRadius: 50,
+        borderRadius: isIOS ? 12 :  50,
         marginLeft: 20,
         borderColor: Colors.light.primaryColor,
         // borderWidth: 1,
         flexDirection: "row",
-        alignItems: "center"
+        alignItems: "center",
+        overflow: "hidden"
     },
     searchIconView: {
         // justifyContent: "center",
