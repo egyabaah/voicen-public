@@ -1,13 +1,16 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground } from "react-native";
+import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground, Animated, useWindowDimensions } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { TAddOptionItemCardProps } from "../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
+import { AnimatedPressable } from "../animated/AnimatedPressable";
+import { useIsFocused } from "@react-navigation/native";
+import { Margins } from "../ui/styles/styles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
-export default function AddOptionItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
+export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
 
     function handlePressIn(){
@@ -17,25 +20,48 @@ export default function AddOptionItemCard(props : TAddOptionItemCardProps): Reac
     function handlePressOut(){
         setIsPressedIn(false);
     }
+
+    const {width, height} = useWindowDimensions()
+    const initialValues = {x: width, y: height}
+
+    const translateXYAnim = useRef(new Animated.ValueXY(initialValues)).current
+
+    function slideIn() {
+        translateXYAnim.setValue(initialValues)
+        Animated.timing(translateXYAnim,{
+            toValue: {x: 0, y: 0},
+            duration: 300 + 100 * props.position,
+            useNativeDriver: true
+        }).start()
+        
+    }
+    const isFocused = useIsFocused()
+    useEffect(()=>{
+        slideIn()
+        return() => {
+            translateXYAnim.setValue(initialValues)
+        }
+    }, [isFocused])
     return (
-        <Pressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+        <AnimatedPressable style={[styles.listItemPressable, {transform: translateXYAnim.getTranslateTransform()}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <View style={styles.listItemView}>
                 <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
-                        <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                        {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
+                        <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
                     </View>
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>
-                    <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text>
+                    {props.subtitle ? <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text> : null}
 
 
                 </View>
                 
             </View>
             <RippleEffectView isPressedIn={isPressedIn}/>
-        </Pressable>
+        </AnimatedPressable>
     )
 }
 
@@ -44,15 +70,15 @@ const styles = StyleSheet.create({
         height: 80,
         backgroundColor: Colors.general.white,
         alignSelf: "center",
-        marginVertical: 4,
+        marginVertical: Margins.m,
         borderRadius: 12,
         justifyContent: "center",
-        marginHorizontal: 10,
+        marginHorizontal: Margins.l,
         width: "95%"
     },
     listItemView: {
         flexDirection: "row",
-        marginVertical: 10,
+        marginVertical: Margins.l,
         paddingHorizontal: 10,
         paddingLeft: 14,
         width: "100%"
@@ -62,7 +88,7 @@ const styles = StyleSheet.create({
         height: 60,
         marginTop: "auto",
         marginBottom: "auto",
-        marginRight: 10,
+        marginRight: Margins.l,
         borderRadius: 10,
         // alignContent: "center",
         justifyContent: "center"
@@ -86,7 +112,7 @@ const styles = StyleSheet.create({
         
     },
     text: {
-        marginBottom: 10
+        marginBottom: Margins.l
     },
     morePressable: {
         marginLeft: "auto",
@@ -103,10 +129,10 @@ const styles = StyleSheet.create({
         // alignSelf: "center",
         // marginLeft: "auto"
         padding: 0,
-        margin: 0
+        margin: Margins.zero
     },
     subtitle: {
-        marginTop: 2,
+        marginTop: Margins.xs,
         lineHeight: 16
     }
 })
