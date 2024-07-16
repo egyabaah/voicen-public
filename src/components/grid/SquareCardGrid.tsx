@@ -1,20 +1,19 @@
 import React from "react";
-import HomeSquareCard from "../cards/homeSquareCard";
+import MediumSquareCard from "../cards/SquareCard";
 import { StyleSheet, View } from "react-native";
+import { completed_text, favourites_text, now_reading_text } from "../others/strings";
+import { Margins } from "../ui/styles/styles";
 
-export default function HomeSquareCardGrid() : React.JSX.Element {
+export default function SquareCardGrid() : React.JSX.Element {
     return (
         <View style={styles.gridView}>
                 {/* <HomeSquareCard backgroundColor="#8B008B"/> */}
-                <HomeSquareCard backgroundColor="#487368" title="Favourites"/>
+                <MediumSquareCard backgroundColor="#487368" title={favourites_text}/>
                 {/* <HomeSquareCard backgroundColor="#8B0000"/> */}
-                <HomeSquareCard backgroundColor="#A05540" title="Now Reading"/>
+                <MediumSquareCard backgroundColor="#A05540" title={now_reading_text}/>
                 {/* <HomeSquareCard backgroundColor="#1E90FF"/> */}
                 {/* <HomeSquareCard backgroundColor="#008B"/> */}
-                <HomeSquareCard backgroundColor="#3C6277" title="Completed"/>
-                
-
-            
+                <MediumSquareCard backgroundColor="#3C6277" title={completed_text}/>
         </View>
     )
 }
@@ -22,10 +21,11 @@ export default function HomeSquareCardGrid() : React.JSX.Element {
 const styles = StyleSheet.create({
     gridView: {
         flexDirection: "row",
-        flex: 1,
+        // flex: 1,
         // justifyContent: "space-between",
-        gap: 8,
-        margin: 20,
+        gap: 2,
+        margin: Margins.l,
+        // marginVertical: 10
 
     },
     topView: {
