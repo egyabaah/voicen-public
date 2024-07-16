@@ -1,12 +1,19 @@
 import React from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Image } from "react-native";
 import { TBannerDetail } from "../types/bannerDetail";
+import { FontStyles, Margins } from "../ui/styles/styles";
 
 export default function HomeBanner(props: TBannerDetail) : React.JSX.Element {
     return (
         <View style={[styles.mainView, props.color? {backgroundColor: props.color}: null]}>
-            <Text style={styles.title}>{props.title}</Text>
-            <Text style={styles.subtitle}>{props.subtitle}</Text>
+            {props.imageLink ? <View style={styles.imageView}>
+                <Image source={props.imageLink} style={styles.image} resizeMode="stretch" />
+            </View> : null}
+            <View style={styles.textView}>
+
+                <Text style={styles.title}>{props.title}</Text>
+                <Text style={styles.subtitle}>{props.subtitle}</Text>
+            </View>
         </View>
     )
 }
@@ -21,9 +28,10 @@ const styles = StyleSheet.create({
         // elevation: 2,
         // borderColor: "white"
         backgroundColor: "tomato",
-        margin: 5,
-        alignItems: "center",
-        justifyContent: "center"
+        marginVertical: Margins.m,
+        // alignItems: "center",
+        // justifyContent: "center",
+        flexDirection: "row"
         
     },
     topView: {
@@ -47,11 +55,34 @@ const styles = StyleSheet.create({
         // height: 50
     },
     title: {
-        fontSize: 25,
-        color: "white"
+        fontSize: FontStyles.header.fontSize,
+        color: "#FFFFFF",
+        fontFamily: FontStyles.header.fontName,
+        marginBottom: Margins.l
     },
     subtitle: {
-        fontSize: 20,
-        color: "gray"
+        fontSize: FontStyles.bannerSubtitle.fontSize,
+        color: "#FFFFFF",
+        // flexWrap: "wrap",
+        fontFamily: FontStyles.bannerSubtitle.fontName
+    },
+    image: {
+        width: 130,
+        height: "100%",
+        borderRadius: 12,
+        position: "absolute",
+        left: 0,
+        borderTopRightRadius: 0,
+        borderBottomRightRadius: 0,
+    },
+    textView: {
+        justifyContent: "center",
+        paddingHorizontal: 10,
+        flex: 1,
+        // flex: 1
+    },
+    imageView: {
+        width: 130,
+        borderRadius: 20
     }
 })
