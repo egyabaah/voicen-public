@@ -1,21 +1,24 @@
 import { BottomTabHeaderProps } from "@react-navigation/bottom-tabs";
-import React from "react";
+import React, { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Colors from "../ui/colors";
 import SearchBar from "./SearchBar";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import SearchView from "./GptSearchView";
+import { TMainHeaderProps } from "../types/props";
+import MainHeaderRight from "./MainHeaderRight";
+import HeaderTitle from "./HeaderTitle";
 
-export default function MainHeader(props: BottomTabHeaderProps) : React.JSX.Element {
+export default function MainHeader(props: TMainHeaderProps) : React.JSX.Element {
+    const [shouldShowSearchMenu, setShowSearchMenu] = useState(props.shouldShowSearchMenu);
+    function onPressSearchIcon(){
+        setShowSearchMenu(!shouldShowSearchMenu)
+    }
     return (
         <View style={styles.mainView}>
-            <SearchBar/>
+            {shouldShowSearchMenu ? <SearchBar shouldAnimate={!props.shouldShowSearchMenu}/> : <HeaderTitle title={props.title}/>}
             {/* <SearchView onSelectResult={(result)=>{console.log(result)}}/> */}
-            <View style={styles.rightView}>
-                <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor} size={30} style={styles.crownIcon}/>
-                <MaterialCommunityIcon name="account-circle-outline" iconColor={Colors.light.primaryColor} size={30}/>
-            </View>
-
+            <MainHeaderRight shouldShowSearchMenu={shouldShowSearchMenu} shouldShowSearchIcon={props.shouldShowSearchIcon} onPressSearchIcon={onPressSearchIcon}/>
         </View>
     )
 } 
@@ -31,14 +34,5 @@ const styles = StyleSheet.create({
         flexDirection: "row",
         alignItems: "center"
     },
-    rightView: {
-        // flex: "fl"
-        // alignSelf: "flex-end"
-        position: "absolute",
-        right: 20,
-        flexDirection: "row"
-    },
-    crownIcon: {
-        marginRight: 10
-    }
+    
 })

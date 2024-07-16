@@ -1,13 +1,15 @@
-import React, { useRef, useState } from "react";
-import { StyleSheet, View, Text, Pressable, TextInput, Platform } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, View, Text, Pressable, TextInput, Platform, Animated } from "react-native";
 import Colors from "../ui/colors";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import { FontStyles } from "../ui/styles/styles";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import { AnimatedPressable } from "../animated/AnimatedPressable";
 
 
 type TSearchBarProps = {
     onFocus?: ()=>{},
     onBlur?: ()=>{},
+    shouldAnimate?: boolean
 }
 const isIOS = Platform.OS === "ios"
 export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
@@ -18,9 +20,25 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
             textInputRef.current.focus();
         }
     }
+    const translateXAnim = useRef(new Animated.Value(props.shouldAnimate ? 230 : 0)).current
+
+    function animateSearchToScreen(value: number){
+        translateXAnim.setValue(230)
+        Animated.timing(translateXAnim, {
+            toValue: value,
+            duration: 400,
+            useNativeDriver: true
+        }).start()
+    }
+
+    useEffect(()=>{
+        if (props.shouldAnimate){
+            animateSearchToScreen(0)
+        }
+    }, [])
     const [searchTerm, setSearchTerm] = useState("")
     return (
-        <Pressable onPress={focusOnTextInput} style={styles.mainView}>
+        <AnimatedPressable onPress={focusOnTextInput} style={[styles.mainView, {transform: [{translateX: translateXAnim}]}]}>
             <View style={styles.searchIconView}>
                 <MaterialCommunityIcon name="magnify" iconColor={"black"}/>
                 {/* <Text style={{color: "#777777"}}>Enter Text here</Text> */}
@@ -40,7 +58,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
             </View>
             {/* <Text>Enter Text here</Text> */}
 
-        </Pressable>
+        </AnimatedPressable>
     )
 }
 
@@ -50,7 +68,7 @@ const styles = StyleSheet.create({
         height: 44,
         backgroundColor: Colors.light.searchBackground,
         borderRadius: isIOS ? 12 :  50,
-        marginLeft: 20,
+        marginLeft: Margins.xl,
         borderColor: Colors.light.primaryColor,
         // borderWidth: 1,
         flexDirection: "row",
@@ -60,7 +78,7 @@ const styles = StyleSheet.create({
     searchIconView: {
         // justifyContent: "center",
         height: "100%",
-        marginLeft: 20,
+        marginLeft: Margins.xl,
         // marginHorizontal: 10,
         // backgroundColor: "red",
         alignItems: "center",
