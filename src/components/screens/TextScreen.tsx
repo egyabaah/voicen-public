@@ -1,10 +1,11 @@
 import React from "react";
-import { StyleSheet, View, Text, TextInput  } from "react-native";
+import { StyleSheet, View, Text, TextInput, SafeAreaView  } from "react-native";
 import Colors from "../ui/colors";
+import { Margins } from "../ui/styles/styles";
 
 export default function TextScreen(): React.JSX.Element {
     return (
-        <View style={styles.mainView}>
+        <SafeAreaView style={styles.mainView}>
             <TextInput
                 placeholder="Type, paste or edit text here"
                 placeholderTextColor={"gray"}
@@ -13,7 +14,7 @@ export default function TextScreen(): React.JSX.Element {
                 textAlignVertical="top"
                 
             />
-        </View>
+        </SafeAreaView>
     )
 }
 
@@ -25,7 +26,7 @@ const styles = StyleSheet.create({
     },
     textInput: {
         fontSize: 16,
-        marginTop: 10,
+        marginTop: Margins.l,
         paddingHorizontal: 10,
         height: "100%",
     }
