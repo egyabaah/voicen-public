@@ -1,0 +1,44 @@
+/**
+ * https://github.com/wcandillon/react-native-redash/blob/master/src/ReText.tsx
+ */
+import React from "react";
+import type { TextInputProps, TextProps as RNTextProps } from "react-native";
+import { StyleSheet, TextInput } from "react-native";
+import Animated, { AnimatedProps, SharedValue, useAnimatedProps } from "react-native-reanimated";
+
+// const styles = StyleSheet.create({
+//   baseStyle: {
+//     color: "black",
+//   },
+// });
+Animated.addWhitelistedNativeProps({ text: true });
+
+interface AnimatedTextProps extends Omit<TextInputProps, "value" | "style"> {
+  text: SharedValue<string>;
+  style?: AnimatedProps<RNTextProps>["style"];
+}
+
+const ReAnimatedTextInput = Animated.createAnimatedComponent(TextInput);
+
+const AnimatedTextInput = (props: AnimatedTextProps) => {
+  const { style, text, ...rest } = props;
+  const animatedProps = useAnimatedProps(() => {
+    return {
+      text: text.value,
+      // Here we use any because the text prop is not available in the type
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    } as any;
+  });
+  return (
+    <ReAnimatedTextInput
+      underlineColorAndroid="transparent"
+      editable={false}
+      value={text.value}
+      style={[style || undefined]}
+      {...rest}
+      {...{ animatedProps }}
+    />
+  );
+};
+
+export default AnimatedTextInput;
