@@ -9,6 +9,7 @@ import {
     StyleSheet,
     ActivityIndicator,
 } from 'react-native';
+import { Margins } from '../ui/styles/styles';
 
 // Type definitions
 type SearchResult = {
@@ -119,14 +120,14 @@ const styles = StyleSheet.create({
         color: '#333333',
     },
     clearButton: {
-        marginLeft: 10,
+        marginLeft: Margins.l,
     },
     clearButtonText: {
         fontSize: 18,
         color: '#777777',
     },
     resultsList: {
-        marginTop: 10,
+        marginTop: Margins.l,
         backgroundColor: '#FFFFFF',
         borderRadius: 8,
         elevation: 2,
@@ -145,7 +146,7 @@ const styles = StyleSheet.create({
         color: '#333333',
     },
     loader: {
-        marginTop: 20,
+        marginTop: Margins.xl,
     },
 });
 
