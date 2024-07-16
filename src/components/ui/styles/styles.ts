@@ -69,3 +69,21 @@ export const FontStyles = {
         fontSize: 16
     }
 };
+
+
+export const Margins = {
+    /** 2 */
+    xs: 2,
+    /** 4 */
+    s: 4,
+    /** 5 */
+    m: 5,
+    /** 10 */
+    l: 10,
+    /** 20 */
+    xl: 20,
+    /** 35 */
+    xxl: 35,
+    /** zero */
+    zero: 0
+}
