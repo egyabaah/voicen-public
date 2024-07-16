@@ -4,7 +4,10 @@ import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground 
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import GeneralStyles from "../ui/styles/generalStyles";
+import { AnimatedPressable } from "../animated/AnimatedPressable";
+import { Margins } from "../ui/styles/styles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
+
 
 export default function FileListItemCard(): React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
@@ -17,11 +20,11 @@ export default function FileListItemCard(): React.JSX.Element {
         setIsPressedIn(false);
     }
     return (
-        <Pressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+        <AnimatedPressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <View style={styles.listItemView}>
                 <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
-                        <FA6Icon name="file-pdf" size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                        <FA6Icon name={"file-pdf"}  size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
                     </View>
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
@@ -43,7 +46,7 @@ export default function FileListItemCard(): React.JSX.Element {
                 </Pressable>
             </View>
             <RippleEffectView isPressedIn={isPressedIn}/>
-        </Pressable>
+        </AnimatedPressable>
     )
 }
 
@@ -52,15 +55,15 @@ const styles = StyleSheet.create({
         height: 80,
         backgroundColor: Colors.general.white,
         alignSelf: "center",
-        marginVertical: 4,
+        marginVertical: Margins.m,
         borderRadius: 12,
         justifyContent: "center",
-        marginHorizontal: 10
+        marginHorizontal: Margins.l
     },
     listItemView: {
         flexDirection: "row",
-        marginVertical: 10,
-        paddingHorizontal: 10,
+        marginVertical: Margins.l,
+        paddingHorizontal: Margins.l,
         paddingLeft: 14,
         width: "100%"
     },
@@ -69,7 +72,7 @@ const styles = StyleSheet.create({
         height: 60,
         marginTop: "auto",
         marginBottom: "auto",
-        marginRight: 10,
+        marginRight: Margins.l,
         borderRadius: 10,
         // alignContent: "center",
         justifyContent: "center"
@@ -88,7 +91,7 @@ const styles = StyleSheet.create({
         flex: 1
     },
     text: {
-        marginBottom: 10,
+        marginBottom: Margins.l,
     },
     morePressable: {
         marginLeft: "auto",
@@ -105,9 +108,9 @@ const styles = StyleSheet.create({
         // alignSelf: "center",
         // marginLeft: "auto"
         padding: 0,
-        margin: 0
+        margin: Margins.zero
     },
     titleText: {
-        marginBottom: 4
+        marginBottom: Margins.m
     },
 })
