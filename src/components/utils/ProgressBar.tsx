@@ -1,44 +1,72 @@
-import React, { useEffect } from "react";
-import { StyleSheet, View } from "react-native";
+import React, { useEffect, useRef, useState } from "react";
+import { StyleSheet, View, Animated } from "react-native";
 import Colors from "../ui/colors";
-import { FontStyles } from "../ui/styles/styles";
-import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import AnimatedTextInput from "../animated/AnimatedTextInput";
+import { FontStyles, Margins } from "../ui/styles/styles";
+// import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+// import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { useIsFocused } from "@react-navigation/native";
 
 export default function ProgressBar() : React.JSX.Element {
-    const progressValue = useSharedValue(0)
-    const progressText = useSharedValue("0%")
-    const animatedWidth = useAnimatedStyle(()=>({
-        width: `${progressValue.value}%`
-    }))
+    // const progressValue = useSharedValue(0)
+    const progressValueAnim = useRef(new Animated.Value(0)).current
+    // const progressText = useSharedValue("0%")
+    const [progressText, setProgressText] = useState("0%")
+    // const animatedWidth = useAnimatedStyle(()=>({
+    //     width: `${progressValue.value}%`
+    // }))
 
     const isFocused = useIsFocused()
 
+    // function updateProgress1(value: number) {
+    //     progressValue.value = 0
+    //     // progressText.value = "0%"
+    //     progressValue.value = withTiming(value, {
+    //         duration: 1000
+    //     })
+    //     // progressText.value = withTiming(`${value.toFixed(2)}%`, {
+    //     //     duration: 1000,
+    //     //     easing: Easing.inOut(Easing.steps(28, true))
+    //     // })
+    // }
     function updateProgress(value: number) {
-        progressValue.value = 0
-        progressText.value = "0%"
-        progressValue.value = withTiming(value, {
-            duration: 1000
-        })
-        progressText.value = withTiming(`${value.toFixed(2)}%`, {
+        progressValueAnim.setValue(0);
+        Animated.timing(progressValueAnim, {
+            toValue: value,
             duration: 1000,
-            easing: Easing.inOut(Easing.steps(28, true))
-        })
+            useNativeDriver: false,
+        }).start() 
+        
+        // useEffect(()=>{
+        //     animatedWidth.addListener((value)=> setProgressText(value))
+        // }, [])
     }
 
+    const animatedWidth = progressValueAnim.interpolate({
+        inputRange: [0, 100],
+        outputRange: ["0%", "100%"]
+    })
+
+
+
     useEffect(()=>{
+        progressValueAnim.addListener(({value})=> {setProgressText(`${value.toFixed(2)}%`)})
         updateProgress(90.67)
+        // updateProgress1(90.67)
+        return ()=>{
+            animatedWidth.removeAllListeners()
+        }
     }, [isFocused])
     return (
         <View style={styles.mainView}>
             <View style={styles.progressBackground}>
-                <Animated.View style={[styles.progressView, animatedWidth]}></Animated.View>
+                <Animated.View style={[styles.progressView, {
+                    width: animatedWidth
+                }]}></Animated.View>
             </View>
-            {/* <Animated.Text style={styles.progressText}>{progressValue.value }</Animated.Text> */}
+            <Animated.Text style={styles.progressText}>{progressText}</Animated.Text>
             {/* <View style={{padding:0, marginTop: "auto", marginBottom: "auto", }}> */}
 
-            <AnimatedTextInput text={progressText} style={styles.progressText}/>
+            {/* <AnimatedTextInput text={progressText} style={styles.progressText}/> */}
             {/* </View> */}
         </View>
     )
@@ -68,7 +96,7 @@ const styles = StyleSheet.create({
         height: 4,
     },
     progressText: {
-        marginLeft: 5,
+        marginLeft: Margins.m,
         fontFamily: FontStyles.subheader.fontName,
         color: Colors.light.primaryColor,
         fontSize: FontStyles.subtitle.fontSize,
@@ -87,9 +115,9 @@ const styles = StyleSheet.create({
     mainView: {
         flexDirection: "row",
         // alignSelf: "flex-end",
-        marginTop: 0,
+        marginTop: -Margins.s,
         overflow: "hidden",
-        marginBottom: 8
+        // marginBottom: 5
         // justifyContent: "flex-start",
 
         // flex: 1,
