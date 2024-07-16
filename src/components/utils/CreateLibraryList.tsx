@@ -1,0 +1,37 @@
+import React, { useEffect, useRef, useState } from "react";
+import { FlashList } from "@shopify/flash-list";
+import { StyleSheet, View } from "react-native";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import Colors from "../ui/colors";
+import SingleItemCard from "../cards/SingleItemCard";
+
+const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
+export default function LibraryList() :  React.JSX.Element {    
+    return(
+        
+        <View style={styles.mainView}>
+            <FlashList
+                data={sampleData}
+                renderItem={({item, index})=> {return <SingleItemCard title="Animal" position={index} iconName="folder-table-outline"/>}}
+                estimatedItemSize={85}
+                nestedScrollEnabled
+            />
+        </View>
+    )
+}
+
+const styles = StyleSheet.create({
+    mainView: {
+        // paddingVertical: 10,
+        // margin: 10,
+        marginTop: Margins.zero,
+        marginBottom: -70,
+        // paddingBottom: 10,
+        // borderRadius: 12,
+        // backgroundColor: "white",
+        // overflow: "hidden",
+        flex: 1
+        // height: 
+        
+    },
+})
