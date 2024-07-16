@@ -5,13 +5,21 @@ import MaterialIcon from "../icons/DefMaterialIcon";
 import FileListItem from "../list-items/FileListItem";
 import SearchView from "../views/SearchView";
 import FileListItemCard from "../cards/FileListItemCard";
-import HomeSquareCardGrid from "../grid/homeSquareCardGrid";
+import SquareCardGrid from "../grid/SquareCardGrid";
 import ParallaxBanner from "../carousels/parallax";
+import ListCardView from "../cards/ListCardView";
+import RecentlyAddedCard from "../cards/RecentlyAddedCard";
+import CurrentlyReadingCard from "../cards/CurrentlyReadingCard";
 
 export default function HomeScreen(): React.JSX.Element {
 
     return (
         <ScrollView style={styles.scrollView}>
+            <FileListItem position={1}/>
+            <FileListItem position={2}/>
+            <FileListItem position={3}/>
+            <FileListItem position={4}/>
+            <FileListItem position={5}/>
             {/* <FileListItem/>
             <FileListItem/>
             <FileListItem/>
@@ -20,39 +28,18 @@ export default function HomeScreen(): React.JSX.Element {
             <FileListItem/>
             <FileListItem/>
             <FileListItem/>
-            <FileListItem/>
-            <FileListItem/>
-            <FileListItem/>
-            <FileListItem/>
-            <FileListItem/>
             <FileListItem/> */}
-            <FileListItem/>
-            <FileListItem/>
             {/* <HomeSquareCardGrid/> */}
             <ParallaxBanner/>
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
-            <FileListItemCard />
+            <CurrentlyReadingCard />
+            <RecentlyAddedCard />
         </ScrollView>
     )
 }
 
 const styles = StyleSheet.create({
     scrollView: {
-        // backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: Colors.light.primaryBackground,
         // backgroundColor: "white",
     },
 })
