@@ -18,6 +18,14 @@ type TColorObject = {
     titleText: ColorValue,
     subtitleText: ColorValue
 };
+type TNotesColorObject = {
+    pink: ColorValue,
+    tomato: ColorValue,
+    green: ColorValue,
+    yellow: ColorValue,
+    blue: ColorValue,
+    purple: ColorValue,
+};
 
 type TGeneralColorObject = {
     listBottomDivider: ColorValue,
@@ -105,3 +113,12 @@ const Colors : TColorModeObject = {
 };
 
 export default Colors;
+
+export const NotesColors : TNotesColorObject = {
+    pink: "#FD99FF",
+    tomato: "#FF9E9E",
+    green: "#91F48F",
+    yellow: "#FFF599",
+    blue: "#9EFFFF",
+    purple: "#B69CFF"
+}
