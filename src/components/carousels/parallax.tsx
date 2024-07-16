@@ -8,67 +8,51 @@ import Carousel, {
 import HomeBanner from "../cards/banner";
 import Colors from "../ui/colors";
 import { TBannerDetail } from "../types/bannerDetail";
+import { more_banner_subtitle, more_banner_title, new_features_banner_subtitle, new_features_banner_title, special_offer_banner_subtitle, special_offer_banner_title, upgrade_banner_subtitle, upgrade_banner_title } from "../others/strings";
+import { Margins } from "../ui/styles/styles";
 
 
 
-const colors = [
-  "#26292E",
-  "#899F9C",
-  "#B3C680",
-  "#5C6265",
-  "#F5D399",
-  "#F1F1F1",
-];
+// const colors = [
+//   "#26292E",
+//   "#899F9C",
+//   "#B3C680",
+//   "#5C6265",
+//   "#F5D399",
+//   "#F1F1F1",
+// ];
 
 const banners: TBannerDetail[] = [
     {
-        title: "Upgrade to Premium",
-        subtitle: "Enjoy unlimited access to all features",
+        title: upgrade_banner_title,
+        subtitle: upgrade_banner_subtitle,
         color: "#00637C",
-        imageLink: ""
+        imageLink: require("../assets/images/bannerImage3.png")
     },
-    // {
-    //     title: "Upgrade to Premium",
-    //     subtitle: "Enjoy unlimited access to all features",
-    //     color: "#008080",
-    //     imageLink: ""
-    // },
     {
-        title: "New Features",
-        subtitle: "",
+        title: new_features_banner_title,
+        subtitle: new_features_banner_subtitle,
         color: "#0A7E8C",
-        imageLink: ""
+        imageLink: require("../assets/images/bannerImage4.png")
     },
     {
-        title: "Special Offers",
-        subtitle: "",
+        title: special_offer_banner_title,
+        subtitle: special_offer_banner_subtitle,
         color: "#008080",
-        imageLink: ""
+        imageLink: require("../assets/images/bannerImage4.png")
     },
     {
-        title: "More To Come1",
-        subtitle: "",
+        title: more_banner_title,
+        subtitle: more_banner_subtitle,
         color: "#014D4E",
-        imageLink: ""
+        imageLink: require("../assets/images/bannerImage4.png")
     },
-    // {
-    //     title: "More To Come",
-    //     subtitle: "",
-    //     color: "#0A7E8C",
-    //     imageLink: ""
-    // },
-    // {
-    //     title: "More To Come",
-    //     subtitle: "",
-    //     color: "#014D4E",
-    //     imageLink: ""
-    // },
 ]
 
 function ParallaxBanner() {
 const PAGE_WIDTH = useWindowDimensions().width;
   const [isVertical, setIsVertical] = React.useState(false);
-  const [autoPlay, setAutoPlay] = React.useState(false);
+  const [autoPlay, setAutoPlay] = React.useState(true);
   const [pagingEnabled, setPagingEnabled] = React.useState<boolean>(true);
   const [snapEnabled, setSnapEnabled] = React.useState<boolean>(true);
   const progress = useSharedValue<number>(0);
@@ -80,9 +64,9 @@ const PAGE_WIDTH = useWindowDimensions().width;
       } as const)
     : ({
         vertical: false,
-        width: PAGE_WIDTH - 10,
+        width: PAGE_WIDTH,
         // height: PAGE_WIDTH * 0.6,
-        height: 200,
+        height: 185,
       } as const);
 
   const ref = React.useRef<ICarouselInstance>(null);
@@ -116,13 +100,13 @@ const PAGE_WIDTH = useWindowDimensions().width;
         loop
         pagingEnabled={pagingEnabled}
         snapEnabled={snapEnabled}
-        autoPlay={false}
-        autoPlayInterval={1500}
+        autoPlay={autoPlay}
+        autoPlayInterval={2000}
         onProgressChange={progress}
         mode="parallax"
         modeConfig={{
-          parallaxScrollingScale: 0.8,
-          parallaxScrollingOffset: 90,
+          parallaxScrollingScale: 0.9,
+          parallaxScrollingOffset: 43,
 
 
         }}
@@ -155,8 +139,8 @@ const PAGE_WIDTH = useWindowDimensions().width;
             : undefined,
           {
             gap: 5,
-            marginBottom: 20,
-            marginTop: -50
+            marginBottom: Margins.xl,
+            marginTop: -Margins.xxl
           },
         ]}
         horizontal={!isVertical}
