@@ -1,16 +1,23 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeScreen2 from '../screens/home2';
-import HomeScreen from '../screens/home';
+import HomeScreen from '../screens/HomeScreen';
 import MaterialIcon from '../icons/DefMaterialIcon';
 import MaterialCommunityIcon from '../icons/DefMaterialCommunityIcon';
 import MainHeader from '../headers/MainHeader';
 import Colors from '../ui/colors';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
-import TextScreen from '../screens/Text';
-import AddScreen from '../screens/add';
+// import TextScreen from '../screens/TextScreen';
+import AddScreen from '../screens/AddScreen';
+import LibraryScreen from '../screens/LibraryScreen';
+import { TRootBottomTabParamList } from '../types/props';
+import NotesScreen from '../screens/NotesScreen';
+import { add_screen_title, library_screen_title, notes_screen_title } from '../others/strings';
+import { Margins } from '../ui/styles/styles';
 
-const Tab = createBottomTabNavigator();
+
+
+const Tab = createBottomTabNavigator<TRootBottomTabParamList>();
 type TTabLabelProps = {
     focused: boolean, 
     color: string, 
@@ -28,20 +35,26 @@ type TTabIconProps = {
 
 function TabBarIcon (props: TTabIconProps){
     return (
-        <MaterialCommunityIcon 
-            name={props.focused ? props.activeName : props.inactiveName || props.activeName} 
-            iconColor={props.focused? Colors.light.primaryColor : Colors.light.inactiveTabLabel}
-            style={props.focused? styles.iconFocused : null}
-        />
+        <View style={styles.iconView}>
+            <MaterialCommunityIcon 
+                name={props.focused ? props.activeName : props.inactiveName || props.activeName} 
+                iconColor={props.focused? Colors.light.primaryColor : Colors.light.inactiveTabLabel}
+                style={props.focused? styles.iconFocused : null}
+                size={24}
+            />
+        </View>
     )
 }
 
 const TabBarLabel = (props: TTabLabelProps) => (
     <Text style={{
-        fontWeight: props.focused? "bold" : "normal",
+        // fontWeight: props.focused? "bold" : "normal",
         fontFamily: props.focused ?  "Poppins-SemiBold" : "Poppins-Regular",
-        fontSize: props.focused ? 14 : 13,
-        color: props.focused ? Colors.light.activeTabLabel : Colors.light.inactiveTabLabel
+        // fontFamily: "Poppins-SemiBold",
+        fontSize: props.focused ? 13 : 14,
+        color: props.focused ? Colors.light.activeTabLabel : Colors.light.inactiveTabLabel,
+        marginBottom: Margins.zero,
+        padding: 0
         // color: props.focused ? "#111111" : "#8E8E8F"
     }}>
         {props.label}
@@ -60,13 +73,28 @@ export default function MainBottomTab(): React.JSX.Element {
             }}
         >
             <Tab.Screen 
+                name="Home" 
+                component={HomeScreen} 
+                options={{
+                    tabBarIcon: ({focused}) => {
+                        return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
+                    },
+                    header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
+                    headerStyle: {
+                        height: 56,
+                    },
+                    // tabBarIcon: (props) => {return <MaterialCommunityIcon name="home-variant-outline" iconColor={"black"}/>},
+                    tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
+                }} 
+            />
+            <Tab.Screen 
                 name="Add" 
                 component={AddScreen} 
                 options={{
                     tabBarIcon: ({focused}) => {
                         return <TabBarIcon focused={focused} activeName={"plus-circle"} inactiveName={"plus-circle-outline"}/>
                     },
-                    header: (props)=>{return <MainHeader {...props}/>},
+                    header: (props)=>{return <MainHeader {...props} title={add_screen_title}/>},
                     headerStyle: {
                         height: 56,
                     },
@@ -75,7 +103,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     // tabBarLabel: (props) =>()
                 }}
             />
-            <Tab.Screen 
+            {/* <Tab.Screen 
                 name="Text" 
                 component={TextScreen}
                 options={{
@@ -85,39 +113,33 @@ export default function MainBottomTab(): React.JSX.Element {
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="text-box-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Text"}))
                 }} 
-            />
+            /> */}
+            
             <Tab.Screen 
-                name="Home" 
-                component={HomeScreen} 
-                options={{
-                    tabBarIcon: ({focused}) => {
-                        return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
-                    },
-                    header: (props)=>{return <MainHeader {...props}/>},
-                    headerStyle: {
-                        height: 56,
-                    },
-                    // tabBarIcon: (props) => {return <MaterialCommunityIcon name="home-variant-outline" iconColor={"black"}/>},
-                    tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
-                }} 
-            />
-            <Tab.Screen 
-                name="Collections" 
-                component={HomeScreen2}
+                name="Library" 
+                component={LibraryScreen}
                 options={{
                     tabBarIcon: ({focused}) => {
                         return <TabBarIcon focused={focused} activeName={"bookshelf"} inactiveName={"bookshelf"}/>
                     },
+                    header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={library_screen_title}/>},
+                    headerStyle: {
+                        height: 56,
+                    },
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="bookshelf" iconColor={"black"}/>},
-                    tabBarLabel: (props) => (TabBarLabel({...props, label: "Collections"}))
+                    tabBarLabel: (props) => (TabBarLabel({...props, label: "Library"}))
                 }} 
             />
             <Tab.Screen 
                 name="Notes" 
-                component={HomeScreen2}
+                component={NotesScreen}
                 options={{
                     tabBarIcon: ({focused}) => {
                         return <TabBarIcon focused={focused} activeName={"notebook"} inactiveName={"notebook-outline"}/>
+                    },
+                    header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={false} title={notes_screen_title}/>},
+                    headerStyle: {
+                        height: 56,
                     },
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="notebook-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Notes"}))
@@ -136,16 +158,25 @@ export default function MainBottomTab(): React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
+    iconView: {
+        height: 24, 
+        justifyContent: "center",
+        
+        // padding: 0 
+    },
     iconFocused: {
         backgroundColor: Colors.light.activeTabIconBackground,
         paddingHorizontal: 17,
-        paddingVertical: 1,
+        // paddingVertical: 1,
         borderRadius: 40,
-        marginTop: 2.2,
-        marginBottom: "auto"
+        flex:1,
+        // marginTop: 1,
+        justifyContent: "center",
+        marginBottom: "auto",
+        // marginTop: "auto",
 
     },
     tabBarLabel: {
         fontSize: 12
-    }
+    },
 })
