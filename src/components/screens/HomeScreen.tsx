@@ -15,11 +15,11 @@ export default function HomeScreen(): React.JSX.Element {
 
     return (
         <ScrollView style={styles.scrollView}>
-            <FileListItem position={1}/>
+            {/* <FileListItem position={1}/>
             <FileListItem position={2}/>
             <FileListItem position={3}/>
             <FileListItem position={4}/>
-            <FileListItem position={5}/>
+            <FileListItem position={5}/> */}
             {/* <FileListItem/>
             <FileListItem/>
             <FileListItem/>

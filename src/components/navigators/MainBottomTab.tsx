@@ -161,6 +161,8 @@ const styles = StyleSheet.create({
     iconView: {
         height: 24, 
         justifyContent: "center",
+        borderRadius: 50,
+        overflow: "hidden"
         
         // padding: 0 
     },
@@ -168,7 +170,7 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.light.activeTabIconBackground,
         paddingHorizontal: 17,
         // paddingVertical: 1,
-        borderRadius: 40,
+        borderRadius: 50,
         flex:1,
         // marginTop: 1,
         justifyContent: "center",
