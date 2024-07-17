@@ -81,9 +81,8 @@ export default function MainBottomTab(): React.JSX.Element {
                     },
                     header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
                     headerStyle: {
-                        height: 56,
+                        // height: 56,
                     },
-                    // tabBarIcon: (props) => {return <MaterialCommunityIcon name="home-variant-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
                 }} 
             />
@@ -96,7 +95,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     },
                     header: (props)=>{return <MainHeader {...props} title={add_screen_title}/>},
                     headerStyle: {
-                        height: 56,
+                        // height: 56,
                     },
                     tabBarLabelStyle: styles.tabBarLabel,
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Add"}))
@@ -124,7 +123,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     },
                     header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={library_screen_title}/>},
                     headerStyle: {
-                        height: 56,
+                        // height: 56,
                     },
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="bookshelf" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Library"}))
@@ -139,7 +138,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     },
                     header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={false} title={notes_screen_title}/>},
                     headerStyle: {
-                        height: 56,
+                        // height: 56,
                     },
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="notebook-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Notes"}))
