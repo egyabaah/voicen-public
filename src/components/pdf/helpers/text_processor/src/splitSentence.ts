@@ -3,11 +3,15 @@
  * @param text string Text to be splitted to sentences
  * @returns string[] Array of sentences
  */
-export default function splitTextIntoSentences(text: string): string[] {
+export default function splitTextIntoSentences(inputText: string): string[] {
+    // Must be removed later if text is a member of the class
+    let text = inputText; 
     // Return empty array if list is null
     if (!text || text == "") {
         return [];
     }
+
+    // console.log(`TEXT: ${text}`)
 
     // Non-period end of sentence markers (?!) followed by sentence starters
     const regex1 = /([?!]) +(["'(\[¿¡]*[A-Z])/g;
@@ -44,9 +48,10 @@ export default function splitTextIntoSentences(text: string): string[] {
 
         resultText += words[i] + ' ';
     }
-    // Clean up spaces at head and tail of each line as well as any double-spacing
+    // // Clean up spaces at head and tail of each line as well as any double-spacing
     resultText += words[words.length - 1];
     resultText = resultText.replace(/\n /g, '\n').replace(/ \n/g, '\n').trim();
+    console.log(resultText.split("\n"))
 
     return resultText.split('\n');
 }

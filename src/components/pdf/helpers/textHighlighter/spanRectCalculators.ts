@@ -27,9 +27,13 @@ export function calculateSpanEnd(charWidth: number, tm: number[], endOffset: num
     return { x, width };
 }
 
-export function calculateY(tm: number[], fontName: string) {
+export function calculateY(tm: number[], fontName: string, angle: number) {
     const fontAscent = ascentCache.get(fontName) || 0;
-    return tm[1] - (fontAscent * tm[3]);
+    const fontAscentHeight = fontAscent * tm[3];
+    if (angle){
+        return tm[1] - fontAscentHeight * Math.cos(angle);
+    }
+    return tm[1] - fontAscentHeight;
 }
 
 export function calculateHeight(tm: number[], fontName: string) {

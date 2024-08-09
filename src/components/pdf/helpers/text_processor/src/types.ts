@@ -2,8 +2,8 @@ export type TSpanDetails = {
     id: number,
     firstCharIndex: number,
     lastCharIndex: number,
-    text: string,
-    /** [x, y, width, height] */
+    // text: string,
+    /** [x, y, width, height, angle] */
     transform: number[],
     startParagraph: boolean,
     fontName: string,
@@ -18,6 +18,7 @@ export type TSentenceMarker = {
     endSpanOffset: number,
     startIndex: number,
     endIndex: number,
+    normalizedStartIndex: number
 };
 
 export type TWordMarker = {
@@ -27,24 +28,41 @@ export type TWordMarker = {
     endSpanOffset: number,
 };
 
-export type TExtractedPageObject ={
+export type TExtractedPageObject1 ={
     pageIndex: number, 
-    pageDimension: PageDimension, 
+    pageDimension: TPageDimension, 
     pageText: string, 
     tempText: string, 
     spanRanges: TSpanDetails[]
 };
+export type TExtractedPageObject ={
+    // pageIndex: number, 
+    // pageDimension: TPageDimension, 
+    // pageText: string, 
+    originalText: string, 
+    // spanRanges: TSpanDetails[]
+};
 
-export type PageDimension = {
+export type TPageDimension = {
     x: number,
     y: number,
     width: number,
     height: number
 }
 
-export type TSentenceRect = { 
+export type TSpanRect = { 
     left: string, 
     top: string, 
     width: string, 
-    height: string 
+    height: string,
+    angle: number
 }
+
+export type TPosition = [number, number];
+
+export type TNormalizeResult = [originalText: string, normalizedText: string]
+
+
+export type TSentenceSpanRect = TSpanRect[];
+
+export type TPageSentencesRect = TSentenceSpanRect[];

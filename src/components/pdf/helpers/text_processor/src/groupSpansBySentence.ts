@@ -1,6 +1,9 @@
 import { binarySearchSpanIndex } from "./binarySearchSpanIndex";
+import { normalizedMap, pagesSentenceMarkers } from "./constants";
+import { getOriginalIndex } from "./textNormalizer";
 import { TSentenceMarker, TSpanDetails } from "./types";
 // import binarySearchSpanIndex from "./binarySearchSpanIndex"
+
 
 /**
  * Groups spans in a given page according to sentences in that page
@@ -33,10 +36,17 @@ export default function groupSpansBySentence(sentenceList: string[], pageIndex: 
 
         // console.log("COUNT: ", spanMap);
 
+    console.log(`SENTENCE: ${sentenceList}`)
+
     sentenceList.forEach((sentence, i) => {
-        const startIndex = pageText.indexOf(sentence, curr);
-        const endIndex = startIndex + sentence.length;
-        curr = endIndex;
+        // Index of start of sentence in normalizedText
+        const startIndex0 = pageText.indexOf(sentence, curr);
+        // Index of end of sentence in normalizedText
+        const endIndex0 = startIndex0 + sentence.length;
+        // Index of start of sentence in originalText
+        const startIndex = getOriginalIndex(startIndex0);
+        const endIndex = getOriginalIndex(endIndex0);
+        curr = endIndex0;
 
         // Gets index of start and end spans of current sentence
         const startSpanIndex = binarySearchSpanIndex(spanRanges, startIndex, lastKeyIndex, true);
@@ -54,11 +64,15 @@ export default function groupSpansBySentence(sentenceList: string[], pageIndex: 
             endSpanId: endSpanIndex ?? -1,
             endSpanOffset: Math.abs(endSpan?.firstCharIndex - endIndex) ?? -1,
             startIndex,
-            endIndex
+            endIndex,
+            normalizedStartIndex: startIndex0
         }
+        console.log(sentenceMarker)
+
 
         //
         sentenceMarkers.push(sentenceMarker);
+        // pageSentenceMarkers.push(sentenceMarker);
 
         // const sentenceMarker = new SentenceMarker(
         //   startSpanIndex ?? -1,
@@ -71,6 +85,8 @@ export default function groupSpansBySentence(sentenceList: string[], pageIndex: 
 
         // updateSentenceMarkerMap(i, sentenceMarker);
     });
+    // console.log(pageSentenceMarkers)
+    pagesSentenceMarkers.push(sentenceMarkers)
     return sentenceMarkers;
     // }
 }
