@@ -35,7 +35,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         overflow: "hidden",
         padding: 0,
-        justifyContent: "center",
+        justifyContent: "flex-start",
         alignItems: "center"
     },
     mainView: {
@@ -45,7 +45,8 @@ const styles = StyleSheet.create({
         overflow: "hidden",
         borderColor: Colors.light.primaryColor,
         borderWidth: 2,
-        padding: 0
+        marginTop: 1
+        // padding: 0
     },
     labelText: {
         marginTop: -3
