@@ -74,7 +74,8 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         justifyContent: "center",
         marginHorizontal: Margins.l,
-        width: "95%"
+        width: "95%",
+        overflow: "hidden"
     },
     listItemView: {
         flexDirection: "row",

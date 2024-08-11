@@ -67,13 +67,11 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
 const styles = StyleSheet.create({
     listItemPressable: {
         height: 80,
-        // backgroundColor: Colors.general.white,
-        // alignSelf: "center",
         marginVertical: Margins.m,
         borderRadius: 12,
         justifyContent: "center",
         marginHorizontal: Margins.l,
-        // width: "95%"
+        overflow: "hidden",
     },
     listItemView: {
         flexDirection: "row",
