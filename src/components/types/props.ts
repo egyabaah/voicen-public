@@ -69,6 +69,13 @@ export type TDefaultFABProps = {
     title: string,
     style?: StyleProp<ViewStyle>
 }
+export type TPressableIconProps = {
+    pressableStyle?: StyleProp<ViewStyle>,
+    iconName: string,
+    iconSize: number,
+    iconColor: ColorValue,
+    iconStyle?: StyleProp<ViewStyle>
+}
 
 export type TNoteItemCardProps = {
     title: string,

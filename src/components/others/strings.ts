@@ -27,3 +27,5 @@ export const notes_screen_title = "Notes";
 export const favourites_text = "Favourites";
 export const now_reading_text = "Now Reading";
 export const completed_text = "Completed";
+export const reading_speed_label_text= "Speed";
+export const reading_voice_label_text= "Voice";
