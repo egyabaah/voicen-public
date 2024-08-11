@@ -8,6 +8,9 @@ const rnwPath = fs.realpathSync(
   path.resolve(require.resolve('react-native-windows/package.json'), '..'),
 );
 
+const defaultConfig = getDefaultConfig(__dirname);
+const { assetExts, sourceExts } = defaultConfig.resolver;
+
 /**
  * Metro configuration
  * https://facebook.github.io/metro/docs/configuration
@@ -27,6 +30,8 @@ const config = {
       new RegExp(`${rnwPath}/target/.*`),
       /.*\.ProjectImports\.zip/,
     ]),
+    assetExts: assetExts.filter((ext) => ext !== "svg"),
+    sourceExts: [...sourceExts, "svg"]
   },
   transformer: {
     getTransformOptions: async () => ({
@@ -37,7 +42,7 @@ const config = {
     }),
     // This fixes the 'missing-asset-registry-path` error (see https://github.com/microsoft/react-native-windows/issues/11437)
     assetRegistryPath: 'react-native/Libraries/Image/AssetRegistry',
+    babelTransformerPath: require.resolve("react-native-svg-transformer/react-native")
   },
 };
-
 module.exports = mergeConfig(getDefaultConfig(__dirname), config);
