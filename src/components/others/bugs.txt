@@ -1,0 +1,1 @@
+1. Split of a single sentence into multiple sentences if sentence is spread across different lines and the second line begins with Uppercase.
