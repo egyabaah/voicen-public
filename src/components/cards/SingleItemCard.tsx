@@ -41,7 +41,7 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
         return() => {
             translateXYAnim.setValue(initialValues)
         }
-    }, [isFocused])
+    }, [])
     return (
         <AnimatedPressable style={[styles.listItemPressable, {transform: translateXYAnim.getTranslateTransform()}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <View style={styles.listItemView}>

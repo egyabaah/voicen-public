@@ -41,7 +41,7 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
         return() => {
             translateXYAnim.setValue(initialValues)
         }
-    }, [isFocused])
+    }, [])
     return (
         <AnimatedPressable 
             style={[

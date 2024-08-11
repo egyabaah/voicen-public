@@ -14,7 +14,9 @@ import CurrentlyReadingCard from "../cards/CurrentlyReadingCard";
 export default function HomeScreen(): React.JSX.Element {
 
     return (
-        <ScrollView style={styles.scrollView}>
+        <ScrollView style={styles.scrollView}
+            contentContainerStyle={styles.scrollViewContentContainer}
+        >
             {/* <FileListItem position={1}/>
             <FileListItem position={2}/>
             <FileListItem position={3}/>
@@ -41,5 +43,8 @@ const styles = StyleSheet.create({
     scrollView: {
         backgroundColor: Colors.light.primaryBackground,
         // backgroundColor: "white",
+    },
+    scrollViewContentContainer: {
+        paddingBottom: 100
     },
 })

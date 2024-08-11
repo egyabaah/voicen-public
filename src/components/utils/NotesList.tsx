@@ -16,6 +16,7 @@ export default function NotesList() :  React.JSX.Element {
                 estimatedItemSize={80}
                 nestedScrollEnabled
                 indicatorStyle="white"
+                contentContainerStyle={styles.flashlistContentContainer}
             />
         </View>
     )
@@ -26,16 +27,8 @@ const styles = StyleSheet.create({
         // width: "100%",
     },
     mainView: {
-        // paddingVertical: 10,
-        marginVertical: Margins.l,
-        // marginTop: 0,
-        // marginBottom: -70,
-        // paddingBottom: 10,
-        // borderRadius: 12,
-        // backgroundColor: "white",
-        // overflow: "hidden",
+        
         flex: 1,
-        // height: 
         
     },
     titleView: {
@@ -48,14 +41,13 @@ const styles = StyleSheet.create({
         color: Colors.light.subtitleText
     },
     moreTextPressable: {
-        // // marginLeft: 35,
-        // fontFamily: FontStyles.title.fontName,
-        // fontSize: 15,
-        // color: Colors.light.titleText,
-        // width: "100%",
         textAlign: "right",
         marginRight: Margins.xl,
         marginVertical: Margins.m,
         alignSelf: "flex-end"
-    }
+    },
+    flashlistContentContainer: {
+        paddingBottom: 100,
+        paddingTop: 10
+    },
 })

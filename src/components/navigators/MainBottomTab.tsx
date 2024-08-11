@@ -69,6 +69,8 @@ export default function MainBottomTab(): React.JSX.Element {
             screenOptions={{
                 tabBarActiveTintColor: Colors.general.black.toString(),
                 tabBarLabelStyle: styles.tabBarLabel,
+                tabBarStyle: styles.tabBar
+                
                 // tabBarLabel: (props) => (TabBarLabel({...props}))
             }}
         >
@@ -179,5 +181,9 @@ const styles = StyleSheet.create({
     },
     tabBarLabel: {
         fontSize: 12
+    },
+    tabBar: {
+        height: 56,
+        // marginTop: 50,
     },
 })

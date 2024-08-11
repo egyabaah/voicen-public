@@ -8,8 +8,8 @@ import Colors from "../ui/colors";
 
 export default function AddScreen() : React.JSX.Element{
     return (
-        <SafeAreaView>
-            <ScrollView style={styles.scrollView}>
+        <SafeAreaView style={styles.safeAreaView}>
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer}>
                 <SingleItemCard title={add_text_title} subtitle={add_text_subtitle} iconName="text-box-outline" position={1}/>
                 <SingleItemCard title={add_document_title} subtitle={add_document_subtitle} iconName="file-pdf-box" position={2}/>
                 <SingleItemCard title={add_link_title} subtitle={add_link_subtitle} iconName="link-variant" position={3}/>
@@ -27,6 +27,13 @@ export default function AddScreen() : React.JSX.Element{
 
 const styles = StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground
+        backgroundColor: Colors.light.primaryBackground,
+    },
+    safeAreaView: {
+        flex: 1
+    },
+    scrollViewContentContainer: {
+        paddingBottom: 100,
+        paddingTop: 10
     }
 })

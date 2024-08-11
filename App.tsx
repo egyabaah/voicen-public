@@ -13,6 +13,7 @@ import MainBottomTab from './src/components/navigators/MainBottomTab';
 import getStoragePermission from './src/components/permissions/getStoragePermissions';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
+import PlayingFooterView from './src/components/views/CurrentlyPlayingFooterView';
 
 
 function App(): React.JSX.Element {
@@ -27,6 +28,7 @@ function App(): React.JSX.Element {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <SafeAreaProvider>
           <MainBottomTab/>
+          {/* <PlayingFooterView/> */}
         </SafeAreaProvider>
       </GestureHandlerRootView>
     </NavigationContainer>

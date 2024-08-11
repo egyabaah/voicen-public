@@ -15,6 +15,7 @@ export default function LibraryList() :  React.JSX.Element {
                 renderItem={({item, index})=> {return <SingleItemCard title="Animal" position={index} iconName="folder-table-outline"/>}}
                 estimatedItemSize={85}
                 nestedScrollEnabled
+                contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 80: 0}}
             />
         </View>
     )
@@ -25,7 +26,7 @@ const styles = StyleSheet.create({
         // paddingVertical: 10,
         // margin: 10,
         marginTop: Margins.zero,
-        marginBottom: -70,
+        marginBottom: -80,
         // paddingBottom: 10,
         // borderRadius: 12,
         // backgroundColor: "white",
