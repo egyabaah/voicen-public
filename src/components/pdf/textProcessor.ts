@@ -46,16 +46,18 @@ export default class TextProcessor {
      * @param pageNumber Page number of page (1 indexed)
      * @returns 
      */
-    processText(text: string, pageNumber: number){
+    processText(text: string){
+        const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
+        const rawText = text.split("=vxmt$%!§§pageNumber")[1];
         const pageIndex = pageNumber - 1;
-        const [originalText, normalizedText] = this.extractText(text, pageIndex);
+        const [originalText, normalizedText] = this.extractText(rawText, pageIndex);
         this.pagesSentences[pageIndex] = this.splitTextIntoSentences(normalizedText);
         if (this.pagesSpanRanges[pageIndex].length === 0) {
             // Exit if spanRanges for current page is empty signifying 0 text;
             return;
         }
-        this.groupSpansBySentence(pageIndex, normalizedText)
-        const sentenceMarkers = this.pagesSentenceMarkers[pageIndex]
+        this.groupSpansBySentence(pageIndex, normalizedText);
+        const sentenceMarkers = this.pagesSentenceMarkers[pageIndex];
 
 
 
@@ -68,31 +70,31 @@ export default class TextProcessor {
         this.createAllSentencesRectForAPage(pageIndex, sentenceMarkers)
 
         const sentenceList = this.pagesSentences[pageIndex];
-        for (let i = 0; i < sentenceList.length; i++) {
-            let sentence = sentenceList[i];
-            let sentenceMarker = sentenceMarkers[pageIndex]
-            // createSentenceSpans(sentenceMarker, i)
-            // highlightSpans(sentenceMarker.startSpanId, sentenceMarker.startSpanOffset, sentenceMarker.endSpanId, sentenceMarker.endSpanOffset, true )
-            let wordList = sentence.split(" ")
-            let currPosition = 0
-            for (let j = 0; j < wordList.length; j++) {
-              let word = wordList[j]
-              let end = currPosition + word.length
-              // console.log("WORD: ", word)
+        // for (let i = 0; i < sentenceList.length; i++) {
+        //     let sentence = sentenceList[i];
+        //     let sentenceMarker = sentenceMarkers[pageIndex]
+        //     // createSentenceSpans(sentenceMarker, i)
+        //     // highlightSpans(sentenceMarker.startSpanId, sentenceMarker.startSpanOffset, sentenceMarker.endSpanId, sentenceMarker.endSpanOffset, true )
+        //     let wordList = sentence.split(" ")
+        //     let currPosition = 0
+        //     for (let j = 0; j < wordList.length; j++) {
+        //       let word = wordList[j]
+        //       let end = currPosition + word.length
+        //       // console.log("WORD: ", word)
     
-              // if (j > 13){
+        //       // if (j > 13){
     
-                // let wordMarker = 
-                this.highlightWord(pageIndex, i, currPosition, end)
-                // console.log(wordMarker);
-                // highlightSpans(wordMarker.startSpanId, wordMarker.startSpanOffset, wordMarker.endSpanId, wordMarker.endSpanOffset)
-                // const wait = (n) => new Promise((resolve) => setTimeout(resolve, n));
-                // await wait(500)
-              // }
-                currPosition = end + 1
+        //         // let wordMarker = 
+        //         this.highlightWord(pageIndex, i, currPosition, end)
+        //         // console.log(wordMarker);
+        //         // highlightSpans(wordMarker.startSpanId, wordMarker.startSpanOffset, wordMarker.endSpanId, wordMarker.endSpanOffset)
+        //         // const wait = (n) => new Promise((resolve) => setTimeout(resolve, n));
+        //         // await wait(500)
+        //       // }
+        //         currPosition = end + 1
     
-            }
-          }
+        //     }
+        //   }
     }
 
     transformPdfCoordinates(m1: number[], m2: number[]) {
@@ -642,7 +644,7 @@ export default class TextProcessor {
         return -1; // Return -1 if the target is not found
     }
 
-    createSentenceSpans(sentenceMarker: TSentenceMarker, pageIndex: number) {
+    createSentenceSpans(sentenceMarker: TSentenceMarker, pageIndex: number) : TSentenceSpanRect {
         const { startSpanId, endSpanId, startSpanOffset, endSpanOffset } = sentenceMarker;
         const pageWidth = this.pagesDimensionsArray[pageIndex].width
         const pageHeight = this.pagesDimensionsArray[pageIndex].height
@@ -717,15 +719,17 @@ export default class TextProcessor {
             sentencesSpanRect.push(this.createSentenceSpans(sentenceMarkers[i], pageIndex));
         }
         this.pagesSentencesSpanRect[pageIndex] = sentencesSpanRect;
-        console.log(this.pagesSentencesSpanRect)
+        console.log(this.pagesSentencesSpanRect[0])
     }
 
     highlightWord(pageIndex: number, sentenceIndex: number, start: number, end: number){
         const sentenceMarker = this.pagesSentenceMarkers[pageIndex][sentenceIndex];
         const PageSpanRanges = this.pagesSpanRanges[pageIndex];
+        console.log(sentenceMarker)
         // const cursor = 0
         const wordMarker = this.getWordMarker(start, end, pageIndex, sentenceMarker, PageSpanRanges);
         console.log(wordMarker)
+        return wordMarker;
     }
 
     getWordMarker(start: number, end: number, pageIndex: number, sentenceMarker : TSentenceMarker, spanRanges: TSpanDetails[]): TWordMarker {
