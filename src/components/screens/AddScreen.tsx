@@ -4,6 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import SingleItemCard from "../cards/SingleItemCard";
 import { add_document_subtitle, add_document_title, add_link_subtitle, add_link_title, add_list_documents_subtitle, add_list_documents_title, add_text_subtitle, add_text_title } from "../others/strings";
 import Colors from "../ui/colors";
+import MainPlayerView from "../views/MainPlayerView";
 
 
 export default function AddScreen() : React.JSX.Element{
@@ -21,6 +22,7 @@ export default function AddScreen() : React.JSX.Element{
                     Add Scan Image
                  */}
             </ScrollView>
+            <MainPlayerView />
         </SafeAreaView>
     )
 }

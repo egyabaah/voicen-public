@@ -6,32 +6,19 @@ import MaterialCommunityIcon from '../icons/DefMaterialCommunityIcon';
 import MainHeader from '../headers/MainHeader';
 import Colors from '../ui/colors';
 import { StyleSheet, Text, View } from 'react-native';
-import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
 // import TextScreen from '../screens/TextScreen';
 import AddScreen from '../screens/AddScreen';
 import LibraryScreen from '../screens/LibraryScreen';
-import { TRootBottomTabParamList } from '../types/props';
+import { TRootBottomTabParamList, TTabIconProps, TTabLabelProps } from '../types/props';
 import NotesScreen from '../screens/NotesScreen';
 import { add_screen_title, library_screen_title, notes_screen_title } from '../others/strings';
 import { Margins } from '../ui/styles/styles';
+import PDFViewerScreen from '../screens/PDFViewerScreen';
 
 
 
 const Tab = createBottomTabNavigator<TRootBottomTabParamList>();
-type TTabLabelProps = {
-    focused: boolean, 
-    color: string, 
-    label: string
-    position: LabelPosition,
-    children: string
-    // children: string
-}
 
-type TTabIconProps = {
-    focused: boolean, 
-    activeName: string, 
-    inactiveName: string
-}
 
 function TabBarIcon (props: TTabIconProps){
     return (
@@ -115,6 +102,17 @@ export default function MainBottomTab(): React.JSX.Element {
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Text"}))
                 }} 
             /> */}
+            <Tab.Screen 
+                name="Text" 
+                component={PDFViewerScreen}
+                options={{
+                    tabBarIcon: ({focused}) => {
+                        return <TabBarIcon focused={focused} activeName={"text-box"} inactiveName={"text-box-outline"}/>
+                    },
+                    // tabBarIcon: (props) => {return <MaterialCommunityIcon name="text-box-outline" iconColor={"black"}/>},
+                    tabBarLabel: (props) => (TabBarLabel({...props, label: "Text"}))
+                }} 
+            />
             
             <Tab.Screen 
                 name="Library" 

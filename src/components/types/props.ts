@@ -1,5 +1,6 @@
 import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
 import { ColorValue, StyleProp, ViewStyle } from "react-native"
+import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -43,7 +44,8 @@ export type TRootBottomTabParamList = {
     Home: undefined;
     Add: undefined;
     Library: undefined;
-    Notes: undefined
+    Notes: undefined;
+    Text: undefined
 }
 
 export type THomeBottomTabProps = BottomTabScreenProps<TRootBottomTabParamList, "Home">
@@ -82,4 +84,19 @@ export type TNoteItemCardProps = {
     bookTitle?: string,
     color?: ColorValue,
     position: number
+}
+
+export type TTabLabelProps = {
+    focused: boolean, 
+    color: string, 
+    label: string
+    position: LabelPosition,
+    children: string
+    // children: string
+}
+
+export type TTabIconProps = {
+    focused: boolean, 
+    activeName: string, 
+    inactiveName: string
 }
