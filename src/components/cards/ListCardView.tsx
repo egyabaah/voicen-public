@@ -68,14 +68,16 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         backgroundColor: "white",
         overflow: "hidden",
+        elevation: 3,
+        shadowColor: "#000000"
         // height: 290.5
         
     },
     titleView: {
-        marginTop: Margins.m,
+        marginTop: Margins.l,
     },
     title: {
-        marginLeft: Margins.xxl,
+        marginLeft: Margins.xl,
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
         color: Colors.light.subtitleText
