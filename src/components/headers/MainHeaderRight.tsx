@@ -6,6 +6,7 @@ import SearchCircleIcon from '../icons/SearchCircleIcon';
 import { THeaderRightProps } from '../../types/props';
 import RippleEffectView from '../utils/RippleEffectView';
 import { Margins } from '../ui/styles/styles';
+import PressableIcon from '../buttons/IconPressable';
 
 export default function MainHeaderRight(
     props: THeaderRightProps,
@@ -31,7 +32,7 @@ export default function MainHeaderRight(
                     <RippleEffectView isPressedIn={isSearchIconPressedIn} />
                 </Pressable>
             ) : null}
-            <Pressable
+            {/* <Pressable
                 style={styles.iconPressable}
                 onPressIn={() => handlePressIn(setIsPremiumIconPressedIn)}
                 onPressOut={() => handlePressOut(setIsPremiumIconPressedIn)}>
@@ -52,10 +53,22 @@ export default function MainHeaderRight(
                     size={30}
                 />
                 <RippleEffectView isPressedIn={isAccountIconPressedIn} />
-            </Pressable>
-            {/* <MaterialCommunityIcon name="magnify" iconColor={Colors.light.primaryColor} size={20} style={styles.searchIcon}/> */}
-            {/* <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor} size={30} style={styles.crownIcon} />
-            <MaterialCommunityIcon name="account-circle-outline" iconColor={Colors.light.primaryColor} size={30} /> */}
+            </Pressable> */}
+            <PressableIcon 
+                iconName="crown-circle" 
+                iconColor={Colors.light.primaryColor} 
+                iconSize={30} 
+                materialCommunity={true}
+                pressableStyle={styles.iconPressable}
+            />
+            <PressableIcon 
+                iconName="account-circle-outline" 
+                iconColor={Colors.light.primaryColor} 
+                iconSize={30} 
+                materialCommunity={true}
+                pressableStyle={styles.iconPressable}
+            />
+            
         </View>
     );
 }
@@ -65,7 +78,7 @@ const styles = StyleSheet.create({
         // flex: "fl"
         // alignSelf: "flex-end"
         position: 'absolute',
-        right: 20,
+        right: 10,
         flexDirection: 'row',
     },
     crownIcon: {
@@ -83,9 +96,9 @@ const styles = StyleSheet.create({
         // padding: 5,
         justifyContent: 'center',
         alignItems: 'center',
-        width: 35,
-        height: 35,
-        borderRadius: 20,
+        width: 40,
+        height: 40,
+        // borderRadius: 20,
         overflow: 'hidden',
     },
 });
