@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import { THeaderTitleProps } from "../types/props";
+import { THeaderTitleProps } from "../../types/props";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";
 

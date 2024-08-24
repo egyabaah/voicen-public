@@ -9,7 +9,7 @@ import { StyleSheet, Text, View } from 'react-native';
 // import TextScreen from '../screens/TextScreen';
 import AddScreen from '../screens/AddScreen';
 import LibraryScreen from '../screens/LibraryScreen';
-import { TRootBottomTabParamList, TTabIconProps, TTabLabelProps } from '../types/props';
+import { TRootBottomTabParamList, TTabIconProps, TTabLabelProps } from '../../types/props';
 import NotesScreen from '../screens/NotesScreen';
 import { add_screen_title, library_screen_title, notes_screen_title } from '../others/strings';
 import { Margins } from '../ui/styles/styles';

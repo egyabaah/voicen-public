@@ -1,6 +1,6 @@
 import React from "react";
 import { StyleSheet, Text, View, Image } from "react-native";
-import { TBannerDetail } from "../types/bannerDetail";
+import { TBannerDetail } from "../../types/bannerDetail";
 import { FontStyles, Margins } from "../ui/styles/styles";
 
 export default function HomeBanner(props: TBannerDetail) : React.JSX.Element {

@@ -2,7 +2,7 @@ import React from "react"
 import { View } from "react-native"
 import Svg, { Path } from "react-native-svg"
 import Colors from "../ui/colors"
-import { TSearchIconProps } from "../types/props"
+import { TSearchIconProps } from "../../types/props"
 
 export default function SearchCircleIcon(props: TSearchIconProps) : React.JSX.Element {
     return (

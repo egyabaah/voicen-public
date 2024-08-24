@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text } from "react-native";
-import { TPressableIconProps } from "../types/props";
+import { TPressableIconProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import RippleEffectView from "../utils/RippleEffectView";
 

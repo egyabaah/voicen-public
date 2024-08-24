@@ -5,7 +5,7 @@ import Colors from "../ui/colors";
 import SearchBar from "./SearchBar";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import SearchView from "./GptSearchView";
-import { TMainHeaderProps } from "../types/props";
+import { TMainHeaderProps } from "../../types/props";
 import MainHeaderRight from "./MainHeaderRight";
 import HeaderTitle from "./HeaderTitle";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import FileListItem from "../list-items/FileListItem";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";
-import { TListCardViewProps } from "../types/props";
+import { TListCardViewProps } from "../../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { more_text } from "../others/strings";
 

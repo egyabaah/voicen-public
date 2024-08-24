@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import MaterialCommunityIcon from '../icons/DefMaterialCommunityIcon';
 import Colors from '../ui/colors';
 import SearchCircleIcon from '../icons/SearchCircleIcon';
-import { THeaderRightProps } from '../types/props';
+import { THeaderRightProps } from '../../types/props';
 import RippleEffectView from '../utils/RippleEffectView';
 import { Margins } from '../ui/styles/styles';
 

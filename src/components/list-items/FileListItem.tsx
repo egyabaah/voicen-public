@@ -6,7 +6,7 @@ import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIco
 import { FontStyles, Margins } from "../ui/styles/styles";
 import GeneralStyles from "../ui/styles/generalStyles";
 import Divider from "../utils/Divider";
-import { TFileListItemProps } from "../types/props";
+import { TFileListItemProps } from "../../types/props";
 import ProgressBar from "../utils/ProgressBar";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";

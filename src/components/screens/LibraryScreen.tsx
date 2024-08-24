@@ -3,7 +3,7 @@ import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import Colors from "../ui/colors";
 import MainHeader from "../headers/MainHeader";
 import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
-import { TLibraryBottomTabProps } from "../types/props";
+import { TLibraryBottomTabProps } from "../../types/props";
 import SquareCardGrid from "../grid/SquareCardGrid";
 import CreateLibraryFAB from "../buttons/CreateLibraryFAB";
 import LibraryList from "../utils/CreateLibraryList";

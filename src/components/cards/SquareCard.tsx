@@ -2,7 +2,7 @@ import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Colors from "../ui/colors";
 import MaterialIcon from "../icons/DefMaterialIcon";
-import { THomeCardSquareProps } from "../types/props";
+import { THomeCardSquareProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 
 export default function MediumSquareCard(props: THomeCardSquareProps): React.JSX.Element {

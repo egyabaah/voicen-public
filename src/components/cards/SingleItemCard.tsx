@@ -3,7 +3,7 @@ import Colors from "../ui/colors";
 import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground, Animated, useWindowDimensions } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
-import { TAddOptionItemCardProps } from "../types/props";
+import { TAddOptionItemCardProps } from "../../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { useIsFocused } from "@react-navigation/native";

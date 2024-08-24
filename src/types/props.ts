@@ -1,6 +1,7 @@
 import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
 import { ColorValue, StyleProp, ViewStyle } from "react-native"
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
+import { Session, User } from "@supabase/supabase-js";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -76,7 +77,9 @@ export type TPressableIconProps = {
     iconName: string,
     iconSize: number,
     iconColor: ColorValue,
-    iconStyle?: StyleProp<ViewStyle>
+    iconStyle?: StyleProp<ViewStyle>,
+    label?: string,
+    materialCommunity?: true
 }
 
 export type TNoteItemCardProps = {
@@ -99,4 +102,17 @@ export type TTabIconProps = {
     focused: boolean, 
     activeName: string, 
     inactiveName: string
+}
+
+export type TReadAlongTextProps = {
+    text: string,
+    currentStartPosition: number
+    currentEndPosition: number
+}
+
+export type AuthProps = {
+    user: User | null,
+    session: Session | null,
+    initialized?: boolean,
+    // signOut?: () => void
 }

@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Colors from "../ui/colors";
 import { View, Text,  StyleSheet, Animated, useWindowDimensions } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
-import {TNoteItemCardProps} from "../types/props";
+import {TNoteItemCardProps} from "../../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { useIsFocused } from "@react-navigation/native";
