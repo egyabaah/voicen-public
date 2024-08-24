@@ -2,5 +2,10 @@
   "extends": "@react-native/typescript-config/tsconfig.json",
   "exclude": [
       "**/pdf_source/**"
-    ]
+    ],
+    "compilerOptions": {
+      "strictPropertyInitialization": false,
+      "emitDecoratorMetadata": true,
+      "experimentalDecorators": true,
+    }
 }
