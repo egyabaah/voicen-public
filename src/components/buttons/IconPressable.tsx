@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import { TPressableIconProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import RippleEffectView from "../utils/RippleEffectView";
+import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 
 export default function PressableIcon(props: TPressableIconProps) : React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
@@ -15,7 +16,13 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
     }
     return (
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={[styles.defaultPressable, props.pressableStyle]}>
-            <MaterialIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+            {
+                props.materialCommunity ? 
+                <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+                :
+                <MaterialIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+            }
+            {props.label? <Text>{props.label}</Text> : null}
             <RippleEffectView isPressedIn={isPressedIn}/>
         </Pressable>
     )
