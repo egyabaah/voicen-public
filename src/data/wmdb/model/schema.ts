@@ -1,0 +1,79 @@
+import { appSchema, tableSchema } from "@nozbe/watermelondb";
+import { TableNames } from "../enums/TableNames";
+
+export const AppSchema = appSchema({
+    version: 1,
+    tables: [
+        tableSchema({
+            name: TableNames.BOOKS,
+            columns: [
+                { name: "title", type: "string" },
+                // Must not be uploaded
+                { name: "local_path", type: "string", isOptional: true},
+                { name: "remote_url", type: "string", isOptional: true },
+                { name: "file_type", type: "string" },
+                // Must be local for now
+                { name: "thumbnail_path", type: "string", isOptional: true },
+                // For books which have been converted to mp3
+                { name: "audio_url", type: "string", isOptional: true },
+                // { name: "created_at", type: "number" },
+                // { name: "updated_at", type: "number", isOptional: true },
+                // { name: "deleted_at", type: "number", isOptional: true },
+                { name: "last_read_at", type: "number" },
+                { name: "last_read_page", type: "number", isOptional: true },
+                { name: "last_read_sentence", type: "number", isOptional: true },
+                { name: "word_count", type: "number", isOptional: true },
+                { name: "last_parsed_page", type: "number", isOptional: true },
+                { name: "read_progress", type: "number", isOptional: true },
+                { name: "file_size", type: "number", isOptional: true },
+                // Must not be uploaded
+                { name: "is_deleted", type: "boolean", isOptional: true },
+                { name: "is_completed_reading", type: "boolean", isOptional: true },
+                // Must not be uploaded
+                { name: "is_downloaded", type: "boolean", isOptional: true },
+            ]
+        }),
+        tableSchema({
+            name: TableNames.NOTES,
+            columns: [
+                { name: "page", type: "number" },
+                { name: "sentence_index", type: "number" },
+                { name: "initial_text", type: "string" },
+                { name: "current_text", type: "string", isOptional: true},
+                { name: "created_at", type: "number" },
+                { name: "updated_at", type: "number"},
+                // { name: "deleted_at", type: "number", isOptional: true },
+                { name: "book_id", type: "string", isIndexed: true }
+
+            ]
+        }),
+        tableSchema({
+            name: TableNames.LIBRARY,
+            columns: [
+                { name: "title", type: "string" },
+                { name: "description", type: "string", isOptional: true },
+                { name: "created_at", type: "number" },
+                // { name: "updated_at", type: "number", isOptional: true},
+                // { name: "deleted_at", type: "number", isOptional: true }
+            ]
+        }),
+        tableSchema({
+            // Intersection table
+            name: TableNames.LIBRARY_BOOKS,
+            columns: [
+                {name: "library_id",  type: "string", isIndexed: true},
+                {name: "book_id",  type: "string", isIndexed: true},
+                // { name: "updated_at", type: "number", isOptional: true },
+                // { name: "deleted_at", type: "number", isOptional: true },
+                { name: "created_at", type: "number" }
+            ]
+        }),
+        tableSchema({
+            name: TableNames.PRONOUNCIATION_DICTIONARY,
+            columns: [
+                { name: "word", type: "string" },           // The word itself
+                { name: "phonetic", type: "string" }       // Phonetic representation of the word
+            ]
+        }),
+    ]
+})
