@@ -23,14 +23,13 @@ export default function MainHeaderRight(
     return (
         <View style={styles.rightView}>
             {props.shouldShowSearchIcon && !props.shouldShowSearchMenu ? (
-                <Pressable
-                    style={styles.iconPressable}
-                    onPressIn={() => handlePressIn(setIsSearchIconPressedIn)}
-                    onPressOut={() => handlePressOut(setIsSearchIconPressedIn)}
-                    onPress={props.onPressSearchIcon}>
-                    <SearchCircleIcon />
-                    <RippleEffectView isPressedIn={isSearchIconPressedIn} />
-                </Pressable>
+                <PressableIcon 
+                    iconName="search"
+                    iconSize={30}
+                    iconColor={Colors.light.primaryColor}
+                    iconComponent={<SearchCircleIcon />}
+                    pressableStyle={styles.iconPressable}
+                />
             ) : null}
             {/* <Pressable
                 style={styles.iconPressable}

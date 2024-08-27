@@ -15,12 +15,19 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
         setIsPressedIn(false);
     }
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={[styles.defaultPressable, props.pressableStyle]}>
-            {
-                props.materialCommunity ? 
-                <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
-                :
-                <MaterialIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+        <Pressable 
+            onPressIn={handlePressIn} 
+            onPressOut={handlePressOut} 
+            style={[styles.defaultPressable, props.pressableStyle]}
+            onPress={props.onPress}
+        >
+            {props.iconComponent??
+                (
+                    props.materialCommunity ? 
+                    <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+                    :
+                    <MaterialIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+                )
             }
             {props.label? <Text>{props.label}</Text> : null}
             <RippleEffectView isPressedIn={isPressedIn}/>
