@@ -11,6 +11,7 @@
     "windows": "react-native run-windows"
   },
   "dependencies": {
+    "@gorhom/bottom-sheet": "^5.0.0-alpha.11",
     "@lodev09/react-native-true-sheet": "^0.12.4",
     "@nozbe/watermelondb": "^0.27.1",
     "@react-native-async-storage/async-storage": "^2.0.0",
