@@ -1,0 +1,46 @@
+// Enums for model field names
+export enum BookFields {
+    TITLE = "title",
+    LOCAL_PATH = "localPath",
+    REMOTE_URL = "remoteUrl",
+    FILE_TYPE = "fileType",
+    THUMBNAIL_PATH = "thumbnailPath",
+    AUDIO_URL = "audioUrl",
+    LAST_READ_AT = "lastReadAt",
+    LAST_READ_PAGE = "lastReadPage",
+    LAST_READ_SENTENCE = "lastReadSentence",
+    WORD_COUNT = "wordCount",
+    LAST_PARSED_PAGE = "lastParsedPage",
+    READ_PROGRESS = "readProgress",
+    FILE_SIZE = "fileSize",
+    IS_DOWNLOADED = "isDownloaded",
+    IS_DELETED = "isDeleted",
+    IS_COMPLETED_READING = "isCompletedReading"
+}
+
+export enum NoteFields {
+    PAGE = "page",
+    SENTENCE_INDEX = "sentenceIndex",
+    INITIAL_TEXT = "initialText",
+    CURRENT_TEXT = "currentText",
+    CREATED_AT = "createdAt",
+    UPDATED_AT = "updatedAt",
+    BOOK_ID = "book"
+}
+
+export enum LibraryFields {
+    TITLE = "title",
+    DESCRIPTION = "description",
+    CREATED_AT = "createdAt"
+}
+
+export enum LibraryBooksFields {
+    LIBRARY_ID = "libraryId",
+    BOOK_ID = "bookId",
+    CREATED_AT = "createdAt"
+}
+
+export enum PhoneticFields {
+    WORD = "word",
+    PHONETIC = "phonetic"
+}
