@@ -3,8 +3,9 @@ import { Pressable, StyleSheet, Text } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_speed_label_text } from "../others/strings";
+import { TMainPlayerCustomPressableProps } from "../../types/props";
 
-export default function ReadingSpeedPressable() : React.JSX.Element {
+export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
 
     function handlePressIn(){
@@ -14,7 +15,7 @@ export default function ReadingSpeedPressable() : React.JSX.Element {
         setIsPressedIn(false);
     }
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable}>
+        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
             <Text style={[GeneralStyles.subtitleText, styles.speedText]}>1x</Text>
             <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{reading_speed_label_text}</Text>
             <RippleEffectView isPressedIn={isPressedIn}/>

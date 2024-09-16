@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
-import { SvgXml } from "react-native-svg";
-import Flags from "../assets/country_flags/flags.json";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_voice_label_text } from "../others/strings";
