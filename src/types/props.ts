@@ -1,7 +1,14 @@
 import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
-import { ColorValue, StyleProp, ViewStyle } from "react-native"
+import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native"
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
 import { Session, User } from "@supabase/supabase-js";
+import { StackScreenProps } from "@react-navigation/stack";
+import { ReactNode } from "react";
+import { SheetSize, TrueSheet } from "@lodev09/react-native-true-sheet";
+import { TVoiceObject } from "./types";
+import BottomSheet from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheet/BottomSheet";
+import { BottomSheetModal } from "@gorhom/bottom-sheet";
+import { SharedValue } from "react-native-reanimated";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -19,14 +26,36 @@ export type THomeCardSquareProps = {
 
 export type TFileListItemProps = {
     isLastItem? : boolean,
-    iconName? : string,
     position : number
+    iconName?: "string"
+}
+export type TVoiceListItemProps = {
+    countryName?: string;
+    isLastItem?: boolean,
+    /** Country iso code */
+    cc: string,
+    position: number,
+    // is_Offline?: boolean,
+    // is_Premium?: boolean,
+    // gender?: boolean,
+    name?: string,
+    SvgFlag: React.ReactNode,
+    voiceInfo: TVoiceObject
 }
 
 export type TListCardViewProps = {
     // TODO: Must change from any
     data: any[],
     title: string
+}
+
+export type TLanguageCardViewProps = {
+    // TODO: Must change from any
+    data: TVoiceObject[],
+    title: string,
+    isExpanded?: false,
+    /** Country iso code */
+    cc?: string,
 }
 
 export type TFileListItemCard = {
@@ -40,6 +69,32 @@ export type TMainHeaderProps = BottomTabHeaderProps & {
     title?: string
     
 }
+
+export type TAuthStackParamList = {
+    Onboarding: undefined;
+    Signup: undefined;
+    Login: undefined;
+    ResetPassword: undefined;
+};
+
+export type TOnboardingProps = StackScreenProps<TAuthStackParamList, "Onboarding">
+export type TSignUpProps = StackScreenProps<TAuthStackParamList, "Signup">
+export type TLoginProps = StackScreenProps<TAuthStackParamList, "Login">
+export type TResetPasswordProps = StackScreenProps<TAuthStackParamList, "ResetPassword">
+
+export type TAuthenticatedStackParamList = {
+    MainBottomTabNavigator: undefined;
+    PDFViewerScreen: undefined;
+    TextScreen: undefined;
+    // Onboarding: undefined;
+    // Signup: undefined;
+    // Login: undefined;
+};
+
+export type TMainBottomTabNavigatorProps = StackScreenProps<TAuthenticatedStackParamList, "MainBottomTabNavigator">
+export type TPDFViewerScreenProps = StackScreenProps<TAuthenticatedStackParamList, "PDFViewerScreen">
+export type TTextScreenProps = StackScreenProps<TAuthenticatedStackParamList, "TextScreen">
+
 
 export type TRootBottomTabParamList = {
     Home: undefined;
@@ -73,13 +128,17 @@ export type TDefaultFABProps = {
     style?: StyleProp<ViewStyle>
 }
 export type TPressableIconProps = {
-    pressableStyle?: StyleProp<ViewStyle>,
     iconName: string,
     iconSize: number,
     iconColor: ColorValue,
     iconStyle?: StyleProp<ViewStyle>,
+    iconComponent?: React.JSX.Element,
+    materialCommunity?: true,
+    pressableStyle?: StyleProp<ViewStyle>,
+    hitSlop?: number | Insets | null | undefined
+    rippleColor?: ColorValue,
     label?: string,
-    materialCommunity?: true
+    onPress?: ((event: GestureResponderEvent) => void),
 }
 
 export type TNoteItemCardProps = {
@@ -115,4 +174,137 @@ export type AuthProps = {
     session: Session | null,
     initialized?: boolean,
     // signOut?: () => void
+}
+
+export type TRippleViewProps = {
+    isPressedIn: boolean,
+    color?: ColorValue
+}
+
+export type TFormTextInputProps = {
+    setInputValue: React.Dispatch<React.SetStateAction<string>>,
+    inputValue: string,
+    mainLabel: string,
+    supportingText?: string,
+    iconName?: string,
+    supportingTextColor?:  ColorValue,
+    borderColor?:  ColorValue,
+    /** username-new - Android only */
+    autoCompleteMode?: "current-password" | "new-password" | "username" | "username-new",
+    inputMode?: "email" | "text",
+    enterKeyHint?: "enter" | "done" | "next" | "search" | "send",
+    onSubmitEditing?: (()=>void),
+    textInputRef : React.RefObject<TextInput>,
+}
+
+export type TButtonProps = {
+    labelText: string,
+    width?: DimensionValue,
+    onPress: ((event: GestureResponderEvent) => void),
+    roundedCorners?: boolean,
+    marginTop?: DimensionValue,
+    marginBottom?: DimensionValue,
+    marginLeft?: DimensionValue,
+    marginRight?: DimensionValue,
+    textColor?: ColorValue,
+    alignSelf?: "auto" | FlexAlignType | undefined,
+    borderColor?: ColorValue
+}
+
+export type TBottomSheetButtonProps = {
+    labelText: string,
+    width?: DimensionValue,
+    onPress: ((event: GestureResponderEvent) => void),
+    roundedCorners?: boolean,
+    marginTop?: DimensionValue,
+    marginBottom?: DimensionValue,
+    marginLeft?: DimensionValue,
+    marginRight?: DimensionValue,
+    textColor?: ColorValue,
+    alignSelf?: "auto" | FlexAlignType | undefined,
+    borderColor?: ColorValue,
+    isActive?: boolean,
+    height?: DimensionValue,
+    paddingHorizontal?: DimensionValue,
+    paddingVertical?: DimensionValue,
+    iconName?: string,
+    iconColor?: ColorValue,
+    iconSize?: number,
+    iconStyle?: StyleProp<ViewStyle>,
+    materialCommunity?: boolean
+
+}
+
+export type TIntroTextProps = {
+    title: string,
+    subtitle: string
+}
+
+export type TBaseBottomSheetProps = {
+    children?: ReactNode,
+    shouldUseScrollView?: boolean,
+    style?: StyleProp<ViewStyle>,
+    // sheetRef: React.RefObject<TrueSheet>,
+    sheetRef: React.RefObject<BottomSheetModal>,
+    stickyHeaderIndices?: number[],
+    snapPoints?: (string | number)[],
+
+};
+export type TBaseTrueBottomSheetProps = {
+    children?: ReactNode,
+    shouldUseScrollView?: boolean,
+    style?: StyleProp<ViewStyle>,
+    sheetRef: React.RefObject<TrueSheet>,
+    // sheetRef: React.RefObject<BottomSheetModal>,
+    stickyHeaderIndices?: number[],
+    snapPoints?: SheetSize[],
+
+};
+
+export type TDefBottomSheetProps = {
+    sheetRef: React.RefObject<BottomSheetModal>
+}
+
+export type TSliderProps = {
+    sliderLength: number;
+    knobSize: number;
+    onValueChange?: (value: number) => void;
+    maxValue?: number;
+    decimalPlaces?: number;
+    step?: number,
+    sliderTintColor?: ColorValue,
+    progressTintColor?: ColorValue,
+    text?: SharedValue<string>,
+    initialValue?: number
+}
+export type TSliderRef = {
+    increaseValue: () => void;
+    decreaseValue: () => void;
+}
+
+export type TBaseSliderProps = TSliderProps & {
+    isVertical?: boolean;
+    // ref?: TSliderRef
+}
+
+export type TSliderAnimatedTextViewProps = {
+    onAddButtonPress: ()=>void;
+    onMinusButtonPress: ()=>void;
+    text: SharedValue<string>;
+    label: string;
+    marginTop?: DimensionValue
+}
+
+export type TMainPlayerProps = {
+    setModalVisible: (value: boolean)=>void;
+}
+
+export type TMainPlayerRef = {
+    dismissBottomSheetModal: ()=>void;
+}
+
+export type TMainPlayerCustomPressableProps = {
+    onPress: ()=>void,
+    /** country code iso for svg */
+    cc?: string
 }
