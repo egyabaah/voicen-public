@@ -1,0 +1,133 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
+import { Pressable, StyleSheet, Text, View } from "react-native";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import Colors from "../ui/colors";
+import { TLanguageCardViewProps } from "../../types/props";
+import VoiceListItem from "../list-items/VoiceListItem";
+import MaterialIcon from "../icons/DefMaterialIcon";
+import FlagSvg from "../utils/FlagSvg";
+import { TVoiceObject } from "../../types/types";
+
+
+export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
+    const cursor = useRef(0);
+    const [isExpanded, setIsExpanded] = useState(false)
+    // const dataLength = useRef(props.data.length)
+    // Define SvgFlag as a component
+    const MemoizedFlagSvg = useMemo(() => {
+        return (
+            <FlagSvg cc={props.cc!} height={40} width={40}/>
+        );
+    }, [props.cc]); // Add 'cc' as a dependency to update when it changes
+    const MemoizedSquareSvg = useMemo(() => {
+        return (
+            <FlagSvg cc={props.cc!} height={30} width={30}/>
+        );
+    }, [props.cc]); // Add 'cc' as a dependency to update when it changes
+    
+    const RenderVoiceList : ListRenderItem<TVoiceObject> = ({item, index}) =>{
+        return <VoiceListItem
+                    cc={props.cc!}
+                    isLastItem={index === props.data.length - 1}
+                    position={index}
+                    name={`${props.title} ${index}`}
+                    SvgFlag={MemoizedFlagSvg}
+                    voiceInfo={item}
+                />
+    }
+    const MemoizedVoicesList = useMemo(()=>{
+        return(
+            <FlashList
+                data={props.data}
+                renderItem={RenderVoiceList}
+                estimatedItemSize={50}
+                nestedScrollEnabled
+                // renderScrollComponent={ScrollView}
+                // estimatedItemSize={50}
+                // nestedScrollEnabled
+                // renderScrollComponent={ScrollView}
+
+            />
+        )
+    }, [props.data])
+
+     // Optimize Pressable with useCallback
+    const toggleExpand = useCallback(() => {
+        setIsExpanded((prevState) => !prevState);
+    }, []);
+    return (
+
+        <Pressable style={[
+            styles.mainView,
+            {
+                minHeight: isExpanded ? Math.min(6, props.data.length) * 50 : 50
+            }
+        ]}
+            onPress={toggleExpand}
+        >
+            <View style={[
+                styles.titleView,
+                {
+                    flex: isExpanded ? undefined : 1,
+                    paddingTop: isExpanded ? 10 : 0,
+                }
+            ]}>
+                <Text style={[styles.title, { maxWidth: "80%" }]} numberOfLines={1}>{`${props.title} - ${props.cc!}`}</Text>
+                <View style={[
+                    styles.imageView,
+                    {
+                        borderWidth: 1
+                    }
+                ]}
+                >
+                    {MemoizedSquareSvg}
+                </View>
+                <MaterialIcon
+                    name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
+                    iconColor={Colors.light.subtitleText}
+                    size={25}
+                    style={[styles.icon]}
+                />
+            </View>
+            {isExpanded ? MemoizedVoicesList : null}
+        </Pressable>
+    )
+}
+
+const styles = StyleSheet.create({
+    mainView: {
+        marginVertical: Margins.l,
+        marginHorizontal: Margins.l,
+        borderRadius: 12,
+        backgroundColor: "white",
+        overflow: "hidden",
+        justifyContent: "center",
+
+
+    },
+    titleView: {
+        paddingHorizontal: 10,
+        flexDirection: "row",
+    },
+    title: {
+        fontFamily: FontStyles.title.fontName,
+        fontSize: 20,
+        color: Colors.light.subtitleText,
+        textAlignVertical: "center",
+    },
+    icon: {
+        marginLeft: "auto",
+        marginVertical: "auto"
+    },
+    imageView: {
+        width: 31,
+        height: 31,
+        marginHorizontal: Margins.l,
+        justifyContent: "center",
+        borderRadius: 20,
+        overflow: "hidden",
+        alignSelf: "center",
+        borderColor: Colors.light.subtitleText
+    }
+})
