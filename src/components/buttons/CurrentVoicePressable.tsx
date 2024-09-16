@@ -2,12 +2,14 @@ import React, { useState } from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import { SvgXml } from "react-native-svg";
-import Flags from "../assets/country_flags/flags.json"
+import Flags from "../assets/country_flags/flags.json";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_voice_label_text } from "../others/strings";
+import { TMainPlayerCustomPressableProps } from "../../types/props";
+import FlagSvg from "../utils/FlagSvg";
 
-export default function CurrentVoicePressable() : React.JSX.Element {
+export default function CurrentVoicePressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
 
     function handlePressIn(){
@@ -18,9 +20,9 @@ export default function CurrentVoicePressable() : React.JSX.Element {
         setIsPressedIn(false);
     }
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable}>
+        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
             <View style={styles.mainView}>
-                <SvgXml xml={Flags["gh"]} width={"100%"} height={"100%"} scaleY={1.35}/>
+                <FlagSvg cc={props.cc || "gh"} width={"100%"} height={"100%"}/>
             </View>
             <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{reading_voice_label_text}</Text>
             <RippleEffectView isPressedIn={isPressedIn}/>
