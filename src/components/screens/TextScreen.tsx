@@ -22,7 +22,7 @@ const styles = StyleSheet.create({
     mainView: {
         flex: 1,
         // backgroundColor: Colors.light.background,
-        backgroundColor: Colors.light.mainBackground
+        backgroundColor: Colors.light.secondaryBackground
     },
     textInput: {
         fontSize: 16,
