@@ -10,7 +10,7 @@ type TColorObject = {
     primaryColor: ColorValue,
     accentColor: ColorValue,
     searchBackground: ColorValue,
-    mainBackground: ColorValue,
+    secondaryBackground: ColorValue,
     inactiveTabLabel: ColorValue,
     activeTabLabel: ColorValue,
     searchPlaceHolderText: ColorValue,
@@ -32,7 +32,8 @@ type TGeneralColorObject = {
     white: ColorValue,
     black: ColorValue,
     bottomTabHeaderBorderBottom: ColorValue,
-    rippleColor: ColorValue
+    rippleColor: ColorValue,
+    gray: ColorValue
 }
 
 type TColorModeObject = {
@@ -57,13 +58,23 @@ const Colors : TColorModeObject = {
         // primaryBackground: "#F0F8FF",
         primaryBackground: "#F2F2F2",
         bottomTabHeaderColor: "#FFFFFF",
-        primaryColor: "#008080",
-        accentColor: "#20B2AA",
+        primaryColor: "#245F96",
+        // primaryColor: "#245F96",
+        // primaryColor: "#247B96",
+        // primaryColor: "#247296",
+        // primaryColor: "#557D9F",
+        // primaryColor: "#008080",
+        // primaryColor: "#000068",
+        // primaryColor: "#000042",
+        // primaryColor: "#000053",
+        // accentColor: "#20B2AA",
+        accentColor: "#3c6ea1",
         // background: "#F0FFF0"
         // background: "#7FFFD4"
-        activeTabIconBackground: "#d7ffd7",
+        activeTabIconBackground: "#599ad740",
+        // activeTabIconBackground: "#d7ffd7",
         searchBackground: "#F6F5F3",
-        mainBackground: "#EFFFFE",
+        secondaryBackground: "#d6e6f5",
         inactiveTabLabel: "#777777",
         activeTabLabel: "#111111",
         searchPlaceHolderText: "#777777",
@@ -94,7 +105,7 @@ const Colors : TColorModeObject = {
         primaryColor: "#008080",
         accentColor: "#20B2AA",
         searchBackground: "#F6F5F3",
-        mainBackground: "honeydew",
+        secondaryBackground: "honeydew",
         inactiveTabLabel: "",
         activeTabLabel: "",
         searchPlaceHolderText: "#777777",
@@ -108,7 +119,10 @@ const Colors : TColorModeObject = {
         white: "#FFFFFF",
         black: "black",
         bottomTabHeaderBorderBottom: "#D8D8D8",
-        rippleColor: "#00FF001E"
+        // rippleColor: "#3786cf1E",
+        rippleColor: "#599ad740",
+        // rippleColor: "#00FF001E",
+        gray: "gray"
     }
 };
 

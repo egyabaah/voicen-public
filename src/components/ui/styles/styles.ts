@@ -20,6 +20,10 @@ const PoppinsFont : TFontName = {
 }
 
 export const FontStyles = {
+    onboardingHeader: {
+        fontName: PoppinsFont.Bold,
+        fontSize: 26
+    },
     header: {
         fontName: PoppinsFont.Bold,
         fontSize: 18
@@ -40,6 +44,10 @@ export const FontStyles = {
         fontName: PoppinsFont.Medium,
         fontSize: 18
     },
+    textButton: {
+        fontName: PoppinsFont.Medium,
+        fontSize: 16
+    },
     navigationTab: {
         fontName: PoppinsFont.Medium,
         fontSize: 16
@@ -52,7 +60,7 @@ export const FontStyles = {
         fontName: PoppinsFont.Light,
         fontSize: 14
     },
-    searchText: {
+    inputText: {
         fontName: PoppinsFont.Regular,
         fontSize: 16
     },

@@ -13,6 +13,10 @@ const GeneralStyles = StyleSheet.create({
         fontSize: FontStyles.subtitle.fontSize,
         color: Colors.light.subtitleText,
     },
+    centerAlignedText: {
+        textAlign: "center",
+        textAlignVertical: "center"
+    }
 })
 
 export default GeneralStyles;
