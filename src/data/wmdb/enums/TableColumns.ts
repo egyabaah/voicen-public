@@ -25,7 +25,8 @@ export enum NoteColumns {
     CURRENT_TEXT = "current_text",
     CREATED_AT = "created_at",
     UPDATED_AT = "updated_at",
-    BOOK_ID = "book_id"
+    BOOK_ID = "book_id",
+    IS_ORPHANED = "is_orphaned"
 }
 
 export enum LibraryColumns {

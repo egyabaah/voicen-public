@@ -17,6 +17,7 @@ export default class Note extends Model {
     @text(NoteColumns.CURRENT_TEXT) currentText!: string;
     @date(NoteColumns.CREATED_AT) createdAt!: Date;
     @date(NoteColumns.UPDATED_AT) updatedAt!: Date;
+    @field(NoteColumns.IS_ORPHANED) isOrphaned!: boolean | null;
     // @date("deleted_at") dateDeleted?: Date;
-    @immutableRelation(TableNames.BOOKS, NoteColumns.BOOK_ID) book!: Relation<Book>;
+    @immutableRelation(TableNames.BOOKS, NoteColumns.BOOK_ID) book!: Relation<Book> | null;
 }

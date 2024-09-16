@@ -42,8 +42,9 @@ export const AppSchema = appSchema({
                 { name: "current_text", type: "string", isOptional: true},
                 { name: "created_at", type: "number" },
                 { name: "updated_at", type: "number"},
+                { name: "is_orphaned", type: "boolean", isOptional: true },
                 // { name: "deleted_at", type: "number", isOptional: true },
-                { name: "book_id", type: "string", isIndexed: true }
+                { name: "book_id", type: "string", isIndexed: true, isOptional: true }
 
             ]
         }),
