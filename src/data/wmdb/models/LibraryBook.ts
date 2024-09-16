@@ -1,8 +1,8 @@
 import { Model } from "@nozbe/watermelondb";
 import { Associations, AssociationInfo } from "@nozbe/watermelondb/Model";
 import { TableNames } from "../enums/TableNames";
-import { date } from "@nozbe/watermelondb/decorators";
-import { LibraryBooksColumns } from "../enums/TableColumns";
+import { date, immutableRelation } from "@nozbe/watermelondb/decorators";
+import { BookColumns, LibraryBooksColumns } from "../enums/TableColumns";
 
 export default class LibraryBook extends Model {
     static table = TableNames.LIBRARY_BOOKS;
@@ -12,6 +12,6 @@ export default class LibraryBook extends Model {
     }
 
     @date(LibraryBooksColumns.CREATED_AT) createdAt!: Date;
-    // @date("updated_at") dateUpdated?: Date;
-    // @date("deleted_at") dateDeleted?: Date;
+    @immutableRelation(TableNames.LIBRARY, LibraryBooksColumns.LIBRARY_ID) libraryId!: string;
+    @immutableRelation(TableNames.BOOKS, LibraryBooksColumns.BOOK_ID) bookId!: string;
 }
