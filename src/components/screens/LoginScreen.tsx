@@ -1,0 +1,134 @@
+import React, { useRef, useState } from "react";
+import { Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import Colors from "../ui/colors";
+import FormTextInput from "../forms/FormTextInput";
+import PasswordTextInput from "../forms/PasswordTextInput";
+import { AuthFieldNames } from "../../types/Enums";
+import IntroText from "../forms/IntroText";
+import PrimaryButton from "../buttons/PrimaryButton";
+import TextButton from "../buttons/TextButton";
+import { already_have_account_text, create_new_account_text, email_label, forgot_password_text, login_intro_text_subtitle, login_intro_text_title, login_label, password_label } from "../others/strings";
+import { TLoginProps } from "../../types/props";
+
+export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Element {
+
+    const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
+
+    const onLayout = () => {
+        setScrollViewHeight(Dimensions.get('window').height)
+    }
+
+    const [email, setEmail] = useState("")
+    const emailTextInputRef = useRef<TextInput>(null)
+    const [password, setPassword] = useState("")
+    const passwordTextInputRef = useRef<TextInput>(null)
+    const [confirmPassword, setConfirmPassword] = useState("")
+    const confirmPasswordTextInputRef = useRef<TextInput>(null)
+    
+    function moveFocusTo(fieldName: string){
+        switch (fieldName){
+            case AuthFieldNames.EMAIL:
+                emailTextInputRef.current?.focus();
+                break
+            case AuthFieldNames.PASSWORD:
+                passwordTextInputRef.current?.focus();
+                break;
+            case AuthFieldNames.CONFIRM_PASSWORD:
+                confirmPasswordTextInputRef.current?.focus();
+                break;
+            default:
+                break;
+        }
+    }
+
+    function navigateToSignupScreen(){
+        navigation.navigate("Signup")
+    }
+
+    function navigateToResetPassword(){
+        navigation.navigate("ResetPassword")
+    }
+    return (
+        <KeyboardAvoidingView
+            behavior={Platform.OS === "ios" ? "padding" : "height"}
+            keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
+            style={styles.keyboardAvoidingView}
+        >
+
+            <ScrollView
+                style={[styles.scrollView]}
+                contentContainerStyle={[
+                    styles.scrollContentContainer,
+                    {minHeight: scrollViewHeight}
+                ]}
+                keyboardShouldPersistTaps="handled"
+                onLayout={onLayout}
+            >
+                {/* <Text></Text> */}
+                <IntroText title={login_intro_text_title} subtitle={login_intro_text_subtitle} />
+                <FormTextInput 
+                    mainLabel={email_label} 
+                    supportingText="Required*" 
+                    inputValue={email}
+                    setInputValue={setEmail}
+                    inputMode="email"
+                    enterKeyHint="next"
+                    onSubmitEditing={()=>moveFocusTo(AuthFieldNames.PASSWORD)}
+                    textInputRef={emailTextInputRef}
+                />
+                <PasswordTextInput
+                    mainLabel={password_label}
+                    supportingText="Required*" 
+                    inputValue={password}
+                    setInputValue={setPassword}
+                    enterKeyHint="done"
+                    // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
+                    textInputRef={passwordTextInputRef}
+                />
+                <TextButton 
+                    labelText={forgot_password_text} 
+                    onPress={navigateToResetPassword}
+                    marginTop={0}
+                    alignSelf="flex-end"
+                    textColor={Colors.light.primaryColor}
+                />
+                {/* <PasswordTextInput
+                    mainLabel="Confirm Password" 
+                    supportingText="Required*" 
+                    inputValue={confirmPassword}
+                    setInputValue={setConfirmPassword}
+                    textInputRef={confirmPasswordTextInputRef}
+                /> */}
+                <PrimaryButton labelText={login_label} onPress={()=>{}} width={"100%"} />
+
+                <TextButton 
+                    labelText={create_new_account_text} 
+                    onPress={navigateToSignupScreen}
+                    marginTop={0}
+                />
+                {/* <Text>
+                    Already have an account?
+                </Text> */}
+
+            </ScrollView>
+        </KeyboardAvoidingView>
+    )
+}
+
+const styles = StyleSheet.create({
+    scrollView: {
+        backgroundColor: Colors.general.white,
+        flex: 1
+
+    },
+    scrollContentContainer: {
+        paddingTop: 50,
+        paddingHorizontal: 40,
+        flexGrow: 1,
+        justifyContent: "center"
+    },
+    keyboardAvoidingView: {
+        flex: 1
+    },
+    
+})
