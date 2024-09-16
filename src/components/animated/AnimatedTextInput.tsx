@@ -1,7 +1,7 @@
 /**
  * https://github.com/wcandillon/react-native-redash/blob/master/src/ReText.tsx
  */
-import React from "react";
+import React, { useEffect } from "react";
 import type { TextInputProps, TextProps as RNTextProps } from "react-native";
 import { StyleSheet, TextInput } from "react-native";
 import Animated, { AnimatedProps, SharedValue, useAnimatedProps } from "react-native-reanimated";
@@ -22,11 +22,20 @@ const ReAnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
 const AnimatedTextInput = (props: AnimatedTextProps) => {
   const { style, text, ...rest } = props;
+  // useEffect(()=>{
+  //   console.log("TEXT: ", text.value)
+  // }, [text.value])
+  // const animatedProps = useAnimatedProps(() => {
+  //   return {
+  //     text: text.value,
+  //     // Here we use any because the text prop is not available in the type
+  //     // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  //   } as any;
+  // });
+  // Use animatedProps to update the TextInput's value based on the animated shared value.
   const animatedProps = useAnimatedProps(() => {
     return {
-      text: text.value,
-      // Here we use any because the text prop is not available in the type
-      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      text: text.value, // Use text.value as animated prop
     } as any;
   });
   return (
@@ -36,7 +45,7 @@ const AnimatedTextInput = (props: AnimatedTextProps) => {
       value={text.value}
       style={[style || undefined]}
       {...rest}
-      {...{ animatedProps }}
+      animatedProps={animatedProps}
     />
   );
 };
