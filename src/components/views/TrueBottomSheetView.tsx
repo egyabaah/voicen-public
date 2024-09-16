@@ -15,11 +15,11 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
 
     // Handles dynamic addition of close button
     const adjustedStickyHeaderIndices = useMemo(()=>{
-        if (stickyHeaderIndices && isFullscreen){
-            let indices = stickyHeaderIndices.map(index => index++)
-            indices.push(0);
-            return indices;
-        }
+        // if (stickyHeaderIndices && isFullscreen){
+        //     let indices = stickyHeaderIndices.map(index => index++)
+        //     indices.push(0);
+        //     return indices;
+        // }
         return stickyHeaderIndices;
     }, [])
 
@@ -68,36 +68,39 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
             >
                 {/* <GestureHandlerRootView  style={{flex: 1}}> */}
                     {shouldUseScrollView? 
-                        <ScrollView 
-                            ref={scrollViewRef} 
-                            nestedScrollEnabled
-                            style={{
-                                marginTop: Margins.xl,
-                                backgroundColor: Colors.light.primaryBackground,
-                                width: "100%",
-                                overflow: "hidden",
-                                // flex: 1,
-                                // paddingHorizontal: 20,
-                            }}
-                            contentContainerStyle={{
-                                justifyContent: "center",
-                                // alignItems: "center",
-                                // flex: 1
-                                height: "100%",
-                                width:"100%",
-                                // backgroundColor: "red"
-                            }}
-                            stickyHeaderIndices={adjustedStickyHeaderIndices}
-                        >
+                        <>
                             {isFullscreen && (<PressableIcon 
-                                iconName={"close"} 
-                                iconSize={20} iconColor={"black"} 
-                                pressableStyle={styles.closePressable}
-                                onPress={dismissModal}
-                                hitSlop={20}
-                            />)}
-                            {children}
-                        </ScrollView>   
+                                    iconName={"close"} 
+                                    iconSize={20} iconColor={"black"} 
+                                    pressableStyle={styles.closePressable}
+                                    onPress={dismissModal}
+                                    hitSlop={20}
+                                />)}
+                            <ScrollView 
+                                ref={scrollViewRef} 
+                                nestedScrollEnabled
+                                style={{
+                                    marginTop: isFullscreen ? Margins.l : Margins.xl,
+                                    backgroundColor: Colors.light.primaryBackground,
+                                    width: "100%",
+                                    overflow: "hidden",
+                                    // flex: 1,
+                                    // paddingHorizontal: 20,
+                                }}
+                                contentContainerStyle={{
+                                    justifyContent: "center",
+                                    // alignItems: "center",
+                                    // flex: 1,
+                                    height: "100%",
+                                    width:"100%",
+                                    // backgroundColor: "red",
+                                }}
+                                // stickyHeaderIndices={adjustedStickyHeaderIndices}
+                            >
+                                
+                                {children}
+                            </ScrollView>   
+                        </>
                     : 
                         <View style={{
                             height: "100%", 
@@ -119,8 +122,9 @@ const styles = StyleSheet.create({
         // right: 20,
         // top: 10,
         // marginBottom: Margins.xl,
-        // backgroundColor: "red"
+        // backgroundColor: "red",
         marginLeft: "auto",
-        marginRight: 20
+        marginRight: 20,
+        marginTop: 10
     }
 })
