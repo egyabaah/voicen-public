@@ -15,7 +15,7 @@ export default function LibraryList() :  React.JSX.Element {
                 renderItem={({item, index})=> {return <SingleItemCard title="Animal" position={index} iconName="folder-table-outline"/>}}
                 estimatedItemSize={85}
                 nestedScrollEnabled
-                contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 80: 0}}
+                contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 86: 0}}
             />
         </View>
     )

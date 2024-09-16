@@ -55,7 +55,7 @@ export default function ProgressBar() : React.JSX.Element {
         return ()=>{
             animatedWidth.removeAllListeners()
         }
-    }, [isFocused])
+    }, [])
     return (
         <View style={styles.mainView}>
             <View style={styles.progressBackground}>

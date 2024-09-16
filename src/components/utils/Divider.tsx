@@ -18,7 +18,7 @@ const styles = StyleSheet.create({
         // height: 20,
         // position: "absolute",
         // left: 0,
-        flex: 1,
+        // flex: 1,
         alignSelf: "center",
         marginTop: "auto",
         // marginRight: 10,
