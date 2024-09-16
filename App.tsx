@@ -5,26 +5,31 @@
  * @format
  */
 import { NavigationContainer } from '@react-navigation/native';
-import React, {useEffect} from 'react';
+import React, {useEffect, useState} from 'react';
 import {
+  StatusBar,
   StyleSheet,
 } from 'react-native';
-import MainBottomTab from './src/components/navigators/MainBottomTab';
 import getStoragePermission from './src/components/permissions/getStoragePermissions';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import PlayingFooterView from './src/components/views/CurrentlyPlayingFooterView';
-import { Provider, useDispatch } from 'react-redux';
-import { store } from './src/state/redux/store';
+import { Provider, useDispatch, useSelector, useStore } from 'react-redux';
+import { RootState, store } from './src/state/redux/store';
 import { DatabaseProvider } from '@nozbe/watermelondb/react';
 import { database } from './src/data/wmdb/database';
 import { supabase } from './src/components/lib/supabase';
 import { setAuthState } from './src/state/redux/auth/authSlice';
+import AuthStackNavigator from './src/components/navigators/AuthStackNavigator';
+import AuthenticatedStackNavigator from './src/components/navigators/AuthenticatedStackNavigator';
+import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
 
 
 function AppContent(): React.JSX.Element {
 
   const dispatch = useDispatch();
+
+  const [isLoggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
     // Listen for changes to authentication state
@@ -32,17 +37,34 @@ function AppContent(): React.JSX.Element {
       // setSession(session)
       // setUser(session ? session.user : null)
       // setInitialized(true)
-      dispatch(setAuthState({ user: session? session.user : null, session, initialized: true }));
-      console.log("SESSION: ", session?.user)
+      // console.log("SESSION: ", session)
+      if (session){
+        setLoggedIn(true);
+      }
+      else{
+        setLoggedIn(false);
+      }
+      dispatch(setAuthState({ user: session ? session.user : null, session, initialized: true }));
     })
     return () => {
       data.subscription.unsubscribe()
     }
   }, [])
 
+  async function getOfflineLogin(){
+  const isLoggedIn = await supabase.auth.getSession();
+  console.log(isLoggedIn)
+    setLoggedIn(isLoggedIn != null)
+  }
   useEffect(()=>{
+    getOfflineLogin();
     getStoragePermission();
   }, [])
+
+  // const isLoggedIn = useSelector((state: RootState) => state.auth.session)
+  // const isLoggedIn = supabase.auth.getSession();
+  // const isLoggedIn = await supabase.auth.getUser();
+
 
 
   return (
@@ -51,8 +73,17 @@ function AppContent(): React.JSX.Element {
         <NavigationContainer>
           <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
-              <MainBottomTab/>
-              {/* <PlayingFooterView/> */}
+              <BottomSheetModalProvider>
+                {isLoggedIn ? <AuthenticatedStackNavigator/> : <AuthStackNavigator/>}
+                {/* <PlayingFooterView/> */}
+              </BottomSheetModalProvider>
+              <StatusBar
+                translucent={true}
+                // barStyle={"light-content"}
+                barStyle={"dark-content"}
+                animated={true}
+                backgroundColor={"white"}
+              />
             </SafeAreaProvider>
           </GestureHandlerRootView>
         </NavigationContainer>
