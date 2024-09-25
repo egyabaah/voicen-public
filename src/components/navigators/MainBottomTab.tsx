@@ -56,7 +56,7 @@ export default function MainBottomTab(): React.JSX.Element {
             screenOptions={{
                 tabBarActiveTintColor: Colors.general.black.toString(),
                 tabBarLabelStyle: styles.tabBarLabel,
-                tabBarStyle: styles.tabBar
+                tabBarStyle: styles.tabBar,
                 
                 // tabBarLabel: (props) => (TabBarLabel({...props}))
             }}

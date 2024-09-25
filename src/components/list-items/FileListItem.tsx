@@ -31,10 +31,10 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }
 
     function swipeIn() {
-        console.log(props.position)
+        // console.log(props.position)
         Animated.timing(translateXAnim, {
             toValue: 0,
-            duration: 300 + props.position * 300,
+            duration: 300 + props.position * 100,
             useNativeDriver: true,
         }).start(({finished})=>{swipeInCallback(finished)})
     }
@@ -54,7 +54,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
 
     function displayProgressBar(){
         setShowProgressBar(true)
-        console.log("here")
+        // console.log("here")
     }
 
     function bringViewToScreen(){
@@ -78,6 +78,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }, [])
     return (
         <AnimatedPressable style={[styles.listItemPressable,  {transform: [{translateX: translateXAnim}]}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+            <RippleEffectView isPressedIn={isPressedIn}/>
             <View style={styles.listItemView}>
                 <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
@@ -103,7 +104,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                     </TouchableHighlight>
                 </Pressable>
             </View>
-            <RippleEffectView isPressedIn={isPressedIn}/>
             {props.isLastItem ? null : <Divider/>}
         </AnimatedPressable>
     )

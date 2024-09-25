@@ -64,7 +64,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
 
 const styles = StyleSheet.create({
     mainView: {
-        width: 230,
+        width: 220,
         height: 44,
         backgroundColor: Colors.light.searchBackground,
         borderRadius: isIOS ? 12 :  50,
@@ -86,8 +86,8 @@ const styles = StyleSheet.create({
         flex: 1
     },
     searchText: {
-        fontFamily: FontStyles.searchText.fontName,
-        fontSize: FontStyles.searchText.fontSize,
+        fontFamily: FontStyles.inputText.fontName,
+        fontSize: FontStyles.inputText.fontSize,
     },
     textInput: {
         // width: "100%"

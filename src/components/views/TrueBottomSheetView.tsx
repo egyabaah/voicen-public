@@ -59,7 +59,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
             <TrueSheet
                 ref={sheetRef}
                 sizes={snapPoints ?? ['medium', 'large']}
-                cornerRadius={24}
+                cornerRadius={12}
                 scrollRef={scrollViewRef}
                 style={[style]}
                 backgroundColor={Colors.light.primaryBackground}
