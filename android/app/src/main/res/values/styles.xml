@@ -11,10 +11,12 @@
 
     </style>
 
-    <style name="BaseBottomSheetDialog" parent="@style/Theme.Material3.Dark.BottomSheetDialog">
-<!--        <item name="android:windowIsFloating">false</item>-->
+    <style name="BaseBottomSheetDialog" parent="@style/Theme.Material3.Light.BottomSheetDialog">
+
+
+    <!--        <item name="android:windowIsFloating">false</item>-->
 <!--        <item name="android:statusBarColor">@android:color/transparent</item>-->
-        <item name="android:navigationBarColor">@android:color/white</item>
+<!--        <item name="android:navigationBarColor">@android:color/white</item>-->
 <!--        <item name="android:colorBackground">@android:color/transparent</item>-->
         <item name="android:background">@android:color/transparent</item>
 
