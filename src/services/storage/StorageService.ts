@@ -1,0 +1,61 @@
+import lzStringCompressor from "../utils/LZString";
+import storage from "../../data/rnmmkv/storage";
+
+export default class StorageService {
+    // Stored pages keys
+    private savedKeys: string[];
+
+    public static instance : StorageService | null = null;
+
+    public static getInstance(): StorageService {
+        // Fix: Correct check to handle the uninitialized instance
+        if (StorageService.instance === null) {
+            StorageService.instance = new StorageService();
+        }
+        return StorageService.instance;
+    }
+
+    private constructor() {
+        this.savedKeys = storage.getAllKeys();
+    }
+
+    public savePage(bookId: string, pageIndex: number, pageText: string){
+        const key = this.createKey(bookId, pageIndex);
+        if (this.keyExists(key)){
+            return;
+        } 
+        const compressedBuffer = this.compressText(pageText);
+        storage.set(key, compressedBuffer);
+        this.savedKeys.push(key);
+    }
+
+    public getPage(bookId: string, pageIndex: number): string | null {
+        const key = this.createKey(bookId, pageIndex);
+        if (!this.keyExists(key)){
+            return null;
+        }
+        const compressedText = storage.getBuffer(key)!;
+        const decompressedText = this.decompressText(compressedText)
+        return decompressedText;
+    }
+
+    private createKey(bookId: string, pageIndex: number) : string {
+        return `${bookId}_${pageIndex}`
+    }
+
+    private keyExists(key: string) : boolean {
+        return this.savedKeys.includes(key)
+    }
+
+    private compressText(text: string) : Uint8Array {
+        // let compressedData = lzStringCompressor.compressToUint8Array(text);
+        return lzStringCompressor.compressToUint8Array(text);
+    }
+
+    private decompressText(buffer: Uint8Array) : string {
+        // const decompressedData = lzStringCompressor.decompressFromUint8Array(buffer);
+        return lzStringCompressor.decompressFromUint8Array(buffer) || "";
+    }
+
+
+}

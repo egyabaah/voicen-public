@@ -32,18 +32,30 @@ export type TTTSVoiceModelIOS = {
     notInstalled?: boolean;
 }
 
-export type LanguageDetails = {
+export type TLanguageDetails = {
     language_name: string;
     country_code: string;
     language_local_name: string;
 }
 
-export type LanguagesMap = Record<string, LanguageDetails>;
+export type TLanguagesMap = Record<string, TLanguageDetails>;
 
-export type UtteranceMarker = {
+export type TUtteranceMarker = {
     utteranceId : number | string,
     sentenceIndex: number;
     pageIndex: number;
+}
+
+export type TSentenceDetail = {
+    sentence: string;
+    pageIndex: number;
+    sentenceIndex: number;
+}
+
+export type TProgressEvent = {
+    utteranceId: string | number;
+    location: number,
+    length: number
 }
 
 // export type CustomPlayBackState = {

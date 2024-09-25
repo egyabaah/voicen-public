@@ -1,0 +1,106 @@
+import React from 'react';
+import { WebView } from 'react-native-webview';
+import { TProgressEvent, TUtteranceMarker } from '../../types/types';
+import DocumentProcessor from '../../components/pdf/DocumentProcessor';
+import ServiceManager from '../ServiceManager';
+
+class WebViewService {
+    private static instance: WebViewService | null = null;
+    private webViewRef: React.RefObject<WebView | null> | null = null;
+    private documentProcessor: DocumentProcessor;
+
+    private constructor(webViewRef: React.RefObject<WebView | null> | null) {
+        this.webViewRef = webViewRef;
+        this.documentProcessor = DocumentProcessor.getInstance();
+    }
+
+    public static getInstance(webViewRef?: React.RefObject<WebView | null> | null): WebViewService {
+        if (WebViewService.instance === null) {
+            WebViewService.instance = new WebViewService(webViewRef || null);
+        }
+        return WebViewService.instance;
+    }
+
+    public setWebViewRef(webviewRef: React.RefObject<WebView>){
+        this.webViewRef = webviewRef;
+    }
+
+    public loadUrl(url: string): void {
+        if (this.webViewRef && this.webViewRef.current) {
+            this.webViewRef.current.injectJavaScript(`window.location.href = '${url}';`);
+        }
+    }
+
+    injectJavaScript(script: string) {
+        this.webViewRef?.current?.injectJavaScript(script);
+    }
+
+    createPageHighlights(pageIndex: number){
+        if (!this.documentProcessor.isPageProcessed(pageIndex)){
+            this.documentProcessor.addPageToPagesToBeHighlighted(pageIndex)
+            this.documentProcessor.getPageText(pageIndex, true)
+            return;
+        }
+        const pageManager = this.documentProcessor.getPageManager(pageIndex);
+        if (!pageManager) {
+            return;
+        }
+        const sentenceRects = JSON.stringify(pageManager.getSentenceRects()!);
+        this.injectJavaScript(`MPF.highlightPageSentences('${sentenceRects}', '${pageIndex}')`);
+    }
+
+    enableTextSelection(value: boolean){
+        this.injectJavaScript(`MPF.toggleTextSelection(${value})`)
+    }
+
+    highlightCurrentSentence(marker: TUtteranceMarker) {
+        this.injectJavaScript(`MPF.selectSentence('vcnsen${marker.sentenceIndex}_${marker.pageIndex}')`);
+    }
+
+    highlightCurrentWord(wordBoundary: TProgressEvent, utteranceMarker: TUtteranceMarker){
+        try{
+            const {pageIndex} = utteranceMarker;
+            const pageManager = this.documentProcessor.getPageManager(pageIndex);
+            if (!pageManager) {
+                return;
+            }
+            const wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.location, wordBoundary.length);
+            this.injectJavaScript(`MPF.highlightWord('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
+        } catch (e) {
+            console.log(e);
+        }
+    }
+
+    getPageText(pageNumber: number, isPriority: boolean = false){
+        this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
+    }
+
+    goToPage(pageNumber: number){
+        this.injectJavaScript(`MPF.currentPage = ${pageNumber}`)
+    }
+
+    searchForText(text: string){
+        // Add logic to search for text
+        // this.injectJavaScript(`MPF`)
+    }
+
+    changeViewerColorMode(mode: number){
+        // TODO: Add logic
+    }
+
+    zoomIn(){
+        // TODO: Add logic
+    }
+
+    zoomOut(){
+        // TODO: Add logic
+    }
+
+    public reload(): void {
+        if (this.webViewRef && this.webViewRef.current) {
+            this.webViewRef.current.reload();
+        }
+    }
+}
+
+export default WebViewService;

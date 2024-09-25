@@ -1,0 +1,12 @@
+import Tts from "react-native-tts"
+import { setupTrackPlayer } from "./trackPlayerPlaybackService"
+
+export default async function initializePlayers() {
+    setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")})
+    Tts.getInitStatus().then(async ()=>{
+        await Tts.setDefaultEngine("com.google.android.tts");
+        console.log("Initialized TTS.......")
+        // await Tts.setDucking(true)
+        // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+    })
+}
