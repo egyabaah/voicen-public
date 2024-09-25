@@ -1,7 +1,6 @@
-import DocumentProcessor from "../../components/pdf/DocumentProcessor";
 import { TSentenceDetail as TSentenceDetail, TUtteranceMarker } from "../../types/types";
+import DocumentProcessor from "../processors/document/DocumentProcessor";
 import ServiceManager from "../ServiceManager";
-import WebViewService from "../webview/webviewService";
 
 const SENTENCE_BATCH_SIZE = 5;
 export class TextService {
@@ -95,67 +94,6 @@ export class TextService {
 
         return newSentences;
     }
-
-    // /**
-    //  * Fetches a batch of sentence details starting from the given index and page.
-    //  * The batch size is determined by `SENTENCE_BATCH_SIZE`.
-    //  * 
-    //  * @param startingIndex - The sentence index from which to start fetching.
-    //  * @param pageIndex - The page index from which to start fetching. Defaults to the last added sentence page index.
-    //  * @returns An array of sentence details.
-    //  */
-    // fetchSentenceBatch(startingIndex: number, pageIndex?: number): TSentenceDetail[]{
-    //     if (startingIndex) {
-    //         startingIndex = 0;
-    //     }
-    //     const lastPage = pageIndex !== undefined ? pageIndex : this.lastAddedSentencePageIndex;
-    //     let currentSentenceIndex = startingIndex;
-    //     let currentPageIndex = lastPage;
-    //     let remainingSentences = SENTENCE_BATCH_SIZE;
-    //     let newSentences: TSentenceDetail[] = []
-
-    //     while (currentPageIndex < this.documentProcessor.pagesCount && remainingSentences > 0){
-    //         if (!this.documentProcessor.processedPageNumbers.includes(currentPageIndex+1)){
-    //             break;
-    //         } 
-    //         let sentenceDetails: TSentenceDetail[] = [];
-    //         if (this.documentProcessor.pagesSentences[currentPageIndex].length - (currentSentenceIndex + 1) <= remainingSentences){
-    //             sentenceDetails = this.documentProcessor.pagesSentences[currentPageIndex].slice(currentSentenceIndex).map((sentence, index)=>{
-    //                 let sentenceDetail: TSentenceDetail = {
-    //                     sentence: sentence,
-    //                     pageIndex: currentPageIndex,
-    //                     sentenceIndex: index + currentSentenceIndex
-    //                 };
-    //                 return sentenceDetail;
-    //             })
-    //             currentPageIndex++;
-    //             currentSentenceIndex = 0
-                
-    //         }
-    //         else if (this.documentProcessor.pagesSentences[currentPageIndex].length - (currentSentenceIndex + 1) > remainingSentences){
-
-    //             sentenceDetails = this.documentProcessor.pagesSentences[currentPageIndex].slice(currentSentenceIndex, currentSentenceIndex + remainingSentences).map((sentence, index)=>{
-    //                 let sentenceDetail: TSentenceDetail = {
-    //                     sentence: sentence,
-    //                     pageIndex: currentPageIndex,
-    //                     sentenceIndex: index + currentSentenceIndex
-    //                 };
-    //                 return sentenceDetail;
-    //             })
-    //             currentSentenceIndex = sentenceDetails.length + currentSentenceIndex;
-
-    //         }
-    //         newSentences = newSentences.concat(sentenceDetails);
-    //         remainingSentences -= sentenceDetails.length;
-    //     }
-    //     this.lastAddedSentenceIndex = currentSentenceIndex;
-    //     this.lastAddedSentencePageIndex = currentPageIndex;
-    //     if (!this.documentProcessor.processedPageNumbers.includes(currentPageIndex+1)){
-    //         WebViewService.getInstance().getPageText(currentPageIndex+1, true)
-    //     }
-    //     this.lastAddedPageSentences = currentPageIndex < this.documentProcessor.pagesCount ? this.documentProcessor.pagesSentences[currentPageIndex] : [];
-    //     return newSentences;
-    // }
 
     /**
      * Fetches the previous batch of sentences relative to the current utterance.
@@ -404,28 +342,6 @@ export class TextService {
         // Update the sentences for the page after processing
         // this.lastAddedPageSentences = this.documentProcessor.pagesSentences[pageIndex];
     }
-    
-    
-    // getNextSentence(): TSentenceDetail | null {
-    //     // Needs to initialize first lastAddedPageSentences in initializer
-    //     // if (!this.lastAddedPageSentences && this.lastAddedSentencePageIndex === )
-    //     // const lastPageSentences = this.documentProcessor.pagesSentences[this.lastAddedSentencePageIndex];
-    //     if (this.lastAddedSentenceIndex === this.lastAddedPageSentences.length && this.lastAddedSentencePageIndex === this.documentProcessor.pagesCount - 1) {
-    //         return null;
-    //     }
-    //     if (this.lastAddedSentenceIndex === this.lastAddedPageSentences.length && this.lastAddedSentencePageIndex !== this.documentProcessor.pagesCount - 1) {
-    //         this.lastAddedSentenceIndex = 0;
-    //         this.lastAddedSentencePageIndex++;
-    //         this.lastAddedPageSentences = this.documentProcessor.pagesSentences[this.lastAddedSentencePageIndex];
-    //     }
-    //     let result = {
-    //         sentence: this.lastAddedPageSentences[this.lastAddedSentenceIndex],
-    //         pageIndex: this.lastAddedSentencePageIndex,
-    //         sentenceIndex: this.lastAddedSentenceIndex
-    //     }
-    //     this.lastAddedSentenceIndex++;
-    //     return result;
-    // }
 
     reset() {
         this.currentPage = 0;
@@ -434,6 +350,4 @@ export class TextService {
         this.lastAddedSentencePageIndex = 0;
         this.lastAddedPageSentences = []; 
     }
-
-    // getNextPage
 }

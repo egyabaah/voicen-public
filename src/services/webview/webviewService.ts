@@ -1,8 +1,7 @@
 import React from 'react';
 import { WebView } from 'react-native-webview';
 import { TProgressEvent, TUtteranceMarker } from '../../types/types';
-import DocumentProcessor from '../../components/pdf/DocumentProcessor';
-import ServiceManager from '../ServiceManager';
+import DocumentProcessor from '../processors/document/DocumentProcessor';
 
 class WebViewService {
     private static instance: WebViewService | null = null;

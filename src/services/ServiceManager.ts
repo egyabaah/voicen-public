@@ -1,6 +1,6 @@
 // serviceManager.ts
-import DocumentProcessor from '../components/pdf/DocumentProcessor';
 import { PlaybackService } from './playback/PlaybackService';
+import DocumentProcessor from './processors/document/DocumentProcessor';
 import { TextService } from './text/textService';
 import WebViewService from './webview/webviewService';
 

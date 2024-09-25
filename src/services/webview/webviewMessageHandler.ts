@@ -1,7 +1,6 @@
 import { WebViewMessageEvent } from "react-native-webview";
-import ServiceManager from "../ServiceManager";
-import DocumentProcessor from "../../components/pdf/DocumentProcessor";
 import WebViewService from "./webviewService";
+import DocumentProcessor from "../processors/document/DocumentProcessor";
 
 // utils/eventHandlers.js
 export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
