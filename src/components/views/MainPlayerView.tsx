@@ -11,27 +11,18 @@ import SpeedPitchBS from "../screens/SpeedPitchBS";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
 import LanguagesBottomSheetView from "../screens/LanguagesBS";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import TrackPlayer, { useIsPlaying } from "react-native-track-player";
+import TrackPlayer, { RepeatMode, useIsPlaying } from "react-native-track-player";
 import { CustomPlayBackState } from "../../types/Enums";
 import BufferingSpinner from "../utils/BufferingSpinner";
+import Tts from "react-native-tts";
+import ServiceManager from "../../services/ServiceManager";
 
-
-let track1 = {
-    url: 'http://example.com/avaritia.mp3', // Load media from the network
-    title: 'Avaritia',
-    artist: 'deadmau5',
-    album: 'while(1<2)',
-    genre: 'Progressive House, Electro House',
-    date: '2014-05-20T07:00:00+00:00', // RFC 3339
-    artwork: 'http://example.com/cover.png', // Load artwork from the network
-    duration: 402 // Duration in seconds
-};
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const { setModalVisible } = props;
     const isPlaying = useIsPlaying();
     const [playbackState, setPlaybackState] = useState<CustomPlayBackState>(CustomPlayBackState.PAUSED);
-    // cons
+    const playbackService = ServiceManager.getService("PlaybackService", "tts");
 
     useEffect(()=>{
         if (isPlaying.bufferingDuringPlay) {
@@ -42,11 +33,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             setPlaybackState(CustomPlayBackState.PAUSED)
         }
     }, [isPlaying])
-    // const speedPitchSheetRef = useRef<BottomSheetModal>(null);
     const speedPitchSheetRef = useRef<TrueSheet>(null);
-    // const languageSheetRef = useRef<BottomSheetModal>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
-    // const speedSheetRef = useRef<TrueSheet>(null)
 
     function dismissBottomSheetModal(){
         speedPitchSheetRef.current?.dismiss();
@@ -55,15 +43,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     function showSpeedPitchBS(){
         speedPitchSheetRef.current?.present();
-        // speedSheetRef.current?.present()
-        // speedPitchSheetRef.current?.snapToIndex(0)
-        // speedPitchSheetRef.current?.snapToPosition(300)
         setModalVisible(true);
     }
 
     function showLanguageBS(){
         languageSheetRef.current?.present();
-        // languageSheetRef.current?.snapToIndex(0)
         setModalVisible(true);
     }
 
@@ -78,16 +62,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }, [])
 
     async function startPlayer(){
-        await TrackPlayer.setupPlayer()
-        await TrackPlayer.add(track1);
-        TrackPlayer.play()
+
+        playbackService.play();
+        
     }
-    
-    
-    useEffect(()=>{
-        // speedPitchSheetRef.current?.present()
-        // languageSheetRef.current?.present()
-    }, [])
     return (
         <View style={styles.topView}>
             <AddNoteFAB/>
@@ -196,11 +174,7 @@ const styles = StyleSheet.create({
     spinner: {
         position: 'absolute',
         zIndex: 1,  // Ensure spinner is behind the icon
-        // width: "100%"
-      },
-    // playPressable: {
-    // zIndex: 2, // Ensure the icon is in front of the spinner
-    // }
+    },
     
 })
 
