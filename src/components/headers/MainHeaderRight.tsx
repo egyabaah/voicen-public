@@ -29,6 +29,7 @@ export default function MainHeaderRight(
                     iconColor={Colors.light.primaryColor}
                     iconComponent={<SearchCircleIcon />}
                     pressableStyle={styles.iconPressable}
+                    onPress={props.onPressSearchIcon}
                 />
             ) : null}
             {/* <Pressable
