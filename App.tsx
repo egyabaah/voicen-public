@@ -52,6 +52,7 @@ function AppContent(): React.JSX.Element {
   }, [])
 
   async function getOfflineLogin(){
+    
   const isLoggedIn = await supabase.auth.getSession();
   console.log(isLoggedIn)
     setLoggedIn(isLoggedIn != null)
