@@ -22,7 +22,7 @@ export default function FileListItemCard(): React.JSX.Element {
     return (
         <AnimatedPressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <View style={styles.listItemView}>
-                <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
                         <FA6Icon name={"file-pdf"}  size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
                     </View>

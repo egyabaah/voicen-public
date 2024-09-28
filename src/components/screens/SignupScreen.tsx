@@ -87,7 +87,7 @@ export default function SignUpScreen ({navigation} : TSignUpProps) : React.JSX.E
                 >
                     {/* <Text></Text> */}
                     {/* <ImageBackground 
-                        source={require("../assets/images/mainBg1.png")}
+                        source={require("../../assets/images/mainBg1.png")}
                         style={[styles.fixed, styles.imageContainer]}
                     > */}
                         <IntroText title={signup_intro_text_title} subtitle={signup_intro_text_subtitle}/>

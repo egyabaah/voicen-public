@@ -80,7 +80,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         <AnimatedPressable style={[styles.listItemPressable,  {transform: [{translateX: translateXAnim}]}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <RippleEffectView isPressedIn={isPressedIn}/>
             <View style={styles.listItemView}>
-                <ImageBackground resizeMode="stretch" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
                         <FA6Icon name={props.iconName? props.iconName : "file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
                     </View>

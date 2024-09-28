@@ -1,4 +1,4 @@
-import SvgFlags from "../assets/country_flags/flags.json";
+import SvgFlags from "../../assets/country_flags/flags.json";
 
 export const Flags = {
     ...SvgFlags

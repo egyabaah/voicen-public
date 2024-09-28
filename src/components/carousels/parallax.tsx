@@ -27,25 +27,25 @@ const banners: TBannerDetail[] = [
         title: upgrade_banner_title,
         subtitle: upgrade_banner_subtitle,
         color: "#00637C",
-        imageLink: require("../assets/images/bannerImage3.png")
+        imageLink: require("../../assets/images/bannerImage3.png")
     },
     {
         title: new_features_banner_title,
         subtitle: new_features_banner_subtitle,
         color: "#0A7E8C",
-        imageLink: require("../assets/images/bannerImage4.png")
+        imageLink: require("../../assets/images/bannerImage4.png")
     },
     {
         title: special_offer_banner_title,
         subtitle: special_offer_banner_subtitle,
         color: "#008080",
-        imageLink: require("../assets/images/bannerImage4.png")
+        imageLink: require("../../assets/images/bannerImage4.png")
     },
     {
         title: more_banner_title,
         subtitle: more_banner_subtitle,
         color: "#014D4E",
-        imageLink: require("../assets/images/bannerImage4.png")
+        imageLink: require("../../assets/images/bannerImage4.png")
     },
 ]
 

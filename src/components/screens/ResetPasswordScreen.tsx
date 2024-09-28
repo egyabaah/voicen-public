@@ -80,7 +80,7 @@ export default function ResetPasswordScreen ({navigation} : TResetPasswordProps)
                     {/* <BottomSheetView/> */}
                     {/* <Text></Text> */}
                     {/* <ImageBackground 
-                        source={require("../assets/images/mainBg1.png")}
+                        source={require("../../assets/images/mainBg1.png")}
                         style={[styles.fixed, styles.imageContainer]}
                     > */}
                         <IntroText title={reset_passworrd_intro_text_title} subtitle={signup_intro_text_subtitle}/>

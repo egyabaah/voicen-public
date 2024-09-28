@@ -18,7 +18,7 @@ export default function OnboardingScreen({navigation, route}: TOnboardingProps):
             contentContainerStyle={styles.scrollContent}
         >
             <Text style={styles.title}>{onboarding_welcome_label}</Text>
-            <Image source={require("../assets/images/onb21.png")} style={styles.image}/>
+            <Image source={require("../../assets/images/onb21.png")} style={styles.image}/>
             <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{onboarding_subtitle_label}</Text>
             <View style={styles.ctaButtonsView}>
                 <PrimaryButton labelText={login_label} onPress={navigateToLoginScreen}/>

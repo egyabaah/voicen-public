@@ -6,7 +6,7 @@ export const DEFAULT_PITCH = 0.0
 export const DEFAULT_SPEED = 1.0
 
 export const silentTrack = {
-    url: require("../assets/audio/raw.mp3"), // Load media from the network
+    url: require("../../assets/audio/raw.mp3"), // Load media from the network
     title: 'Voicen',
     artist: 'Voicen App',
     album: 'Voicen App',
