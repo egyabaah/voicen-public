@@ -9,9 +9,14 @@ import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
 import { already_have_account_text, create_new_account_text, email_label, forgot_password_text, login_intro_text_subtitle, login_intro_text_title, login_label, password_label } from "../others/strings";
 import { TLoginProps } from "../../types/props";
+import { router } from "expo-router";
+import { useDispatch } from "react-redux";
+import { supabase } from "@/src/services/supabase/supabase";
+import { setAuthState } from "@/src/state/redux/auth/authSlice";
 
 export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Element {
 
+    const dispatch = useDispatch();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
     const onLayout = () => {
@@ -41,8 +46,20 @@ export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Elem
         }
     }
 
+    async function signIn() {
+        const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
+        if (error) {
+            console.log(error.message);
+        } else {
+            console.log(data.session);
+        }
+        // dispatch(setAuthState({ user: data.user, session: data.session}));
+        router.replace("/");
+    }
+
     function navigateToSignupScreen(){
-        navigation.navigate("Signup")
+        // navigation.navigate("Signup")
+        router.push("/sign-up");
     }
 
     function navigateToResetPassword(){
@@ -99,7 +116,7 @@ export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Elem
                     setInputValue={setConfirmPassword}
                     textInputRef={confirmPasswordTextInputRef}
                 /> */}
-                <PrimaryButton labelText={login_label} onPress={()=>{}} width={"100%"} />
+                <PrimaryButton labelText={login_label} onPress={signIn} width={"100%"} />
 
                 <TextButton 
                     labelText={create_new_account_text} 

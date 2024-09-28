@@ -7,10 +7,16 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
 import { TOnboardingProps } from "../../types/props";
+import { router } from "expo-router";
 
 export default function OnboardingScreen({navigation, route}: TOnboardingProps): React.JSX.Element {
     function navigateToLoginScreen(){
-        navigation.navigate("Login")
+        // navigation.navigate("Login")
+        router.push("/sign-in")
+    }
+    function navigateToSignupScreen(){
+        // navigation.navigate("Login")
+        router.push("/sign-up")
     }
     return (
         <ScrollView 
@@ -22,7 +28,7 @@ export default function OnboardingScreen({navigation, route}: TOnboardingProps):
             <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{onboarding_subtitle_label}</Text>
             <View style={styles.ctaButtonsView}>
                 <PrimaryButton labelText={login_label} onPress={navigateToLoginScreen}/>
-                <SecondaryButton labelText={sign_up_label} onPress={()=>{navigation.navigate("Signup")}}/>
+                <SecondaryButton labelText={sign_up_label} onPress={navigateToSignupScreen}/>
             </View>
         </ScrollView>
     )
