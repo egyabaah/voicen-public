@@ -14,7 +14,7 @@ export default function FlagSvg(props: TFlagSvgProps): React.JSX.Element {
     const shouldUseImage = cc === "es";
     return (
         shouldUseImage ?
-            <Image source={require("../assets/country_flags/es.png")} style={{ width: props.width, height: props.height }} resizeMode="cover" resizeMethod="resize" />
+            <Image source={require("../../assets/country_flags/es.png")} style={{ width: props.width, height: props.height }} resizeMode="cover" resizeMethod="resize" />
                 :
             <SvgXml xml={Flags[cc]} width={props.width} height={props.height} scaleY={1.35} />
     )
