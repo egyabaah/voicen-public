@@ -19,13 +19,18 @@ export class TTSEngine implements IPlaybackEngine {
     private isReady: boolean = false;
     // private utteranceMarkers: TUtteranceMarker[] = [];
     private utteranceMarkers: Queue<TUtteranceMarker> = new Queue();
-    private currentUtteranceMarker: TUtteranceMarker;
+    private currentUtteranceMarker: TUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
     private textService: TextService;
     private webViewService: WebViewService;
     private uid = 0;
 
     constructor() {
         this.init();
+        Tts.getInitStatus().then(()=>{
+            this.isReady = true;
+        })
+        this.textService = ServiceManager.getService("TextService");
+        this.webViewService = ServiceManager.getService("WebViewService");
         Tts.addEventListener("tts-start", this.handleTtsStart.bind(this));
         Tts.addEventListener("tts-progress", this.handleTtsProgress.bind(this));
         Tts.addEventListener("tts-finish", this.handleTtsFinish);
@@ -35,11 +40,7 @@ export class TTSEngine implements IPlaybackEngine {
     
 
     async init(){
-        Tts.getInitStatus().then(()=>{
-            this.isReady = true;
-        })
-        this.textService = ServiceManager.getService("TextService");
-        this.webViewService = ServiceManager.getService("WebViewService");
+        
     }
 
     // Set a custom voice by ID
