@@ -64,7 +64,7 @@ const styles = StyleSheet.create({
     mainView: {
         // paddingVertical: 10,
         margin: Margins.l,
-        marginTop: Margins.zero,
+        marginTop: Margins.m,
         borderRadius: 12,
         backgroundColor: "white",
         overflow: "hidden",
