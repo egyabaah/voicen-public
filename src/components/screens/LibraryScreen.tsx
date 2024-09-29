@@ -1,14 +1,11 @@
 import React from "react";
-import { SafeAreaView, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView, StyleSheet, View } from "react-native";
 import Colors from "../ui/colors";
-import MainHeader from "../headers/MainHeader";
-import { BottomTabNavigationProp } from "@react-navigation/bottom-tabs";
-import { TLibraryBottomTabProps } from "../../types/props";
 import SquareCardGrid from "../grid/SquareCardGrid";
 import CreateLibraryFAB from "../buttons/CreateLibraryFAB";
 import LibraryList from "../utils/CreateLibraryList";
 
-export default function LibraryScreen({route, navigation} : TLibraryBottomTabProps) : React.JSX.Element {
+export default function LibraryScreen() : React.JSX.Element {
     
     return (
         <SafeAreaView style={styles.safeAreaView}>
