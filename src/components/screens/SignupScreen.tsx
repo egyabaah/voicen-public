@@ -9,8 +9,8 @@ import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
 import { already_have_account_text, email_label, password_label, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
 import { TSignUpProps } from "../../types/props";
-import { supabase } from "../lib/supabase";
 import { router } from "expo-router";
+import { supabase } from "@/src/services/supabase/supabase";
 
 export default function SignUpScreen ({navigation} : TSignUpProps) : React.JSX.Element {
 

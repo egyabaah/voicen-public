@@ -2,15 +2,13 @@ import React, { useRef, useState } from "react";
 import { Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
-import PasswordTextInput from "../forms/PasswordTextInput";
 import { AuthFieldNames } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
-import { already_have_account_text, email_label, password_label, reset_password_label, reset_passworrd_intro_text_title, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
+import {  email_label,  reset_password_label, reset_passworrd_intro_text_title, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
 import { TResetPasswordProps, TSignUpProps } from "../../types/props";
-import { supabase } from "../lib/supabase";
-import TrueBottomSheetView from "../views/TrueBottomSheetView";
+import { supabase } from "@/src/services/supabase/supabase";
 
 export default function ResetPasswordScreen ({navigation} : TResetPasswordProps) : React.JSX.Element {
 
@@ -25,7 +23,7 @@ export default function ResetPasswordScreen ({navigation} : TResetPasswordProps)
 
     async function resetPassword() {
 
-        console.log("EMAIL: ", email)
+        // console.log("EMAIL: ", email)
         // console.log("PASSWORD: ", password)
 
         // await supabase.auth.signOut();
