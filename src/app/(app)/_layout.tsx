@@ -1,26 +1,11 @@
 import { useEffect } from "react";
-import { setAuthState } from "@/src/state/redux/auth/authSlice";
 import { RootState } from "@/src/state/redux/store";
 import { Redirect, Stack } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
+import { DatabaseProvider } from "@nozbe/watermelondb/react";
+import { database } from "@/src/data/wmdb/database";
 
 export default function AppLayout() {
-    // const dispatch = useDispatch();
-
-    // useEffect(() => {
-    //     const { data } = supabase.auth.onAuthStateChange(async (event, session) => {
-    //     // if (session) {
-    //     //   setLoggedIn(true);
-    //     // } else {
-    //     //   setLoggedIn(false);
-    //     // }
-    //     dispatch(setAuthState({ user: session ? session.user : null, session}));
-    //     });
-
-    //     return () => {
-    //     data.subscription.unsubscribe();
-    //     };
-    // }, []);
 
     const session = useSelector((state: RootState) => state.auth.session)
 
@@ -40,10 +25,12 @@ export default function AppLayout() {
 
     // This layout can be deferred because it's not the root layout.
     return (
-        <Stack initialRouteName="(tabs)">
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="pdf-viewer" />
-        </Stack>
+        <DatabaseProvider database={database}>
+            <Stack initialRouteName="(tabs)">
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                <Stack.Screen name="pdf-viewer" />
+            </Stack>
+        </DatabaseProvider>
     );
 
 }

@@ -2,11 +2,8 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native
 import { useFonts } from 'expo-font';
 import { Redirect, router, Slot, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect, useState } from 'react';
+import { useEffect,  } from 'react';
 import 'react-native-reanimated';
-import { DatabaseProvider } from '@nozbe/watermelondb/react';
-import { database } from '../data/wmdb/database';
-
 import { useColorScheme } from '@/src/hooks/useColorScheme';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { RootState, store } from '@/src/state/redux/store';
@@ -25,16 +22,13 @@ function AppContent() : React.JSX.Element {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
         dispatch(setAuthState({ user: session ? session.user : null, session}));
-        console.log("BEFORE ERROR.............")
         if (!userSession && session) {
           router.replace("/")
           // setLoggedIn(true);
-          
         } else if (!session) {
           router.replace("/onboarding");
           // setLoggedIn(false);
         }
-        console.log("DATA: ", session);
       });
   
       return () => {
@@ -42,12 +36,6 @@ function AppContent() : React.JSX.Element {
         data.subscription.unsubscribe();
       };
   }, []);
-
-  if (!userSession) {
-    // On web, static rendering will stop here as the user is not authenticated
-    // in the headless Node process that the pages are rendered in.
-    // return <Redirect href="/onboarding" />;
-}
 
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
@@ -81,13 +69,7 @@ export default function RootLayout() {
   return (
     <Provider store={store}>
       <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <DatabaseProvider database={database}>
-            {/* <Slot/> */}
-            {/* <GestureHandlerRootView style={{ flex: 1 }}>
-              <Slot/>
-            </GestureHandlerRootView> */}
-              <AppContent/>
-        </DatabaseProvider>
+        <AppContent/>
       </ThemeProvider>
     </Provider>
   );
