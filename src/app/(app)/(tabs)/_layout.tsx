@@ -7,6 +7,9 @@ import { useColorScheme } from '@/src/hooks/useColorScheme';
 import Colors from '@/src/components/ui/colors';
 import TabBarIcon from '@/src/components/navigation/components/TabBarIcon';
 import { StyleSheet } from 'react-native';
+import MainHeader from '@/src/components/headers/MainHeader';
+import TabBarLabel from '@/src/components/navigation/components/TabBarLabel';
+import { add_screen_title, library_screen_title, notes_screen_title } from '@/src/components/others/strings';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
@@ -18,24 +21,64 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors.light.primaryColor.toString(),
         tabBarLabelStyle: styles.tabBarLabel,
         tabBarStyle: styles.tabBar,
-        headerShown: false,
+        // headerShown: false,
       }}>
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
-          ),
+          // title: 'Home',
+          tabBarIcon: ({focused}) => {
+              return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
+          },
+          header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
+          headerStyle: {
+              // height: 56,
+          },
+          tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="add"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color, focused }) => (
-            <TabBarIcon focused={focused} activeName={"plus-circle"} inactiveName={"plus-circle-outline"}/>
-          ),
+          // title: 'Add',
+          tabBarIcon: ({focused}) => {
+            return <TabBarIcon focused={focused} activeName={"plus-circle"} inactiveName={"plus-circle-outline"}/>
+          },
+          header: (props)=>{return <MainHeader {...props} title={add_screen_title}/>},
+          headerStyle: {
+              // height: 56,
+          },
+          tabBarLabelStyle: styles.tabBarLabel,
+          tabBarLabel: (props) => (TabBarLabel({...props, label: add_screen_title}))
+        }}
+      />
+      <Tabs.Screen
+        name="library"
+        options={{
+          title: 'Library',
+          tabBarIcon: ({focused}) => {
+            return <TabBarIcon focused={focused} activeName={"bookshelf"} inactiveName={"bookshelf"}/>
+          },
+          header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={library_screen_title}/>},
+          headerStyle: {
+              // height: 56,
+          },
+          tabBarLabel: (props) => (TabBarLabel({...props, label: "Library"}))
+        }}
+      />
+      <Tabs.Screen
+        name="notes"
+        options={{
+          title: 'Notes',
+          tabBarIcon: ({focused}) => {
+            return <TabBarIcon focused={focused} activeName={"notebook"} inactiveName={"notebook-outline"}/>
+        },
+        header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={false} title={notes_screen_title}/>},
+        headerStyle: {
+            // height: 56,
+        },
+        // tabBarIcon: (props) => {return <MaterialCommunityIcon name="notebook-outline" iconColor={"black"}/>},
+        tabBarLabel: (props) => (TabBarLabel({...props, label: "Notes"}))
         }}
       />
     </Tabs>

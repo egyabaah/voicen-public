@@ -1,7 +1,6 @@
 import { useEffect } from "react";
-import { supabase } from "@/src/services/supabase/supabase";
-import { setAuthState } from "@/src/redux/auth/authSlice";
-import { RootState } from "@/src/redux/store";
+import { setAuthState } from "@/src/state/redux/auth/authSlice";
+import { RootState } from "@/src/state/redux/store";
 import { Redirect, Stack } from "expo-router";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -43,7 +42,7 @@ export default function AppLayout() {
     return (
         <Stack initialRouteName="(tabs)">
             <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            {/* <Stack.Screen name="pdf-viewer" /> */}
+            <Stack.Screen name="pdf-viewer" />
         </Stack>
     );
 
