@@ -25,7 +25,7 @@ export class TTSEngine implements IPlaybackEngine {
     private uid = 0;
 
     constructor() {
-        this.init();
+        // this.init();
         Tts.getInitStatus().then(()=>{
             this.isReady = true;
         })
@@ -39,8 +39,10 @@ export class TTSEngine implements IPlaybackEngine {
     
     
 
-    async init(){
-        
+    reset(){
+        this.utteranceMarkers = new Queue();
+        this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
+        this.uid = 0;
     }
 
     // Set a custom voice by ID
@@ -144,6 +146,7 @@ export class TTSEngine implements IPlaybackEngine {
             return;
         }
         Tts.stop();  // Stop any existing TTS
+        this.reset();
         await TrackPlayer.stop();
         await TrackPlayer.add(silentTrack);
         await TrackPlayer.setRepeatMode(RepeatMode.Track);
