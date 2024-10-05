@@ -63,7 +63,7 @@ class WebViewService {
             if (!pageManager) {
                 return;
             }
-            const wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.location, wordBoundary.length);
+            const wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
             this.injectJavaScript(`MPF.highlightWord('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
         } catch (e) {
             console.log(e);

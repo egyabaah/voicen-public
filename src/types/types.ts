@@ -54,8 +54,8 @@ export type TSentenceDetail = {
 
 export type TProgressEvent = {
     utteranceId: string | number;
-    location: number,
-    length: number
+    start: number,
+    end: number
 }
 
 // export type CustomPlayBackState = {
