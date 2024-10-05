@@ -11,6 +11,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { supabase } from '@/src/services/supabase/supabase';
 import { setAuthState } from '@/src/state/redux/auth/authSlice';
 import { AuthChangeEvent, Session } from '@supabase/supabase-js';
+import initializePlayersAsync from '../services/playback/initializeEngines';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -30,11 +31,12 @@ function AppContent() : React.JSX.Element {
           // setLoggedIn(false);
         }
       });
-  
+
       return () => {
         // console.log("UNMOUNTING..........")
         data.subscription.unsubscribe();
       };
+      
   }, []);
 
   return (
@@ -59,6 +61,7 @@ export default function RootLayout() {
   useEffect(() => {
     if (loaded) {
       SplashScreen.hideAsync();
+      initializePlayersAsync();
     }
   }, [loaded]);
   

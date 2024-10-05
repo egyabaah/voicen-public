@@ -2,7 +2,7 @@ import Tts from "react-native-tts"
 import { setupTrackPlayer } from "./trackPlayerPlaybackService"
 import { Platform } from "react-native"
 
-export default async function initializePlayers() {
+export async function initializePlayers() {
     setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")})
     Tts.getInitStatus().then(async ()=>{
         if (Platform.OS === "android"){
@@ -12,4 +12,8 @@ export default async function initializePlayers() {
         // await Tts.setDucking(true)
         // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
     })
+}
+
+export default async function initializePlayersAsync(){
+    await initializePlayers();
 }
