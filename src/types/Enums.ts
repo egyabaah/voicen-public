@@ -14,3 +14,17 @@ export enum CustomPlayBackState {
     PAUSED = "pause",
     BUFFERING = "buffering"
 }
+
+export enum Routes {
+    HOME = "/",
+    PDFVIEWER = "/(app)/pdf-viewer",
+    INPUTTEXT = "/(app)/input-text",
+    ADD = "/(app)/add",
+    NOTES = "/(app)/(tabs)/notes",
+    LIBRARY = "/(app)/(tabs)/library",
+    ONBOARDING = "/onboarding",
+    SIGNUP = "/sign-up",
+    SIGNIN = "/sign-in",
+    RESET_PASSWORD = "/reset-password",
+
+}

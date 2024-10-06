@@ -9,16 +9,17 @@ import SecondaryButton from "../buttons/SecondaryButton";
 import { TOnboardingProps } from "../../types/props";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { Routes } from "@/src/types/Enums";
 
 export default function OnboardingScreen(): React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();
     function navigateToLoginScreen(){
         // navigation.navigate("Login")
-        router.push("/sign-in")
+        router.push(Routes.SIGNIN)
     }
     function navigateToSignupScreen(){
         // navigation.navigate("Login")
-        router.push("/sign-up")
+        router.push(Routes.SIGNUP)
     }
     return (
         <ScrollView 

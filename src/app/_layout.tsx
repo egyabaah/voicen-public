@@ -12,6 +12,7 @@ import { supabase } from '@/src/services/supabase/supabase';
 import { setAuthState } from '@/src/state/redux/auth/authSlice';
 import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
+import { Routes } from '../types/Enums';
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
@@ -24,10 +25,10 @@ function AppContent() : React.JSX.Element {
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
         dispatch(setAuthState({ user: session ? session.user : null, session}));
         if (!userSession && session) {
-          router.replace("/")
+          router.replace(Routes.HOME)
           // setLoggedIn(true);
         } else if (!session) {
-          router.replace("/onboarding");
+          router.replace(Routes.ONBOARDING);
           // setLoggedIn(false);
         }
       });

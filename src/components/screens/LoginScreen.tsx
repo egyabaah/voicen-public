@@ -3,7 +3,7 @@ import { Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, S
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
-import { AuthFieldNames } from "../../types/Enums";
+import { AuthFieldNames, Routes } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
@@ -56,17 +56,17 @@ export default function LoginScreen () : React.JSX.Element {
             console.log(data.session);
         }
         // dispatch(setAuthState({ user: data.user, session: data.session}));
-        router.replace("/");
+        router.replace(Routes.HOME);
     }
 
     function navigateToSignupScreen(){
         // navigation.navigate("Signup")
-        router.replace("/sign-up");
+        router.replace(Routes.SIGNUP);
     }
 
     function navigateToResetPassword(){
         // navigation.navigate("ResetPassword")
-        router.push("/reset-password")
+        router.push(Routes.RESET_PASSWORD)
     }
     return (
         <KeyboardAvoidingView

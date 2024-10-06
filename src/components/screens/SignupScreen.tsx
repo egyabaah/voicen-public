@@ -3,7 +3,7 @@ import { Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, Saf
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
-import { AuthFieldNames } from "../../types/Enums";
+import { AuthFieldNames, Routes } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
@@ -70,7 +70,7 @@ export default function SignUpScreen () : React.JSX.Element {
 
     function navigateToLoginScreen(){
         // navigation.navigate("Login");
-        router.replace("/sign-in");
+        router.replace(Routes.SIGNIN);
     }
     return (
         <KeyboardAvoidingView
