@@ -34,7 +34,7 @@ const styles = StyleSheet.create({
         // height: 56,
         width: "100%",
         backgroundColor: Colors.light.bottomTabHeaderColor,
-        borderBottomWidth: 0.2,
+        // borderBottomWidth: 0.3333333333333333333,
         elevation: 8,
         borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
         // flexDirection: "row",

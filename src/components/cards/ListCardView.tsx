@@ -44,7 +44,7 @@ export default function ListCardView(props: TListCardViewProps) :  React.JSX.Ele
             <View style={styles.mainView}>
                 <FlashList
                     data={data}
-                    renderItem={({item, index})=> {return <FileListItem isLastItem={index === data.length - 1} position={positionMapper[cursor.current-index]}/>}}
+                    renderItem={({item, index})=> {return <FileListItem isLastItem={index === data.length - 1} position={positionMapper[cursor.current-index]} isFirstItem={index === 0}/>}}
                     estimatedItemSize={85}
                     nestedScrollEnabled
                 />

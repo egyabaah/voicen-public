@@ -11,8 +11,8 @@ export default function Divider() : React.JSX.Element {
 const styles = StyleSheet.create({
     divider: {
         borderBottomColor: Colors.general.listBottomDivider,
-        borderBottomWidth: 0.7,
-        width: "80%",
+        borderBottomWidth: 0.33333333333,
+        width: "90%",
         // marginHorizontal: 10,
         // backgroundColor: "red",
         // height: 20,

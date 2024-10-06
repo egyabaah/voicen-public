@@ -78,6 +78,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }, [])
     return (
         <AnimatedPressable style={[styles.listItemPressable,  {transform: [{translateX: translateXAnim}]}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+            {props.isFirstItem ? null : <Divider/>}
             <RippleEffectView isPressedIn={isPressedIn}/>
             <View style={styles.listItemView}>
                 <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
@@ -104,7 +105,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                     </TouchableHighlight>
                 </Pressable>
             </View>
-            {props.isLastItem ? null : <Divider/>}
+            {/* {props.isLastItem ? null : <Divider/>} */}
         </AnimatedPressable>
     )
 }

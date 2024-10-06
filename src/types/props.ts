@@ -28,6 +28,7 @@ export type THomeCardSquareProps = {
 
 export type TFileListItemProps = {
     isLastItem? : boolean,
+    isFirstItem? : boolean,
     position : number
     iconName?: "string"
     onPress?: ()=>void
