@@ -29,6 +29,7 @@ export default function AppLayout() {
             <Stack initialRouteName="(tabs)">
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                 <Stack.Screen name="pdf-viewer" />
+                <Stack.Screen name="input-text" />
             </Stack>
         </DatabaseProvider>
     );
