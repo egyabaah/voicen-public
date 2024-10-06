@@ -24,7 +24,8 @@ export default function PrimaryButton(props: TButtonProps) : React.JSX.Element {
                     borderRadius: props.roundedCorners == false ? 8: 20,
                     marginTop: props.marginTop ?? Margins.xl,
                     marginBottom: props.marginBottom ?? Margins.xl,
-                }
+                },
+                props.pressableStyle
             ]}
             onPress={props.onPress}
         >
@@ -47,7 +48,6 @@ const styles = StyleSheet.create({
         // paddingHorizontal: 24,
         backgroundColor: Colors.light.primaryColor,
         justifyContent: "center",
-        marginVertical: Margins.xl,
         elevation: 1,
         overflow: "hidden"
     },

@@ -5,13 +5,12 @@ import FormTextInput from "../forms/FormTextInput";
 import { AuthFieldNames } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
-import TextButton from "../buttons/TextButton";
 import {  email_label,  reset_password_label, reset_passworrd_intro_text_title, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
-import { TResetPasswordProps, TSignUpProps } from "../../types/props";
 import { supabase } from "@/src/services/supabase/supabase";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function ResetPasswordScreen ({navigation} : TResetPasswordProps) : React.JSX.Element {
-
+export default function ResetPasswordScreen () : React.JSX.Element {
+    const safeAreaInsets = useSafeAreaInsets();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
     const onLayout = () => {
@@ -63,7 +62,13 @@ export default function ResetPasswordScreen ({navigation} : TResetPasswordProps)
         <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
-            style={styles.keyboardAvoidingView}
+            style={[
+                styles.keyboardAvoidingView,
+                {
+                    marginTop: safeAreaInsets.top,
+                    marginBottom: safeAreaInsets.bottom
+                }
+            ]}
         >
             
                 <ScrollView

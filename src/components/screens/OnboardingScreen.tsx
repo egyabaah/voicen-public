@@ -8,8 +8,10 @@ import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
 import { TOnboardingProps } from "../../types/props";
 import { router } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function OnboardingScreen({navigation, route}: TOnboardingProps): React.JSX.Element {
+export default function OnboardingScreen(): React.JSX.Element {
+    const safeAreaInsets = useSafeAreaInsets();
     function navigateToLoginScreen(){
         // navigation.navigate("Login")
         router.push("/sign-in")
@@ -20,15 +22,36 @@ export default function OnboardingScreen({navigation, route}: TOnboardingProps):
     }
     return (
         <ScrollView 
-            style={styles.scrollView}
-            contentContainerStyle={styles.scrollContent}
+            style={[
+                styles.scrollView,
+                {
+                    marginTop: safeAreaInsets.top,
+                    marginBottom: safeAreaInsets.bottom
+                }
+            ]}
+            contentContainerStyle={[
+                styles.scrollContent,
+                {
+                    // paddingTop:  30,
+                    paddingBottom: 30,
+                    paddingHorizontal: 10
+                }
+            ]}
         >
             <Text style={styles.title}>{onboarding_welcome_label}</Text>
             <Image source={require("../../assets/images/onb21.png")} style={styles.image}/>
             <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{onboarding_subtitle_label}</Text>
             <View style={styles.ctaButtonsView}>
-                <PrimaryButton labelText={login_label} onPress={navigateToLoginScreen}/>
-                <SecondaryButton labelText={sign_up_label} onPress={navigateToSignupScreen}/>
+                <PrimaryButton 
+                    labelText={login_label} 
+                    onPress={navigateToLoginScreen}
+                    pressableStyle={styles.zeroMarginsButtons}
+                />
+                <SecondaryButton 
+                    labelText={sign_up_label} 
+                    onPress={navigateToSignupScreen}
+                    pressableStyle={styles.zeroMarginsButtons}
+                />
             </View>
         </ScrollView>
     )
@@ -37,8 +60,8 @@ export default function OnboardingScreen({navigation, route}: TOnboardingProps):
 const styles = StyleSheet.create({
     scrollView: {
         flex: 1,
-        paddingTop: 30,
-        padding: 10,
+        // paddingTop: 30,
+        // padding: 10,
         backgroundColor: Colors.general.white,
     },
     scrollContent: {
@@ -52,8 +75,8 @@ const styles = StyleSheet.create({
         color: Colors.light.primaryColor,
         fontFamily: FontStyles.header.fontName,
         textAlign: "center",
-        marginBottom: 30
-        // marginBottom: Margins.l
+        // marginBottom: 30
+        marginBottom: Margins.l
     },
     image: {
         width: "100%",
@@ -63,7 +86,8 @@ const styles = StyleSheet.create({
     },
     subtitleText: {
         fontSize: 18,
-        marginTop: 30,
+        // marginTop: 30,
+        marginTop: Margins.xl,
         color: "black"
     },
     ctaButtonsView: {
@@ -74,8 +98,13 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         justifyContent: "space-around",
         maxWidth: 500,
-        marginTop: 30,
+        // marginTop: 30,
+        marginTop: Margins.xl,
         // marginLeft: "auto",
         // marginRight: "auto"
+    },
+    zeroMarginsButtons: {
+        marginTop: 0,
+        marginBottom: 0
     }
 })

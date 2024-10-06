@@ -8,13 +8,14 @@ import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
 import { already_have_account_text, create_new_account_text, email_label, forgot_password_text, login_intro_text_subtitle, login_intro_text_title, login_label, password_label } from "../others/strings";
-import { TLoginProps } from "../../types/props";
 import { router } from "expo-router";
 import { useDispatch } from "react-redux";
 import { supabase } from "@/src/services/supabase/supabase";
 import { setAuthState } from "@/src/state/redux/auth/authSlice";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Element {
+export default function LoginScreen () : React.JSX.Element {
+    const safeAreaInsets = useSafeAreaInsets();
 
     const dispatch = useDispatch();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
@@ -50,6 +51,7 @@ export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Elem
         const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
         if (error) {
             console.log(error.message);
+            return;
         } else {
             console.log(data.session);
         }
@@ -59,17 +61,24 @@ export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Elem
 
     function navigateToSignupScreen(){
         // navigation.navigate("Signup")
-        router.push("/sign-up");
+        router.replace("/sign-up");
     }
 
     function navigateToResetPassword(){
-        navigation.navigate("ResetPassword")
+        // navigation.navigate("ResetPassword")
+        router.push("/reset-password")
     }
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
-            style={styles.keyboardAvoidingView}
+            style={[
+                styles.keyboardAvoidingView,
+                {
+                    marginTop: safeAreaInsets.top,
+                    marginBottom: safeAreaInsets.bottom
+                }
+            ]}
         >
 
             <ScrollView
@@ -108,6 +117,7 @@ export default function LoginScreen ({navigation}: TLoginProps) : React.JSX.Elem
                     marginTop={0}
                     alignSelf="flex-end"
                     textColor={Colors.light.primaryColor}
+                    marginBottom={0}
                 />
                 {/* <PasswordTextInput
                     mainLabel="Confirm Password" 

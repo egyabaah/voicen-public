@@ -8,11 +8,12 @@ import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
 import { already_have_account_text, email_label, password_label, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
-import { TSignUpProps } from "../../types/props";
 import { router } from "expo-router";
 import { supabase } from "@/src/services/supabase/supabase";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function SignUpScreen ({navigation} : TSignUpProps) : React.JSX.Element {
+export default function SignUpScreen () : React.JSX.Element {
+    const safeAreaInsets = useSafeAreaInsets();
 
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
@@ -69,13 +70,19 @@ export default function SignUpScreen ({navigation} : TSignUpProps) : React.JSX.E
 
     function navigateToLoginScreen(){
         // navigation.navigate("Login");
-        router.push("/sign-in");
+        router.replace("/sign-in");
     }
     return (
         <KeyboardAvoidingView
             behavior={Platform.OS === "ios" ? "padding" : "height"}
             keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
-            style={styles.keyboardAvoidingView}
+            style={[
+                styles.keyboardAvoidingView,
+                {
+                    marginTop: safeAreaInsets.top,
+                    marginBottom: safeAreaInsets.bottom
+                }
+            ]}
         >
             
                 <ScrollView

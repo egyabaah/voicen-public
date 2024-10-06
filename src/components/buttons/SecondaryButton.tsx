@@ -24,11 +24,12 @@ export default function SecondaryButton(props: TButtonProps) : React.JSX.Element
                     width: props.width??150,
                     marginTop: props.marginTop ?? Margins.xl,
                     marginBottom: props.marginBottom ?? Margins.xl,
-                }
+                },
+                props.pressableStyle
             ]}
             onPress={props.onPress}
         >
-            <RippleEffectView isPressedIn={isPressedIn} color={Colors.light.primaryColor}/>
+            <RippleEffectView isPressedIn={isPressedIn} />
             <View style={[
                 styles.textView, 
             ]}>
@@ -49,7 +50,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         // backgroundColor: Colors.light.primaryColor,
         justifyContent: "center",
-        marginVertical: Margins.xl,
         borderColor: Colors.light.primaryColor,
         borderWidth: 1,
         backgroundColor: Colors.general.white,

@@ -14,20 +14,23 @@ export type TAddOptionItemCardProps = {
     title: string,
     subtitle?: string,
     iconName?: string,
-    position: number
+    position: number,
+    onPress?: ()=>void
 }
 
 export type THomeCardSquareProps = {
     iconName?: string,
     backgroundColor?: string,
     title: string,
-    subtitle?: string
+    subtitle?: string,
+    onPress?: ()=>void
 }
 
 export type TFileListItemProps = {
     isLastItem? : boolean,
     position : number
     iconName?: "string"
+    onPress?: ()=>void
 }
 export type TVoiceListItemProps = {
     countryName?: string;
@@ -173,7 +176,8 @@ export type AuthProps = {
     user: User | null,
     session: Session | null,
     initialized?: boolean,
-    // signOut?: () => void
+    isLoading?: boolean,
+    signOut?: () => void
 }
 
 export type TRippleViewProps = {
@@ -208,7 +212,8 @@ export type TButtonProps = {
     marginRight?: DimensionValue,
     textColor?: ColorValue,
     alignSelf?: "auto" | FlexAlignType | undefined,
-    borderColor?: ColorValue
+    borderColor?: ColorValue,
+    pressableStyle?: StyleProp<ViewStyle>
 }
 
 export type TBottomSheetButtonProps = {
