@@ -17,7 +17,6 @@ export enum CustomPlayBackState {
 
 export enum Routes {
     HOME = "/",
-    PDFVIEWER = "/(app)/pdf-viewer",
     INPUTTEXT = "/(app)/input-text",
     ADD = "/(app)/add",
     NOTES = "/(app)/(tabs)/notes",
@@ -26,5 +25,5 @@ export enum Routes {
     SIGNUP = "/sign-up",
     SIGNIN = "/sign-in",
     RESET_PASSWORD = "/reset-password",
-
+    DOCUMENT_VIEWER_PREFIX = "/(app)/document/",
 }
