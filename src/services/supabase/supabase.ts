@@ -1,6 +1,6 @@
 import { AppState } from 'react-native'
 import 'react-native-url-polyfill/auto'
-import { createClient, SupportedStorage } from '@supabase/supabase-js'
+import { createClient, SupportedStorage, Session } from '@supabase/supabase-js'
 import {supabaseStorage} from '../../data/rnmmkv/storage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
@@ -36,6 +36,15 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     },
 })
 
+async function restoreOfflineSession() {
+    const sessionData = mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
+    if (sessionData) {
+        const session: Session = JSON.parse(sessionData)
+        const response = await supabase.auth.setSession(session)
+        console.log("Response: ", response)
+    }
+}
+
 // Tells Supabase Auth to continuously refresh the session automatically
 // if the app is in the foreground. When this is added, you will continue
 // to receive `onAuthStateChange` events with the `TOKEN_REFRESHED` or
@@ -43,15 +52,8 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 // only be registered once.
 AppState.addEventListener('change', (state) => {
     if (state === 'active') {
-        let sessionData = mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
-        console.log("MsssS: ", sessionData)
-        // if (sessionData!=undefined){
-        //     sessionData = JSON.parse(sessionData)
-        //     console.log("SESS: ", sessionData["access_token"])
-        //     supabase.auth.setSession({access_token: sessionData["access_token"], refresh_token: sessionData["refresh_token"]},)
-        // }
-        supabase.auth.startAutoRefresh()
+        supabase.auth.startAutoRefresh();
     } else {
-        supabase.auth.stopAutoRefresh()
+        supabase.auth.stopAutoRefresh();
     }
 })
