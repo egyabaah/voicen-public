@@ -1,29 +1,14 @@
 import { SizeInfo, TrueSheet } from "@lodev09/react-native-true-sheet";
 import { FC, useMemo, useRef, useState } from "react";
-import { Button, StyleSheet, View } from "react-native";
+import { Button, ScrollView, StyleSheet, View } from "react-native";
 import { TBaseBottomSheetProps, TBaseTrueBottomSheetProps } from "../../types/props";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
-import BottomSheetView from "./BottomSheetView";
-import { Gesture, GestureDetector, GestureHandlerRootView, ScrollView } from "react-native-gesture-handler";
 import PressableIcon from "../buttons/IconPressable";
 
 
-export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints}: TBaseTrueBottomSheetProps) : React.JSX.Element  {
-    // const sheetRef = useRef<TrueSheet>(null)
+export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints, backgroundColor, topComponent}: TBaseTrueBottomSheetProps) : React.JSX.Element  {
     const scrollViewRef = useRef<ScrollView>(null)
-
-    // Handles dynamic addition of close button
-    const adjustedStickyHeaderIndices = useMemo(()=>{
-        // if (stickyHeaderIndices && isFullscreen){
-        //     let indices = stickyHeaderIndices.map(index => index++)
-        //     indices.push(0);
-        //     return indices;
-        // }
-        return stickyHeaderIndices;
-    }, [])
-
-
     const [isFullscreen, setIsFullscreen] = useState(false);
 
     // Present the sheet ✅
@@ -55,6 +40,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
     function handleDismiss(){
         setIsFullscreen(false)
     }
+
     return (
             <TrueSheet
                 ref={sheetRef}
@@ -62,11 +48,10 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                 cornerRadius={12}
                 scrollRef={scrollViewRef}
                 style={[style]}
-                backgroundColor={Colors.light.primaryBackground}
+                backgroundColor={backgroundColor ?? Colors.light.primaryBackground}
                 onSizeChange={handleSizeChange}
                 onDismiss={handleDismiss}
             >
-                {/* <GestureHandlerRootView  style={{flex: 1}}> */}
                     {shouldUseScrollView? 
                         <>
                             {isFullscreen && (<PressableIcon 
@@ -76,26 +61,27 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                     onPress={dismissModal}
                                     hitSlop={20}
                                 />)}
+                            {topComponent && (
+                                <View style={{
+                                    paddingTop: isFullscreen ? Margins.zero : Margins.xl,
+                                    justifyContent: "center",
+                                }}>
+                                    {topComponent}
+                                </View>
+                            )}
                             <ScrollView 
                                 ref={scrollViewRef} 
                                 nestedScrollEnabled
                                 style={{
-                                    marginTop: isFullscreen ? Margins.l : Margins.xl,
-                                    backgroundColor: Colors.light.primaryBackground,
+                                    backgroundColor: backgroundColor ?? Colors.light.primaryBackground,
                                     width: "100%",
                                     overflow: "hidden",
-                                    // flex: 1,
-                                    // paddingHorizontal: 20,
                                 }}
                                 contentContainerStyle={{
                                     justifyContent: "center",
-                                    // alignItems: "center",
-                                    // flex: 1,
                                     height: "100%",
                                     width:"100%",
-                                    // backgroundColor: "red",
                                 }}
-                                // stickyHeaderIndices={adjustedStickyHeaderIndices}
                             >
                                 
                                 {children}
@@ -110,19 +96,12 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                             {children}
                         </View>
                     }
-                {/* </GestureHandlerRootView> */}
-                {/* <Button onPress={dismiss} title="Dismiss" /> */}
             </TrueSheet>
     )
 }
 
 const styles = StyleSheet.create({
     closePressable: {
-        // position: "absolute",
-        // right: 20,
-        // top: 10,
-        // marginBottom: Margins.xl,
-        // backgroundColor: "red",
         marginLeft: "auto",
         marginRight: 20,
         marginTop: 10

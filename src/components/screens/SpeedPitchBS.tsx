@@ -1,21 +1,15 @@
-import React, { useRef, useState } from "react";
-import { Button, ScrollView, StyleSheet, Text, View } from "react-native";
+import React, { useMemo, useRef, useState } from "react";
+import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
-import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import Colors from "../ui/colors";
-import { BottomSheetModal, BottomSheetView } from "@gorhom/bottom-sheet";
-import DefBottomSheetModalView from "../views/BottomSheetView";
 import Slider from "../slider/Slider";
 import GeneralStyles from "../ui/styles/generalStyles";
-import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { useSharedValue } from "react-native-reanimated";
-import PressableIcon from "../buttons/IconPressable";
 import { Margins } from "../ui/styles/styles";
 import { DEFAULT_PITCH, DEFAULT_SPEED } from "../others/constants";
-import { TBaseTrueBottomSheetProps, TDefBottomSheetProps, TSliderRef } from "../../types/props";
+import { TBaseTrueBottomSheetProps,  TSliderRef } from "../../types/props";
 import SliderAnimatedTextView from "../slider/components/SliderTextView";
 import { pitch_slider_label, pitch_slider_text_view_label, speed_slider_label, speed_slider_text_view_label } from "../others/strings";
-import BSTopMenu from "../views/BSTopMenu";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
     // const sheetRef = useRef<TrueSheet>(null);
@@ -42,9 +36,21 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     function increasePitch(){
         pitchSliderRef.current?.increaseValue()
     }
+
+    const TopComponent = useMemo(() => {
+        return (
+            <View style={styles.topView}/> 
+        )
+    }, [])
     return (
 
-        <TrueBottomSheetView sheetRef={sheetRef} shouldUseScrollView={true} snapPoints={[350]}>
+        <TrueBottomSheetView 
+            sheetRef={sheetRef} 
+            shouldUseScrollView={true} 
+            snapPoints={[350]}
+            topComponent={TopComponent}
+            backgroundColor={"white"}
+        >
             <View style={styles.container}>
                 <View style={styles.leftView}>
                     <Slider 
@@ -111,14 +117,18 @@ const styles = StyleSheet.create({
         // backgroundColor: "#dee4e9",
     },
     container: {
-        // paddingTop: 50,
+        // paddingTop: 0,
         paddingHorizontal: 20,
         // flexGrow: 1,
         justifyContent: "center",
-        alignItems: "center",
+        // alignItems: "center",
         width: "100%",
-        height: "100%",
+        height: 330,
         flexDirection: "row",
+        alignSelf: "center"
+        // marginVertical: "auto",
+        // marginTop: -20,
+        // backgroundColor: "red",
         // justifyContent: "space-between",
         // height: 400
     },
@@ -129,17 +139,25 @@ const styles = StyleSheet.create({
         marginRight: "auto",
         // justifyContent: "center",
         // alignItems: "center",
-        marginVertical: "auto",
-
+        // marginVertical: "auto",
     },
     rightView: {
         marginLeft: "auto",
-        marginVertical: "auto",
+        // marginVertical: "auto",
         // alignItems: "center",
 
     },
     centerView: {
         marginRight: "auto",
-        marginVertical: "auto"
-    }
+        marginTop: "auto",
+        marginBottom: "auto"
+    },
+    topView: {
+        width: "100%",
+        height: 20,
+        // backgroundColor: "red",
+        // position: "absolute",
+        // bottom: 0,        
+        // marginBottom: 10
+    },
 })

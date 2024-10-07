@@ -25,7 +25,7 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                     width: props.width??100,
                     marginTop: props.marginTop ?? Margins.xl,
                     marginBottom: props.marginBottom ?? Margins.xl,
-                    borderColor: props.borderColor ?? Colors.light.primaryBackground,
+                    borderColor: props.isActive? props.activeBorderColor ?? Colors.light.accentColor : (props.borderColor ?? Colors.light.primaryBackground),
                     backgroundColor: props.isActive ? Colors.light.accentColor : Colors.general.white,
                     marginLeft: props.marginLeft ?? 0,
                     marginRight: props.marginRight ?? 0,
