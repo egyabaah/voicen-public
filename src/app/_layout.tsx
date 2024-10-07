@@ -24,7 +24,8 @@ function AppContent() : React.JSX.Element {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
         dispatch(setAuthState({ user: session ? session.user : null, session}));
-        if (!userSession && session) {
+        // console.log("EVENT: ", event, session);
+        if (session) {
           router.replace(Routes.HOME)
           // setLoggedIn(true);
         } else if (!session) {

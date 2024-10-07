@@ -26,9 +26,12 @@ export default function AppLayout() {
     // This layout can be deferred because it's not the root layout.
     return (
         <DatabaseProvider database={database}>
-            <Stack initialRouteName="(tabs)">
+            <Stack 
+                initialRouteName="(tabs)"
+                screenOptions={{ headerShown: false }}
+            >
                 <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen name="pdf-viewer" />
+                <Stack.Screen name="document/[id]" options={{ headerShown: false }} />
                 <Stack.Screen name="input-text" />
             </Stack>
         </DatabaseProvider>
