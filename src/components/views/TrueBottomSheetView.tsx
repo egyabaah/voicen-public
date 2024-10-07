@@ -1,7 +1,7 @@
 import { SizeInfo, TrueSheet } from "@lodev09/react-native-true-sheet";
-import { FC, useMemo, useRef, useState } from "react";
-import { Button, ScrollView, StyleSheet, View } from "react-native";
-import { TBaseBottomSheetProps, TBaseTrueBottomSheetProps } from "../../types/props";
+import { useRef, useState } from "react";
+import { ScrollView, StyleSheet, View } from "react-native";
+import { TBaseTrueBottomSheetProps } from "../../types/props";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PressableIcon from "../buttons/IconPressable";
