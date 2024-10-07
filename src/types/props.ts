@@ -229,6 +229,7 @@ export type TBottomSheetButtonProps = {
     textColor?: ColorValue,
     alignSelf?: "auto" | FlexAlignType | undefined,
     borderColor?: ColorValue,
+    activeBorderColor?: ColorValue,
     isActive?: boolean,
     height?: DimensionValue,
     paddingHorizontal?: DimensionValue,
@@ -258,14 +259,19 @@ export type TBaseBottomSheetProps = {
 };
 export type TBaseTrueBottomSheetProps = {
     children?: ReactNode,
+    topComponent?: ReactNode,
     shouldUseScrollView?: boolean,
     style?: StyleProp<ViewStyle>,
     sheetRef: React.RefObject<TrueSheet>,
     // sheetRef: React.RefObject<BottomSheetModal>,
     stickyHeaderIndices?: number[],
     snapPoints?: SheetSize[],
-
+    backgroundColor?: ColorValue,
 };
+
+export type TDocumentViewerProps = {
+    documentId: string
+}
 
 export type TDefBottomSheetProps = {
     sheetRef: React.RefObject<BottomSheetModal>
