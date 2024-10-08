@@ -14,6 +14,8 @@ import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
 import { Routes } from '../types/Enums';
 
+
+
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
@@ -29,7 +31,7 @@ function AppContent() : React.JSX.Element {
           router.replace(Routes.HOME)
           // setLoggedIn(true);
         } else if (!session) {
-          router.replace(Routes.ONBOARDING);
+          router.replace(Routes.AUTH);
           // setLoggedIn(false);
         }
       });

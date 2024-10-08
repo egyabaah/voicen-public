@@ -21,9 +21,10 @@ export enum Routes {
     ADD = "/(app)/add",
     NOTES = "/(app)/(tabs)/notes",
     LIBRARY = "/(app)/(tabs)/library",
-    ONBOARDING = "/onboarding",
-    SIGNUP = "/sign-up",
-    SIGNIN = "/sign-in",
-    RESET_PASSWORD = "/reset-password",
+    ONBOARDING = "/auth",
+    SIGNUP = "/auth/sign-up",
+    SIGNIN = "/auth/sign-in",
+    RESET_PASSWORD = "/auth/reset-password",
     DOCUMENT_VIEWER_PREFIX = "/(app)/document/",
+    AUTH = "/auth"
 }
