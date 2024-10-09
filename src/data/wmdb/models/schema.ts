@@ -16,7 +16,7 @@ export const AppSchema = appSchema({
                 { name: "thumbnail_path", type: "string", isOptional: true },
                 // For books which have been converted to mp3
                 { name: "audio_url", type: "string", isOptional: true },
-                // { name: "created_at", type: "number" },
+                { name: "created_at", type: "number" },
                 // { name: "updated_at", type: "number", isOptional: true },
                 // { name: "deleted_at", type: "number", isOptional: true },
                 { name: "last_read_at", type: "number" },

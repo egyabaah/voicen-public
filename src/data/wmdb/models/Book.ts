@@ -21,7 +21,7 @@ export default class Book extends Model {
     @text(BookColumns.FILE_TYPE) fileType!: string;
     @text(BookColumns.THUMBNAIL_PATH) thumbnailPath!: string | null;
     @text(BookColumns.AUDIO_URL) audioUrl!: string | null;
-    // @date("created_at") dateAdded!: Date;
+    @date(BookColumns.CREATED_AT) createdAt!: Date;
     // @date("updated_at") dateUpdated?: Date;
     // @date("deleted_at") dateDeleted?: Date;
     @date(BookColumns.LAST_READ_AT) lastReadAt!: Date;

@@ -15,7 +15,8 @@ export enum BookColumns {
     FILE_SIZE = "file_size",
     IS_DELETED = "is_deleted",
     IS_COMPLETED_READING = "is_completed_reading",
-    IS_DOWNLOADED = "is_downloaded"
+    IS_DOWNLOADED = "is_downloaded",
+    CREATED_AT = "created_at",
 }
 
 export enum NoteColumns {

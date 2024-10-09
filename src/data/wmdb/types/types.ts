@@ -17,6 +17,7 @@ export type BookFieldTypes = {
     [BookFields.IS_DELETED]?: boolean | null;
     [BookFields.IS_COMPLETED_READING]?: boolean | null;
     [BookFields.IS_DOWNLOADED]?: boolean | null;
+    [BookFields.CREATED_AT]: Date;
 };
 
 // Library field types

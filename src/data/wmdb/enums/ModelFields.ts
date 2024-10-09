@@ -15,7 +15,8 @@ export enum BookFields {
     FILE_SIZE = "fileSize",
     IS_DOWNLOADED = "isDownloaded",
     IS_DELETED = "isDeleted",
-    IS_COMPLETED_READING = "isCompletedReading"
+    IS_COMPLETED_READING = "isCompletedReading",
+    CREATED_AT = "createdAt"
 }
 
 export enum NoteFields {
