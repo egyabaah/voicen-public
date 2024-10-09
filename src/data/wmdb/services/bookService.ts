@@ -1,3 +1,5 @@
+
+// BookService.ts
 import { database } from "../database";
 import { TableNames } from "../enums/TableNames";
 import { createTableRecord } from "../helpers/createRecord";
@@ -8,56 +10,54 @@ import { updateTableRecord } from "../helpers/updateRecord";
 import Book from "../models/Book";
 import { BookFieldTypes } from "../types/types";
 
-// Create new book
-export async function createBook(fields: Partial<BookFieldTypes>) {
-    return await createTableRecord<Book>(TableNames.BOOKS, fields);
-}
-
-// Update book
-export async function updateBook(bookId: string, fieldsToUpdate: Partial<BookFieldTypes>) {
-    await updateTableRecord<Book>(TableNames.BOOKS, bookId, fieldsToUpdate);
-}
-
-// Fetch a book by ID
-export async function getBookById(bookId: string): Promise<Book | null> {
-    try {
-        return await getRecordById<Book>(TableNames.BOOKS, bookId);
-        // return book;
-    } catch (error) {
-        console.log(`Book with ID ${bookId} not found.`);
-        return null;
+class BookService {
+    // Create new book
+    static async createBook(fields: Partial<BookFieldTypes>): Promise<Book | null> {
+        return await createTableRecord<Book>(TableNames.BOOKS, fields);
     }
-}
 
-// Fetch all books
-export async function getAllBooks(): Promise<Book[]> {
-    try{
-        return await getAllRecordsOfTable<Book>(TableNames.BOOKS);
-    } catch{
-        return [];
+    // Update book
+    static async updateBook(bookId: string, fieldsToUpdate: Partial<BookFieldTypes>): Promise<void> {
+        await updateTableRecord<Book>(TableNames.BOOKS, bookId, fieldsToUpdate);
     }
-}
 
+    // Fetch a book by ID
+    static async getBookById(bookId: string): Promise<Book | null> {
+        try {
+            return await getRecordById<Book>(TableNames.BOOKS, bookId);
+        } catch (error) {
+            console.log(`Book with ID ${bookId} not found.`);
+            return null;
+        }
+    }
 
-export async function deleteBook(bookId: string) {
-    try {
-        await database.write(async () => {
-            // Fetch the book using its ID
-            const book = await getBookById(bookId);
+    // Fetch all books
+    static async getAllBooks(): Promise<Book[]> {
+        try {
+            return await getAllRecordsOfTable<Book>(TableNames.BOOKS);
+        } catch (error) {
+            console.log('Failed to fetch all books', error);
+            return [];
+        }
+    }
 
-            if (book) {
-                // Fetch all associated LibraryBook records
+    // Delete book and associated records
+    static async deleteBook(bookId: string): Promise<void> {
+        try {
+            await database.write(async () => {
+                const book = await this.getBookById(bookId);
+                if (!book) {
+                    console.log(`Book with ID ${bookId} not found.`);
+                    return;
+                }
+
                 const libraryBookRecords = await book.libraryBooks.fetch();
-                
-                // Fetch all associated notes records
                 const relatedNotes = await book.notes.fetch();
 
-                // Delete each associated LibraryBook
                 for (const libraryBook of libraryBookRecords) {
-                    await libraryBook.markAsDeleted(); // Soft delete for LibraryBook
-                } 
+                    await libraryBook.markAsDeleted();
+                }
 
-                // Remove all note associations and orphan notes
                 for (let note of relatedNotes) {
                     await note.update((noteRecord) => {
                         noteRecord.isOrphaned = true;
@@ -65,16 +65,12 @@ export async function deleteBook(bookId: string) {
                     });
                 }
 
-                // Finally, soft delete the book
-                await book.markAsDeleted(); // Soft delete for Book
-            } else {
-                console.log(`Book with ID ${bookId} not found.`);
-            }
-        });
-    } catch (error) {
-        // console.error(`Failed to delete book with ID ${bookId}`, error);
-        // throw error;
+                await book.markAsDeleted();
+            });
+        } catch (error) {
+            console.error(`Failed to delete book with ID ${bookId}`, error);
+        }
     }
 }
 
-
+export default BookService;
