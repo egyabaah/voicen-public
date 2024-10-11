@@ -10,6 +10,8 @@
     "strictPropertyInitialization": false,
     "emitDecoratorMetadata": true,
     "experimentalDecorators": true,
+    "moduleResolution": "node16",
+    "module": "Node16"
   },
   "include": [
     "**/*.ts",

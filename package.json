@@ -15,6 +15,7 @@
     "preset": "jest-expo"
   },
   "dependencies": {
+    "@dr.pogodin/react-native-fs": "^2.28.1",
     "@expo/vector-icons": "^14.0.2",
     "@lodev09/react-native-true-sheet": "^0.13.0",
     "@morrowdigital/watermelondb-expo-plugin": "^2.3.3",
@@ -29,6 +30,8 @@
     "expo-build-properties": "~0.12.5",
     "expo-constants": "~16.0.2",
     "expo-dev-client": "~4.0.27",
+    "expo-document-picker": "~12.0.2",
+    "expo-file-system": "~17.0.1",
     "expo-font": "~12.0.9",
     "expo-linking": "~6.3.1",
     "expo-router": "~3.5.23",
@@ -38,7 +41,7 @@
     "expo-system-ui": "~3.0.7",
     "expo-web-browser": "~13.0.3",
     "patch-package": "^8.0.0",
-    "react": "18.2.0",
+    "react": "^18.2.0",
     "react-dom": "18.2.0",
     "react-native": "~0.75.3",
     "react-native-gesture-handler": "~2.18.1",
@@ -58,8 +61,6 @@
     "react-native-webview": "13.8.6",
     "react-redux": "^9.1.2",
     "RTNAdvancedFileAccess": "file:modules/RTNAdvancedFileAccess",
-    "expo-document-picker": "~12.0.2",
-    "expo-file-system": "~17.0.1"
   },
   "devDependencies": {
     "@babel/core": "^7.20.0",
