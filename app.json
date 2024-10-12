@@ -52,7 +52,7 @@
       "./app.plugin.js",
       "expo-router",
       [
-        "@morrowdigital/watermelondb-expo-plugin",  { "disableJsi": true }
+        "@morrowdigital/watermelondb-expo-plugin", { "disableJsi": true }
       ],
       [
         "expo-build-properties",
@@ -63,10 +63,10 @@
                 "**/libc++_shared.so"
               ]
             },
-            "newArchEnabled": true
+            "newArchEnabled": false
           },
           "ios": {
-            "newArchEnabled": true
+            "newArchEnabled": false
           }
         }
       ],
