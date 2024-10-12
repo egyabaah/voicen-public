@@ -15,14 +15,15 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import PlayingFooterView from './src/components/views/CurrentlyPlayingFooterView';
 import { Provider, useDispatch, useSelector, useStore } from 'react-redux';
-import { RootState, store } from './src/state/redux/store';
+// import { RootState, store } from './src/state/redux/store';
 import { DatabaseProvider } from '@nozbe/watermelondb/react';
 import { database } from './src/data/wmdb/database';
-import { supabase } from './src/components/lib/supabase';
 import { setAuthState } from './src/state/redux/auth/authSlice';
 import AuthStackNavigator from './src/components/navigators/AuthStackNavigator';
 import AuthenticatedStackNavigator from './src/components/navigators/AuthenticatedStackNavigator';
-import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+// import { BottomSheetModalProvider } from '@gorhom/bottom-sheet';
+import { store } from './src/state/redux/store';
+import { supabase } from './src/services/supabase/supabase';
 
 
 function AppContent(): React.JSX.Element {
@@ -74,10 +75,10 @@ function AppContent(): React.JSX.Element {
         <NavigationContainer>
           <GestureHandlerRootView style={{ flex: 1 }}>
             <SafeAreaProvider>
-              <BottomSheetModalProvider>
+              {/* <BottomSheetModalProvider> */}
                 {isLoggedIn ? <AuthenticatedStackNavigator/> : <AuthStackNavigator/>}
                 {/* <PlayingFooterView/> */}
-              </BottomSheetModalProvider>
+              {/* </BottomSheetModalProvider> */}
               <StatusBar
                 translucent={true}
                 // barStyle={"light-content"}

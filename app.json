@@ -31,18 +31,17 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
-        "backgroundColor": "#ffffff",
-        "package": "com.manny.voicen",
-        "permissions": [
-          "INTERNET",
-          "WRITE_EXTERNAL_STORAGE",
-          "READ_EXTERNAL_STORAGE",
-          "MANAGE_EXTERNAL_STORAGE"
-        ],
-        "versionCode": 1,
-        "versionName": "0.0.2"
+        "backgroundColor": "#ffffff"
       },
-      "package": "com.manny.voicen"
+      "package": "com.manny.voicen",
+      "permissions": [
+        "INTERNET",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "MANAGE_EXTERNAL_STORAGE"
+      ],
+      "versionCode": 2,
+      "versionName": "0.0.3"
     },
     "web": {
       "bundler": "metro",
@@ -50,9 +49,10 @@
       "favicon": "./src/assets/images/favicon.png"
     },
     "plugins": [
+      "./app.plugin.js",
       "expo-router",
       [
-        "@morrowdigital/watermelondb-expo-plugin"
+        "@morrowdigital/watermelondb-expo-plugin",  { "disableJsi": true }
       ],
       [
         "expo-build-properties",
@@ -62,11 +62,14 @@
               "pickFirst": [
                 "**/libc++_shared.so"
               ]
-            }
+            },
+            "newArchEnabled": true
+          },
+          "ios": {
+            "newArchEnabled": true
           }
         }
       ],
-      "./app.plugin.js",
       "expo-secure-store",
       [
         "expo-document-picker", {
