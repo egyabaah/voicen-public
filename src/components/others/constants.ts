@@ -1,3 +1,4 @@
+import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
 
 export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.green
@@ -17,3 +18,24 @@ export const silentTrack = {
 };
 
 export const DEFAULT_WEBVIEW_ACTION_PREFIX = "vcnact¬:";
+
+export const FileIconNames: Record<SupportedMimeTypes, string> = {
+    [SupportedMimeTypes.PDF]: "file-pdf",
+    // [MimeTypes.DOC]: "",
+    [SupportedMimeTypes.TXT]: "text-box-outline",
+    // [MimeTypes.XLS]: "",
+    // [MimeTypes.PPT]: "ppt",
+    // [MimeTypes.JPEG]: "image",
+    // [MimeTypes.PNG]: "image",
+    // [MimeTypes.MP3]: "",
+    // [MimeTypes.MP4]: "",
+    // [MimeTypes.DOCX]: "",
+    // [MimeTypes.XLSX]: "",
+    // [MimeTypes.PPTX]: "",
+    // [MimeTypes.EPUB]: "",
+    // [MimeTypes.KINDLE]: "",
+    // [MimeTypes.HTML]: "",
+    // [MimeTypes.CSV]: "",
+    // [MimeTypes.ZIP]: "",
+    // [MimeTypes.JSON]: ""
+}

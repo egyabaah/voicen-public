@@ -27,10 +27,19 @@ export type THomeCardSquareProps = {
 }
 
 export type TFileListItemProps = {
+    filename: string,
+    fileType: SupportedMimeTypes,
+    fileSize: number,
+    dateAdded: Date,
+    readProgress: number,
+    uri: string | null,
+    bookId: string,
+    remoteUrl: string | null,
     isLastItem? : boolean,
     isFirstItem? : boolean,
-    position : number
-    iconName?: "string"
+    position: number
+    iconName?: string,
+    iconType?: TIconTypes,
     onPress?: ()=>void
 }
 export type TVoiceListItemProps = {
@@ -49,8 +58,17 @@ export type TVoiceListItemProps = {
 
 export type TListCardViewProps = {
     // TODO: Must change from any
-    data: any[],
+    data: Book[],
     title: string
+}
+
+export type TFileListCardProps = {
+    data: Book[],
+}
+
+export type TMemoizedFileIconProps = {
+    iconName: string,
+    iconType: TIconTypes
 }
 
 export type TLanguageCardViewProps = {
