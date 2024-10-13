@@ -25,7 +25,7 @@ export default function RippleEffectView(props: TRippleViewProps) : React.JSX.El
         //     })
         // ]).start();
         rippleViewWidth.value = withSpring(1, {
-            duration: 500
+            duration: props.duration ? props.duration : 300
         })
         // rippleViewBorderRadius.value = withSpring(1)
 

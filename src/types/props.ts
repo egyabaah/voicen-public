@@ -133,7 +133,7 @@ export type TDefaultFABProps = {
 }
 export type TPressableIconProps = {
     iconName: string,
-    iconSize: number,
+    iconSize?: number,
     iconColor: ColorValue,
     iconStyle?: StyleProp<ViewStyle>,
     iconComponent?: React.JSX.Element,
@@ -143,6 +143,7 @@ export type TPressableIconProps = {
     rippleColor?: ColorValue,
     label?: string,
     onPress?: ((event: GestureResponderEvent) => void),
+    rippleDuration?: number
 }
 
 export type TNoteItemCardProps = {
@@ -183,7 +184,8 @@ export type AuthProps = {
 
 export type TRippleViewProps = {
     isPressedIn: boolean,
-    color?: ColorValue
+    color?: ColorValue,
+    duration?: number
 }
 
 export type TFormTextInputProps = {

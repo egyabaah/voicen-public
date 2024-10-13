@@ -22,7 +22,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
             onPress={props.onPress}
             hitSlop={props.hitSlop}
         >
-            <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor}/>
+            <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={props.rippleDuration??100}/>
             {props.iconComponent??
                 (
                     props.materialCommunity ? 
