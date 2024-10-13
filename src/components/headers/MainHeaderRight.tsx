@@ -6,7 +6,7 @@ import SearchCircleIcon from '../icons/SearchCircleIcon';
 import { THeaderRightProps } from '../../types/props';
 import RippleEffectView from '../utils/RippleEffectView';
 import { Margins } from '../ui/styles/styles';
-import PressableIcon from '../buttons/IconPressable';
+import PressableIcon from '../buttons/PressableIcon';
 
 export default function MainHeaderRight(
     props: THeaderRightProps,

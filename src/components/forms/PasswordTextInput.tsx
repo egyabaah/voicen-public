@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View, Pressable, Animated, TextInput } from "react-native";
 import Colors from "../ui/colors";
-import PressableIcon from "../buttons/IconPressable";
+import PressableIcon from "../buttons/PressableIcon";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { LabelTextDirection } from "../../types/Enums";
 import { TFormTextInputProps } from "../../types/props";

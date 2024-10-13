@@ -6,7 +6,7 @@ import { SvgXml } from "react-native-svg";
 import { Flags } from "../others/flags";
 import { Margins } from "../ui/styles/styles";
 import GeneralStyles from "../ui/styles/generalStyles";
-import PressableIcon from "../buttons/IconPressable";
+import PressableIcon from "../buttons/PressableIcon";
 import FlagSvg from "../utils/FlagSvg";
 
 export default function BSCurrentlySelectedVoice() : React.JSX.Element {

@@ -11,6 +11,7 @@ import ProgressBar from "../utils/ProgressBar";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { useIsFocused } from "@react-navigation/native";
+import PressableIcon from "../buttons/PressableIcon";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 

@@ -5,7 +5,7 @@ import { TBaseBottomSheetProps} from "../../types/props";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
-import PressableIcon from "../buttons/IconPressable";
+import PressableIcon from "../buttons/PressableIcon";
 
 export default function DefBottomSheetModalView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints: paramSnapPoints}: TBaseBottomSheetProps): React.JSX.Element {
     // hooks

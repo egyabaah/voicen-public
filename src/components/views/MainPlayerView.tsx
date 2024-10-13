@@ -3,7 +3,7 @@ import { StyleSheet, View } from "react-native";
 import Colors from "../ui/colors";
 import BoxProgressBar from "../utils/BoxProgressBar";
 import { Margins } from "../ui/styles/styles";
-import PressableIcon from "../buttons/IconPressable";
+import PressableIcon from "../buttons/PressableIcon";
 import CurrentVoicePressable from "../buttons/CurrentVoicePressable";
 import ReadingSpeedPressable from "../buttons/ReadingSpeedPressable";
 import AddNoteFAB from "../buttons/AddNoteFAB";

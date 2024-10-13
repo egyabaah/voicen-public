@@ -4,7 +4,7 @@ import { ScrollView, StyleSheet, View } from "react-native";
 import { TBaseTrueBottomSheetProps } from "../../types/props";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
-import PressableIcon from "../buttons/IconPressable";
+import PressableIcon from "../buttons/PressableIcon";
 
 
 export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints, backgroundColor, topComponent}: TBaseTrueBottomSheetProps) : React.JSX.Element  {

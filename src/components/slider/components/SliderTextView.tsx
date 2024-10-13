@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import AnimatedTextInput from "../../animated/AnimatedTextInput";
-import PressableIcon from "../../buttons/IconPressable";
+import PressableIcon from "../../buttons/PressableIcon";
 import { Margins } from "../../ui/styles/styles";
 import Colors from "../../ui/colors";
 import GeneralStyles from "../../ui/styles/generalStyles";
