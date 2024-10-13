@@ -65,6 +65,8 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                 <View style={{
                                     paddingTop: isFullscreen ? Margins.zero : Margins.xl,
                                     justifyContent: "center",
+                                    borderBottomWidth: 0.333333333,
+                                    borderBottomColor: Colors.general.listBottomDivider,
                                 }}>
                                     {topComponent}
                                 </View>
