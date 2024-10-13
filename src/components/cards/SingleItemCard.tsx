@@ -43,7 +43,15 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
         }
     }, [])
     return (
-        <AnimatedPressable style={[styles.listItemPressable, {transform: translateXYAnim.getTranslateTransform()}]} onPressIn={handlePressIn} onPressOut={handlePressOut}>
+        <AnimatedPressable 
+            style={[
+                styles.listItemPressable, 
+                {transform: translateXYAnim.getTranslateTransform()}
+            ]} 
+            onPressIn={handlePressIn} 
+            onPressOut={handlePressOut}
+            onPress={props.onPress}
+        >
             <View style={styles.listItemView}>
                 <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
