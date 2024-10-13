@@ -1,24 +1,62 @@
 import { useRouter, useLocalSearchParams } from 'expo-router';
-// import PdfViewer from '../pdf-viewer';
+import { Text } from 'react-native';
 import PDFViewer from '../pdf-viewer';
 import TextViewer from '../text-viewer';
+import { useEffect, useState } from 'react';
+import BookService from '@/src/data/wmdb/services/BookService';
+import Book from '@/src/data/wmdb/models/Book';
+import { BookFields } from '@/src/data/wmdb/enums/ModelFields';
+import { MimeTypes } from '@/src/types/mimeTypes';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
-  // Ensure documentId is a string
-  const documentIdString = Array.isArray(id) ? id[0] : id;
-  const router = useRouter();
+  const bookId = Array.isArray(id) ? id[0] : id;
+
+
+  const [book, setBook] = useState<Book | null>(null);
+
+  const fetchBook = async () => {
+    const fetchedBook = await BookService.getBookById(bookId);
+    setBook(fetchedBook);
+  };
+  // Fetch the book data using the bookId (from your BookService)
+  useEffect(() => {
+    fetchBook();
+  }, [bookId]);
+
+  // Function to update last read page
+  const handleUpdateWordCount = async (wordCount: number, lastParsedPage: number) => {
+    if (book) {
+      await BookService.updateBook(book.id, { 
+        [BookFields.WORD_COUNT]: (book[BookFields.WORD_COUNT] ?? 0) + wordCount,
+        [BookFields.LAST_PARSED_PAGE]: lastParsedPage
+      });
+    }
+  };
+
+  // Function to update last read sentence
+  const handleUpdateLastReadDetails = async (pageNumber: number, sentenceIndex: number) => {
+    if (book) {
+      await BookService.updateBook(book.id, { 
+        [BookFields.LAST_READ_PAGE]: pageNumber, 
+        [BookFields.LAST_READ_SENTENCE]: sentenceIndex,
+        [BookFields.LAST_READ_AT]: new Date()
+      });
+    }
+  };
+
+  if (!book) return <Text>Loading...</Text>;  // Handle loading state
   
   // TODO: Get document from wmdb using documentId then use file type to do routing
   // Determine whether it's a PDF or text-based document.
-  const isPdf = documentIdString.endsWith('.pdf');  // Assuming the document ID has file extension
+  const isPdf = book[BookFields.FILE_TYPE] === MimeTypes.PDF;  // Assuming the document ID has file extension
 
   return (
     <>
       {isPdf ? (
-        <PDFViewer documentId={documentIdString} />
+        <PDFViewer bookId={bookId} uri={book.localPath!}/>
       ) : (
-        <TextViewer documentId={documentIdString} />
+        <TextViewer bookId={bookId} uri={book.localPath!}/>
       )}
     </>
   );

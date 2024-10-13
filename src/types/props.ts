@@ -272,7 +272,8 @@ export type TBaseTrueBottomSheetProps = {
 };
 
 export type TDocumentViewerProps = {
-    documentId: string
+    bookId: string,
+    uri: string
 }
 
 export type TDefBottomSheetProps = {
