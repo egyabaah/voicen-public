@@ -21,6 +21,7 @@ export default function TabLayout() {
         tabBarActiveTintColor: Colors.light.primaryColor.toString(),
         tabBarLabelStyle: styles.tabBarLabel,
         tabBarStyle: styles.tabBar,
+        tabBarHideOnKeyboard: true,
         // headerShown: false,
       }}>
       <Tabs.Screen
