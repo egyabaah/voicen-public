@@ -9,7 +9,7 @@ export default function TabBarLabel(props: TTabLabelProps) {
         // fontWeight: props.focused? "bold" : "normal",
         fontFamily: props.focused ?  "Poppins-SemiBold" : "Poppins-Regular",
         // fontFamily: "Poppins-SemiBold",
-        fontSize: props.focused ? 13 : 14,
+        fontSize: props.focused ? 13 : 13,
         // color: props.focused ? Colors.light.activeTabLabel : Colors.light.inactiveTabLabel,
         color: props.focused ? Colors.light.primaryColor : Colors.light.inactiveTabLabel,
         marginBottom: Margins.zero,
