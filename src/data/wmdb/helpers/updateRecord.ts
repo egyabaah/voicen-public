@@ -1,8 +1,5 @@
-import { Alert } from "react-native";
 import { database } from "../database";
-import Book from "../models/Book";
 import { TableNames } from "../enums/TableNames";
-import { BookFields } from "../enums/ModelFields";
 import { Model } from "@nozbe/watermelondb";
 
 

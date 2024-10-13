@@ -16,10 +16,12 @@ export enum BookFields {
     IS_DOWNLOADED = "isDownloaded",
     IS_DELETED = "isDeleted",
     IS_COMPLETED_READING = "isCompletedReading",
-    CREATED_AT = "createdAt"
+    CREATED_AT = "createdAt",
+    ID = "id"
 }
 
 export enum NoteFields {
+    BOOK_TITLE = "bookTitle",
     PAGE = "page",
     SENTENCE_INDEX = "sentenceIndex",
     INITIAL_TEXT = "initialText",

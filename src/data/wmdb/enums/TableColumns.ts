@@ -20,6 +20,7 @@ export enum BookColumns {
 }
 
 export enum NoteColumns {
+    BOOK_TITLE = "book_title",
     PAGE = "page",
     SENTENCE_INDEX = "sentence_index",
     INITIAL_TEXT = "initial_text",

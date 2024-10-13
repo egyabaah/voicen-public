@@ -36,6 +36,7 @@ export const AppSchema = appSchema({
         tableSchema({
             name: TableNames.NOTES,
             columns: [
+                { name: "book_title", type: "string" },
                 { name: "page", type: "number" },
                 { name: "sentence_index", type: "number" },
                 { name: "initial_text", type: "string" },
@@ -43,6 +44,7 @@ export const AppSchema = appSchema({
                 { name: "created_at", type: "number" },
                 { name: "updated_at", type: "number"},
                 { name: "is_orphaned", type: "boolean", isOptional: true },
+                // { name: "deleted_at", type: "number", isOptional: true },
                 // { name: "deleted_at", type: "number", isOptional: true },
                 { name: "book_id", type: "string", isIndexed: true, isOptional: true }
 

@@ -11,6 +11,7 @@ export default class Note extends Model {
     static associations: Associations = {
         [TableNames.BOOKS]: {type: "belongs_to", key: NoteColumns.BOOK_ID}
     }
+    @text(NoteColumns.BOOK_TITLE) bookTitle!: string;
     @field(NoteColumns.PAGE) page!: number;
     @field(NoteColumns.SENTENCE_INDEX) sentenceIndex!: number;
     @text(NoteColumns.INITIAL_TEXT) initialText!: string;
