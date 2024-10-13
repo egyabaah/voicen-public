@@ -24,7 +24,8 @@ export enum Routes {
     ONBOARDING = "/auth",
     SIGNUP = "/auth/sign-up",
     SIGNIN = "/auth/sign-in",
-    RESET_PASSWORD = "/auth/reset-password",
+    FORGOT_PASSWORD = "/auth/forgot-password",
     DOCUMENT_VIEWER_PREFIX = "/(app)/document/",
     AUTH = "/auth"
 }
+

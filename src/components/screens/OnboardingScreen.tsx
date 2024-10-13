@@ -89,7 +89,7 @@ const styles = StyleSheet.create({
         fontSize: 18,
         // marginTop: 30,
         marginTop: Margins.xl,
-        color: "black"
+        // color: "black"
     },
     ctaButtonsView: {
         flexDirection: "row",

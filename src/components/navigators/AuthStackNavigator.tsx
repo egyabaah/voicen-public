@@ -4,7 +4,7 @@ import OnboardingScreen from "../screens/OnboardingScreen";
 import SignUpScreen from "../screens/SignupScreen";
 import { TAuthStackParamList } from "../../types/props";
 import LoginScreen from "../screens/LoginScreen";
-import ResetPasswordScreen from "../screens/ResetPasswordScreen";
+import ForgotPasswordScreen from "../screens/ForgotPasswordScreen";
 
 
 const AuthStack = createStackNavigator<TAuthStackParamList>()
@@ -41,7 +41,7 @@ export default function AuthStackNavigator() : React.JSX.Element{
             />
             <AuthStack.Screen 
                 name="ResetPassword"
-                component={ResetPasswordScreen}
+                component={ForgotPasswordScreen}
                 options={{
                     headerShown: true,
                     headerTitle: ""

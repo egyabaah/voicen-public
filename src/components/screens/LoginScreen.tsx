@@ -66,7 +66,7 @@ export default function LoginScreen () : React.JSX.Element {
 
     function navigateToResetPassword(){
         // navigation.navigate("ResetPassword")
-        router.push(Routes.RESET_PASSWORD)
+        router.push(Routes.FORGOT_PASSWORD)
     }
     return (
         <KeyboardAvoidingView

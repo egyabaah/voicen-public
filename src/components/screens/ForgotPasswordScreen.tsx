@@ -5,11 +5,11 @@ import FormTextInput from "../forms/FormTextInput";
 import { AuthFieldNames } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
-import {  email_label,  reset_password_label, reset_passworrd_intro_text_title, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
+import {  email_label,  reset_password_label, forgot_password_intro_text_title, forgot_password_intro_text_subtitle } from "../others/strings";
 import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function ResetPasswordScreen () : React.JSX.Element {
+export default function ForgotPasswordScreen () : React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
@@ -86,7 +86,7 @@ export default function ResetPasswordScreen () : React.JSX.Element {
                         source={require("../../assets/images/mainBg1.png")}
                         style={[styles.fixed, styles.imageContainer]}
                     > */}
-                        <IntroText title={reset_passworrd_intro_text_title} subtitle={signup_intro_text_subtitle}/>
+                        <IntroText title={forgot_password_intro_text_title} subtitle={forgot_password_intro_text_subtitle}/>
                         <FormTextInput 
                             mainLabel={email_label} 
                             supportingText="Required*" 
