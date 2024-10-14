@@ -1,8 +1,8 @@
-import TextScreen from "@/src/components/screens/TextScreen";
+import InputTextScreen from "@/src/components/screens/InputTextScreen";
 import React from "react";
 
 export default function InputText() : React.JSX.Element {
     return (
-        <TextScreen/>
+        <InputTextScreen/>
     )
 }

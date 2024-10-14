@@ -3,7 +3,7 @@ import { StyleSheet, View, Text, TextInput, SafeAreaView  } from "react-native";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 
-export default function TextScreen(): React.JSX.Element {
+export default function InputTextScreen(): React.JSX.Element {
     return (
         <SafeAreaView style={styles.mainView}>
             <TextInput
