@@ -1,3 +1,5 @@
+import { PrefixType } from "./Enums";
+import TextUtils from "./TextUtils";
 import { TSpanDetails, TPageDimension, TSentenceMarker, TPosition, TPageSentencesRect, TNormalizeResult, TSentenceSpanRect, TWordMarker } from "./types";
 
 const DEFAULT_PAGE_DIMENSIONS = { x: 0, y: 0, width: 0, height: 0 };
@@ -102,10 +104,10 @@ export default class PageManager {
 
     processText(rawText: string, pageIndex: number){
         try {
-            this.rawText = rawText;
-    
+            // this.rawText = rawText;
             const [originalText, normalizedText] = this.extractText(rawText);
-            this.setSentences(this.splitTextIntoSentences(normalizedText));
+            this.setSentences(TextUtils.splitTextIntoSentences(normalizedText));
+            // this.split(normalizedText)
             if (this.getSpanRanges()?.length === 0) {
                 // Exit if spanRanges for current page is empty signifying 0 text;
                 return;
@@ -483,65 +485,7 @@ export default class PageManager {
         return normalizedIndex + positions[right][1];
     }
 
-    /**
-     * Splits given text into array of sentences and returns the array
-     * @param text string Text to be splitted to sentences
-     * @returns string[] Array of sentences
-     */
-    splitTextIntoSentences(text: string): string[] {
-        // // Must be removed later if text is a member of the class
-        // let text = inputText; 
-        // Return empty array if list is null
-        if (!text || text == "") {
-            return [];
-        }
-
-        
-        // console.log(`TEXT: ${text}`)
     
-        // Non-period end of sentence markers (?!) followed by sentence starters
-        const regex1 = /([?!]) +(["'(\[¿¡]*[A-Z])/g;
-        // Multi-dots followed by sentence starters
-        const regex2 = /(\.\.+) +(["'(\[¿¡]*[A-Z])/g;
-        // Add breaks for sentences that end with some sort of punctuation inside a quote or parenthetical and are followed by a possible sentence starter punctuation and upper case
-        const regex3 = /([?!\.]\s*['")\]%]+) +(["'(\[¿¡]*\s*[A-Z])/g;
-        // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation and upper case
-        const regex4 = /([?!\.]) +(["'\[¿¡]+[\s]*[A-Z])/g;
-        const regex5 = /^([\w.\-]*)(['"%)\]\xBB\u2019\u201D\u203A\u2E03\u2E05\u2E0A\u2E0D\u2E1D\u2E21]*)(\.+)$/;
-        const regex6 = /(.)[A-Z-]+(.+)$/;
-    
-        // Add sentence breaks as needed using regular expressions:
-        text = text
-            .replace(regex1, '$1\n$2')
-            .replace(regex2, '$1\n$2')
-            .replace(regex3, '$1\n$2')
-            .replace(regex4, '$1\n$2');
-    
-        const words = text.split(' ');
-        let resultText = '';
-    
-        for (let i = 0; i < words.length - 1; i++) {
-            const match = words[i].match(regex5);
-    
-            if (match) {
-                const prefix = match[1];
-                const startingPunct = match[2];
-                // Add \n to current word if it  meets fits into the description of end of sentence an is not part of escapePrefixes
-                if (!this.isPrefixHonorific(prefix, startingPunct) && (!words[i].match(regex6) || !this.isNumeric(prefix, words[i + 1]))) {
-                    words[i] += '\n';
-                }
-            }
-    
-            resultText += words[i] + ' ';
-        }
-        // // Clean up spaces at head and tail of each line as well as any double-spacing
-        resultText += words[words.length - 1];
-        resultText = resultText.replace(/\n /g, '\n').replace(/ \n/g, '\n').trim();
-        // console.log(resultText.split("\n"))
-    
-        return resultText.split('\n');
-    }
-
     /**
      * Groups spans in a given page according to sentences in that page
      * @param pageIndex - Index of current page
@@ -793,26 +737,11 @@ export default class PageManager {
     
     }
 
-
-
     // Helpers
     transformPdfCoordinates(m1: number[], m2: number[]) {
         return [m1[0] * m2[0] + m1[2] * m2[1], m1[1] * m2[0] + m1[3] * m2[1], m1[0] * m2[2] + m1[2] * m2[3], m1[1] * m2[2] + m1[3] * m2[3], m1[0] * m2[4] + m1[2] * m2[5] + m1[4], m1[1] * m2[4] + m1[3] * m2[5] + m1[5]];
     }
-    // Check if sentence breaker eg: ., ?, ! is preceded by an abbreviation.
-    private isPrefixHonorific(prefix: string, startingPunct: string): boolean {
-        const escapePrefixes: { [key: string]: { [key: string]: number } } = {
-            "en": {
-                "mr": 1, "mrs": 1, "ms": 1, "dr": 1, "prof": 1, "gen": 1, "maj": 1, "sgt": 1, "capt": 1, "lt": 1
-            }
-        };
-        // let shouldBreak = prefix != null && prefix != "" && escapePrefixes.en[prefix] === 1 && !startingPunct;
-        return prefix != null && prefix != "" && escapePrefixes.en[prefix.toLowerCase()] === 1 && !startingPunct;
-    }
     
-    private isNumeric(prefix: string, nextWord: string): boolean {
-        return /^\s*[0-9]+/.test(nextWord);
-    }
     private calculateSingleSpan(charWidth: number, tm: number[], startOffset: number, endOffset: number) {
         const startOffsetWidth = charWidth * startOffset;
         const x = startOffsetWidth + tm[0];
@@ -857,7 +786,7 @@ export default class PageManager {
         return ((value / reference) * 100).toFixed(2) + "%";
     }
     // Clear all data in the page
-    public clearPageData(): void {
+    public cleanUpPage(): void {
         this.rawText = "";
         this.sentences = [];
         this.spanRanges = [];

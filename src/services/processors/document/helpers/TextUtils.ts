@@ -1,0 +1,158 @@
+import { PrefixType } from "./Enums";
+import { NonBreakingPrefixes } from "./NonBreakingPrefixes";
+
+// TextUtils.js
+const TextUtils = {
+    splitTextIntoSentences(text: string): string[] {
+        if (!text) {
+            return [];
+        }
+        const placeholder = '#§$#$§#SPACE#?§#?§#';
+
+
+        // Add sentence breaks as needed:
+
+        // Step 1: Replace spaces within parentheses and quotes with a unique placeholder
+        text = text.replace(/([(\["'])([^\)\]"']+?)([)\]"'])/g, (match, open, inner, close) => {
+            return open + inner.replace(/ /g, placeholder) + close;
+        });
+        // Non-period end of sentence markers (?!) followed by sentence starters
+        text = text.replace(/([?!]) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        // Multi-dots followed by sentence starters
+        text = text.replace(/(\.[\.]+) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        // Add breaks for sentences that end with some sort of punctuation inside a quote or parenthetical and are
+        // followed by a possible sentence starter punctuation and upper case
+        text = text.replace(/([?!\.][\s]*[')\]\p{Final_Punctuation}]+) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation
+        // and upper case
+        text = text.replace(/([?!\.]) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]+[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+
+
+
+        // Special punctuation cases are covered. Check all remaining periods
+        const words = text.split(/ +/gu);
+        let resultText = '';
+
+        const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
+        const acronymRegexp = /(\.)[\p{Uppercase_Letter}\p{Other_Letter}\-]+(!?\.+)$/u
+
+
+
+
+        for (let i = 0; i < words.length - 1; i++) {
+            // const match = regex.exec(words[i], '([\\w\\.\\-]*)(['\"\\)\\]\\%\\p{Final_Punctuation}]*)(\\.+)$', 'u');
+            const match = /([\w\.\-]*)(['"\)\]%\p{Final_Punctuation}]*)([!?\.]+)$/u.exec(words[i]);
+
+
+            if (match) {
+                const prefix = match[1];
+                const startingPunct = match[2];
+
+
+
+                if (this.isPrefixHonorific(prefix, startingPunct)) {
+                    // continue;
+                } else if (acronymRegexp.test(words[i])) {
+                    // Not breaking - upper case acronym
+                    // continue;
+                } else if (numericRegexp.test(words[i + 1]) && this.isNumeric(prefix, startingPunct, words[i + 1])) {
+
+
+                    // if (isNumeric(prefix, startingPunct, words[i + 1])) {
+                    //     // continue;
+                    // }
+                } else {
+                    words[i] += '\n';
+                }
+            }
+            resultText += words[i] + ' ';
+        }
+
+        resultText += words[words.length - 1];
+
+        resultText = resultText.replace(/ +/gu, ' ');
+        resultText = resultText.replace(/\n /gu, '\n');
+        resultText = resultText.replace(/ \n/gu, '\n');
+        resultText = resultText.trim();
+        // Re-add spaces to quotes and parentheses.
+        resultText = resultText.replaceAll(placeholder, ' ');
+        // console.log(resultText.split('\n'))
+
+        return resultText.split('\n');
+    },
+
+    /**
+     * Splits given text into array of sentences and returns the array
+     * @param text string Text to be splitted to sentences
+     * @returns string[] Array of sentences
+     */
+    splitTextIntoSentencesOldPhones(text: string): string[] {
+        // // Must be removed later if text is a member of the class
+        // let text = inputText; 
+        // Return empty array if list is null
+        if (!text || text == "") {
+            return [];
+        }
+
+
+        // console.log(`TEXT: ${text}`)
+
+        // Non-period end of sentence markers (?!) followed by sentence starters
+        const regex1 = /([?!]) +(["'(\[¿¡]*[A-Z])/g;
+        // Multi-dots followed by sentence starters
+        const regex2 = /(\.\.+) +(["'(\[¿¡]*[A-Z])/g;
+        // Add breaks for sentences that end with some sort of punctuation inside a quote or parenthetical and are followed by a possible sentence starter punctuation and upper case
+        const regex3 = /([?!\.]\s*['")\]%]+) +(["'(\[¿¡]*\s*[A-Z])/g;
+        // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation and upper case
+        const regex4 = /([?!\.]) +(["'\[¿¡]+[\s]*[A-Z])/g;
+        const regex5 = /^([\w.\-]*)(['"%)\]\xBB\u2019\u201D\u203A\u2E03\u2E05\u2E0A\u2E0D\u2E1D\u2E21]*)(\.+)$/;
+        const regex6 = /(.)[A-Z-]+(.+)$/;
+
+        // Add sentence breaks as needed using regular expressions:
+        text = text
+            .replace(regex1, '$1\n$2')
+            .replace(regex2, '$1\n$2')
+            .replace(regex3, '$1\n$2')
+            .replace(regex4, '$1\n$2');
+
+        const words = text.split(' ');
+        let resultText = '';
+
+        for (let i = 0; i < words.length - 1; i++) {
+            const match = words[i].match(regex5);
+
+            if (match) {
+                const prefix = match[1];
+                const startingPunct = match[2];
+                // Add \n to current word if it  meets fits into the description of end of sentence an is not part of escapePrefixes
+                if (!this.isPrefixHonorific(prefix, startingPunct) && (!words[i].match(regex6) || !this.isNumeric(prefix, startingPunct, words[i + 1]))) {
+                    words[i] += '\n';
+                }
+            }
+
+            resultText += words[i] + ' ';
+        }
+        // // Clean up spaces at head and tail of each line as well as any double-spacing
+        resultText += words[words.length - 1];
+        resultText = resultText.replace(/\n /g, '\n').replace(/ \n/g, '\n').trim();
+        // console.log(resultText.split("\n"))
+
+        return resultText.split('\n');
+    },
+    isPrefixHonorific(prefix_: string, startingPunct_: string): boolean {
+        // TODO: Replace "en" with lang
+        if (prefix_ && NonBreakingPrefixes["en"][prefix_] === PrefixType.DEFAULT && !startingPunct_) {
+            return true;
+        }
+        return false;
+    },
+
+    isNumeric(prefix_: string, startingPunct_: string, nextWord: string): boolean {
+        if (prefix_ && NonBreakingPrefixes["en"][prefix_] === PrefixType.NUMERIC_ONLY && !startingPunct_ && /^[0-9]+$/u.test(nextWord)) {
+            return true;
+        }
+        return false;
+    },
+};
+
+export default TextUtils;

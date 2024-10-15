@@ -2,13 +2,15 @@ import StorageService from "../../storage/StorageService";
 import WebViewService from "../../webview/webviewService";
 import PageManager from "./helpers/PageManager";
 
-const BOOK_ID = "12AB"
+// const BOOK_ID = "ES512AB23C"
 
 export default class DocumentProcessor {
     /** Stores the data for each page, where the page index is the key. */
     private pagesData: Map<number, PageManager> = new Map();
     /** Set of page indexes that have been processed. */
     private processedPages: Set<number> = new Set();
+    /** Id for book in db */
+    private bookId: string;
     // List of page numbers whose highlighters have been calculated
     processedPageNumbers : number[] = [];
     // List of page numbers whose highlighters have been calculated
@@ -50,8 +52,16 @@ export default class DocumentProcessor {
         this.pagesData = new Map();
         this.storageService = StorageService.getInstance();
         this.processedPages = new Set();
+        // this.bookId = "";
         // Reset ascentCache
         PageManager.ascentCache = new Map<string, number>()
+    }
+
+    setBookId(bookId: string) {
+        this.bookId = bookId;
+    }
+    getBookId() : string {
+        return this.bookId;
     }
 
     setWebViewService(webViewService: WebViewService){
@@ -63,7 +73,8 @@ export default class DocumentProcessor {
     }
 
     setTotalPageCount(totalPageCount: number){
-        this.totalPageCount = totalPageCount;
+        // this.totalPageCount = totalPageCount;
+        this.init(totalPageCount);
     }
 
     reset(totalPageCount?: number){
@@ -86,7 +97,7 @@ export default class DocumentProcessor {
                 return;
             }
             // Save page text in mmkv storage
-            this.storageService.savePage(BOOK_ID, pageIndex, text);
+            this.storageService.savePage(this.getBookId(), pageIndex, text);
     
             const rawText = text.split("=vxmt$%!§§pageNumber")[1];
     
@@ -135,12 +146,15 @@ export default class DocumentProcessor {
         this.pagesToBeHighlighted.delete(pageIndex);
     }
 
+
     public getPageManager(pageIndex: number): PageManager | null {
+        console.log("GETTING PAGE MANAGER")
         return this.pagesData.get(pageIndex) || null;
     }
 
     getPageText(pageIndex: number, isPriority: boolean = false){
-        const pageText = this.storageService.getPage(BOOK_ID, pageIndex);
+        console.log("DAE: ", this.getBookId())
+        const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
         if (pageText === null){
             console.log("PAGE NOT PROCESSED")
             this.webViewService?.getPageText(pageIndex+1, isPriority);
