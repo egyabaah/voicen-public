@@ -1,7 +1,7 @@
 import { AppState } from 'react-native'
 import 'react-native-url-polyfill/auto'
 import { createClient, SupportedStorage, Session } from '@supabase/supabase-js'
-import {supabaseStorage} from '../../data/rnmmkv/storage';
+import storage, {supabaseStorage} from '../../data/rnmmkv/storage';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
@@ -12,14 +12,14 @@ const mmkvStorageConfig = {
         supabaseStorage.set(key, `${data}`)
     },
     getItem: (key: string) : string | null => {
-        // console.log(`gettingITEM: key: ${key} \n\n Value: ${storage.getString(key)}`); 
+        // console.log(`gettingITEM: key: ${key} \n\n Value: ${supabaseStorage.getString(key)}`); 
         return supabaseStorage.getString(key) ?? null
     },
     removeItem: (key: string) => {
         // console.log("removingITEM: ", key); 
         supabaseStorage.delete(key)
     },
-} satisfies SupportedStorage
+} satisfies SupportedStorage;
 
 export function forceSignOut() {
     supabaseStorage.clearAll();
@@ -39,6 +39,7 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 async function restoreOfflineSession() {
     const sessionData = mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
     if (sessionData) {
+        console.log("SEDATA: ", sessionData)
         const session: Session = JSON.parse(sessionData)
         const response = await supabase.auth.setSession(session)
         console.log("Response: ", response)
@@ -50,10 +51,11 @@ async function restoreOfflineSession() {
 // to receive `onAuthStateChange` events with the `TOKEN_REFRESHED` or
 // `SIGNED_OUT` event if the user's session is terminated. This should
 // only be registered once.
-AppState.addEventListener('change', (state) => {
+AppState.addEventListener('change', async (state) => {
     if (state === 'active') {
-        supabase.auth.startAutoRefresh();
+        // await restoreOfflineSession()
+        await supabase.auth.startAutoRefresh();
     } else {
-        supabase.auth.stopAutoRefresh();
+        await supabase.auth.stopAutoRefresh();
     }
 })

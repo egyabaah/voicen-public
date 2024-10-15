@@ -1,7 +1,7 @@
 import { MMKV } from "react-native-mmkv";
 
 export const supabaseStorage = new MMKV({ 
-    id: 'supabase-storage',
+    id: 'sbstorage',
     encryptionKey: 'REDACTED_MMKV_KEY' 
 })
 
