@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
+import { FlashList, ListRenderItem } from "@irisjae/flash-list";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";

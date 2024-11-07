@@ -1,10 +1,11 @@
 import { TDocumentViewerProps } from '@/src/types/props';
 import React, { useState, useEffect, useRef } from 'react';
-import { StyleSheet, Button, Text, View, ActivityIndicator } from 'react-native';
-import { FlashList } from '@shopify/flash-list';
+import { StyleSheet, Button, Text, View, ActivityIndicator, ScrollView } from 'react-native';
+import { FlashList } from '@irisjae/flash-list';
 import * as FileSystem from 'expo-file-system';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { SupportedMimeTypes } from '@/src/types/mimeTypes';
+import TxtViewerScreen from '@/src/components/screens/TxtViewerScreen';
 
 // Constants
 const CHUNK_SIZE = 100; // 1MB per chunk
@@ -12,11 +13,50 @@ const ENCODING = 'utf8';
 const MAX_CHUNKS_IN_MEMORY = 5; // Only keep 5 chunks in memory (current + 2 before + 2 after)
 
 const LargeTextFileViewer = ({ fileUri }: { fileUri: string }) => {
+  // const largeText = 'This is item 1. '.repeat(50000); // Simulated 1MB of text
+
+  // const [displayedText, setDisplayedText] = useState('');
+  // const [startIndex, setStartIndex] = useState(0); // Start of the text chunk
+  // const [endIndex, setEndIndex] = useState(5000); // End of the text chunk
+  // const chunkSize = 5000; // Size of each text chunk
+
+  // const scrollViewRef = useRef(null); // Ref to access ScrollView
+  // const [contentHeight, setContentHeight] = useState(0); // Track content height
+  
+  // useEffect(() => {
+  //   // Load the initial chunk of text when the component mounts
+  //   loadMoreText(startIndex, endIndex);
+  // }, []);
+
+  // const loadMoreText = (start, end) => {
+  //   const nextChunk = largeText.slice(start, end);
+  //   setDisplayedText(prevText => prevText + nextChunk);
+  // };
+
+  // const loadPreviousText = (start, end) => {
+  //   const prevChunk = largeText.slice(start, end);
+  //   setDisplayedText(prevText => prevChunk + prevText);
+
+  //   // Adjust scroll position to maintain visible content after prepending
+  //   if (scrollViewRef.current) {
+  //     scrollViewRef.current.scrollTo({
+  //       y: chunkSize * 1.5, // Approximate value based on line height
+  //       animated: false,
+  //     });
+  //   }
+  // };
+
+  
+
+
   const [fileContentChunks, setFileContentChunks] = useState<string[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [offset, setOffset] = useState<number>(0);
   const [fileSize, setFileSize] = useState<number | null>(null);
-  const flashListRef = useRef<FlashList<string>>(null)
+  const flashListRef = useRef<FlashList<string>>(null);
+
+  const scrollViewRef = useRef(null); // Ref to access ScrollView
+  const [contentHeight, setContentHeight] = useState(0); // Track content height
 
   useEffect(() => {
     const loadFileSize = async () => {
@@ -106,6 +146,48 @@ const LargeTextFileViewer = ({ fileUri }: { fileUri: string }) => {
     return <ActivityIndicator size="large" color="#245F96" />;
   }
 
+  
+
+  return (
+    <ScrollView
+      style={styles.container}
+      ref={scrollViewRef}
+      onScroll={({ nativeEvent }) => {
+        const { contentOffset, layoutMeasurement, contentSize } = nativeEvent;
+
+        // Scroll down: Load more text when near the bottom
+        if (layoutMeasurement.height + contentOffset.y >= contentSize.height - 20) {
+          // setEndIndex(prevEnd => prevEnd + chunkSize);
+          // loadMoreText(endIndex, endIndex + chunkSize);
+          loadFileChunk()
+        }
+
+        // Scroll up: Load previous text when near the top
+        // if (contentOffset.y <= 20 && startIndex > 0) {
+        //   const newStartIndex = Math.max(0, startIndex - chunkSize);
+        //   loadPreviousText(newStartIndex, startIndex);
+        //   setStartIndex(newStartIndex);
+        // }
+      }}
+      scrollEventThrottle={16} // Control scroll event frequency
+      onContentSizeChange={(w, h) => {
+        // Update content height after text changes
+        setContentHeight(h);
+      }}
+    >
+      <Text 
+        style={styles.text} 
+        onPress={(event)=>{
+          console.log(event.currentTarget);
+        }}
+      >
+        <Text style={styles.text}>1: {fileContentChunks[0]}</Text>
+        <Text style={styles.text}>2: {fileContentChunks[0]}</Text>
+        {/* {fileContentChunks[0]} */}
+      </Text>
+    </ScrollView>
+  );
+
   return (
     <View style={styles.container}>
       <FlashList
@@ -142,16 +224,25 @@ const styles = StyleSheet.create({
     lineHeight: 24,
     color: "red"
   },
+  // container: {
+  //   padding: 10,
+  // },
+  text1: {
+    fontSize: 16,
+    lineHeight: 24,
+    flexWrap: 'wrap',
+  },
 });
 
 // export default LargeTextFileViewer;
 
-export default function TextViewer({ bookId: documentId, uri }: TDocumentViewerProps) {
-  return (
-    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
-      <Text>Displaying text document: {documentId}</Text>
-      <LargeTextFileViewer fileUri={uri} />
-      {/* Add your text rendering logic here */}
-    </View>
-  );
+export default function TextViewer({ bookId, uri }: TDocumentViewerProps) {
+  return <TxtViewerScreen bookId={bookId} uri={uri} />
+  // return (
+  //   <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+  //     <Text>Displaying text document: {documentId}</Text>
+  //     <LargeTextFileViewer fileUri={uri} />
+  //     {/* Add your text rendering logic here */}
+  //   </View>
+  // );
 }

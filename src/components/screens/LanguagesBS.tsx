@@ -6,7 +6,7 @@ import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import LanguageCardView from "../cards/LanguageCardView";
 import BSCurrentlySelectedVoice from "../views/BSCurrentlySelectedVoice";
 import { sortedFinalVoices } from "../utils/addVoices";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
+import { FlashList, ListRenderItem } from "@irisjae/flash-list";
 import { SupportedLanguages } from "../others/languages";
 import BSTopMenu from "../views/BSTopMenu";
 import { ScrollView } from "react-native-gesture-handler";
