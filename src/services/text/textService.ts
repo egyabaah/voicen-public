@@ -34,16 +34,22 @@ export class TextService {
      * @param pageIndex - The page index from which to start fetching. Defaults to the last added sentence page index.
      * @returns An array of sentence details.
      */
-    fetchSentenceBatch(startingIndex: number, pageIndex?: number): TSentenceDetail[] {
+    fetchSentenceBatch(pageIndex: number = -1, startingIndex: number): TSentenceDetail[] {
         // if (!startingIndex) return [];
+        if (pageIndex >= this.documentProcessor.totalPageCount){
+            // Throw error:
+            return [];
+        }
+        console.log("PaGE inDEX: ", pageIndex)
 
-        const lastPage = pageIndex ?? this.lastAddedSentencePageIndex;
+        const lastPage = pageIndex < 0 ? this.lastAddedSentencePageIndex : pageIndex;
         let currentSentenceIndex = startingIndex;
         let currentPageIndex = lastPage;
         let remainingSentences = SENTENCE_BATCH_SIZE;
         let newSentences: TSentenceDetail[] = [];
 
-        while (currentPageIndex < this.documentProcessor.totalPageCount && remainingSentences > 0) {
+        while (remainingSentences > 0) {
+            
             // Exit if the page hasn't been processed yet
             if (!this.isPageProcessed(currentPageIndex)) {
                 break;
@@ -62,9 +68,9 @@ export class TextService {
                     pageIndex: currentPageIndex,
                     sentenceIndex: index + currentSentenceIndex
                 }));
-
                 currentPageIndex++;
                 currentSentenceIndex = 0;
+                
             }
             // Case: Fetch only part of the sentences on this page
             else {
@@ -80,12 +86,21 @@ export class TextService {
             // Update sentence batch
             newSentences = newSentences.concat(sentenceDetails);
             remainingSentences -= sentenceDetails.length;
+            // Fix to prevent updating lastAddedSentenceIndex && lastAddedPageIndex
+            // from exceeding their max value, which will cause functions like
+            // isAtLastSentenceOfCurrentPage && isAtLastSentenceOfLastPage to fail and crash app
+            if (currentPageIndex >= this.documentProcessor.totalPageCount){
+                currentPageIndex--;
+                currentSentenceIndex = pageSentences.length - 1;
+                break;
+            }
         }
 
         // Update last added sentence/page info
         this.lastAddedSentenceIndex = currentSentenceIndex;
         this.lastAddedSentencePageIndex = currentPageIndex;
         this.lastAddedPageSentences = currentPageIndex < this.documentProcessor.totalPageCount ? this.documentProcessor.getPageManager(currentPageIndex)?.getSentences() || [] : [];
+        // console.log(this.lastAddedSentenceIndex, "   ", this.lastAddedSentencePageIndex)
 
         // Fetch next page text if it's not processed
         if (!this.isPageProcessed(currentPageIndex)) {
@@ -159,7 +174,7 @@ export class TextService {
                 startingIndex = currentUtterance.sentenceIndex - 1;
             }
         }
-        return this.fetchSentenceBatch(startingIndex, pageIndex)
+        return this.fetchSentenceBatch(pageIndex, startingIndex)
     }
     /**
      * Fetches the next batch of sentences relative to the current utterance.
@@ -197,7 +212,7 @@ export class TextService {
                 startingIndex = currentUtterance.sentenceIndex + 1;
             }
         }
-        return this.fetchSentenceBatch(startingIndex, pageIndex);
+        return this.fetchSentenceBatch(pageIndex, startingIndex);
 
     }
 
@@ -273,6 +288,7 @@ export class TextService {
     
     // Helper Functions
     private isAtLastSentenceOfLastPage(): boolean {
+        // console.log(`LAST ADSI: ${this.lastAddedSentenceIndex}, ${this.lastAddedPageSentences.length - 1} \n LAST ADPI: ${this.lastAddedSentencePageIndex}, ${this.documentProcessor.totalPageCount - 1}`)
         return this.lastAddedSentenceIndex === this.lastAddedPageSentences.length - 1 && this.lastAddedSentencePageIndex === this.documentProcessor.totalPageCount - 1;
     }
     
@@ -320,6 +336,7 @@ export class TextService {
     }
     
     private getCurrentSentence(): TSentenceDetail {
+        // console.log(this.lastAddedPageSentences)
         return {
             sentence: this.lastAddedPageSentences[this.lastAddedSentenceIndex],
             pageIndex: this.lastAddedSentencePageIndex,
