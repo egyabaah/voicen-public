@@ -79,8 +79,8 @@ export class TextService {
                     pageIndex: currentPageIndex,
                     sentenceIndex: index + currentSentenceIndex
                 }));
-
-                currentSentenceIndex += sentenceDetails.length;
+                // Fix to keep lastAddedPageIndex at 0-indexed 
+                currentSentenceIndex += sentenceDetails.length - 1;
             }
 
             // Update sentence batch
@@ -287,7 +287,7 @@ export class TextService {
     }
     
     // Helper Functions
-    private isAtLastSentenceOfLastPage(): boolean {
+    public isAtLastSentenceOfLastPage(): boolean {
         // console.log(`LAST ADSI: ${this.lastAddedSentenceIndex}, ${this.lastAddedPageSentences.length - 1} \n LAST ADPI: ${this.lastAddedSentencePageIndex}, ${this.documentProcessor.totalPageCount - 1}`)
         return this.lastAddedSentenceIndex === this.lastAddedPageSentences.length - 1 && this.lastAddedSentencePageIndex === this.documentProcessor.totalPageCount - 1;
     }
@@ -320,7 +320,6 @@ export class TextService {
     private moveToPreviousPage(): void {
         const prevPageIndex = this.lastAddedSentencePageIndex - 1;
         const prevPageManager = this.documentProcessor.getPageManager(prevPageIndex);
-
         if (prevPageIndex < 0 || !this.documentProcessor.isPageProcessed(prevPageIndex) || !prevPageManager) {
             this.processPage(prevPageIndex);
             throw("TSMTPP01: Previous page not processed");
