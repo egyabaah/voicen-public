@@ -1,13 +1,15 @@
+import PageManager from "../commons/PageManager";
 import { PrefixType } from "./Enums";
 import TextUtils from "./TextUtils";
 import { TSpanDetails, TPageDimension, TSentenceMarker, TPosition, TPageSentencesRect, TNormalizeResult, TSentenceSpanRect, TWordMarker } from "./types";
 
 const DEFAULT_PAGE_DIMENSIONS = { x: 0, y: 0, width: 0, height: 0 };
-export default class PageManager {
+const SPACE_MARKER = "\u0001";
+export default class PdfPageManager extends PageManager {
     /** Raw extracted text of page */
     public rawText: string;
     /** Sentences of page */ 
-    public sentences: string[];
+    // public sentences: string[];
     /** Span ranges of pages */
     public spanRanges: TSpanDetails[];
     /** Dimensions of a page */
@@ -22,16 +24,18 @@ export default class PageManager {
     public static ascentCache = new Map<string, number>();
 
     constructor(
+        pageIndex: number,
         rawText: string = "",
         sentences: string[] = [],
         spanRanges: TSpanDetails[] = [],
         dimensions: TPageDimension = { x: 0, y: 0, width: 0, height: 0 },
         sentenceMarkers: TSentenceMarker[] = [],
         positions: TPosition[] = [],
-        sentenceRects: TPageSentencesRect = []
+        sentenceRects: TPageSentencesRect = [],
     ) {
+        super(sentences, pageIndex);
         this.rawText = rawText;
-        this.sentences = sentences;
+        // this.sentences = sentences;
         this.spanRanges = spanRanges;
         this.dimensions = dimensions;
         this.sentenceMarkers = sentenceMarkers;
@@ -49,13 +53,13 @@ export default class PageManager {
     }
 
     // Getter and Setter for sentences
-    public getSentences(): string[] {
-        return this.sentences;
-    }
+    // public getSentences(): string[] {
+    //     return this.sentences;
+    // }
 
-    public setSentences(sentences: string[]): void {
-        this.sentences = sentences;
-    }
+    // public setSentences(sentences: string[]): void {
+    //     this.sentences = sentences;
+    // }
 
     // Getter and Setter for spanRanges
     public getSpanRanges(): TSpanDetails[] {
@@ -107,6 +111,7 @@ export default class PageManager {
             // this.rawText = rawText;
             const [originalText, normalizedText] = this.extractText(rawText);
             this.setSentences(TextUtils.splitTextIntoSentences(normalizedText));
+            // this.setSentences(TextUtils.splitTextIntoSentencesOldPhones(normalizedText));
             // this.split(normalizedText)
             if (this.getSpanRanges()?.length === 0) {
                 // Exit if spanRanges for current page is empty signifying 0 text;
@@ -150,8 +155,8 @@ export default class PageManager {
         // TODO: If fontAscentArr length > 1 add fonts ascents to ascentCache map
         if (fontAscentArr.length > 1) {
             for (let i = 0; i < fontAscentArr.length; i += 2) {
-                PageManager.ascentCache.set(fontAscentArr[i], parseFloat(fontAscentArr[i + 1]))
-                console.log(PageManager.ascentCache)
+                PdfPageManager.ascentCache.set(fontAscentArr[i], parseFloat(fontAscentArr[i + 1]))
+                console.log(PdfPageManager.ascentCache)
             }
         }
 
@@ -200,6 +205,11 @@ export default class PageManager {
             if (startParagraph || angle !== lastAngle) {
                 originalText += "\0"
                 // Increase cumulativeCursor to exclude null character from SpanDetails indexes
+                cumulativeCursor++;
+            }
+            // Prevents combining of words that are next to each other but on different lines
+            else if (TextUtils.isLetter(originalText.charAt(originalText.length - 1)) && TextUtils.isLetter(rawText.charAt(0))) {
+                originalText += SPACE_MARKER;
                 cumulativeCursor++;
             }
 
@@ -457,6 +467,8 @@ export default class PageManager {
         this.setPositions(positions);
 
         normalized = normalized.replaceAll("\0", "\n");
+        // normalized = normalized.replaceAll("\0", " ");
+        normalized = normalized.replaceAll(SPACE_MARKER, " ");
         let originalText = text.replaceAll("\n", "")
         // Output debug information (optional)
         // console.log(normalized);
@@ -643,7 +655,7 @@ export default class PageManager {
                 heightInPixels = this.calculateHeight(tm, fontName);
                 // Check x
                 if (angle !== 0){
-                    const fontAscentHeight = PageManager.ascentCache.get(fontName) || 0 * tm[3];
+                    const fontAscentHeight = PdfPageManager.ascentCache.get(fontName) || 0 * tm[3];
                     x = x + fontAscentHeight * Math.sin(angle);
                 }
         
@@ -769,7 +781,7 @@ export default class PageManager {
     }
     
     private calculateY(tm: number[], fontName: string, angle: number) {
-        const fontAscent = PageManager.ascentCache.get(fontName) || 0;
+        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0;
         const fontAscentHeight = fontAscent * tm[3];
         if (angle){
             return tm[1] - fontAscentHeight * Math.cos(angle);
@@ -778,7 +790,7 @@ export default class PageManager {
     }
     
     private calculateHeight(tm: number[], fontName: string) {
-        const fontAscent = PageManager.ascentCache.get(fontName) || 0;
+        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0;
         return tm[3] + fontAscent;
     }
     

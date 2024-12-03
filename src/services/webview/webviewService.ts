@@ -2,6 +2,7 @@ import React from 'react';
 import { WebView } from 'react-native-webview';
 import { TProgressEvent, TUtteranceMarker } from '../../types/types';
 import DocumentProcessor from '../processors/document/DocumentProcessor';
+import PdfPageManager from '../processors/document/helpers/PdfPageManager';
 
 class WebViewService {
     private static instance: WebViewService | null = null;
@@ -41,7 +42,7 @@ class WebViewService {
             return;
         }
         const pageManager = this.documentProcessor.getPageManager(pageIndex);
-        if (!pageManager) {
+        if (!pageManager || pageManager instanceof PdfPageManager == false) {
             return;
         }
         const sentenceRects = JSON.stringify(pageManager.getSentenceRects()!);
@@ -60,11 +61,13 @@ class WebViewService {
         try{
             const {pageIndex} = utteranceMarker;
             const pageManager = this.documentProcessor.getPageManager(pageIndex);
-            if (!pageManager) {
+            if (!pageManager || pageManager instanceof PdfPageManager == false) {
                 return;
             }
             const wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
             this.injectJavaScript(`MPF.highlightWord('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
+            // this.injectJavaScript(`MPF.highlightWordBridge('${JSON.stringify(wordMarker)}', '${pageIndex}')`)
+            // console.log("wordMarker: ", wordMarker)
         } catch (e) {
             console.log(e);
         }

@@ -8,13 +8,25 @@ const TextUtils = {
             return [];
         }
         const placeholder = '#§$#$§#SPACE#?§#?§#';
+        // console.log(text);
 
 
         // Add sentence breaks as needed:
 
         // Step 1: Replace spaces within parentheses and quotes with a unique placeholder
-        text = text.replace(/([(\["'])([^\)\]"']+?)([)\]"'])/g, (match, open, inner, close) => {
-            return open + inner.replace(/ /g, placeholder) + close;
+        // text = text.replace(/([(\["'])([^\)\]"']+?)([)\]"'])/g, (match, open, inner, close) => {
+        //     return open + inner.replace(/ /g, placeholder) + close;
+        // });
+        text.replace(/(["])([^"]+?)\1|(\()([^\)]+?)(\))|(\[)([^\]]+?)(\])/g, (match, open1, inner1, open2, inner2, open3, inner3) => {
+            if (open1) {
+                return open1 + inner1.replace(/ /g, placeholder) + open1;
+                // return open1 + inner1 + open1;
+            } else if (open2) {
+                return open2 + inner2.replace(/ /g, placeholder) + ')';
+            } else if (open3) {
+                return open3 + inner3.replace(/ /g, placeholder) + ']';
+            }
+            return match;
         });
         // Non-period end of sentence markers (?!) followed by sentence starters
         text = text.replace(/([?!]) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
@@ -22,10 +34,11 @@ const TextUtils = {
         text = text.replace(/(\.[\.]+) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
         // Add breaks for sentences that end with some sort of punctuation inside a quote or parenthetical and are
         // followed by a possible sentence starter punctuation and upper case
-        text = text.replace(/([?!\.][\s]*[')\]\p{Final_Punctuation}]+) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        text = text.replace(/([?!\.][\s]*['\)\]\p{Final_Punctuation}]+) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
         // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation
         // and upper case
-        text = text.replace(/([?!\.]) +(['"(\u00bf\u00A1\p{Initial_Punctuation}]+[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        text = text.replace(/([?!\.]) +(['"\(\u00bf\u00A1\p{Initial_Punctuation}]+[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        
 
 
 
@@ -34,7 +47,8 @@ const TextUtils = {
         let resultText = '';
 
         const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
-        const acronymRegexp = /(\.)[\p{Uppercase_Letter}\p{Other_Letter}\-]+(!?\.+)$/u
+        const acronymRegexp = /(\.)[\p{Uppercase_Letter}\p{Other_Letter}\-]+$/u
+        const ellipsisRegexp = /\.\.+/u;
 
 
 
@@ -43,6 +57,21 @@ const TextUtils = {
             // const match = regex.exec(words[i], '([\\w\\.\\-]*)(['\"\\)\\]\\%\\p{Final_Punctuation}]*)(\\.+)$', 'u');
             const match = /([\w\.\-]*)(['"\)\]%\p{Final_Punctuation}]*)([!?\.]+)$/u.exec(words[i]);
 
+            // if (match) {
+            //     const prefix = match[1];
+            //     const startingPunct = match[2];
+
+            //     if (this.isPrefixHonorific(prefix, startingPunct)) {
+            //         //         // continue;
+            //             } else if (acronymRegexp.test(words[i])) {
+            //                 // Not breaking - upper case acronym
+            //                 // continue;
+            //     }
+            //     // Add \n to current word if it  meets fits into the description of end of sentence an is not part of escapePrefixes
+            //     if (!this.isPrefixHonorific(prefix, startingPunct) && (!words[i].match(regex6) || !this.isNumeric(prefix, startingPunct, words[i + 1]))) {
+            //         words[i] += '\n';
+            //     }
+            // }
 
             if (match) {
                 const prefix = match[1];
@@ -55,6 +84,8 @@ const TextUtils = {
                 } else if (acronymRegexp.test(words[i])) {
                     // Not breaking - upper case acronym
                     // continue;
+                } else if (ellipsisRegexp.test(words[i])) {
+                    // continue; // Do not break within ellipses
                 } else if (numericRegexp.test(words[i + 1]) && this.isNumeric(prefix, startingPunct, words[i + 1])) {
 
 
@@ -153,6 +184,9 @@ const TextUtils = {
         }
         return false;
     },
+    isLetter(char: string): boolean {
+        return char.toLowerCase() !== char.toUpperCase();
+    }
 };
 
 export default TextUtils;
