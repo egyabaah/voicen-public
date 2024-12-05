@@ -20,13 +20,15 @@ export async function updateTableRecord<T extends Model>(
     try {
         const record = await database.get<T>(tableName).find(recordId);
 
-        await record.update((recordToUpdate) => {
-            Object.entries(fieldsToUpdate).forEach(([field, value]) => {
-                if (field in recordToUpdate) {
-                    (recordToUpdate as any)[field] = value; // Type assertion for dynamic fields
-                }
+        database.write(async () => {
+            await record.update((recordToUpdate) => {
+                Object.entries(fieldsToUpdate).forEach(([field, value]) => {
+                    if (field in recordToUpdate) {
+                        (recordToUpdate as any)[field] = value; // Type assertion for dynamic fields
+                    }
+                });
             });
-        });
+        })
 
         console.log(`Record ${recordId} in table ${tableName} updated successfully`);
     } catch (error) {

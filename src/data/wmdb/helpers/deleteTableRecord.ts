@@ -1,6 +1,7 @@
 import { Model } from "@nozbe/watermelondb";
 import { TableNames } from "../enums/TableNames";
 import { getRecordById } from "./getRecordById";
+import { database } from "../database";
 
 /**
  * Delete a record in a table.
@@ -13,7 +14,9 @@ export async function deleteTableRecord<T extends Model>(tableName: TableNames, 
     try {
         // const record = await database.get<T>(tableName).find(recordId);
         const record = await getRecordById<T>(tableName, recordId);
-        await record?.markAsDeleted();  // This is a soft delete
+        await database.write(async () => {
+            await record?.markAsDeleted();  // This is a soft delete
+        });
     } catch (error) {
         console.error(`Failed to delete record from table ${tableName} with ID ${recordId}`, error);
         throw error;  // Rethrow to let the service handle it
