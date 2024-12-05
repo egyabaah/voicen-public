@@ -70,6 +70,14 @@ class Queue<T> {
     }
 
     /**
+     * Adds the specified element to the front of the queue.
+     * @param element The element to be added to the front of the queue.
+     */
+    enqueueFront(element: T): void {
+        this.front_.push(element);
+    }
+
+    /**
      * Retrieves and removes the head of this queue.
      * @return The element at the head of this queue. Returns undefined if the queue is empty.
      */
