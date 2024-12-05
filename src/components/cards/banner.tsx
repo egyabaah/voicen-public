@@ -1,5 +1,6 @@
 import React from "react";
-import { StyleSheet, Text, View, Image } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
+import { Image } from 'expo-image';
 import { TBannerDetail } from "../../types/bannerDetail";
 import { FontStyles, Margins } from "../ui/styles/styles";
 
@@ -7,7 +8,7 @@ export default function HomeBanner(props: TBannerDetail) : React.JSX.Element {
     return (
         <View style={[styles.mainView, props.color? {backgroundColor: props.color}: null]}>
             {props.imageLink ? <View style={styles.imageView}>
-                <Image source={props.imageLink} style={styles.image} resizeMode="stretch" />
+                <Image source={props.imageLink} style={styles.image} contentFit="fill" />
             </View> : null}
             <View style={styles.textView}>
 

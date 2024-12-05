@@ -1,5 +1,5 @@
 import React from "react";
-import { Image, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";
 import { login_label, onboarding_subtitle_label, onboarding_welcome_label, sign_up_label } from "../others/strings";
@@ -10,6 +10,8 @@ import { TOnboardingProps } from "../../types/props";
 import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Routes } from "@/src/types/Enums";
+import { Image } from 'expo-image';
+
 
 export default function OnboardingScreen(): React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();

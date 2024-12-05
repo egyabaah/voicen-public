@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground, Animated, useWindowDimensions } from "react-native";
+import { Pressable, View, Text, TouchableHighlight, StyleSheet, Animated, useWindowDimensions } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { TAddOptionItemCardProps } from "../../types/props";
@@ -8,6 +8,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { useIsFocused } from "@react-navigation/native";
 import { Margins } from "../ui/styles/styles";
+import { ImageBackground } from 'expo-image';
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
@@ -53,7 +54,7 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
             onPress={props.onPress}
         >
             <View style={styles.listItemView}>
-                <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
                         {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
                         <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>

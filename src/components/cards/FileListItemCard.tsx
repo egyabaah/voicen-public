@@ -1,11 +1,13 @@
 import React, { useState } from "react";
 import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground } from "react-native";
+import { Pressable, View, Text, TouchableHighlight, StyleSheet } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { Margins } from "../ui/styles/styles";
+import { ImageBackground } from 'expo-image';
+
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -22,7 +24,7 @@ export default function FileListItemCard(): React.JSX.Element {
     return (
         <AnimatedPressable style={styles.listItemPressable} onPressIn={handlePressIn} onPressOut={handlePressOut}>
             <View style={styles.listItemView}>
-                <ImageBackground resizeMode="stretch" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
                         <FA6Icon name={"file-pdf"}  size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
                     </View>

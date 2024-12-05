@@ -1,5 +1,5 @@
 import React, { memo } from 'react';
-import { ImageBackground, View, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
 import { SvgXml } from 'react-native-svg'; // Assuming you're using SvgXml from react-native-svg
 import MaterialCommunityIcon, { FA6Icon } from '../icons/DefMaterialCommunityIcon';
 import Colors from '../ui/colors';
@@ -7,6 +7,8 @@ import { Margins } from '../ui/styles/styles';
 import { TMemoizedFileIconProps } from '@/src/types/props';
 import { TIconTypes } from '@/src/types/types';
 import MaterialIcon from '../icons/DefMaterialIcon';
+import { ImageBackground } from 'expo-image';
+
 
 // Icon cache to store pre-rendered icons
 const iconCache: { [key: string]: JSX.Element } = {};
@@ -36,7 +38,7 @@ const getCachedIcon = (iconName: string, iconType: TIconTypes) => {
 const MemoizedFileIcon = memo(({ iconName, iconType }: TMemoizedFileIconProps) => {
   return (
     <ImageBackground
-      resizeMode="stretch"
+      contentFit="fill"
       source={require('../../assets/images/pdf_background.png')}
       style={styles.imageView}
       imageStyle={styles.image}

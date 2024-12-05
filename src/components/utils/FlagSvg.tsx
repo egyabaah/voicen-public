@@ -1,7 +1,9 @@
 import React from "react";
-import { DimensionValue, Image } from "react-native";
-import { SvgXml } from "react-native-svg";
+import { DimensionValue } from "react-native";
+// import { SvgXml } from "react-native-svg";
+import { SvgCss } from "react-native-svg/css";
 import { Flags } from "../others/flags";
+import { Image } from 'expo-image';
 
 type TFlagSvgProps = {
     /** Country iso code */
@@ -14,8 +16,13 @@ export default function FlagSvg(props: TFlagSvgProps): React.JSX.Element {
     const shouldUseImage = cc === "es";
     return (
         shouldUseImage ?
-            <Image source={require("../../assets/country_flags/es.png")} style={{ width: props.width, height: props.height }} resizeMode="cover" resizeMethod="resize" />
-                :
-            <SvgXml xml={Flags[cc]} width={props.width} height={props.height} scaleY={1.35} />
+            <Image source={require("../../assets/country_flags/es.png")} style={{ width: props.width, height: props.height }} contentFit="cover"/>
+            // <Image source={require("../../assets/country_flags/es.png")} style={{ width: props.width, height: props.height }} resizeMode="cover" resizeMethod="resize" />
+            :
+            // <Image source={{uri: encodedFlag}} style={{ width: props.width, height: props.height }} contentFit="cover"/>
+            <SvgCss xml={Flags[cc]} width={props.width} height={props.height} scaleY={1.35} />
+            // <SvgXml xml={Flags[cc]} width={props.width} height={props.height} scaleY={1.35} />
+            // <SvgXml xml={Flags[cc]} width={props.width} height={props.height} scaleY={1.35} />
+            // <ExpoI
     )
 }
