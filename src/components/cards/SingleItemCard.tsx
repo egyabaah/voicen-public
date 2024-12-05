@@ -9,6 +9,7 @@ import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { useIsFocused } from "@react-navigation/native";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
+import { SlideInRight } from "react-native-reanimated";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
@@ -36,22 +37,23 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
         }).start()
         
     }
-    const isFocused = useIsFocused()
-    useEffect(()=>{
-        slideIn()
-        return() => {
-            translateXYAnim.setValue(initialValues)
-        }
-    }, [])
+    // const isFocused = useIsFocused()
+    // useEffect(()=>{
+    //     slideIn()
+    //     return() => {
+    //         translateXYAnim.setValue(initialValues)
+    //     }
+    // }, [])
     return (
         <AnimatedPressable 
             style={[
                 styles.listItemPressable, 
-                {transform: translateXYAnim.getTranslateTransform()}
+                // {transform: translateXYAnim.getTranslateTransform()}
             ]} 
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
             onPress={props.onPress}
+            entering={SlideInRight}
         >
             <View style={styles.listItemView}>
                 <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>

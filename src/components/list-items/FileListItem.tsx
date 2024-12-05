@@ -8,7 +8,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { TFileListItemProps } from "../../types/props";
 import ProgressBar from "../utils/ProgressBar";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { runOnJS, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import { runOnJS, SlideInRight, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { formatDate, formatFileSize } from "../utils/displayUtils";
 import { MimeTypeLabels, MimeTypes, SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { read_progress_label } from "../others/strings";
@@ -17,6 +17,7 @@ import { Routes } from "@/src/types/Enums";
 import PressableIcon from "../buttons/PressableIcon";
 import MemoizedFileIcon from "../utils/MemoizedFileIcon";
 import { FileIconNames } from "../others/constants";
+import delay from "../utils/delay";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -39,13 +40,25 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
     }
 
-    function swipeIn() {
+    // function swipeIn() {
+    //     // console.log(props.position)
+    //     // Animated.timing(translateXAnim, {
+    //     //     toValue: 0,
+    //     //     duration: 100 + props.position * 100,
+    //     //     useNativeDriver: true,
+    //     // }).start(({finished})=>{swipeInCallback(finished)})
+    //     delayDisplayProgressBar()
+        
+    // }
+    function displayProgressBarCaller() {
         // console.log(props.position)
-        Animated.timing(translateXAnim, {
-            toValue: 0,
-            duration: 100 + props.position * 100,
-            useNativeDriver: true,
-        }).start(({finished})=>{swipeInCallback(finished)})
+        // Animated.timing(translateXAnim, {
+        //     toValue: 0,
+        //     duration: 100 + props.position * 100,
+        //     useNativeDriver: true,
+        // }).start(({finished})=>{swipeInCallback(finished)})
+        delayDisplayProgressBar()
+        
     }
     // const
     const animatedStyle = useAnimatedStyle(()=>{
@@ -59,6 +72,10 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
             // runOnJS(displayProgressBar)();
             displayProgressBar()
         }
+    }
+    async function delayDisplayProgressBar(){
+        await delay(500);
+        displayProgressBar();
     }
 
     function displayProgressBar(){
@@ -81,16 +98,18 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
 
     useEffect(()=>{
         // bringViewToScreen();
-        swipeIn();
+        // swipeIn();
+        displayProgressBarCaller();
     }, [])
     return (
         <AnimatedPressable 
             style={[styles.listItemPressable,  
-                {transform: [{translateX: translateXAnim}]}]
-            } 
+                // {transform: [{translateX: translateXAnim}]}
+            ]} 
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
             onPress={handlePress}
+            entering={SlideInRight}
         >
             {/* {props.isFirstItem ? null : <Divider/>} */}
             <RippleEffectView isPressedIn={isPressedIn}/>
@@ -98,7 +117,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                 <MemoizedFileIcon 
                     iconName={FileIconNames[props.fileType]} 
                     iconType={props.fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
-                    />
+                />
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>

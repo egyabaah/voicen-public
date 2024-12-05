@@ -4,6 +4,7 @@ import Colors from "../ui/colors";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
+import { SlideInRight } from "react-native-reanimated";
 
 
 type TSearchBarProps = {
@@ -31,14 +32,21 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
         }).start()
     }
 
-    useEffect(()=>{
-        if (props.shouldAnimate){
-            animateSearchToScreen(0)
-        }
-    }, [])
+    // useEffect(()=>{
+    //     if (props.shouldAnimate){
+    //         animateSearchToScreen(0)
+    //     }
+    // }, [])
     const [searchTerm, setSearchTerm] = useState("")
     return (
-        <AnimatedPressable onPress={focusOnTextInput} style={[styles.mainView, {transform: [{translateX: translateXAnim}]}]}>
+        <AnimatedPressable 
+            onPress={focusOnTextInput} 
+            style={[
+                styles.mainView, 
+                // {transform: [{translateX: translateXAnim}]}
+            ]}
+            entering={props.shouldAnimate ? SlideInRight : undefined}
+        >
             <View style={styles.searchIconView}>
                 <MaterialCommunityIcon name="magnify" iconColor={"black"}/>
                 {/* <Text style={{color: "#777777"}}>Enter Text here</Text> */}

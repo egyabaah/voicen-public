@@ -8,6 +8,7 @@ import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { useIsFocused } from "@react-navigation/native";
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import { Margins } from "../ui/styles/styles";
+import { SlideInRight } from "react-native-reanimated";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Element {
@@ -35,21 +36,24 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
         }).start()
         
     }
-    const isFocused = useIsFocused()
-    useEffect(()=>{
-        slideIn()
-        return() => {
-            translateXYAnim.setValue(initialValues)
-        }
-    }, [])
+    // useEffect(()=>{
+    //     slideIn()
+    //     return() => {
+    //         translateXYAnim.setValue(initialValues)
+    //     }
+    // }, [])
     return (
         <AnimatedPressable 
             style={[
                 styles.listItemPressable, 
-                {transform: translateXYAnim.getTranslateTransform(), backgroundColor: props.color ? props.color : DEFAULT_NOTE_BACKGROUND_COLOR}
+                {
+                    // transform: translateXYAnim.getTranslateTransform(), 
+                    backgroundColor: props.color ? props.color : DEFAULT_NOTE_BACKGROUND_COLOR
+                }
             ]} 
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
+            entering={SlideInRight}
         >
             <View style={styles.listItemView}>
                 {/* <View style={styles.imageView}></View> */}

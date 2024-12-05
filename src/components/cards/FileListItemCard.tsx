@@ -41,7 +41,6 @@ export default function FileListItemCard(): React.JSX.Element {
                         onPress={()=>{}}
                         underlayColor={Colors.general.rippleColor}
                         style={styles.moreTouchableHighlight}
-
                     >
                         <MaterialCommunityIcon name="dots-vertical" iconColor={Colors.general.black}/>
                     </TouchableHighlight>

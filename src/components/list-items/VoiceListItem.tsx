@@ -8,7 +8,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import Divider from "../utils/Divider";
 import { TVoiceListItemProps } from "../../types/props";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { useSharedValue } from "react-native-reanimated";
+import { SlideInRight, useSharedValue } from "react-native-reanimated";
 import { useIsFocused } from "@react-navigation/native";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
@@ -47,14 +47,18 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     const isFocused = useIsFocused()
     useEffect(()=>{
         // bringViewToScreen();
-        swipeIn();
+        // swipeIn();
     }, [])
     return (
         <AnimatedPressable style={[
             styles.listItemPressable,  
-            {transform: [{translateX: translateXAnim}]}]} 
+            {
+                // transform: [{translateX: translateXAnim}]
+            }
+        ]} 
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
+            entering={SlideInRight}
         >
             <RippleEffectView isPressedIn={isPressedIn} />
 
