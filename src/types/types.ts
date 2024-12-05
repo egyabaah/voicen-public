@@ -58,6 +58,21 @@ export type TProgressEvent = {
     end: number
 }
 
+export type TSentenceLocation = {
+    pageIndex: number;
+    sentenceIndex: number;
+}
+
+export type TFileResult = {
+    path: string;
+    name: string;
+    size?: number;
+    lastModified?: Date;
+    mimeType?: string;
+}
+
+export type TIconTypes = "FA6" | "MaterialCommunityIcons" | "MaterialIcons"
+
 // export type CustomPlayBackState = {
 //     state: "playing" | "paused" | "buffering"
 // }

@@ -5,10 +5,13 @@ import { Session, User } from "@supabase/supabase-js";
 import { StackScreenProps } from "@react-navigation/stack";
 import { ReactNode } from "react";
 import { SheetSize, TrueSheet } from "@lodev09/react-native-true-sheet";
-import { TVoiceObject } from "./types";
+import { TIconTypes, TVoiceObject } from "./types";
 import BottomSheet from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheet/BottomSheet";
 import { BottomSheetModal } from "@gorhom/bottom-sheet";
 import { SharedValue } from "react-native-reanimated";
+import Book from "../data/wmdb/models/Book";
+import { SupportedMimeTypes } from "./mimeTypes";
+import Library from "../data/wmdb/models/Library";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -189,7 +192,12 @@ export type TTabIconProps = {
 export type TReadAlongTextProps = {
     text: string,
     currentStartPosition: number
-    currentEndPosition: number
+    currentEndPosition: number,
+    isActive: boolean | undefined,
+    pageIndex: number,
+    sentenceIndex: number,
+    bookId: string,
+    onPress?: (() => void),
 }
 
 export type AuthProps = {
@@ -198,6 +206,13 @@ export type AuthProps = {
     initialized?: boolean,
     isLoading?: boolean,
     signOut?: () => void
+}
+
+export type THighlightMarkerProps = {
+    currentPageIndex: number,
+    currentSentenceIndex: number,
+    currentWordStartIndex: number,
+    currentWordEndIndex: number
 }
 
 export type TRippleViewProps = {
@@ -287,6 +302,8 @@ export type TBaseTrueBottomSheetProps = {
     stickyHeaderIndices?: number[],
     snapPoints?: SheetSize[],
     backgroundColor?: ColorValue,
+    onPresent?: ()=>void,
+    onDismiss?: ()=>void,
 };
 
 export type TDocumentViewerProps = {
@@ -329,6 +346,7 @@ export type TSliderAnimatedTextViewProps = {
 }
 
 export type TMainPlayerProps = {
+    bookId: string;
     setModalVisible: (value: boolean)=>void;
 }
 
@@ -340,4 +358,15 @@ export type TMainPlayerCustomPressableProps = {
     onPress: ()=>void,
     /** country code iso for svg */
     cc?: string
+}
+
+export type TNoItemViewProps = {
+    text: string,
+    textComponent?: React.JSX.Element,
+    onPress?: ()=>void
+}
+
+export type TLibraryListProps = {
+    ListHeaderComponent?: React.JSX.Element,
+    data: Library[]
 }
