@@ -7,7 +7,7 @@ import { Margins } from "../ui/styles/styles";
 import PressableIcon from "../buttons/PressableIcon";
 
 
-export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints, backgroundColor, topComponent}: TBaseTrueBottomSheetProps) : React.JSX.Element  {
+export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints, backgroundColor, topComponent, onPresent, onDismiss}: TBaseTrueBottomSheetProps) : React.JSX.Element  {
     const scrollViewRef = useRef<ScrollView>(null)
     const [isFullscreen, setIsFullscreen] = useState(false);
 
@@ -22,6 +22,10 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
     const dismiss = async () => {
         await sheetRef.current?.dismiss()
         console.log('Bye bye 👋')
+    }
+
+    const handlePresent = () => {
+        onPresent?.();
     }
 
     async function handleSizeChange(size:SizeInfo) {
@@ -39,6 +43,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
 
     function handleDismiss(){
         setIsFullscreen(false)
+        onDismiss?.();
     }
 
     return (
@@ -51,6 +56,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                 backgroundColor={backgroundColor ?? Colors.light.primaryBackground}
                 onSizeChange={handleSizeChange}
                 onDismiss={handleDismiss}
+                onPresent={handlePresent}
             >
                     {shouldUseScrollView? 
                         <>

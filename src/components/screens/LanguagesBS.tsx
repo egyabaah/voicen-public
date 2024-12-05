@@ -1,5 +1,5 @@
-import React, { useMemo } from "react";
-import { StyleSheet, View } from "react-native";
+import React, { useMemo, useState } from "react";
+import { ActivityIndicator, StyleSheet, View } from "react-native";
 import Colors from "../ui/colors";
 import { TBaseTrueBottomSheetProps} from "../../types/props";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
@@ -12,6 +12,7 @@ import BSTopMenu from "../views/BSTopMenu";
 import { ScrollView } from "react-native-gesture-handler";
 import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
+import BufferingSpinner from "../utils/BufferingSpinner";
 
 
 const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
@@ -27,6 +28,16 @@ const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
 
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
 
+    // Is sheetPresented
+    const [isSheetPresented, setIsSheetPresented] = useState(false);
+
+    const handlePresent = () => {
+        setIsSheetPresented(true);
+    }
+    const handleDismiss = () => {
+        setIsSheetPresented(false);
+    }
+    
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
@@ -35,6 +46,8 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         },
 
     });
+
+    // sheetRef.current?.
     const disappearingViewStyle = useAnimatedStyle(() => {
         const opacity = interpolate(scrollY.value, [0, 100], [1, 0], 'clamp');
         const height = interpolate(scrollY.value, [0, 100], [50, 0], 'clamp');
@@ -61,17 +74,30 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             stickyHeaderIndices={[1]}
             topComponent={TopComponents}
             backgroundColor={"white"}
+            onPresent={handlePresent}
+            onDismiss={handleDismiss}
         >
                 <Animated.ScrollView
                     onScroll={handleScroll}
+                    // style={{flex: 1, paddingBottom: 40}}
+                    // nestedScrollEnabled
                 >
                     <View style={styles.languagesView}>
                         <FlashList 
                             estimatedItemSize={50}
-                            data={languagesData}
+                            data={isSheetPresented ? languagesData : []}
                             renderItem={RenderLanguageCard}
                             nestedScrollEnabled={true}
+                            contentContainerStyle={{paddingBottom: 100}}
+                            // onBlankArea={}
                         />
+                        {
+                            isSheetPresented ?
+                            <></>
+                            // <BufferingSpinner/>
+                            :
+                            <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
+                        }
                     </View>
                 </Animated.ScrollView>
         </TrueBottomSheetView>
@@ -81,7 +107,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
 const styles = StyleSheet.create({
     languagesView: {
         backgroundColor: Colors.light.primaryBackground,
-        paddingBottom: 20
+        // paddingBottom: 20,
+        minHeight: 200,
+        // width: "100%",
+        // height: "100%",
+        // flex: 1
     },
     closePressable: {
         position: "absolute",
