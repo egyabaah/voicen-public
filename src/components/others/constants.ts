@@ -39,3 +39,10 @@ export const FileIconNames: Record<SupportedMimeTypes, string> = {
     // [MimeTypes.ZIP]: "",
     // [MimeTypes.JSON]: ""
 }
+
+export const TXT_CHUNK_SIZE = 1024 * 8; // 1MB per chunk
+export const TXT_ENCODING = 'utf8';
+export const TXT_MAX_CHUNKS_IN_MEMORY = 5; // Only keep 5 chunks in memory (current + 2 before + 2 after)
+export const BATCH_SIZE = 1; // Example batch size, can be any global const
+export const MAX_PAGES = 30;
+export const INITIAL_BATCH_SIZE = 1;
