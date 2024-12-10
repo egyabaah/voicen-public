@@ -1,6 +1,6 @@
 import { SyncDatabaseChangeSet, synchronize } from '@nozbe/watermelondb/sync';
 import { database } from './database';
-import { supabase } from '../../components/lib/supabase';
+import { supabase } from '@/src/services/supabase/supabase';
 
 export default async function syncDB() {
     await synchronize({
@@ -18,25 +18,14 @@ export default async function syncDB() {
                 changes: SyncDatabaseChangeSet
                 timestamp: number
             }
-            console.log(new Date(lastPulledAt!))
+            // console.log(new Date(lastPulledAt!))
 
-            console.log("pull changes678: ", data["changes"]["books"]);
+            console.log("pull changes87: ", data["changes"]);
 
             return { changes, timestamp }
         },
         pushChanges: async ({ changes, lastPulledAt }) => {
-            // const { data: data1, error: error1 } = await supabase.auth.signInWithPassword({
-            //     email: "user@example.com",
-            //     password: "REDACTED_PASSWORD",
-            // })
-            // console.log("error1: ", error1)
-            // console.log("error1: ", data1)
-            // const { data, error } = await supabase.rpc('push', {
-            //     "changes": changes,
-            //     "last_pulled_at": lastPulledAt,
-            //     "user_id": uid,
-            // })
-
+            // console.log("PUSH: ", changes["notes"])
             let { data, error } = await supabase.rpc('push', {
                 changes, 
                 last_pulled_at: lastPulledAt, 
@@ -46,10 +35,7 @@ export default async function syncDB() {
             else console.log(data)
 
             const { data: { session } } = await supabase.auth.getSession();
-            console.log("Current User: ", session);
-            console.log("data212345867: ", changes)
             // let user = await supabase.auth.getSession()
-            console.log("user146577: ", session)
             if (error) {
                 console.log("Push error:", error);
             }
