@@ -1,6 +1,8 @@
 import { WebViewMessageEvent } from "react-native-webview";
 import WebViewService from "./webviewService";
 import DocumentProcessor from "../processors/document/DocumentProcessor";
+import { eventEmitter } from "@/src/components/utils/EventEmitter";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 
 // utils/eventHandlers.js
 export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
@@ -98,8 +100,20 @@ export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor
                         case "selectedSentence":
                             try {
                                 // let pn = parseInt(message.substring(action.length));
-                                console.log("Text Layer", message.substring(action.length));
+                                console.log("SentenceSelected", message.substring(action.length));
                                 // webViewService.createPageHighlights(pn - 1);
+
+                                const messageParts = message.substring(action.length).split("_");
+                                console.log("Message Parts", messageParts)
+
+                                const pageIndex = parseInt(messageParts[0]);
+                                const sentenceIndex = parseInt(messageParts[1]);
+                                if ( !isNaN(pageIndex) && !isNaN(sentenceIndex)) {
+                                    console.log("Page Index", pageIndex)
+                                    console.log("Sentence Index", sentenceIndex)
+                                    eventEmitter.emit(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, {pageIndex: pageIndex, sentenceIndex: sentenceIndex})
+                                }
+                                // webViewService.highlightCurrentSentence({pageIndex, sentenceIndex});
                                 break;
                             } catch (error) {
                                 // console.log("TLR:" + error)
