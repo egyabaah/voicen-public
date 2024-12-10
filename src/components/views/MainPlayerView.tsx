@@ -11,28 +11,27 @@ import SpeedPitchBS from "../screens/SpeedPitchBS";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
 import LanguagesBottomSheetView from "../screens/LanguagesBS";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import TrackPlayer, { RepeatMode, useIsPlaying } from "react-native-track-player";
+import TrackPlayer, { RepeatMode, State, usePlaybackState } from "react-native-track-player";
 import { CustomPlayBackState } from "../../types/Enums";
 import BufferingSpinner from "../utils/BufferingSpinner";
-import Tts from "react-native-tts";
+// import Tts from "react-native-tts";
 import ServiceManager from "../../services/ServiceManager";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const { setModalVisible } = props;
-    const isPlaying = useIsPlaying();
-    const [playbackState, setPlaybackState] = useState<CustomPlayBackState>(CustomPlayBackState.PAUSED);
-    const playbackService = ServiceManager.getService("PlaybackService", "tts");
+    const playbackState = usePlaybackState();
+    const isPlaying = playbackState.state === State.Playing;
+    const isBuffering = playbackState.state === State.Buffering;
+    const playbackService = ServiceManager.getService("PlaybackService");
+
+    
 
     useEffect(()=>{
-        if (isPlaying.bufferingDuringPlay) {
-            setPlaybackState(CustomPlayBackState.BUFFERING)
-        } else if (isPlaying.playing === true) {
-            setPlaybackState(CustomPlayBackState.PLAYING)
-        } else {
-            setPlaybackState(CustomPlayBackState.PAUSED)
-        }
-    }, [isPlaying])
+        console.log(playbackService)
+        playbackService.setBookId(props.bookId)
+    }, [props.bookId])
+
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
 
@@ -55,17 +54,22 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         dismissBottomSheetModal
     }))
 
-    const isBuffering = playbackState === CustomPlayBackState.BUFFERING;
-
-    const MemoizedBufferingSpinner = useMemo(()=>{
-        return <BufferingSpinner/>
-    }, [])
+    
 
     async function startPlayer(){
 
-        playbackService.play();
+        await playbackService.play();
         
     }
+    async function seekForward(){
+        await playbackService.seekForward();
+    }
+    async function seekPrevious(){
+        await playbackService.seekPrevious();
+    }
+    const MemoizedBufferingSpinner = useMemo(()=>{
+        return (<BufferingSpinner/>)
+    }, [])
     return (
         <View style={styles.topView}>
             <AddNoteFAB/>
@@ -83,6 +87,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             iconName="replay-5"
                             iconSize={35}
                             iconColor={Colors.light.primaryColor}
+                            onPress={seekPrevious}
                         />
                         <View style={styles.container}>
                             {isBuffering && (
@@ -91,7 +96,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             
                             <PressableIcon 
                                 pressableStyle={styles.playPressable} 
-                                iconName={playbackState == CustomPlayBackState.PAUSED ? "play-circle" : "pause-circle"}
+                                iconName={isPlaying ? "pause-circle" : "play-circle"}
                                 iconColor={Colors.light.primaryColor}
                                 iconSize={60}
                                 onPress={startPlayer}
@@ -101,6 +106,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             iconName="forward-5"
                             iconSize={35}
                             iconColor={Colors.light.primaryColor}
+                            onPress={seekForward}
                         />
                         
                     </View>
@@ -120,12 +126,14 @@ const styles = StyleSheet.create({
         width: "100%",
         position: "absolute",
         bottom: 0,        
-        // marginTop: "auto"
+        marginTop: 100,
+        // backgroundColor: "green"
     },
     mainView: {
         width: "100%",
         height: 100,
         backgroundColor: Colors.general.white,
+        // backgroundColor: "transparent",
         
         // marginTop: 200,
         padding: 10,
