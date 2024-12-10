@@ -185,67 +185,11 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                         highlight.className = "vcnword";
                         highlight.id = \`vcnword-\${i}\`;
                         range.surroundContents(highlight);
+                    }
                     } catch (_unused2) {
                         console.log(_unused2);
                     }
                 }
-                // MPF.highlightWord = function highlightWord(ssi, sso, esi, eso, pi) {
-                //     try {
-                //         // alert("##HERE##")
-                //         const startSpanIndex=parseInt(ssi),
-                //         startSpanOffset=parseInt(sso),
-                //         endSpanIndex=parseInt(esi),
-                //         endSpanOffset=parseInt(eso),
-                //         pageIndex=parseInt(pi);
-                //         let id = 0;
-                //         let textLayer = document.querySelector(\`[data-page-number='\${pageIndex + 1}']\`).getElementsByClassName("textLayer")[0];
-                //         if (!textLayer) {
-                //             return;
-                //         }
-                //         // alert(textLayer)
-                //         if (highlightedWordSpans.length > 0) {
-                //         for (let span of highlightedWordSpans) {
-                //             console.log(span)
-                //             span.innerHTML = span.innerHTML.split(/<\\/?span[^>]*>/g).join("");
-                //         }
-                //         highlightedWordSpans = [];
-                //         }
-                //         // document.querySelectorAll(".vcnword").forEach(node => {
-                //         //     node.replaceWith(...node.childNodes);
-                //         // });
-                //         let spanArray = textLayer.querySelectorAll("span.vcntext");
-                //         for (let i = startSpanIndex; i < endSpanIndex + 1; i++) {
-                //         let currentSpan = spanArray[i];
-                //         let startIndex, endIndex;
-                //         let currentWord;
-                //         if (startSpanIndex === endSpanIndex) {
-                //             startIndex = startSpanOffset;
-                //             endIndex = endSpanOffset;
-                //             // currentWord = currentSpan.innerHTML.substring(startIndex, endIndex);
-                //             currentWord = currentSpan.textContent.substring(startIndex, endIndex);
-                //         } else if (i === startSpanIndex) {
-                //             startIndex = startSpanOffset;
-                //             // currentWord = currentSpan.innerHTML.substring(startIndex);
-                //             currentWord = currentSpan.textContent.substring(startIndex);
-                //         } else if (i === endSpanIndex) {
-                //             endIndex = endSpanOffset;
-                //             // currentWord = currentSpan.innerHTML.substring(0, endIndex);
-                //             currentWord = currentSpan.textContent.substring(0, endIndex);
-                //         } else {
-                //             // currentWord = currentSpan.innerHTML;
-                //             currentWord = currentSpan.textContent;
-                //         }
-                //         // let backgroundColor = "yellow"
-                //         currentWord = \`<span id='vcnword\${++id}' class='vcnword'>\${currentWord}</span>\`;
-                //         let startText = startIndex !== undefined ? currentSpan.innerHTML.substring(0, startIndex) : "";
-                //         let endText = endIndex !== undefined && endIndex != currentSpan.innerHTML.length ? currentSpan.innerHTML.substring(endIndex) : "";
-                //         currentSpan.innerHTML = startText + currentWord + endText;
-                //         highlightedWordSpans.push(currentSpan);
-                //         }
-                //     } catch (_unused2) {
-                //         console.log(_unused2);
-                //     }
-                // }
                 
                 MPF.highlightSentence = function highlightSentence(rect, hLayer, sentenceId, pageIndex) {
                     try {
