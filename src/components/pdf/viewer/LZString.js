@@ -465,6 +465,6 @@ class LZString {
     }
 }
 
-const singletonLZString = new LZString();
+const lzStringCompressor = new LZString();
 
-export default singletonLZString;
+export default lzStringCompressor;
