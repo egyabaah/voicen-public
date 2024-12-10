@@ -5,7 +5,6 @@ import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } from "@/src/types/types";
 import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
-import ServiceManager from "../../ServiceManager";
 
 export default abstract class PlaybackEngineBase {
     private bookId: string;
@@ -18,8 +17,8 @@ export default abstract class PlaybackEngineBase {
 
     constructor(bookId: string = "") {
         this.bookId = bookId;
-        this.textService = ServiceManager.getService("TextService");
-        this.webViewService = ServiceManager.getService("WebViewService");
+        this.textService = TextService.getInstance();
+        this.webViewService = WebViewService.getInstance();
     }
     setBookId(bookId: string) {
         this.bookId = bookId;

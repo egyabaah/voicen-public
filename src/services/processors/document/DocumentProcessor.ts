@@ -238,7 +238,7 @@ export default class DocumentProcessor {
 
     public getPdfPageManager(pageIndex: number): PdfPageManager | null {
         console.log("GETTING PAGE MANAGER")
-        return this.pagesData.get(pageIndex) || null;
+        return this.pagesData.get(pageIndex) as PdfPageManager || null;
     }
 
     public getPageManager(pageIndex: number): PageManager | null {
