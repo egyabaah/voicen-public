@@ -22,6 +22,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         width: "100%",
         height: "100%",
+        // flex: 1,
     },
     text: {
         // fontSize: 15,
