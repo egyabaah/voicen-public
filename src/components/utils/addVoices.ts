@@ -43,21 +43,21 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
         try {
             // console.log(SupportedLanguages)
             const languageVoiceList = SupportedVoices[voice.language]
-            // if (languageVoiceList) {
-            const voiceDetails = languageVoiceList.filter(item => item.id === voice.id)[0];
-            if(!voiceDetails){
-                console.log(voice)
-                continue;
-            }
-            if (!finalVoices[voice.language]) {
-                finalVoices[voice.language] = [];
-            }
-            finalVoices[voice.language].push(voiceDetails)
-            if (voice.notInstalled === true) {
-                notInstalledVoices.push(voice.id)
-            }
+            if (languageVoiceList) {
+                const voiceDetails = languageVoiceList.filter(item => item.id === voice.id)[0];
+                if(!voiceDetails){
+                    // console.log(voice)
+                    continue;
+                }
+                if (!finalVoices[voice.language]) {
+                    finalVoices[voice.language] = [];
+                }
+                finalVoices[voice.language].push(voiceDetails)
+                if (voice.notInstalled === true) {
+                    notInstalledVoices.push(voice.id)
+                }
 
-            // }
+            }
         } catch (error) {
             console.log("ERROR: ", error)
         }
