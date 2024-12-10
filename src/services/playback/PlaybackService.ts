@@ -1,14 +1,18 @@
+import BookService from '@/src/data/wmdb/services/BookService';
 import { TrackPlayerEngine } from './engines/TrackPlayerEngine';
 import { TTSEngine } from './engines/TTSEngine';
 import { IPlaybackEngine } from './interface/IPlaybackEngine';
 import { setupTrackPlayer } from './trackPlayerPlaybackService';
+import PlaybackEngineBase from './base/PlaybackEngineBase';
 
 type TEngineType= "tts" | "tp";
 
 export class PlaybackService {
-  private engine: IPlaybackEngine;
+  // private engine: IPlaybackEngine;
+  private engine: PlaybackEngineBase;
   private ttsEngine: IPlaybackEngine;
   private trackPlayerEngine: IPlaybackEngine;
+  private bookId: string = "";
 
   static instance: PlaybackService | null = null;
 
@@ -36,6 +40,16 @@ export class PlaybackService {
     }
   }
 
+  setBookId(bookId: string){
+    this.bookId = bookId;
+    console.log("SETTING BOOK ID: ", bookId)
+    this.engine.setBookId(bookId);
+  }
+
+  getBookId(): string {
+    return this.bookId;
+  }
+
   async play() {
     await this.engine.play();
   }
@@ -50,6 +64,14 @@ export class PlaybackService {
 
   async seek(position: number) {
     await this.engine.seek(position);
+  }
+  async seekForward() {
+    await this.engine.seekForward();
+    // await this.engine.;
+  }
+  async seekPrevious() {
+    await this.engine.seekPrevious();
+    // await this.engine.;
   }
 
   getStatus() {
@@ -72,4 +94,9 @@ export class PlaybackService {
       throw new Error('getAvailableVoices is only available for TTS playback');
     }
   }
+
+  // async updateBookProgress(pageIndex: number, sentenceIndex: number){
+  //   await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });
+  // }
+
 }

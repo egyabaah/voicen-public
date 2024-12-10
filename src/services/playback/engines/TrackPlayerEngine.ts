@@ -1,9 +1,12 @@
 import TrackPlayer from 'react-native-track-player';
 import { IPlaybackEngine, PlaybackStatus } from '../interface/IPlaybackEngine';
 import { silentTrack } from '../../../components/others/constants';
+import PlaybackEngineBase from '../base/PlaybackEngineBase';
 
-export class TrackPlayerEngine implements IPlaybackEngine {
-    constructor() { }
+export class TrackPlayerEngine extends PlaybackEngineBase {
+    constructor() {
+        super();
+    }
     getStatus(): PlaybackStatus {
         throw new Error('Method not implemented.');
     }

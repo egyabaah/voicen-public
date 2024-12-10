@@ -1,6 +1,6 @@
 import Tts, { TtsEvent } from 'react-native-tts';
 import { IPlaybackEngine, PlaybackStatus } from '../interface/IPlaybackEngine';
-import { TProgressEvent, TSentenceDetail, TUtteranceMarker } from '../../../types/types';
+import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } from '../../../types/types';
 import TrackPlayer, { RepeatMode } from 'react-native-track-player';
 import { silentTrack } from '../../../components/others/constants';
 import { TextService } from '../../text/textService';
@@ -8,43 +8,50 @@ import ServiceManager from '../../ServiceManager';
 import { Alert } from 'react-native';
 import WebViewService from '../../webview/webviewService';
 import Queue from '../../../data-structures/Queue';
+import { useDispatch } from 'react-redux';
+import { setCurrentHighlightMarker } from '@/src/state/redux/highlightMarker/highlightMarkerSlice';
+import { eventEmitter } from '@/src/components/utils/EventEmitter';
+import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
+import PlaybackEngineBase from '../base/PlaybackEngineBase';
 
 
 
 
-export class TTSEngine implements IPlaybackEngine {
+// export class TTSEngine implements IPlaybackEngine {
+export class TTSEngine extends PlaybackEngineBase {
     private isPlaying: boolean = false;
     private position: number = 0;
     private voiceId: string | null = null;
     private isReady: boolean = false;
     // private utteranceMarkers: TUtteranceMarker[] = [];
-    private utteranceMarkers: Queue<TUtteranceMarker> = new Queue();
-    private currentUtteranceMarker: TUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
-    private textService: TextService;
-    private webViewService: WebViewService;
-    private uid = 0;
+    
+    // private textService: TextService;
+    // private webViewService: WebViewService;
+    private dispatch = useDispatch();
+    private currentWordStart: number = -1;
+    private currentWordEnd:number = -1; 
+    private currentUtteranceId: number | string = -1;
 
     constructor() {
+        super()
         // this.init();
         Tts.getInitStatus().then(()=>{
             this.isReady = true;
         })
-        this.textService = ServiceManager.getService("TextService");
-        this.webViewService = ServiceManager.getService("WebViewService");
+        
         Tts.addEventListener("tts-start", this.handleTtsStart.bind(this));
         Tts.addEventListener("tts-progress", this.handleTtsProgress.bind(this));
-        Tts.addEventListener("tts-finish", this.handleTtsFinish);
-        Tts.addEventListener("tts-finish", this.handleTtsError);
+        Tts.addEventListener("tts-finish", this.handleTtsFinish.bind(this));
+        Tts.addEventListener("tts-error", this.handleTtsError);
+        eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
+            // console.log("HERE")
+            this.handleSentenceClicked(event)
+        })
     }
     
     
 
-    reset(){
-        this.utteranceMarkers = new Queue();
-        this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
-        this.uid = 0;
-    }
-
+    
     // Set a custom voice by ID
     async setVoice(voiceId: string): Promise<void> {
         this.voiceId = voiceId;
@@ -66,26 +73,64 @@ export class TTSEngine implements IPlaybackEngine {
         await Tts.setDefaultEngine(engine)
     }
 
+    
+    protected addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
+        try{
+            // console.log(sentenceDetail)
+            super.enqueueUtteranceMarker(sentenceDetail);
+            let utteranceId = Tts.speak(sentenceDetail.sentence);
+            
+        } catch(e){
+            throw e;
+        }
+    }
+
     async handleTtsProgress(event: TProgressEvent) {
         // const wordBoundary
         // console.log(event)
         // console.log(this.currentUtteranceMarker)
-        this.webViewService.highlightCurrentWord(event, this.currentUtteranceMarker)
+        // if (this.dispatch) {
+        //     this.dispatch(setCurrentHighlightMarker({ currentPageIndex: this.currentUtteranceMarker.pageIndex, currentSentenceIndex: this.currentUtteranceMarker.sentenceIndex, currentWordStartIndex: event.start, currentWordEndIndex: event.end }));
+        // }
+
+        // console.log(`UTTERANCE ID: ${this.currentUtteranceId}, ${this.currentUtteranceMarker.utteranceId}`)
+        // console.log(`START: ${this.currentWordStart}, ${event.start}`)
+        // console.log(`END: ${this.currentWordEnd}, ${event.end}`)
+        // console.log(`UTTERANCE ID: ${this.currentUtteranceId}, ${this.currentUtteranceMarker.utteranceId}`)
+        if (this.currentUtteranceMarker.utteranceId !== this.currentUtteranceId || (event.start !== this.currentWordStart && event.end !== this.currentWordEnd) ) {
+            this.currentWordStart = event.start;
+            this.currentWordEnd = event.end;
+            // eventEmitter.emit("highlightWordTxt", {...event, ...this.currentUtteranceMarker});
+            // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {...event, ...this.currentUtteranceMarker});
+            // console.log("EVENT Triggered")
+            // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, event);
+            this.webViewService?.highlightCurrentWord(event, this.currentUtteranceMarker)
+            super.handleHighlightWord(this.currentUtteranceMarker, event)
+        }
         // event.
 
     }
     // TODO: Find a better way to handle seeking;
     // For instance we can be converting tts to audio for each sentence and keeping array of it so we pass to track player to play
     async seekForward(): Promise<void> {
-        this.stop();
-        let sentences = this.textService.fetchNextSentenceBatch(this.currentUtteranceMarker);
-        this.addSentenceBatchToUtteranceMarkers(sentences);
+        await this.stop();
+        // Tts.speak("Hello World. How are you doing.")
+        // let sentences = this.textService.fetchNextSentenceBatch(this.currentUtteranceMarker);
+        // this.addSentenceBatchToUtteranceMarkers(sentences);
+        const newSentences = await this.fetchSeekForwardSentences();
+        // this.reset();
+        // this.addSentenceBatchToUtteranceMarkers(newSentences);
+        this.play("", newSentences)
         // throw new Error('Method not implemented.');
     }
     async seekPrevious(): Promise<void> {
         this.stop();
-        let sentences = this.textService.fetchPreviousSentenceBatch(this.currentUtteranceMarker);
-        this.addSentenceBatchToUtteranceMarkers(sentences);
+        const newSentences = await this.fetchSeekPreviousSentences();
+        // this.reset();
+        // this.addSentenceBatchToUtteranceMarkers(newSentences);
+        this.play("", newSentences)
+        // let sentences = this.textService.fetchPreviousSentenceBatch(this.currentUtteranceMarker);
+        // this.addSentenceBatchToUtteranceMarkers(sentences);
         // throw new Error('Method not implemented.');
     }
     async setSpeechRate(rate: number): Promise<void> {
@@ -96,82 +141,77 @@ export class TTSEngine implements IPlaybackEngine {
     }
 
     async handleTtsStart(event: TtsEvent) {
-        console.log("START: "+ event)
+        // console.log("START: "+ event)
         if(this.utteranceMarkers.isEmpty()){
             return;
         }
+        // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, ...this.currentUtteranceMarker});
+        // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
+        // eventEmitter.emit(`selectSentence${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
         this.currentUtteranceMarker = this.utteranceMarkers.dequeue()!;
+        await super.handleSelectSentence(this.currentUtteranceMarker, true);
         this.position++;
         this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
-        console.log(this.currentUtteranceMarker)
-        let nextSentence = this.textService.getNextSentence();
-        console.log(`Next batch: ${nextSentence}`)
-        if (nextSentence){
-            this.addSentenceToUtteranceMarkers(nextSentence);
-        }
+        this.currentUtteranceId = this.currentUtteranceMarker.utteranceId;
+        this.currentWordStart = -1;
+        this.currentWordEnd = -1;
+        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, true);
+        // eventEmitter.emit(`selectSentence${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {...this.currentUtteranceMarker});
+        // console.log(this.currentUtteranceMarker)
+        // let nextSentence = this.textService.getNextSentence();
+        // console.log(`Next batch: ${nextSentence}`)
+        // if (nextSentence){
+        //     this.addSentenceToUtteranceMarkers(nextSentence);
+        // }
+        this.fetchNextSentence();
     }
-    async addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
-        try{
-            for (let sentenceDetail of sentenceDetailBatch) {
-                // let utteranceId = Tts.speak(sentenceDetail.sentence);
-                // let utteranceMarker: TUtteranceMarker = {
-                //     utteranceId,
-                //     pageIndex: sentenceDetail.pageIndex,
-                //     sentenceIndex: sentenceDetail.sentenceIndex
-                // }
-                // this.utteranceMarkers.push(utteranceMarker);
-                this.addSentenceToUtteranceMarkers(sentenceDetail);
-            }
-        } catch{
-            // TODO: Handle error
-        }
-    }
+    
     async handleTtsFinish(event: TtsEvent) {
-        
+        // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
+        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
+        await super.handleSentenceFinished()
+
     }
     async handleTtsError(event: TtsEvent) {
         
     }
 
+    async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
+        // console.log("HERE");
+        // console.log(event);
+        await this.stop();
+        await super.handleSentenceClicked(event);
+        await this.play();
+    }
 
-    async play(title: string = ""): Promise<void> {
+
+    async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
         this.isPlaying = true;
         if (this.voiceId) {
             await Tts.setDefaultVoice(this.voiceId);
         }
-        let initialSentences = this.textService.fetchSentenceBatch(0, 0);
-        console.log("SENTENCES: ", initialSentences)
-        if (!initialSentences){
-            Alert.alert("Error found");
-            return;
-        }
-        Tts.stop();  // Stop any existing TTS
+        // let initialSentences = this.textService.fetchSentenceBatch(0, 0);
+        // console.log("SENTENCES: ", initialSentences)
+        // if (!initialSentences){
+            //     Alert.alert("Error found");
+            //     return;
+            // }
+        // console.log("SENTENCES 2: ", await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex))
+        const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex);
+        // console.log("SENTENCES: ", sentencesToRead)
+        // await Tts.stop();  // Stop any existing TTS
+        await this.stop(); // Stop any existing TTS
         this.reset();
         await TrackPlayer.stop();
         await TrackPlayer.add(silentTrack);
         await TrackPlayer.setRepeatMode(RepeatMode.Track);
-        this.addSentenceBatchToUtteranceMarkers(initialSentences);
+        this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
         // Tts.speak(this.text);
         // Tts.pause();
         await TrackPlayer.play();
     }
 
-    async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
-        try{
-            this.utteranceMarkers.enqueue({
-                utteranceId: this.uid++,
-                pageIndex: sentenceDetail.pageIndex,
-                sentenceIndex: sentenceDetail.sentenceIndex
-            })
-            let utteranceId = await Tts.speak(sentenceDetail.sentence);
-            // Optionally, update the utteranceId in the marker if you want it to be exact
-            // this.utteranceMarkers[this.utteranceMarkers.length - 1].utteranceId = utteranceId;
-            // console.log(`UTTERANCE ID: ${utteranceId}`)
-            console.log(utteranceId)
-        } catch(e){
-            ;
-        }
-    }
+    
 
     async pause(): Promise<void> {
         this.isPlaying = false;
@@ -182,10 +222,11 @@ export class TTSEngine implements IPlaybackEngine {
     async stop(): Promise<void> {
         this.isPlaying = false;
         // this.utteranceMarkers = [];
+        await super.handleSentenceFinished()
+        await Tts.stop();
+        await TrackPlayer.stop();
         this.utteranceMarkers.clear();
         this.position = 0;
-        await TrackPlayer.stop();
-        Tts.stop();
         // Tts.s
     }
 
