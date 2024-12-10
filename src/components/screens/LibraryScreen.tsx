@@ -11,8 +11,11 @@ export default function LibraryScreen() : React.JSX.Element {
         <SafeAreaView style={styles.safeAreaView}>
             {/* <MainHeader/> */}
             {/* <View style={{margin: 10}}> */}
-                <SquareCardGrid />
-                <LibraryList />
+                {/* <SquareCardGrid /> */}
+                <LibraryList
+                    ListHeaderComponent={<SquareCardGrid/>}
+                    data={[]}
+                />
                 <View style={{flex: 0}}>
                     <CreateLibraryFAB />
                 </View>
