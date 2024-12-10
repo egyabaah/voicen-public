@@ -1,17 +1,12 @@
-import BookService from '@/src/data/wmdb/services/BookService';
+import PlaybackEngineBase from './base/PlaybackEngineBase';
 import { TrackPlayerEngine } from './engines/TrackPlayerEngine';
 import { TTSEngine } from './engines/TTSEngine';
-import { IPlaybackEngine } from './interface/IPlaybackEngine';
-import { setupTrackPlayer } from './trackPlayerPlaybackService';
-import PlaybackEngineBase from './base/PlaybackEngineBase';
 
 type TEngineType= "tts" | "tp";
 
 export class PlaybackService {
   // private engine: IPlaybackEngine;
   private engine: PlaybackEngineBase;
-  private ttsEngine: IPlaybackEngine;
-  private trackPlayerEngine: IPlaybackEngine;
   private bookId: string = "";
 
   static instance: PlaybackService | null = null;
@@ -22,7 +17,7 @@ export class PlaybackService {
       }
   }
 
-  public static getInstance(engineType?: TEngineType): PlaybackService{
+  public static getInstance(engineType: TEngineType = "tts"): PlaybackService{
     if (PlaybackService.instance === null){
       PlaybackService.instance = new PlaybackService(engineType)
     }

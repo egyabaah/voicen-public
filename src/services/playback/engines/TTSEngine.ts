@@ -1,18 +1,11 @@
-import Tts, { TtsEvent } from 'react-native-tts';
-import { IPlaybackEngine, PlaybackStatus } from '../interface/IPlaybackEngine';
-import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } from '../../../types/types';
-import TrackPlayer, { RepeatMode } from 'react-native-track-player';
-import { silentTrack } from '../../../components/others/constants';
-import { TextService } from '../../text/textService';
-import ServiceManager from '../../ServiceManager';
-import { Alert } from 'react-native';
-import WebViewService from '../../webview/webviewService';
-import Queue from '../../../data-structures/Queue';
-import { useDispatch } from 'react-redux';
-import { setCurrentHighlightMarker } from '@/src/state/redux/highlightMarker/highlightMarkerSlice';
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
+import TrackPlayer, { RepeatMode } from 'react-native-track-player';
+import Tts, { TtsEvent } from 'react-native-tts';
+import { silentTrack } from '../../../components/others/constants';
+import { TProgressEvent, TSentenceDetail, TSentenceLocation } from '../../../types/types';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
+import { PlaybackStatus } from '../interface/IPlaybackEngine';
 
 
 
@@ -27,7 +20,6 @@ export class TTSEngine extends PlaybackEngineBase {
     
     // private textService: TextService;
     // private webViewService: WebViewService;
-    private dispatch = useDispatch();
     private currentWordStart: number = -1;
     private currentWordEnd:number = -1; 
     private currentUtteranceId: number | string = -1;
