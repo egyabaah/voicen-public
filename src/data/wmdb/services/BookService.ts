@@ -41,7 +41,7 @@ class BookService {
         }
     }
 
-    // Delete book and associated records
+    // Delete book and associated records.
     static async deleteBook(bookId: string): Promise<void> {
         try {
             await database.write(async () => {
