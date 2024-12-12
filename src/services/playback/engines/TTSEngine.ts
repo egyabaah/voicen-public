@@ -34,7 +34,7 @@ export class TTSEngine extends PlaybackEngineBase {
         Tts.addEventListener("tts-start", this.handleTtsStart.bind(this));
         Tts.addEventListener("tts-progress", this.handleTtsProgress.bind(this));
         Tts.addEventListener("tts-finish", this.handleTtsFinish.bind(this));
-        Tts.addEventListener("tts-error", this.handleTtsError);
+        // Tts.addEventListener("tts-error", this.handleTtsError);
         eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
             // console.log("HERE")
             this.handleSentenceClicked(event)
