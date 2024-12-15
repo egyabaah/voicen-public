@@ -56,12 +56,21 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
             entering={SlideInRight}
         >
             <View style={styles.listItemView}>
-                <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
-                    <View style={styles.iconView}>
-                        {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
-                        <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
-                    </View>
-                </ImageBackground>
+                {props.noImageBackground ? 
+                    <View style={styles.imageView}>
+                        <View style={styles.iconView}>
+                            {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
+                            <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                        </View>
+                    </View> 
+                    :
+                    <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                        <View style={styles.iconView}>
+                            {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
+                            <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                        </View>
+                    </ImageBackground>
+                }
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>

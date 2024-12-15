@@ -18,7 +18,8 @@ export type TAddOptionItemCardProps = {
     subtitle?: string,
     iconName?: string,
     position: number,
-    onPress?: ()=>void
+    onPress?: ()=>void,
+    noImageBackground?: boolean
 }
 
 export type THomeCardSquareProps = {
@@ -44,6 +45,22 @@ export type TFileListItemProps = {
     iconName?: string,
     iconType?: TIconTypes,
     onPress?: ()=>void
+}
+export type TSettingListItemProps = {
+    name: string,
+    isLastItem? : boolean,
+    isFirstItem? : boolean,
+    iconName?: string,
+    iconType?: TIconTypes,
+    onPress?: ()=>void,
+    borderCorners?: boolean,
+    dropDownLabel?: string,
+    color?: ColorValue
+}
+export type TSettingsGroupView = {
+    title: string,
+    // items?: TSettingListItemProps[],
+    children: ReactNode
 }
 export type TVoiceListItemProps = {
     countryName?: string;
