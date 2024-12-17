@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Chữ",
+    "text_subtitle": "Nhập hoặc dán văn bản để nghe",
+    "link_title": "Dán một liên kết web",
+    "link_subtitle": "Nghe nội dung của bất kỳ trang web nào",
+    "document_title": "Thêm một tập tin PDF",
+    "document_subtitle": "Thêm tệp PDF từ thiết bị của bạn",
+    "list_documents_title": "Tất cả các tập tin PDF trên thiết bị của bạn",
+    "list_documents_subtitle": "Liệt kê tất cả các tệp PDF trên thiết bị của bạn",
+    "scan_title": "Dán một liên kết web",
+    "scan_subtitle": "Dán liên kết đến bất kỳ trang web nào để nghe nội dung của nó",
+    "screen_title": "Thêm vào"
+  },
+  "banners": {
+    "upgrade_title": "Nâng cấp lên Premium",
+    "upgrade_subtitle": "Tận hưởng quyền truy cập không giới hạn vào tất cả các tính năng",
+    "new_features_title": "Tính năng mới",
+    "new_features_subtitle": "• Chế độ tối \n• Giọng nói ngoại tuyến",
+    "special_offer_title": "Khuyến mại đặc biệt",
+    "special_offer_subtitle": "Sắp ra mắt...",
+    "more_title": "Sẽ có thêm nữa",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Tạo thư viện mới",
+    "reading_progress_text": "Tiến trình đọc",
+    "screen_title": "Thư viện",
+    "favourites_text": "Yêu thích",
+    "now_reading_text": "Đang đọc",
+    "completed_text": "Hoàn thành"
+  },
+  "notes": {
+    "screen_title": "Ghi chú"
+  },
+  "reading": {
+    "speed_label": "Tốc độ",
+    "pitch_label": "Sân bóng đá",
+    "progress_label": "Hoàn thành:"
+  },
+  "onboarding": {
+    "welcome_label": "Chào mừng đến với Voicen",
+    "subtitle_label": "Khám phá cách Voicen thêm giọng nói vào văn bản của bạn. Biến đổi cách bạn trải nghiệm tài liệu bằng cách lắng nghe khi đang di chuyển. Đăng ký ngay và biến văn bản của bạn thành hiện thực!"
+  },
+  "auth": {
+    "login_label": "Đăng nhập",
+    "sign_up_label": "Đăng ký",
+    "reset_password_label": "Đặt lại mật khẩu",
+    "already_have_account_text": "Bạn đã có tài khoản?",
+    "email_label": "E-mail",
+    "password_label": "Mật khẩu",
+    "forgot_password_text": "Quên mật khẩu?",
+    "create_new_account_text": "Tạo tài khoản?",
+    "signup_intro_title": "Tạo tài khoản",
+    "signup_intro_subtitle": "Tạo một tài khoản ngay bây giờ để thêm giọng nói vào văn bản của bạn",
+    "login_intro_title": "Chào mừng trở lại!",
+    "login_intro_subtitle": "Đăng nhập để truy cập tài khoản của bạn và tiếp tục từ nơi bạn đã dừng lại.",
+    "reset_password_intro_title": "Đặt lại mật khẩu",
+    "reset_password_intro_subtitle": "Vui lòng nhập email bạn dùng để tạo tài khoản.",
+    "forgot_password_intro_title": "Quên mật khẩu?",
+    "forgot_password_intro_subtitle": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu."
+  },
+  "sliders": {
+    "speed_label": "Tốc độ",
+    "speed_text_view_label": "Tốc độ:",
+    "pitch_label": "Sân bóng đá",
+    "pitch_text_view_label": "Sân bóng đá:"
+  },
+  "home": {
+    "no_item_text": "Chưa có tài liệu nào được thêm vào. Nhấp vào nút Thêm để thêm tài liệu.",
+    "recently_added_text": "Mới thêm gần đây",
+    "currently_reading_text": "Đang đọc"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Nâng cấp lên cao cấp",
+    "premium_text": "Phần thưởng",
+    "group": {
+      "preferences_title": "SỞ THÍCH",
+      "about_title": "VỀ",
+      "account_title": "TÀI KHOẢN",
+      "build_title": "XÂY DỰNG"
+    },
+    "daily_tts_usage": "Sử dụng TTS hằng ngày",
+    "dark_mode": "Chế độ tối",
+    "version": "Phiên bản",
+    "terms_of_service": "Điều khoản dịch vụ",
+    "privacy_policy": "Chính sách bảo mật",
+    "language": "Ngôn ngữ",
+    "share": "Chia sẻ Voicen",
+    "rate": "Đánh giá Giọng nói",
+    "contact_us": "Liên hệ với chúng tôi",
+    "restore_purchase": "Khôi phục mua hàng",
+    "log_out": "Đăng xuất",
+    "delete_account": "Xóa tài khoản"
+  },
+  "bottom_tab": {
+    "label_home": "Trang chủ",
+    "label_add": "Thêm vào",
+    "label_library": "Thư viện",
+    "label_notes": "Ghi chú"
+  },
+  "search": {
+    "home_placeholder": "Tìm kiếm...",
+    "library_placeholder": "Tìm kiếm trong Thư viện..."
+  },
+  "player": {
+    "speed_label_text": "Tốc độ",
+    "voice_label_text": "Tiếng nói"
+  }
+}

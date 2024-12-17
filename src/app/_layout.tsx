@@ -13,6 +13,7 @@ import { setAuthState } from '@/src/state/redux/auth/authSlice';
 import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
 import { Routes } from '../types/Enums';
+import "@/src/i18n";
 
 
 

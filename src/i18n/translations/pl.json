@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Tekst",
+    "text_subtitle": "Wpisz lub wklej tekst, aby posłuchać",
+    "link_title": "Wklej link internetowy",
+    "link_subtitle": "Słuchaj zawartości dowolnej witryny internetowej",
+    "document_title": "Dodaj plik PDF",
+    "document_subtitle": "Dodaj plik PDF ze swojego urządzenia",
+    "list_documents_title": "Wszystkie pliki PDF na Twoim urządzeniu",
+    "list_documents_subtitle": "Wyświetl wszystkie pliki PDF na swoim urządzeniu",
+    "scan_title": "Wklej link internetowy",
+    "scan_subtitle": "Wklej link do dowolnej witryny internetowej, aby posłuchać jej zawartości",
+    "screen_title": "Dodać"
+  },
+  "banners": {
+    "upgrade_title": "Uaktualnij do wersji Premium",
+    "upgrade_subtitle": "Ciesz się nieograniczonym dostępem do wszystkich funkcji",
+    "new_features_title": "Nowe funkcje",
+    "new_features_subtitle": "• Tryb ciemny\n• Głosy offline",
+    "special_offer_title": "Oferty specjalne",
+    "special_offer_subtitle": "Już wkrótce...",
+    "more_title": "Więcej wkrótce",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Utwórz nową bibliotekę",
+    "reading_progress_text": "Postęp w czytaniu",
+    "screen_title": "Biblioteka",
+    "favourites_text": "Ulubione",
+    "now_reading_text": "Teraz czytam",
+    "completed_text": "Zakończony"
+  },
+  "notes": {
+    "screen_title": "Notatki"
+  },
+  "reading": {
+    "speed_label": "Prędkość",
+    "pitch_label": "Poziom",
+    "progress_label": "Zakończony:"
+  },
+  "onboarding": {
+    "welcome_label": "Witamy w Voicen",
+    "subtitle_label": "Odkryj, jak Voicen nadaje głos Twojemu tekstowi. Zmień sposób, w jaki odbierasz dokumenty, słuchając w podróży. Zarejestruj się teraz i ożyw swój tekst!"
+  },
+  "auth": {
+    "login_label": "Login",
+    "sign_up_label": "Zapisać się",
+    "reset_password_label": "Zresetuj hasło",
+    "already_have_account_text": "Masz już konto?",
+    "email_label": "E-mail",
+    "password_label": "Hasło",
+    "forgot_password_text": "Zapomniałeś hasła?",
+    "create_new_account_text": "Utworzyć konto?",
+    "signup_intro_title": "Utwórz konto",
+    "signup_intro_subtitle": "Utwórz konto już teraz, aby nadać swojemu tekstowi głos",
+    "login_intro_title": "Witamy ponownie!",
+    "login_intro_subtitle": "Zaloguj się, aby uzyskać dostęp do swojego konta i kontynuować od miejsca, w którym skończyłeś.",
+    "reset_password_intro_title": "Zresetuj hasło",
+    "reset_password_intro_subtitle": "Proszę wpisać adres e-mail użyty do utworzenia konta.",
+    "forgot_password_intro_title": "Zapomniałeś hasła?",
+    "forgot_password_intro_subtitle": "Wprowadź swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła."
+  },
+  "sliders": {
+    "speed_label": "Prędkość",
+    "speed_text_view_label": "Prędkość:",
+    "pitch_label": "Poziom",
+    "pitch_text_view_label": "Poziom:"
+  },
+  "home": {
+    "no_item_text": "Nie dodano jeszcze żadnego dokumentu. Kliknij przycisk Dodaj, aby dodać dokument.",
+    "recently_added_text": "Ostatnio dodane",
+    "currently_reading_text": "Aktualnie czytam"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Uaktualnij do wersji premium",
+    "premium_text": "Premia",
+    "group": {
+      "preferences_title": "PREFERENCJE",
+      "about_title": "O",
+      "account_title": "KONTO",
+      "build_title": "ZBUDOWAĆ"
+    },
+    "daily_tts_usage": "Codzienne korzystanie z TTS",
+    "dark_mode": "Tryb ciemny",
+    "version": "Wersja",
+    "terms_of_service": "Warunki korzystania z usługi",
+    "privacy_policy": "Polityka prywatności",
+    "language": "Język",
+    "share": "Udostępnij Voicen",
+    "rate": "Oceń Voicen",
+    "contact_us": "Skontaktuj się z nami",
+    "restore_purchase": "Przywróć zakup",
+    "log_out": "Wyloguj się",
+    "delete_account": "Usuń konto"
+  },
+  "bottom_tab": {
+    "label_home": "Dom",
+    "label_add": "Dodać",
+    "label_library": "Biblioteka",
+    "label_notes": "Notatki"
+  },
+  "search": {
+    "home_placeholder": "Szukaj...",
+    "library_placeholder": "Przeszukaj bibliotekę..."
+  },
+  "player": {
+    "speed_label_text": "Prędkość",
+    "voice_label_text": "Głos"
+  }
+}

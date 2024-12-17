@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "نص",
+    "text_subtitle": "اكتب أو الصق النص للاستماع",
+    "link_title": "لصق رابط الويب",
+    "link_subtitle": "استمع إلى محتوى أي موقع ويب",
+    "document_title": "أضف ملف PDF",
+    "document_subtitle": "أضف ملف PDF من جهازك",
+    "list_documents_title": "جميع ملفات PDF الموجودة على جهازك",
+    "list_documents_subtitle": "قم بإدراج جميع ملفات PDF الموجودة على جهازك",
+    "scan_title": "لصق رابط الويب",
+    "scan_subtitle": "قم بلصق رابط لأي موقع للاستماع إلى محتواه",
+    "screen_title": "يضيف"
+  },
+  "banners": {
+    "upgrade_title": "الترقية إلى الإصدار المميز",
+    "upgrade_subtitle": "استمتع بإمكانية الوصول غير المحدود إلى جميع الميزات",
+    "new_features_title": "الميزات الجديدة",
+    "new_features_subtitle": "• الوضع الداكن\n• الأصوات غير المتصلة بالإنترنت",
+    "special_offer_title": "العروض الخاصة",
+    "special_offer_subtitle": "قريباً...",
+    "more_title": "المزيد قادم",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "إنشاء مكتبة جديدة",
+    "reading_progress_text": "تقدم القراءة",
+    "screen_title": "مكتبة",
+    "favourites_text": "المفضلة",
+    "now_reading_text": "قراءه الان",
+    "completed_text": "مكتمل"
+  },
+  "notes": {
+    "screen_title": "ملحوظات"
+  },
+  "reading": {
+    "speed_label": "سرعة",
+    "pitch_label": "يقذف",
+    "progress_label": "مكتمل:"
+  },
+  "onboarding": {
+    "welcome_label": "مرحباً بكم في Voicen",
+    "subtitle_label": "اكتشف كيف يعطي Voicen صوتًا لنصك. غيّر طريقة تجربتك للمستندات من خلال الاستماع أثناء التنقل. سجل الآن وأضف الحيوية إلى نصك!"
+  },
+  "auth": {
+    "login_label": "تسجيل الدخول",
+    "sign_up_label": "اشتراك",
+    "reset_password_label": "إعادة تعيين كلمة المرور",
+    "already_have_account_text": "هل لديك حساب بالفعل؟",
+    "email_label": "بريد إلكتروني",
+    "password_label": "كلمة المرور",
+    "forgot_password_text": "هل نسيت كلمة السر؟",
+    "create_new_account_text": "إنشاء حساب؟",
+    "signup_intro_title": "إنشاء حساب",
+    "signup_intro_subtitle": "قم بإنشاء حساب الآن لإعطاء صوت لنصك",
+    "login_intro_title": "مرحبًا بعودتك!",
+    "login_intro_subtitle": "قم بتسجيل الدخول للوصول إلى حسابك والمتابعة من حيث توقفت.",
+    "reset_password_intro_title": "إعادة تعيين كلمة المرور",
+    "reset_password_intro_subtitle": "الرجاء إدخال البريد الإلكتروني الذي قمت بإنشاء حسابك به.",
+    "forgot_password_intro_title": "هل نسيت كلمة السر؟",
+    "forgot_password_intro_subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك."
+  },
+  "sliders": {
+    "speed_label": "سرعة",
+    "speed_text_view_label": "سرعة:",
+    "pitch_label": "يقذف",
+    "pitch_text_view_label": "يقذف:"
+  },
+  "home": {
+    "no_item_text": "لم تتم إضافة أي مستند بعد. انقر فوق زر الإضافة لإضافة مستند.",
+    "recently_added_text": "تمت الإضافة مؤخرًا",
+    "currently_reading_text": "قراءه حاليا"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "الترقية إلى الإصدار المميز",
+    "premium_text": "غالي",
+    "group": {
+      "preferences_title": "التفضيلات",
+      "about_title": "عن",
+      "account_title": "حساب",
+      "build_title": "يبني"
+    },
+    "daily_tts_usage": "الاستخدام اليومي لـ TTS",
+    "dark_mode": "الوضع المظلم",
+    "version": "إصدار",
+    "terms_of_service": "شروط الخدمة",
+    "privacy_policy": "سياسة الخصوصية",
+    "language": "لغة",
+    "share": "شارك فويسين",
+    "rate": "قيم فويسين",
+    "contact_us": "اتصل بنا",
+    "restore_purchase": "استعادة الشراء",
+    "log_out": "تسجيل الخروج",
+    "delete_account": "حذف الحساب"
+  },
+  "bottom_tab": {
+    "label_home": "بيت",
+    "label_add": "يضيف",
+    "label_library": "مكتبة",
+    "label_notes": "ملحوظات"
+  },
+  "search": {
+    "home_placeholder": "يبحث...",
+    "library_placeholder": "البحث في المكتبة..."
+  },
+  "player": {
+    "speed_label_text": "سرعة",
+    "voice_label_text": "صوت"
+  }
+}

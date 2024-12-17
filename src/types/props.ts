@@ -57,6 +57,13 @@ export type TSettingListItemProps = {
     dropDownLabel?: string,
     color?: ColorValue
 }
+export type TAppLanguageListItemProps = {
+    name: string,
+    languageCode: string,
+    isChecked: boolean,
+    onPress?: ()=>void,
+    // color?: ColorValue
+}
 export type TSettingsGroupView = {
     title: string,
     // items?: TSettingListItemProps[],

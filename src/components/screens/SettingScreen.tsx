@@ -9,8 +9,19 @@ import SingleItemCard from "../cards/SingleItemCard";
 import { ScrollView } from "react-native-gesture-handler";
 import Share, { ShareOptions } from 'react-native-share';
 import { settings_contact_us, settings_daily_tts_usage, settings_delete_account, settings_group_about_title, settings_group_account_title, settings_group_build_title, settings_group_preferences_title, settings_language, settings_log_out, settings_privacy_policy, settings_rate, settings_restore_purchase, settings_share, settings_upgrade_to_premium } from "../others/strings";
+import { useTranslation } from "react-i18next";
+import { useRef } from "react";
+import { TrueSheet } from "@lodev09/react-native-true-sheet";
+import AppLanguageBottomSheetView from "./AppLanguageBS";
+import { useMMKVString } from "react-native-mmkv";
+import { useMMKV } from "react-native-mmkv";
+import { SupportedAppLanguages } from "@/src/i18n/languages";
 
 export default function SettingScreen() : React.JSX.Element {
+    const { t } = useTranslation();
+    const MMKV = useMMKV({id: "general"});
+    const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
+    const appLanguageBSRef = useRef<TrueSheet>(null)
     const url = 'https://apps.apple.com/us/app/ug-partner/id6448349079';
     const title = 'Past Questions App';
     const message = 'Hello friend, kindly access all your UG past questions and also calculate your FGPA from this newly updated app.\n\nIOS:\nhttps://apps.apple.com/us/app/ug-partner/id6448349079\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.uggradespartner\n';
@@ -44,7 +55,7 @@ export default function SettingScreen() : React.JSX.Element {
     async function handleShare(){
         try {
             await Share.open(shareOptions);
-            console.log("HERE")
+            // console.log("HERE")
             
         } catch (error) {
             console.log(error)
@@ -70,78 +81,85 @@ export default function SettingScreen() : React.JSX.Element {
             console.log(error)
         }
     }
+    async function handleLanguage() {
+        appLanguageBSRef.current?.present();
+    }
     return (
         // <SafeAreaView style={styles.scrollView}>
-            <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer}>
-                <SingleItemCard 
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
+                {/* <SingleItemCard 
                     title="user6@example.com" 
                     iconName="account-circle" 
                     position={0}
-                    subtitle={settings_upgrade_to_premium}
+                    subtitle={t("settings.upgrade_to_premium_text")}
                     noImageBackground={true}  
-                />
+                /> */}
                 <SettingsGroupView 
-                    title={settings_group_preferences_title}
+                    title={t("settings.group.preferences_title")}
                 >
                     <SettingListItem 
-                        name={settings_daily_tts_usage}
+                        name={t("settings.daily_tts_usage")}
                         iconName="volume-high"
                     />
                     <SettingListItem 
-                        name={settings_language} 
-                        dropDownLabel={"English Language"}
+                        name={t("settings.language")} 
+                        dropDownLabel={SupportedAppLanguages[selectedLanguage || "en"]}
                         iconName="language"
                         iconType="MaterialIcons"
+                        onPress={handleLanguage}
                     />
                 </SettingsGroupView>
                 <SettingsGroupView 
-                    title={settings_group_about_title} 
+                    title={t("settings.group.about_title")} 
                 >
                     <SettingListItem 
-                        name={settings_share}
+                        name={t("settings.share")}
                         iconName="share-variant-outline"
                         onPress={handleShare}
                     />
                     <SettingListItem 
-                        name={settings_privacy_policy}
+                        name={t("settings.privacy_policy")}
                         iconName="eye-outline"
                     />
                     <SettingListItem 
-                        name={settings_rate}
+                        name={t("settings.rate")}
                         iconName="star-outline"
                         onPress={handleRate}
                     />
                     <SettingListItem 
-                        name={settings_contact_us}
+                        name={t("settings.contact_us")}
                         iconName="email-outline"
                     />
                 </SettingsGroupView>
                 <SettingsGroupView 
-                    title={settings_group_account_title}
+                    title={t("settings.group.account_title")}
                 >
                     <SettingListItem 
-                        name={settings_restore_purchase}
+                        name={t("settings.restore_purchase")}
                         iconName="restore"
                     />
                     <SettingListItem 
-                        name={settings_log_out}
+                        name={t("settings.log_out")}
                         iconName="logout-variant"
                         color={"red"}
                     />
                     <SettingListItem 
-                        name={settings_delete_account}
+                        name={t("settings.delete_account")}
                         iconName="trash-can-outline"
                         color={"red"}
                     />
                 </SettingsGroupView>
                 <SettingsGroupView 
-                    title={settings_group_build_title}
+                    title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
                         name={"0.0.000.1(0.01)"}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>
+                <AppLanguageBottomSheetView
+                    sheetRef={appLanguageBSRef}
+                />
             </ScrollView>
 
         // </SafeAreaView>

@@ -13,8 +13,10 @@ import RecentlyAddedCard from "../cards/RecentlyAddedCard";
 import ParallaxBanner from "../carousels/parallax";
 import Colors from "../ui/colors";
 import NoItemView from "../views/NoItemView";
+import { useTranslation } from "react-i18next";
 
 export default function HomeScreen(): React.JSX.Element {
+    const { t } = useTranslation();
     // Fetch all books once
     const allBooks = useDatabaseTable<Book>(TableNames.BOOKS, [
         Q.where(BookColumns.CREATED_AT, Q.notEq(null))
@@ -65,7 +67,7 @@ export default function HomeScreen(): React.JSX.Element {
                 </>
                 :
                 <NoItemView
-                    text="No document added yet. Click on Add button to add a document."
+                    text={t("home.no_item_text")}
                     onPress={handleNoItemPress}
                 />
             }
@@ -76,10 +78,8 @@ export default function HomeScreen(): React.JSX.Element {
 const styles = StyleSheet.create({
     scrollView: {
         backgroundColor: Colors.light.primaryBackground,
-        // backgroundColor: "white",
     },
     scrollViewContentContainer: {
         paddingBottom: 100,
-        // flex: 1
     },
 })

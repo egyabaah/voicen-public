@@ -8,8 +8,10 @@ import PrimaryButton from "../buttons/PrimaryButton";
 import {  email_label,  reset_password_label, forgot_password_intro_text_title, forgot_password_intro_text_subtitle } from "../others/strings";
 import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function ForgotPasswordScreen () : React.JSX.Element {
+    const { t } = useTranslation();
     const safeAreaInsets = useSafeAreaInsets();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
@@ -86,9 +88,9 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
                         source={require("../../assets/images/mainBg1.png")}
                         style={[styles.fixed, styles.imageContainer]}
                     > */}
-                        <IntroText title={forgot_password_intro_text_title} subtitle={forgot_password_intro_text_subtitle}/>
+                        <IntroText title={t("auth.forgot_password_intro_title")} subtitle={t("auth.forgot_password_intro_subtitle")}/>
                         <FormTextInput 
-                            mainLabel={email_label} 
+                            mainLabel={t("auth.email_label")} 
                             supportingText="Required*" 
                             inputValue={email}
                             setInputValue={setEmail}
@@ -97,7 +99,7 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
                             onSubmitEditing={()=>{}}
                             textInputRef={emailTextInputRef}
                         />
-                        <PrimaryButton labelText={reset_password_label} onPress={resetPassword} width={"100%"} />
+                        <PrimaryButton labelText={t("auth.reset_password_label")} onPress={resetPassword} width={"100%"} />
 
 
                 </ScrollView>

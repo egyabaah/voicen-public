@@ -11,10 +11,12 @@ import { router } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Routes } from "@/src/types/Enums";
 import { Image } from 'expo-image';
+import { useTranslation } from "react-i18next";
 
 
 export default function OnboardingScreen(): React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();
+    const { t } = useTranslation();
     function navigateToLoginScreen(){
         // navigation.navigate("Login")
         router.push(Routes.SIGNIN)
@@ -41,17 +43,17 @@ export default function OnboardingScreen(): React.JSX.Element {
                 }
             ]}
         >
-            <Text style={styles.title}>{onboarding_welcome_label}</Text>
+            <Text style={styles.title}>{t("onboarding.welcome_label")}</Text>
             <Image source={require("../../assets/images/onb21.png")} style={styles.image}/>
-            <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{onboarding_subtitle_label}</Text>
+            <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{t("onboarding.subtitle_label")}</Text>
             <View style={styles.ctaButtonsView}>
                 <PrimaryButton 
-                    labelText={login_label} 
+                    labelText={t("auth.login_label")} 
                     onPress={navigateToLoginScreen}
                     pressableStyle={styles.zeroMarginsButtons}
                 />
                 <SecondaryButton 
-                    labelText={sign_up_label} 
+                    labelText={t("auth.sign_up_label")} 
                     onPress={navigateToSignupScreen}
                     pressableStyle={styles.zeroMarginsButtons}
                 />

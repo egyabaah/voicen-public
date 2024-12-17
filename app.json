@@ -96,7 +96,8 @@
             "com.zhiliaoapp.musically"
           ]
         }
-      ]
+      ],
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true

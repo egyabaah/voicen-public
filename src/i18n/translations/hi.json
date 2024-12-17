@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "मूलपाठ",
+    "text_subtitle": "सुनने के लिए टेक्स्ट टाइप करें या पेस्ट करें",
+    "link_title": "वेब लिंक चिपकाएँ",
+    "link_subtitle": "किसी भी वेबसाइट की सामग्री सुनें",
+    "document_title": "एक पीडीएफ फाइल जोड़ें",
+    "document_subtitle": "अपने डिवाइस से PDF फ़ाइल जोड़ें",
+    "list_documents_title": "आपके डिवाइस पर सभी PDF फ़ाइलें",
+    "list_documents_subtitle": "अपने डिवाइस पर सभी PDF फ़ाइलों की सूची बनाएं",
+    "scan_title": "वेब लिंक चिपकाएँ",
+    "scan_subtitle": "किसी भी वेबसाइट की सामग्री सुनने के लिए उसका लिंक चिपकाएँ",
+    "screen_title": "जोड़ना"
+  },
+  "banners": {
+    "upgrade_title": "प्रीमियम में अपग्रेड करें",
+    "upgrade_subtitle": "सभी सुविधाओं तक असीमित पहुंच का आनंद लें",
+    "new_features_title": "नई सुविधाओं",
+    "new_features_subtitle": "• डार्क मोड\n• ऑफ़लाइन वॉयस",
+    "special_offer_title": "खास पेशकश",
+    "special_offer_subtitle": "जल्द आ रहा है...",
+    "more_title": "और भी आने को है",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "नई लाइब्रेरी बनाएं",
+    "reading_progress_text": "पठन प्रगति",
+    "screen_title": "पुस्तकालय",
+    "favourites_text": "पसंदीदा",
+    "now_reading_text": "अभी पढ़ रहे हैं",
+    "completed_text": "पुरा होना."
+  },
+  "notes": {
+    "screen_title": "नोट्स"
+  },
+  "reading": {
+    "speed_label": "रफ़्तार",
+    "pitch_label": "आवाज़ का उतार-चढ़ाव",
+    "progress_label": "पुरा होना:"
+  },
+  "onboarding": {
+    "welcome_label": "वॉयसन में आपका स्वागत है",
+    "subtitle_label": "जानें कि वॉइसन आपके टेक्स्ट को कैसे आवाज़ देता है. चलते-फिरते सुनकर अपने दस्तावेज़ों को सुनने के तरीके को बदलें. अभी साइन अप करें और अपने टेक्स्ट को जीवंत बनाएँ!"
+  },
+  "auth": {
+    "login_label": "लॉग इन करें",
+    "sign_up_label": "साइन अप करें",
+    "reset_password_label": "पासवर्ड रीसेट",
+    "already_have_account_text": "क्या आपके पास पहले से एक खाता मौजूद है?",
+    "email_label": "ईमेल",
+    "password_label": "पासवर्ड",
+    "forgot_password_text": "पासवर्ड भूल गए?",
+    "create_new_account_text": "खाता बनाएं?",
+    "signup_intro_title": "खाता बनाएं",
+    "signup_intro_subtitle": "अपने पाठ को आवाज़ देने के लिए अभी खाता बनाएँ",
+    "login_intro_title": "वापसी पर स्वागत है!",
+    "login_intro_subtitle": "अपने खाते तक पहुंचने के लिए लॉग इन करें और जहां से छोड़ा था, वहीं से जारी रखें.",
+    "reset_password_intro_title": "पासवर्ड रीसेट",
+    "reset_password_intro_subtitle": "कृपया वह ईमेल दर्ज करें जिससे आपने अपना खाता बनाया था.",
+    "forgot_password_intro_title": "पासवर्ड भूल गए?",
+    "forgot_password_intro_subtitle": "अपना ईमेल पता दर्ज करें और हम आपको अपना पासवर्ड रीसेट करने के लिए एक लिंक भेजेंगे."
+  },
+  "sliders": {
+    "speed_label": "रफ़्तार",
+    "speed_text_view_label": "रफ़्तार:",
+    "pitch_label": "आवाज़ का उतार-चढ़ाव",
+    "pitch_text_view_label": "आवाज़ का उतार-चढ़ाव:"
+  },
+  "home": {
+    "no_item_text": "अभी तक कोई दस्तावेज़ नहीं जोड़ा गया. दस्तावेज़ जोड़ने के लिए जोड़ें बटन पर क्लिक करें.",
+    "recently_added_text": "हाल ही में जोड़ा",
+    "currently_reading_text": "फिलहाल रीडिंग"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "प्रीमियम में अपग्रेड करें",
+    "premium_text": "अधिमूल्य",
+    "group": {
+      "preferences_title": "प्राथमिकताएं",
+      "about_title": "के बारे में",
+      "account_title": "खाता",
+      "build_title": "निर्माण"
+    },
+    "daily_tts_usage": "दैनिक टीटीएस उपयोग",
+    "dark_mode": "डार्क मोड",
+    "version": "संस्करण",
+    "terms_of_service": "सेवा की शर्तें",
+    "privacy_policy": "गोपनीयता नीति",
+    "language": "भाषा",
+    "share": "आवाज़ साझा करें",
+    "rate": "रेटिंग आवाज़",
+    "contact_us": "हमसे संपर्क करें",
+    "restore_purchase": "पुनःस्थापन क्रय",
+    "log_out": "लॉग आउट",
+    "delete_account": "खाता हटा दो"
+  },
+  "bottom_tab": {
+    "label_home": "घर",
+    "label_add": "जोड़ना",
+    "label_library": "पुस्तकालय",
+    "label_notes": "नोट्स"
+  },
+  "search": {
+    "home_placeholder": "खोज...",
+    "library_placeholder": "लाइब्रेरी खोजें..."
+  },
+  "player": {
+    "speed_label_text": "रफ़्तार",
+    "voice_label_text": "आवाज़"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "文本",
+    "text_subtitle": "输入或粘贴文本即可收听",
+    "link_title": "粘贴网页链接",
+    "link_subtitle": "收听任何网站的内容",
+    "document_title": "添加 PDF 文件",
+    "document_subtitle": "从您的设备添加 PDF 文件",
+    "list_documents_title": "您设备上的所有 PDF 文件",
+    "list_documents_subtitle": "列出设备上的所有 PDF 文件",
+    "scan_title": "粘贴网页链接",
+    "scan_subtitle": "粘贴任意网站的链接即可收听其内容",
+    "screen_title": "添加"
+  },
+  "banners": {
+    "upgrade_title": "升级至高级版",
+    "upgrade_subtitle": "享受无限制使用所有功能",
+    "new_features_title": "新功能",
+    "new_features_subtitle": "• 暗黑模式 \n• 离线语音",
+    "special_offer_title": "特别优惠",
+    "special_offer_subtitle": "即将推出...",
+    "more_title": "更多精彩",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "创建新库",
+    "reading_progress_text": "阅读进度",
+    "screen_title": "图书馆",
+    "favourites_text": "收藏夹",
+    "now_reading_text": "现在阅读",
+    "completed_text": "完全的"
+  },
+  "notes": {
+    "screen_title": "笔记"
+  },
+  "reading": {
+    "speed_label": "速度",
+    "pitch_label": "沥青",
+    "progress_label": "完全的："
+  },
+  "onboarding": {
+    "welcome_label": "欢迎来到 Voicen",
+    "subtitle_label": "了解 Voicen 如何为您的文本赋予声音。通过随时随地聆听改变您体验文档的方式。立即注册并让您的文本焕然一新！"
+  },
+  "auth": {
+    "login_label": "登录",
+    "sign_up_label": "报名",
+    "reset_password_label": "重置密码",
+    "already_have_account_text": "已有账户？",
+    "email_label": "电子邮件",
+    "password_label": "密码",
+    "forgot_password_text": "忘记密码？",
+    "create_new_account_text": "创建一个帐号？",
+    "signup_intro_title": "创建账户",
+    "signup_intro_subtitle": "立即创建帐号，为您的文本发声",
+    "login_intro_title": "欢迎回来！",
+    "login_intro_subtitle": "登录以访问您的帐号并继续您上次中断的操作。",
+    "reset_password_intro_title": "重设密码",
+    "reset_password_intro_subtitle": "请输入您创建帐号时使用的电子邮件。",
+    "forgot_password_intro_title": "忘记密码？",
+    "forgot_password_intro_subtitle": "输入您的电子邮件地址，我们将向您发送重置密码的链接。"
+  },
+  "sliders": {
+    "speed_label": "速度",
+    "speed_text_view_label": "速度：",
+    "pitch_label": "沥青",
+    "pitch_text_view_label": "沥青："
+  },
+  "home": {
+    "no_item_text": "尚未添加任何文档。单击添加按钮添加文档。",
+    "recently_added_text": "最近添加",
+    "currently_reading_text": "目前正在阅读"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "升级至高级版",
+    "premium_text": "优质的",
+    "group": {
+      "preferences_title": "偏好",
+      "about_title": "关于",
+      "account_title": "帐号",
+      "build_title": "建造"
+    },
+    "daily_tts_usage": "每日 TTS 使用量",
+    "dark_mode": "暗黑模式",
+    "version": "版本",
+    "terms_of_service": "服务条款",
+    "privacy_policy": "隐私政策",
+    "language": "语言",
+    "share": "分享语音",
+    "rate": "评价语音",
+    "contact_us": "联系我们",
+    "restore_purchase": "恢复购买",
+    "log_out": "登出",
+    "delete_account": "删除帐号"
+  },
+  "bottom_tab": {
+    "label_home": "家",
+    "label_add": "添加",
+    "label_library": "图书馆",
+    "label_notes": "笔记"
+  },
+  "search": {
+    "home_placeholder": "搜索...",
+    "library_placeholder": "搜索图书馆..."
+  },
+  "player": {
+    "speed_label_text": "速度",
+    "voice_label_text": "嗓音"
+  }
+}

@@ -8,9 +8,11 @@ import BookService from "@/src/data/wmdb/services/BookService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
+import { useTranslation } from "react-i18next";
 
 
 export default function AddScreen() : React.JSX.Element{
+    const { t } = useTranslation();
     const handlePickFile = async () => {
         try {
           const result = await FileService.pickAndMoveDocument();
@@ -76,22 +78,22 @@ export default function AddScreen() : React.JSX.Element{
         <View style={styles.mainView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer}>
                 <SingleItemCard 
-                    title={add_text_title} 
-                    subtitle={add_text_subtitle} 
+                    title={t("add.text_title")} 
+                    subtitle={t("add.text_subtitle")} 
                     iconName="text-box-outline" 
                     position={1}
                     onPress={()=>{router.push(Routes.INPUTTEXT)}}
                 />
                 <SingleItemCard 
-                    title={add_document_title} 
-                    subtitle={add_document_subtitle} 
+                    title={t("add.document_title")} 
+                    subtitle={t("add.document_subtitle")} 
                     iconName="file-pdf-box" 
                     position={2}
                     onPress={handlePickFile}
                 />
                 <SingleItemCard 
-                    title={add_link_title} 
-                    subtitle={add_link_subtitle} 
+                    title={t("add.link_title")} 
+                    subtitle={t("add.link_subtitle")} 
                     iconName="link-variant" 
                     position={3}
                 />

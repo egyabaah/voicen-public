@@ -11,8 +11,10 @@ import { already_have_account_text, email_label, password_label, sign_up_label, 
 import { router } from "expo-router";
 import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function SignUpScreen () : React.JSX.Element {
+    const { t } = useTranslation();
     const safeAreaInsets = useSafeAreaInsets();
 
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
@@ -99,9 +101,9 @@ export default function SignUpScreen () : React.JSX.Element {
                         source={require("../../assets/images/mainBg1.png")}
                         style={[styles.fixed, styles.imageContainer]}
                     > */}
-                        <IntroText title={signup_intro_text_title} subtitle={signup_intro_text_subtitle}/>
+                        <IntroText title={t("auth.signup_intro_title")} subtitle={t("auth.signup_intro_subtitle")}/>
                         <FormTextInput 
-                            mainLabel={email_label} 
+                            mainLabel={t("auth.email_label")} 
                             supportingText="Required*" 
                             inputValue={email}
                             setInputValue={setEmail}
@@ -111,7 +113,7 @@ export default function SignUpScreen () : React.JSX.Element {
                             textInputRef={emailTextInputRef}
                         />
                         <PasswordTextInput
-                            mainLabel={password_label}
+                            mainLabel={t("auth.password_label")}
                             supportingText="Required*" 
                             inputValue={password}
                             setInputValue={setPassword}
@@ -126,10 +128,10 @@ export default function SignUpScreen () : React.JSX.Element {
                             setInputValue={setConfirmPassword}
                             textInputRef={confirmPasswordTextInputRef}
                         /> */}
-                        <PrimaryButton labelText={sign_up_label} onPress={signUpWithEmail} width={"100%"} />
+                        <PrimaryButton labelText={t("auth.sign_up_label")} onPress={signUpWithEmail} width={"100%"} />
 
                         <TextButton 
-                            labelText={already_have_account_text} 
+                            labelText={t("auth.already_have_account_text")} 
                             onPress={navigateToLoginScreen}
                             marginTop={0}
                         />

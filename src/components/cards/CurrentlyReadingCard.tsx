@@ -2,15 +2,17 @@ import React, { useMemo } from "react";
 import ListCardView from "./ListCardView";
 import { currently_reading_text } from "../others/strings";
 import { TFileListCardProps } from "@/src/types/props";
+import { useTranslation } from "react-i18next";
 
 export default function CurrentlyReadingCard({data}: TFileListCardProps) : React.JSX.Element {
+    const { t } = useTranslation();
     const MemoizedListCardView = useMemo(() : React.JSX.Element=>{
-        console.log("Re-rendered")
+        // console.log("Re-rendered")
         return (<ListCardView
-                    title={currently_reading_text}
+                    title={t("home.currently_reading_text")}
                     data={data}
                 />)
-    }, [data])
+    }, [data, t])
     // console.log("Created")
 
     return (

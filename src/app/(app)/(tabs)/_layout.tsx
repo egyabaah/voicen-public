@@ -10,9 +10,11 @@ import { StyleSheet } from 'react-native';
 import MainHeader from '@/src/components/headers/MainHeader';
 import TabBarLabel from '@/src/components/navigation/components/TabBarLabel';
 import { add_screen_title, library_screen_title, notes_screen_title } from '@/src/components/others/strings';
+import { useTranslation } from 'react-i18next';
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
+  const { t } = useTranslation();
 
   return (
     <Tabs
@@ -35,7 +37,7 @@ export default function TabLayout() {
           headerStyle: {
               // height: 56,
           },
-          tabBarLabel: (props) => (TabBarLabel({...props, label: "Home"}))
+          tabBarLabel: (props) => (TabBarLabel({...props, label: t("bottom_tab.label_home")}))
         }}
       />
       <Tabs.Screen
@@ -45,12 +47,12 @@ export default function TabLayout() {
           tabBarIcon: ({focused}) => {
             return <TabBarIcon focused={focused} activeName={"plus-circle"} inactiveName={"plus-circle-outline"}/>
           },
-          header: (props)=>{return <MainHeader {...props} title={add_screen_title}/>},
+          header: (props)=>{return <MainHeader {...props} title={t("add.screen_title")}/>},
           headerStyle: {
               // height: 56,
           },
           tabBarLabelStyle: styles.tabBarLabel,
-          tabBarLabel: (props) => (TabBarLabel({...props, label: add_screen_title}))
+          tabBarLabel: (props) => (TabBarLabel({...props, label: t("bottom_tab.label_add")}))
         }}
       />
       <Tabs.Screen
@@ -60,11 +62,11 @@ export default function TabLayout() {
           tabBarIcon: ({focused}) => {
             return <TabBarIcon focused={focused} activeName={"bookshelf"} inactiveName={"bookshelf"}/>
           },
-          header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={library_screen_title}/>},
+          header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>},
           headerStyle: {
               // height: 56,
           },
-          tabBarLabel: (props) => (TabBarLabel({...props, label: "Library"}))
+          tabBarLabel: (props) => (TabBarLabel({...props, label: t("bottom_tab.label_library")}))
         }}
       />
       <Tabs.Screen
@@ -74,12 +76,12 @@ export default function TabLayout() {
           tabBarIcon: ({focused}) => {
             return <TabBarIcon focused={focused} activeName={"notebook"} inactiveName={"notebook-outline"}/>
         },
-        header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={false} title={notes_screen_title}/>},
+        header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={false} title={t("notes.screen_title")}/>},
         headerStyle: {
             // height: 56,
         },
         // tabBarIcon: (props) => {return <MaterialCommunityIcon name="notebook-outline" iconColor={"black"}/>},
-        tabBarLabel: (props) => (TabBarLabel({...props, label: "Notes"}))
+        tabBarLabel: (props) => (TabBarLabel({...props, label: t("bottom_tab.label_notes")}))
         }}
       />
     </Tabs>

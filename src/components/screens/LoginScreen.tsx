@@ -13,8 +13,10 @@ import { useDispatch } from "react-redux";
 import { supabase } from "@/src/services/supabase/supabase";
 import { setAuthState } from "@/src/state/redux/auth/authSlice";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
 
 export default function LoginScreen () : React.JSX.Element {
+    const { t } = useTranslation();
     const safeAreaInsets = useSafeAreaInsets();
 
     const dispatch = useDispatch();
@@ -56,7 +58,7 @@ export default function LoginScreen () : React.JSX.Element {
             console.log(data.session);
         }
         // dispatch(setAuthState({ user: data.user, session: data.session}));
-        router.replace(Routes.HOME);
+        // router.replace(Routes.HOME);
     }
 
     function navigateToSignupScreen(){
@@ -91,9 +93,9 @@ export default function LoginScreen () : React.JSX.Element {
                 onLayout={onLayout}
             >
                 {/* <Text></Text> */}
-                <IntroText title={login_intro_text_title} subtitle={login_intro_text_subtitle} />
+                <IntroText title={t("auth.login_intro_title")} subtitle={t("auth.login_intro_subtitle")} />
                 <FormTextInput 
-                    mainLabel={email_label} 
+                    mainLabel={t("auth.email_label")} 
                     supportingText="Required*" 
                     inputValue={email}
                     setInputValue={setEmail}
@@ -103,7 +105,7 @@ export default function LoginScreen () : React.JSX.Element {
                     textInputRef={emailTextInputRef}
                 />
                 <PasswordTextInput
-                    mainLabel={password_label}
+                    mainLabel={t("auth.password_label")}
                     supportingText="Required*" 
                     inputValue={password}
                     setInputValue={setPassword}
@@ -112,7 +114,7 @@ export default function LoginScreen () : React.JSX.Element {
                     textInputRef={passwordTextInputRef}
                 />
                 <TextButton 
-                    labelText={forgot_password_text} 
+                    labelText={t("auth.forgot_password_text")} 
                     onPress={navigateToResetPassword}
                     marginTop={0}
                     alignSelf="flex-end"
@@ -126,10 +128,10 @@ export default function LoginScreen () : React.JSX.Element {
                     setInputValue={setConfirmPassword}
                     textInputRef={confirmPasswordTextInputRef}
                 /> */}
-                <PrimaryButton labelText={login_label} onPress={signIn} width={"100%"} />
+                <PrimaryButton labelText={t("auth.login_label")} onPress={signIn} width={"100%"} />
 
                 <TextButton 
-                    labelText={create_new_account_text} 
+                    labelText={t("auth.create_new_account_text")} 
                     onPress={navigateToSignupScreen}
                     marginTop={0}
                 />
