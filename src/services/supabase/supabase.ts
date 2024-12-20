@@ -32,8 +32,13 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
         storage: mmkvStorageConfig,
         autoRefreshToken: true,
         persistSession: true,
-        // detectSessionInUrl: false,
+        detectSessionInUrl: false,
     },
+    realtime: {
+        params: {
+            eventsPerSecond: 10
+        }
+    }
 })
 
 async function restoreOfflineSession() {
