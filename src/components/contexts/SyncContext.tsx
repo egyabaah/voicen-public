@@ -73,8 +73,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     useEffect(()=>{
+        // supabase.storage.from("documents/user_id").upload("id.pdf", )
         
-        const tables = ['books', 'library', 'library_books', 'notes', 'pronounciation_dictionary'];
+        // const tables = ['books', 'library', 'library_books', 'notes', 'pronounciation_dictionary'];
+        const tables = ['user_changes'];
         const channel = supabase.channel('db-changes')
         setupSupabaseChannel(channel, tables, sync);
         channel.subscribe();

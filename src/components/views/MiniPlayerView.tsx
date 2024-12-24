@@ -5,14 +5,24 @@ import BoxProgressBar from "../utils/BoxProgressBar"
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon"
 import PdfIcon from "../icons/DefPdfIcon"
 import { Margins } from "../ui/styles/styles"
+import { MimeTypes, SupportedMimeTypes } from "@/src/types/mimeTypes"
+import MemoizedFileIcon from "../utils/MemoizedFileIcon"
+import { FileIconNames } from "../others/constants"
 
-export default function PlayingFooterView() : React.JSX.Element {
+export default function MiniPlayerView() : React.JSX.Element {
+    const fileType = SupportedMimeTypes.PDF
     
     return (
         <View style={styles.mainView}>
+            <BoxProgressBar/>
+
             <View style={styles.contentView}>
                 <View style={styles.iconView}>
-                    <PdfIcon iconSize={20} />
+                <MemoizedFileIcon 
+                    iconName={FileIconNames[fileType]} 
+                    iconType={fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
+                    iconSize={20}
+                />
                 </View>
                 <View style={styles.titleView}>
                     <Text numberOfLines={1}>Ananse in the land</Text>
@@ -25,7 +35,6 @@ export default function PlayingFooterView() : React.JSX.Element {
                     </View>
                 </View>
             </View>
-            <BoxProgressBar/>
         </View>
     )
 }

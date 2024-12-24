@@ -14,37 +14,37 @@ import { ImageBackground } from 'expo-image';
 const iconCache: { [key: string]: JSX.Element } = {};
 
 // Function to generate or retrieve cached icons
-const getCachedIcon = (iconName: string, iconType: TIconTypes) => {
-  if (!iconCache[iconName]) {
+const getCachedIcon = (iconName: string, iconType: TIconTypes, iconSize?: number) => {
+  if (!iconCache[`${iconName}_${iconSize}`]) {
     // Example SVG generation (replace with your actual SVG content)
     switch (iconType) {
         case "FA6":
-            iconCache[iconName] = <FA6Icon name={iconName} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <FA6Icon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
             break;
         case "MaterialCommunityIcons":
-            iconCache[iconName] = <MaterialCommunityIcon name={iconName} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialCommunityIcon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
             break;
         case "MaterialIcons":
-            iconCache[iconName] = <MaterialIcon name={iconName} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialIcon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
             break;
         default:
             break;
     }
   }
-  return iconCache[iconName];
+  return iconCache[`${iconName}_${iconSize}`];
 };
 
 // Memoized component
-const MemoizedFileIcon = memo(({ iconName, iconType }: TMemoizedFileIconProps) => {
+const MemoizedFileIcon = memo(({ iconName, iconType, iconSize }: TMemoizedFileIconProps) => {
   return (
     <ImageBackground
       contentFit="fill"
       source={require('../../assets/images/pdf_background.png')}
-      style={styles.imageView}
+      style={[styles.imageView, iconSize? {width: "100%", height: "100%"}: null]}
       imageStyle={styles.image}
     >
       <View style={styles.iconView}>
-        {getCachedIcon(iconName || 'file-pdf', iconType || "FA6")}
+        {getCachedIcon(iconName || 'file-pdf', iconType || "FA6", iconSize)}
       </View>
     </ImageBackground>
   );
@@ -63,8 +63,10 @@ const styles = StyleSheet.create({
 
     },
     image: {
-        width: 65,
-        height: 65,
+        // width: 65,
+        // height: 65,
+        width: "100%",
+        height: "100%",
         borderRadius: 10
     },
     iconView: {

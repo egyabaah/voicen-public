@@ -1,3 +1,4 @@
+import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
 import { SyncProvider } from "@/src/components/contexts/SyncContext";
 import { database } from "@/src/data/wmdb/database";
 import { RootState } from "@/src/state/redux/store";
@@ -17,17 +18,19 @@ export default function AppLayout() {
     // This layout can be deferred because it's not the root layout.
     return (
         <DatabaseProvider database={database}>
-            <SyncProvider>
-                <Stack 
-                    initialRouteName="(tabs)"
-                    screenOptions={{ headerShown: false }}
-                >
-                    <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                    <Stack.Screen name="document/[id]" options={{ headerShown: false }} />
-                    <Stack.Screen name="input-text" />
-                    <Stack.Screen name="settings" options={{ headerShown: true, headerTitle: "Settings" }}/>
-                </Stack>
-            </SyncProvider>
+            <SheetProvider>
+                <SyncProvider>
+                    <Stack 
+                        initialRouteName="(tabs)"
+                        screenOptions={{ headerShown: false }}
+                    >
+                        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                        <Stack.Screen name="document/[id]" options={{ headerShown: false }} />
+                        <Stack.Screen name="input-text" />
+                        <Stack.Screen name="settings" options={{ headerShown: true, headerTitle: "Settings" }}/>
+                    </Stack>
+                </SyncProvider>
+            </SheetProvider>
         </DatabaseProvider>
     );
 }

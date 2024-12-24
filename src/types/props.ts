@@ -64,6 +64,13 @@ export type TAppLanguageListItemProps = {
     onPress?: ()=>void,
     // color?: ColorValue
 }
+export type TMenuListItemProps = {
+    name: string,
+    iconName: string,
+    iconType?: TIconTypes,
+    onPress?: ()=>void,
+    color?: ColorValue
+}
 export type TSettingsGroupView = {
     title: string,
     // items?: TSettingListItemProps[],
@@ -95,7 +102,8 @@ export type TFileListCardProps = {
 
 export type TMemoizedFileIconProps = {
     iconName: string,
-    iconType: TIconTypes
+    iconType: TIconTypes,
+    iconSize?: number
 }
 
 export type TLanguageCardViewProps = {
