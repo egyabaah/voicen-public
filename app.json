@@ -97,7 +97,15 @@
           ]
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      [
+        "react-native-edge-to-edge",
+        {
+          "android": {
+            "parentTheme": "Material3"
+          }
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
