@@ -4,6 +4,8 @@ import { Redirect, router, Slot, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect,  } from 'react';
 import 'react-native-reanimated';
+import { KeyboardProvider } from 'react-native-keyboard-controller';
+import { SystemBars } from "react-native-edge-to-edge";
 import { useColorScheme } from '@/src/hooks/useColorScheme';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { RootState, store } from '@/src/state/redux/store';
@@ -14,6 +16,8 @@ import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
 import { Routes } from '../types/Enums';
 import "@/src/i18n";
+import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 
 
@@ -43,11 +47,14 @@ function AppContent() : React.JSX.Element {
       };
       
   }, []);
+  const insets = useSafeAreaInsets();
 
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <Slot/>
-    </GestureHandlerRootView>
+    <View style={{ flex: 1, paddingBottom: insets.bottom}}>
+      <GestureHandlerRootView style={{ flex: 1 }}>
+        <Slot/>
+      </GestureHandlerRootView>
+    </View>
   )
 }
 
@@ -76,9 +83,12 @@ export default function RootLayout() {
 
   return (
     <Provider store={store}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <AppContent/>
-      </ThemeProvider>
+      <KeyboardProvider>
+        <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+          <SystemBars style="auto" />
+          <AppContent/>
+        </ThemeProvider>
+      </KeyboardProvider>
     </Provider>
   );
 }

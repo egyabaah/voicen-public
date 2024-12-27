@@ -1,6 +1,7 @@
 import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
 import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native"
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
+import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add this line
 import { Session, User } from "@supabase/supabase-js";
 import { StackScreenProps } from "@react-navigation/stack";
 import { ReactNode } from "react";
@@ -124,6 +125,15 @@ export type TMainHeaderProps = BottomTabHeaderProps & {
     shouldShowSearchBar?: boolean,
     shouldShowSearchIcon?: boolean,
     title?: string
+    
+}
+export type TStackHeaderProps = NativeStackHeaderProps & {
+    shouldShowSearchMenu?: boolean,
+    shouldShowSearchBar?: boolean,
+    shouldShowSearchIcon?: boolean,
+    title?: string,
+    headerRight?: React.JSX.Element
+    // headerRight: React.JSX.Element
     
 }
 

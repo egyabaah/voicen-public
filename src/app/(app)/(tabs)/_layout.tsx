@@ -15,14 +15,16 @@ import MiniPlayerView from '@/src/components/views/MiniPlayerView';
 import FileMenuBottomSheetView from '@/src/components/screens/FileMenuBS';
 import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import { useSheet } from '@/src/components/contexts/DefBottomSheetContext';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
+  const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const { t } = useTranslation();
   const {sheetRef} = useSheet();
 
   return (
-    <View style={{flex: 1}}>
+    <View style={{ flex: 1, paddingTop: insets.top, }}>
 
       <Tabs
         screenOptions={{
@@ -31,6 +33,7 @@ export default function TabLayout() {
           tabBarLabelStyle: styles.tabBarLabel,
           tabBarStyle: styles.tabBar,
           tabBarHideOnKeyboard: true,
+          tabBarItemStyle: {height: 56}
           // headerShown: false,
         }}>
         <Tabs.Screen
@@ -104,6 +107,5 @@ const styles = StyleSheet.create({
   },
   tabBar: {
       height: 56,
-      // marginTop: 50,
   },
 })

@@ -13,6 +13,8 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
     const rippleViewBorderRadius = useSharedValue(1);
     // const 
 
+    console.log(props.duration)
+
 
     const handlePressIn = () => {
         // Animated.parallel([
@@ -26,7 +28,7 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
         //     })
         // ]).start();
         rippleViewWidth.value = withSpring(1, {
-            duration: props.duration ? props.duration : 100
+            duration: !Number.isNaN(props.duration) ? props.duration : 100
         })
         // rippleViewBorderRadius.value = withSpring(1)
 

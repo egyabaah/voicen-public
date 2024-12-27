@@ -11,14 +11,13 @@ import HeaderTitle from "./HeaderTitle";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function MainHeader(props: TMainHeaderProps) : React.JSX.Element {
-    const insets = useSafeAreaInsets()
     const [shouldShowSearchMenu, setShowSearchMenu] = useState(props.shouldShowSearchMenu);
     function onPressSearchIcon(){
         setShowSearchMenu(!shouldShowSearchMenu)
     }
 
     return (
-        <View style={[styles.mainView, {paddingTop: insets.top}]}>
+        <View style={[styles.mainView]}>
             <View style={styles.contentView}>
 
                 {shouldShowSearchMenu ? <SearchBar shouldAnimate={!props.shouldShowSearchMenu}/> : <HeaderTitle title={props.title}/>}

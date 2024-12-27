@@ -29,10 +29,6 @@ export default function OnboardingScreen(): React.JSX.Element {
         <ScrollView 
             style={[
                 styles.scrollView,
-                {
-                    marginTop: safeAreaInsets.top,
-                    marginBottom: safeAreaInsets.bottom
-                }
             ]}
             contentContainerStyle={[
                 styles.scrollContent,

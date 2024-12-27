@@ -9,6 +9,7 @@ import {  email_label,  reset_password_label, forgot_password_intro_text_title, 
 import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 export default function ForgotPasswordScreen () : React.JSX.Element {
     const { t } = useTranslation();
@@ -61,49 +62,33 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
     }
 
     return (
-        <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
-            style={[
-                styles.keyboardAvoidingView,
-                {
-                    marginTop: safeAreaInsets.top,
-                    marginBottom: safeAreaInsets.bottom
-                }
+        <KeyboardAwareScrollView 
+            keyboardShouldPersistTaps="handled" 
+            style={[styles.scrollView]} 
+            contentContainerStyle={[
+                styles.scrollContentContainer, {minHeight: scrollViewHeight}
             ]}
         >
+            {/* <BottomSheetView/> */}
+            {/* <Text></Text> */}
+            {/* <ImageBackground 
+                source={require("../../assets/images/mainBg1.png")}
+                style={[styles.fixed, styles.imageContainer]}
+            > */}
+                <IntroText title={t("auth.forgot_password_intro_title")} subtitle={t("auth.forgot_password_intro_subtitle")}/>
+                <FormTextInput 
+                    mainLabel={t("auth.email_label")} 
+                    supportingText="Required*" 
+                    inputValue={email}
+                    setInputValue={setEmail}
+                    inputMode="email"
+                    enterKeyHint="done"
+                    onSubmitEditing={()=>{}}
+                    textInputRef={emailTextInputRef}
+                />
+                <PrimaryButton labelText={t("auth.reset_password_label")} onPress={resetPassword} width={"100%"} />
+        </KeyboardAwareScrollView>
             
-                <ScrollView
-                    style={[styles.scrollView]}
-                    contentContainerStyle={[
-                        styles.scrollContentContainer,
-                        {minHeight: scrollViewHeight}
-                    ]}
-                    keyboardShouldPersistTaps="handled"
-                    onLayout={onLayout}
-                >
-                    {/* <BottomSheetView/> */}
-                    {/* <Text></Text> */}
-                    {/* <ImageBackground 
-                        source={require("../../assets/images/mainBg1.png")}
-                        style={[styles.fixed, styles.imageContainer]}
-                    > */}
-                        <IntroText title={t("auth.forgot_password_intro_title")} subtitle={t("auth.forgot_password_intro_subtitle")}/>
-                        <FormTextInput 
-                            mainLabel={t("auth.email_label")} 
-                            supportingText="Required*" 
-                            inputValue={email}
-                            setInputValue={setEmail}
-                            inputMode="email"
-                            enterKeyHint="done"
-                            onSubmitEditing={()=>{}}
-                            textInputRef={emailTextInputRef}
-                        />
-                        <PrimaryButton labelText={t("auth.reset_password_label")} onPress={resetPassword} width={"100%"} />
-
-
-                </ScrollView>
-        </KeyboardAvoidingView>
     )
 }
 
