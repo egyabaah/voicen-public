@@ -13,7 +13,6 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
     const rippleViewBorderRadius = useSharedValue(1);
     // const 
 
-    console.log(props.duration)
 
 
     const handlePressIn = () => {
