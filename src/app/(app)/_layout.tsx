@@ -32,7 +32,10 @@ export default function AppLayout() {
                         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
                         <Stack.Screen 
                             name="document/[id]" 
-                            options={{ headerShown: true }} 
+                            options={{ 
+                                headerShown: true,
+                                headerTitle: "", 
+                            }} 
                         />
                         <Stack.Screen name="input-text" />
                         <Stack.Screen 
