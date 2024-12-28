@@ -9,9 +9,14 @@ import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
 import { useTranslation } from "react-i18next";
+import uploadFileToSupabase from "@/src/services/io/FileUploadService";
+import { MimeTypes } from "@/src/types/mimeTypes";
+import { useSelector } from "react-redux";
+import { RootState } from "@/src/state/redux/store";
 
 
 export default function AddScreen() : React.JSX.Element{
+  const user = useSelector((state: RootState) => state.auth.user)
     const { t } = useTranslation();
     const handlePickFile = async () => {
         try {
@@ -39,11 +44,16 @@ export default function AddScreen() : React.JSX.Element{
 
             if (book) {
               console.log('Document added to library:', book);
+              if(user){
+
+                await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
+              }
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`)
             }
             // Alert.alert('File Picked', `File saved at: ${result.path}`);
           }
         } catch (error) {
+          console.log('Error picking file:', error);
           Alert.alert('Error', 'Failed to add selected document.\nPlease try again.');
         }
       };

@@ -29,7 +29,7 @@ export default function SettingScreen() : React.JSX.Element {
     const shareOptions : ShareOptions = Platform.select({
       ios: {
         activityItemSources: [
-          {
+        {
             // For sharing text.
             placeholderItem: { type: 'text', content: message },
             item: {
@@ -43,7 +43,7 @@ export default function SettingScreen() : React.JSX.Element {
               // For showing app icon on share preview.
               title: message,
             },
-          },
+        },
         ],
       },
       default: {
@@ -87,13 +87,13 @@ export default function SettingScreen() : React.JSX.Element {
     return (
         // <SafeAreaView style={styles.scrollView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
-                {/* <SingleItemCard 
+                <SingleItemCard 
                     title="user6@example.com" 
                     iconName="account-circle" 
                     position={0}
                     subtitle={t("settings.upgrade_to_premium_text")}
                     noImageBackground={true}  
-                /> */}
+                />
                 <SettingsGroupView 
                     title={t("settings.group.preferences_title")}
                 >
@@ -141,12 +141,12 @@ export default function SettingScreen() : React.JSX.Element {
                     <SettingListItem 
                         name={t("settings.log_out")}
                         iconName="logout-variant"
-                        color={"red"}
+                        color={Colors.light.danger}
                     />
                     <SettingListItem 
                         name={t("settings.delete_account")}
                         iconName="trash-can-outline"
-                        color={"red"}
+                        color={Colors.light.danger}
                     />
                 </SettingsGroupView>
                 <SettingsGroupView 
@@ -172,7 +172,7 @@ const styles = StyleSheet.create({
         flex: 1
     },
     mainView: {
-        flex: 1
+        flex: 1  
     },
     scrollViewContentContainer: {
         paddingBottom: 100,
