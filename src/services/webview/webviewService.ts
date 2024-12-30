@@ -33,6 +33,7 @@ class WebViewService {
     }
 
     injectJavaScript(script: string) {
+        // console.log(script)
         this.webViewRef?.current?.injectJavaScript(script);
     }
 
@@ -81,6 +82,10 @@ class WebViewService {
 
     getPageText(pageNumber: number, isPriority: boolean = false){
         this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
+    }
+
+    getBatchPageText(start: number, end: number) {
+        this.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}')`);
     }
 
     goToPage(pageNumber: number){
