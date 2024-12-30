@@ -20,8 +20,13 @@ export default abstract class PlaybackEngineBase {
         this.textService = TextService.getInstance();
         this.webViewService = WebViewService.getInstance();
     }
-    setBookId(bookId: string) {
+    async setBookId(bookId: string) {
         this.bookId = bookId;
+        const book = await BookService.getBookById(bookId);
+        if (book) {
+            this.currentUtteranceMarker.pageIndex = book.lastReadPage!;
+            this.currentUtteranceMarker.sentenceIndex = book.lastReadSentence!;
+        }
     }
     protected reset(){
         this.utteranceMarkers.clear();
@@ -88,7 +93,7 @@ export default abstract class PlaybackEngineBase {
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);
     }
     async updateBookProgress(pageIndex: number, sentenceIndex: number){
-        await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });
+        await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex, lastReadAt: new Date(Date.now()) });
     }
     async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0) {
         // console.log("PAGE INDEX: ", pageIndex)

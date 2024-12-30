@@ -25,11 +25,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const isBuffering = playbackState.state === State.Buffering;
     const playbackService = ServiceManager.getService("PlaybackService");
 
-    
+    async function setPlaybackBookId(){
+        await playbackService.setBookId(props.bookId);
+    }
 
     useEffect(()=>{
-        console.log(playbackService)
-        playbackService.setBookId(props.bookId)
+        // console.log(playbackService)
+        // playbackService.setBookId(props.bookId)
+        setPlaybackBookId();
     }, [props.bookId])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
@@ -57,6 +60,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     
 
     async function startPlayer(){
+        if (isBuffering || isPlaying){
+            await playbackService.pause();
+            return;
+        }
 
         await playbackService.play();
         

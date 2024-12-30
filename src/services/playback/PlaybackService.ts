@@ -35,10 +35,10 @@ export class PlaybackService {
     }
   }
 
-  setBookId(bookId: string){
+  async setBookId(bookId: string){
     this.bookId = bookId;
     console.log("SETTING BOOK ID: ", bookId)
-    this.engine.setBookId(bookId);
+    await this.engine.setBookId(bookId);
   }
 
   getBookId(): string {
