@@ -26,7 +26,7 @@ export default class StorageService {
         } 
         const compressedBuffer = this.compressText(pageText);
         storage.set(key, compressedBuffer);
-        this.savedKeys.push(key);
+        // this.savedKeys.push(key);
     }
 
     public getPage(bookId: string, pageIndex: number): string | null {
@@ -39,12 +39,19 @@ export default class StorageService {
         return decompressedText;
     }
 
+    public isPageSaved(bookId: string, pageIndex: number): boolean {
+        const key = this.createKey(bookId, pageIndex);
+        return this.keyExists(key);
+    }
+
     private createKey(bookId: string, pageIndex: number) : string {
         return `${bookId}_${pageIndex}`
     }
 
     private keyExists(key: string) : boolean {
-        return this.savedKeys.includes(key)
+        // console.log("SIZZE: ", storage.size)
+        return storage.contains(key);
+        // return this.savedKeys.includes(key)
     }
 
     private compressText(text: string) : Uint8Array {

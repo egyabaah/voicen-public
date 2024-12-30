@@ -6,6 +6,7 @@ import { DocumentReadingMode } from "./helpers/Enums";
 import TxtPageManager from "./helpers/TxtPageManager";
 import PageManager from "./commons/PageManager";
 import { loadFileChunk } from "@/src/components/utils/txtUtils";
+import WordCountManager from "../../duration/WordCountManager";
 
 // const BOOK_ID = "ES512AB23C"
 
@@ -39,6 +40,8 @@ export default class DocumentProcessor {
     // Fill with font ascent values
     public static ascentCache = new Map<string, number>();
 
+    private wordCountManager : WordCountManager;
+
     public static instance : DocumentProcessor | null = null;
 /**
  * Returns an instance of DocumentProcessor, ensuring only one instance is created.
@@ -59,6 +62,7 @@ export default class DocumentProcessor {
 
     private constructor(totalPageCount?: number) {
         this.init(totalPageCount);
+        this.wordCountManager = WordCountManager.getInstance();
     }
 
     init(totalPageCount?: number){
@@ -71,7 +75,7 @@ export default class DocumentProcessor {
         this.pagesData = new Map();
         this.storageService = StorageService.getInstance();
         this.processedPages = new Set();
-        this.documentUrl = "";
+        // this.documentUrl = "";
         // this.bookId = "";
         // Reset ascentCache
         PdfPageManager.ascentCache = new Map<string, number>()
@@ -79,6 +83,7 @@ export default class DocumentProcessor {
 
     setBookId(bookId: string) {
         this.bookId = bookId;
+        this.wordCountManager.setBookId(bookId);
     }
     getBookId() : string {
         return this.bookId;
@@ -125,21 +130,36 @@ export default class DocumentProcessor {
         this.init(totalPageCount)
     }
 
+    saveRawPage(text: string){
+        try{
+            const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
+            const pageIndex = pageNumber - 1;
+            // Save page text in mmkv storage
+            this.storageService.savePage(this.getBookId(), pageIndex, text);
+        }catch (e) {
+            console.log(`DPSRP01: Failed to process pdf page ${e}`)
+        }
+    }
+
     /**
      * Processes text of a page into sentences and spans
      * @param text 
      * @param pageNumber Page number of page (1 indexed)
      * @returns 
      */
-    processPdfPage(text: string){
+    processPdfPage(text: string, addToPagesData: boolean = true){
         try {
             const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
             const pageIndex = pageNumber - 1;
+            // console.log(pageIndex)
             // Check if the page has already been processed TODO: Also check if page has already been fetched or not;
             if (this.isPageProcessed(pageIndex)) {
                 console.log(`Page ${pageNumber} already processed.`);
                 return;
             }
+            // if(pageNumber === this.totalPageCount){
+            //     console.log("PAGE NUMBER: ", pageNumber)
+            // }
             // Save page text in mmkv storage
             this.storageService.savePage(this.getBookId(), pageIndex, text);
     
@@ -149,8 +169,12 @@ export default class DocumentProcessor {
             
             // console.log(decompressedString)
             const pageManager = new PdfPageManager(pageIndex);
-    
             pageManager.processText(rawText, pageIndex);
+            this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
+            if (!addToPagesData){
+                return;
+            }
+    
             // console.log("RAWTEXT: ", rawText)
             
             // console.log(pageManager.getSentences()!)
@@ -183,6 +207,7 @@ export default class DocumentProcessor {
             const pageManager = new TxtPageManager(pageIndex);
     
             pageManager.processText(text);
+            this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
 
             this.pagesData.set(pageIndex, pageManager);
             
@@ -198,7 +223,7 @@ export default class DocumentProcessor {
         }
     }
 
-    public processPage(text:string, pageIndex: number=-2){
+    public processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
         // if (pageIndex < 0) {
         //     this.processPdfPage(text);
         // }
@@ -207,7 +232,7 @@ export default class DocumentProcessor {
         // }
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
-                this.processPdfPage(text);
+                this.processPdfPage(text, addToPagesData);
                 break;
             case SupportedMimeTypes.TXT:
                 this.processTxtPage(text, pageIndex);
@@ -223,6 +248,10 @@ export default class DocumentProcessor {
 
     public isPageProcessed(pageIndex: number): boolean {
         return this.processedPages.has(pageIndex);
+    }
+
+    public isPageSavedInStorage(pageIndex: number): boolean {
+        return this.storageService.isPageSaved(this.getBookId(), pageIndex);
     }
 
     public shouldAddHighlightsToPage(pageIndex: number): boolean{
@@ -247,9 +276,9 @@ export default class DocumentProcessor {
 
     async getPageText(pageIndex: number, isPriority: boolean = false){
         // console.log("DAE: ", this.getBookId())
-        const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
-        if (pageText === null){
-            console.log("PAGE NOT PROCESSED")
+        const isPageSaved = this.isPageSavedInStorage(pageIndex);
+        if (!isPageSaved){
+            // console.log("PAGE NOT PROCESSED")
             switch(this.fileType) {
                 case SupportedMimeTypes.PDF:
                     this.webViewService?.getPageText(pageIndex+1, isPriority);
@@ -266,14 +295,15 @@ export default class DocumentProcessor {
             this.webViewService?.getPageText(pageIndex+1, isPriority);
             return;
         }
-        console.log("RETRIEVING FROM MMKV......................")
+        // console.log("RETRIEVING FROM MMKV......................")
+        const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
         // console.log(pageText)
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
-                this.processPdfPage(pageText);
+                this.processPdfPage(pageText!);
                 return;
             case SupportedMimeTypes.TXT:
-                this.processTxtPage(pageText, pageIndex);
+                this.processTxtPage(pageText!, pageIndex);
                 return;
             default:
                 break;
