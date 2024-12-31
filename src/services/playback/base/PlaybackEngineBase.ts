@@ -93,6 +93,7 @@ export default abstract class PlaybackEngineBase {
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);
     }
     async updateBookProgress(pageIndex: number, sentenceIndex: number){
+        console.log("UPDATING: ", this.bookId)
         await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex, lastReadAt: new Date(Date.now()) });
     }
     async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0) {
