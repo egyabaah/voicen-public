@@ -33,6 +33,7 @@ export class PlaybackService {
 
       this.engine = new TTSEngine();
     }
+    await this.engine.setBookId(this.bookId);
   }
 
   async setBookId(bookId: string){
