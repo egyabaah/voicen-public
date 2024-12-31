@@ -88,7 +88,9 @@ export type TVoiceListItemProps = {
     // gender?: boolean,
     name?: string,
     SvgFlag: React.ReactNode,
-    voiceInfo: TVoiceObject
+    voiceInfo: TVoiceObject,
+    isSelected?: boolean,
+    onPress?: (voiceInfo: TVoiceObject)=>void
 }
 
 export type TListCardViewProps = {

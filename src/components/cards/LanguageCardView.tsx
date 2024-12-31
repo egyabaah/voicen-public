@@ -8,11 +8,20 @@ import VoiceListItem from "../list-items/VoiceListItem";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import FlagSvg from "../utils/FlagSvg";
 import { TVoiceObject } from "../../types/types";
+import storage from "@/src/data/rnmmkv/storage";
+import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
+import { useMMKVString } from "react-native-mmkv";
+import { PlaybackService } from "@/src/services/playback/PlaybackService";
 
 
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
     const cursor = useRef(0);
-    const [isExpanded, setIsExpanded] = useState(false)
+    // Use MMKV to store the selected voice as a string
+    const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
+    // Parse the stored voice from MMKV
+    const selectedVoice: TVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+
+    const [isExpanded, setIsExpanded] = useState(false);
     // const dataLength = useRef(props.data.length)
     // Define SvgFlag as a component
     const MemoizedFlagSvg = useMemo(() => {
@@ -25,6 +34,20 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
             <FlagSvg cc={props.cc!} height={30} width={30}/>
         );
     }, [props.cc]); // Add 'cc' as a dependency to update when it changes
+
+    const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{
+        // console.log(voiceInfo)
+        storage.delete(SELECTED_VOICE_STORAGE_KEY);
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify(voiceInfo));
+        const playbackService = PlaybackService.getInstance();
+        if (voiceInfo.offline) {
+            await playbackService.stop();
+            await playbackService.setEngine("tts");
+            await playbackService.setTTSVoice(voiceInfo.id);
+            await playbackService.play();
+        }
+        // setStoredVoice(JSON.stringify(voiceInfo));
+    }, [])
     
     const RenderVoiceList : ListRenderItem<TVoiceObject> = ({item, index}) =>{
         return <VoiceListItem
@@ -34,6 +57,9 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                     name={`${props.title} ${index}`}
                     SvgFlag={MemoizedFlagSvg}
                     voiceInfo={item}
+                    isSelected={selectedVoice?.id === item.id}
+                    onPress={onSelectLanguage}
+                    // onPress
                 />
     }
     const MemoizedVoicesList = useMemo(()=>{
@@ -43,6 +69,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                 renderItem={RenderVoiceList}
                 estimatedItemSize={50}
                 nestedScrollEnabled
+                extraData={selectedVoice}
                 // renderScrollComponent={ScrollView}
                 // estimatedItemSize={50}
                 // nestedScrollEnabled
@@ -50,7 +77,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
 
             />
         )
-    }, [props.data])
+    }, [props.data, selectedVoice])
 
      // Optimize Pressable with useCallback
     const toggleExpand = useCallback(() => {
