@@ -7,7 +7,7 @@ import { TLanguageCardViewProps } from "../../types/props";
 import VoiceListItem from "../list-items/VoiceListItem";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import FlagSvg from "../utils/FlagSvg";
-import { TVoiceObject } from "../../types/types";
+import { TCurrentlySelectedVoiceObject, TVoiceObject } from "../../types/types";
 import storage from "@/src/data/rnmmkv/storage";
 import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { useMMKVString } from "react-native-mmkv";
@@ -19,7 +19,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
-    const selectedVoice: TVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+    const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
 
     const [isExpanded, setIsExpanded] = useState(false);
     // const dataLength = useRef(props.data.length)
@@ -38,7 +38,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{
         // console.log(voiceInfo)
         storage.delete(SELECTED_VOICE_STORAGE_KEY);
-        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify(voiceInfo));
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: props.cc}));
         const playbackService = PlaybackService.getInstance();
         if (voiceInfo.offline) {
             await playbackService.stop();

@@ -23,7 +23,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     function handlePress(){
         // setIsPressedIn(true);
         // pText
-        props.onPress?.(props.voiceInfo)
+        props.onPress?.({...props.voiceInfo, name: props.voiceInfo.name ?? props.name})
     }
     function handlePressIn(){
         setIsPressedIn(true);
