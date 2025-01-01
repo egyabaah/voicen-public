@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Text",
+    "text_subtitle": "Type or paste text to listen",
+    "link_title": "Paste a Web Link",
+    "link_subtitle": "Listen to the content of any website",
+    "document_title": "Add a PDF file",
+    "document_subtitle": "Add a PDF file from your device",
+    "list_documents_title": "All PDF files on your device",
+    "list_documents_subtitle": "List all PDF files on your device",
+    "scan_title": "Paste a Web Link",
+    "scan_subtitle": "Paste a link to any website to listen to its content",
+    "screen_title": "Add"
+  },
+  "banners": {
+    "upgrade_title": "Upgrade to Premium",
+    "upgrade_subtitle": "Enjoy unlimited access to all features",
+    "new_features_title": "New Features",
+    "new_features_subtitle": "• Dark Mode \n• Offline Voices",
+    "special_offer_title": "Special Offers",
+    "special_offer_subtitle": "Coming soon...",
+    "more_title": "More to come",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Create new library",
+    "reading_progress_text": "Reading Progress",
+    "screen_title": "Library",
+    "favourites_text": "Favourites",
+    "now_reading_text": "Now Reading",
+    "completed_text": "Completed"
+  },
+  "notes": {
+    "screen_title": "Notes"
+  },
+  "reading": {
+    "speed_label": "Speed",
+    "pitch_label": "Pitch",
+    "progress_label": "Completed:"
+  },
+  "onboarding": {
+    "welcome_label": "Welcome to Voicen",
+    "subtitle_label": "Discover how Voicen gives voice to your text. Transform the way you experience documents by listening on the go. Sign up now and bring your text to life!"
+  },
+  "auth": {
+    "login_label": "Login",
+    "sign_up_label": "Sign Up",
+    "reset_password_label": "Reset password",
+    "already_have_account_text": "Already have an account?",
+    "email_label": "Email",
+    "password_label": "Password",
+    "forgot_password_text": "Forgot password?",
+    "create_new_account_text": "Create an account?",
+    "signup_intro_title": "Create Account",
+    "signup_intro_subtitle": "Create an account now to give voice to your text",
+    "login_intro_title": "Welcome Back!",
+    "login_intro_subtitle": "Log in to access your account and continue where you left off.",
+    "reset_password_intro_title": "Reset Password",
+    "reset_password_intro_subtitle": "Please enter the email you created your account with.",
+    "forgot_password_intro_title": "Forgot Password?",
+    "forgot_password_intro_subtitle": "Enter your email address and we'll send you a link to reset your password."
+  },
+  "sliders": {
+    "speed_label": "Speed",
+    "speed_text_view_label": "Speed:",
+    "pitch_label": "Pitch",
+    "pitch_text_view_label": "Pitch:"
+  },
+  "home": {
+    "no_item_text": "No document added yet. Click on Add button to add a document.",
+    "recently_added_text": "Recently Added",
+    "currently_reading_text": "Currently Reading"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Upgrade to premium",
+    "premium_text": "Premium",
+    "group": {
+      "preferences_title": "PREFERENCES",
+      "about_title": "ABOUT",
+      "account_title": "ACCOUNT",
+      "build_title": "BUILD"
+    },
+    "daily_tts_usage": "Daily TTS Usage",
+    "dark_mode": "Dark Mode",
+    "version": "Version",
+    "terms_of_service": "Terms of Service",
+    "privacy_policy": "Privacy Policy",
+    "language": "Language",
+    "share": "Share Voicen",
+    "rate": "Rate Voicen",
+    "contact_us": "Contact Us",
+    "restore_purchase": "Restore Purchase",
+    "log_out": "Log Out",
+    "delete_account": "Delete Account"
+  },
+  "bottom_tab": {
+    "label_home": "Home",
+    "label_add": "Add",
+    "label_library": "Library",
+    "label_notes": "Notes"
+  },
+  "search": {
+    "home_placeholder": "Search...",
+    "library_placeholder": "Search Library..."
+  },
+  "player": {
+    "speed_label_text": "Speed",
+    "voice_label_text": "Voice"
+  }
+}

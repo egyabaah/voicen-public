@@ -1,0 +1,190 @@
+import { Linking, Platform, StyleSheet, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import Colors from "../ui/colors";
+import SettingListItem from "../list-items/SettingListItem";
+import { FontStyles } from "../ui/styles/styles";
+import { Margins } from "../ui/styles/styles";
+import SettingsGroupView from "../views/SettingsGroupView";
+import SingleItemCard from "../cards/SingleItemCard";
+import { ScrollView } from "react-native-gesture-handler";
+import Share, { ShareOptions } from 'react-native-share';
+import { settings_contact_us, settings_daily_tts_usage, settings_delete_account, settings_group_about_title, settings_group_account_title, settings_group_build_title, settings_group_preferences_title, settings_language, settings_log_out, settings_privacy_policy, settings_rate, settings_restore_purchase, settings_share, settings_upgrade_to_premium } from "../others/strings";
+import { useTranslation } from "react-i18next";
+import { useRef } from "react";
+import { TrueSheet } from "@lodev09/react-native-true-sheet";
+import AppLanguageBottomSheetView from "./AppLanguageBS";
+import { useMMKVString } from "react-native-mmkv";
+import { useMMKV } from "react-native-mmkv";
+import { SupportedAppLanguages } from "@/src/i18n/languages";
+
+export default function SettingScreen() : React.JSX.Element {
+    const { t } = useTranslation();
+    const MMKV = useMMKV({id: "general"});
+    const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
+    const appLanguageBSRef = useRef<TrueSheet>(null)
+    const url = 'https://apps.apple.com/us/app/ug-partner/id6448349079';
+    const title = 'Past Questions App';
+    const message = 'Hello friend, kindly access all your UG past questions and also calculate your FGPA from this newly updated app.\n\nIOS:\nhttps://apps.apple.com/us/app/ug-partner/id6448349079\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.uggradespartner\n';
+    // const icon = 'data:<data_type>/<file_extension>;base64,<base64_data>';
+    const shareOptions : ShareOptions = Platform.select({
+      ios: {
+        activityItemSources: [
+        {
+            // For sharing text.
+            placeholderItem: { type: 'text', content: message },
+            item: {
+              default: { type: 'text', content: message },
+              message: null, // Specify no text to share via Messages app.
+            },
+            subject:{
+              default: title
+            },
+            linkMetadata: {
+              // For showing app icon on share preview.
+              title: message,
+            },
+        },
+        ],
+      },
+      default: {
+        title,
+        subject: title,
+        message: `${message} ${url}`,
+      },
+    });
+    async function handleShare(){
+        try {
+            await Share.open(shareOptions);
+            // console.log("HERE")
+            
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    async function handleRate(){
+        try {
+            const androidPackageName = 'com.uggradespartner';
+            const itunesItemId = 982107779;
+
+            const url = Platform.select({
+                android: `market://details?id=${androidPackageName}&showAllReviews=true`,
+                ios: `itms-apps://itunes.apple.com/app/viewContentsUserReviews/id${itunesItemId}?action=write-review`,
+                default: ""
+            })
+            // Open the Store directly
+            if (url){
+                await Linking.openURL(url);
+            }
+
+            
+        } catch (error) {
+            console.log(error)
+        }
+    }
+    async function handleLanguage() {
+        appLanguageBSRef.current?.present();
+    }
+    return (
+        // <SafeAreaView style={styles.scrollView}>
+            <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
+                <SingleItemCard 
+                    title="user6@example.com" 
+                    iconName="account-circle" 
+                    position={0}
+                    subtitle={t("settings.upgrade_to_premium_text")}
+                    noImageBackground={true}  
+                />
+                <SettingsGroupView 
+                    title={t("settings.group.preferences_title")}
+                >
+                    <SettingListItem 
+                        name={t("settings.daily_tts_usage")}
+                        iconName="volume-high"
+                    />
+                    <SettingListItem 
+                        name={t("settings.language")} 
+                        dropDownLabel={SupportedAppLanguages[selectedLanguage || "en"]}
+                        iconName="language"
+                        iconType="MaterialIcons"
+                        onPress={handleLanguage}
+                    />
+                </SettingsGroupView>
+                <SettingsGroupView 
+                    title={t("settings.group.about_title")} 
+                >
+                    <SettingListItem 
+                        name={t("settings.share")}
+                        iconName="share-variant-outline"
+                        onPress={handleShare}
+                    />
+                    <SettingListItem 
+                        name={t("settings.privacy_policy")}
+                        iconName="eye-outline"
+                    />
+                    <SettingListItem 
+                        name={t("settings.rate")}
+                        iconName="star-outline"
+                        onPress={handleRate}
+                    />
+                    <SettingListItem 
+                        name={t("settings.contact_us")}
+                        iconName="email-outline"
+                    />
+                </SettingsGroupView>
+                <SettingsGroupView 
+                    title={t("settings.group.account_title")}
+                >
+                    <SettingListItem 
+                        name={t("settings.restore_purchase")}
+                        iconName="restore"
+                    />
+                    <SettingListItem 
+                        name={t("settings.log_out")}
+                        iconName="logout-variant"
+                        color={Colors.light.danger}
+                    />
+                    <SettingListItem 
+                        name={t("settings.delete_account")}
+                        iconName="trash-can-outline"
+                        color={Colors.light.danger}
+                    />
+                </SettingsGroupView>
+                <SettingsGroupView 
+                    title={t("settings.group.build_title")}
+                >
+                    <SettingListItem 
+                        name={"0.0.000.1(0.01)"}
+                        iconName="information-outline"
+                    />
+                </SettingsGroupView>
+                <AppLanguageBottomSheetView
+                    sheetRef={appLanguageBSRef}
+                />
+            </ScrollView>
+
+        // </SafeAreaView>
+    )
+}
+
+const styles = StyleSheet.create({
+    scrollView: {
+        backgroundColor: Colors.light.primaryBackground,
+        flex: 1
+    },
+    mainView: {
+        flex: 1  
+    },
+    scrollViewContentContainer: {
+        paddingBottom: 100,
+        paddingTop: 10
+    },
+    titleView: {
+        marginVertical: Margins.l,
+    },
+    title: {
+        marginLeft: Margins.xl,
+        fontFamily: FontStyles.title.fontName,
+        fontSize: 15,
+        color: Colors.light.subtitleText
+    },
+})

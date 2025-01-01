@@ -70,7 +70,9 @@ export class TTSEngine extends PlaybackEngineBase {
         try{
             // console.log(sentenceDetail)
             super.enqueueUtteranceMarker(sentenceDetail);
-            let utteranceId = Tts.speak(sentenceDetail.sentence);
+            if(sentenceDetail.sentence){
+                let utteranceId = Tts.speak(sentenceDetail.sentence);
+            }
             
         } catch(e){
             throw e;
@@ -207,8 +209,9 @@ export class TTSEngine extends PlaybackEngineBase {
 
     async pause(): Promise<void> {
         this.isPlaying = false;
-        TrackPlayer.pause();
-        Tts.pause();  // Note: Pausing might need custom handling
+        await TrackPlayer.pause();
+        await Tts.pause();  // Note: Pausing might need custom handling
+        await this.stop();
     }
 
     async stop(): Promise<void> {

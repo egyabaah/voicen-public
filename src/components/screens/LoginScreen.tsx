@@ -13,8 +13,11 @@ import { useDispatch } from "react-redux";
 import { supabase } from "@/src/services/supabase/supabase";
 import { setAuthState } from "@/src/state/redux/auth/authSlice";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTranslation } from "react-i18next";
+import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 export default function LoginScreen () : React.JSX.Element {
+    const { t } = useTranslation();
     const safeAreaInsets = useSafeAreaInsets();
 
     const dispatch = useDispatch();
@@ -56,7 +59,7 @@ export default function LoginScreen () : React.JSX.Element {
             console.log(data.session);
         }
         // dispatch(setAuthState({ user: data.user, session: data.session}));
-        router.replace(Routes.HOME);
+        // router.replace(Routes.HOME);
     }
 
     function navigateToSignupScreen(){
@@ -69,76 +72,57 @@ export default function LoginScreen () : React.JSX.Element {
         router.push(Routes.FORGOT_PASSWORD)
     }
     return (
-        <KeyboardAvoidingView
-            behavior={Platform.OS === "ios" ? "padding" : "height"}
-            keyboardVerticalOffset={Platform.OS == "ios" ? 100 : 0}
-            style={[
-                styles.keyboardAvoidingView,
-                {
-                    marginTop: safeAreaInsets.top,
-                    marginBottom: safeAreaInsets.bottom
-                }
+        <KeyboardAwareScrollView 
+            keyboardShouldPersistTaps="handled" 
+            style={[styles.scrollView]} 
+            contentContainerStyle={[
+                styles.scrollContentContainer, {minHeight: scrollViewHeight}
             ]}
         >
+            {/* <Text></Text> */}
+            <IntroText title={t("auth.login_intro_title")} subtitle={t("auth.login_intro_subtitle")} />
+            <FormTextInput 
+                mainLabel={t("auth.email_label")} 
+                supportingText="Required*" 
+                inputValue={email}
+                setInputValue={setEmail}
+                inputMode="email"
+                enterKeyHint="next"
+                onSubmitEditing={()=>moveFocusTo(AuthFieldNames.PASSWORD)}
+                textInputRef={emailTextInputRef}
+            />
+            <PasswordTextInput
+                mainLabel={t("auth.password_label")}
+                supportingText="Required*" 
+                inputValue={password}
+                setInputValue={setPassword}
+                enterKeyHint="done"
+                // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
+                textInputRef={passwordTextInputRef}
+            />
+            <TextButton 
+                labelText={t("auth.forgot_password_text")} 
+                onPress={navigateToResetPassword}
+                marginTop={0}
+                alignSelf="flex-end"
+                textColor={Colors.light.primaryColor}
+                marginBottom={0}
+            />
+            {/* <PasswordTextInput
+                mainLabel="Confirm Password" 
+                supportingText="Required*" 
+                inputValue={confirmPassword}
+                setInputValue={setConfirmPassword}
+                textInputRef={confirmPasswordTextInputRef}
+            /> */}
+            <PrimaryButton labelText={t("auth.login_label")} onPress={signIn} width={"100%"} />
 
-            <ScrollView
-                style={[styles.scrollView]}
-                contentContainerStyle={[
-                    styles.scrollContentContainer,
-                    {minHeight: scrollViewHeight}
-                ]}
-                keyboardShouldPersistTaps="handled"
-                onLayout={onLayout}
-            >
-                {/* <Text></Text> */}
-                <IntroText title={login_intro_text_title} subtitle={login_intro_text_subtitle} />
-                <FormTextInput 
-                    mainLabel={email_label} 
-                    supportingText="Required*" 
-                    inputValue={email}
-                    setInputValue={setEmail}
-                    inputMode="email"
-                    enterKeyHint="next"
-                    onSubmitEditing={()=>moveFocusTo(AuthFieldNames.PASSWORD)}
-                    textInputRef={emailTextInputRef}
-                />
-                <PasswordTextInput
-                    mainLabel={password_label}
-                    supportingText="Required*" 
-                    inputValue={password}
-                    setInputValue={setPassword}
-                    enterKeyHint="done"
-                    // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
-                    textInputRef={passwordTextInputRef}
-                />
-                <TextButton 
-                    labelText={forgot_password_text} 
-                    onPress={navigateToResetPassword}
-                    marginTop={0}
-                    alignSelf="flex-end"
-                    textColor={Colors.light.primaryColor}
-                    marginBottom={0}
-                />
-                {/* <PasswordTextInput
-                    mainLabel="Confirm Password" 
-                    supportingText="Required*" 
-                    inputValue={confirmPassword}
-                    setInputValue={setConfirmPassword}
-                    textInputRef={confirmPasswordTextInputRef}
-                /> */}
-                <PrimaryButton labelText={login_label} onPress={signIn} width={"100%"} />
-
-                <TextButton 
-                    labelText={create_new_account_text} 
-                    onPress={navigateToSignupScreen}
-                    marginTop={0}
-                />
-                {/* <Text>
-                    Already have an account?
-                </Text> */}
-
-            </ScrollView>
-        </KeyboardAvoidingView>
+            <TextButton 
+                labelText={t("auth.create_new_account_text")} 
+                onPress={navigateToSignupScreen}
+                marginTop={0}
+            />
+        </KeyboardAwareScrollView>
     )
 }
 

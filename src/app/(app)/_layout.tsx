@@ -1,13 +1,19 @@
-import { RootState } from "@/src/state/redux/store";
-import { Redirect, Stack } from "expo-router";
-import { useSelector } from "react-redux";
-import { DatabaseProvider } from "@nozbe/watermelondb/react";
+import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
+import { SyncProvider } from "@/src/components/contexts/SyncContext";
+import Colors from "@/src/components/ui/colors";
+import { FontStyles, Margins } from "@/src/components/ui/styles/styles";
 import { database } from "@/src/data/wmdb/database";
+import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
+import { DatabaseProvider } from "@nozbe/watermelondb/react";
+import { Redirect, Stack } from "expo-router";
+import { useTranslation } from "react-i18next";
+import { StyleSheet } from "react-native";
+import { useSelector } from "react-redux";
 
 export default function AppLayout() {
-
     const session = useSelector((state: RootState) => state.auth.session)
+    const { t } = useTranslation();
     if (!session) {
         // On web, static rendering will stop here as the user is not authenticated
         // in the headless Node process that the pages are rendered in.
@@ -17,14 +23,58 @@ export default function AppLayout() {
     // This layout can be deferred because it's not the root layout.
     return (
         <DatabaseProvider database={database}>
-            <Stack 
-                initialRouteName="(tabs)"
-                screenOptions={{ headerShown: false }}
-            >
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen name="document/[id]" options={{ headerShown: false }} />
-                <Stack.Screen name="input-text" />
-            </Stack>
+            <SheetProvider>
+                <SyncProvider>
+                    <Stack 
+                        initialRouteName="(tabs)"
+                        // screenOptions={{ headerShown: false }}
+                    >
+                        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                        <Stack.Screen 
+                            name="document/[id]" 
+                            options={{ 
+                                headerShown: true,
+                                headerTitle: "", 
+                            }} 
+                        />
+                        <Stack.Screen name="input-text" />
+                        <Stack.Screen 
+                            name="settings" 
+                            options={{ 
+                                headerShown: true, 
+                                headerTitle: "Settings",
+                                headerStyle: {
+                                    // backgroundColor: "red",
+                                    
+                                },
+                                headerTitleStyle: {
+                                    fontSize: 20,
+                                    fontFamily: FontStyles.title.fontName,
+                                    // color: Colors.light.primaryColor,
+                                },
+                                
+                                // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
+                            }}
+                        />
+                    </Stack>
+                </SyncProvider>
+            </SheetProvider>
         </DatabaseProvider>
     );
 }
+
+const styles = StyleSheet.create({
+    titleView: {
+        marginLeft: Margins.xl,
+        marginTop: "auto",
+        marginBottom: "auto"
+    },
+    titleText: {
+        fontSize: 22,
+        fontFamily: FontStyles.title.fontName,
+        color: Colors.light.primaryColor,
+        textAlignVertical: "center",
+        marginTop: "auto",
+        marginBottom: "auto"
+    }
+})

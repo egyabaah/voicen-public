@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Texto",
+    "text_subtitle": "Digite ou cole o texto para ouvir",
+    "link_title": "Colar um link da Web",
+    "link_subtitle": "Ouça o conteúdo de qualquer site",
+    "document_title": "Adicionar um arquivo PDF",
+    "document_subtitle": "Adicione um arquivo PDF do seu dispositivo",
+    "list_documents_title": "Todos os arquivos PDF no seu dispositivo",
+    "list_documents_subtitle": "Listar todos os arquivos PDF no seu dispositivo",
+    "scan_title": "Colar um link da Web",
+    "scan_subtitle": "Cole um link para qualquer site para ouvir seu conteúdo",
+    "screen_title": "Adicionar"
+  },
+  "banners": {
+    "upgrade_title": "Atualize para Premium",
+    "upgrade_subtitle": "Aproveite o acesso ilimitado a todos os recursos",
+    "new_features_title": "Novos recursos",
+    "new_features_subtitle": "• Modo escuro\n• Vozes offline",
+    "special_offer_title": "Ofertas especiais",
+    "special_offer_subtitle": "Em breve...",
+    "more_title": "Mais por vir",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Criar nova biblioteca",
+    "reading_progress_text": "Progresso da leitura",
+    "screen_title": "Biblioteca",
+    "favourites_text": "Favoritos",
+    "now_reading_text": "Lendo agora",
+    "completed_text": "Concluído"
+  },
+  "notes": {
+    "screen_title": "Notas"
+  },
+  "reading": {
+    "speed_label": "Velocidade",
+    "pitch_label": "Tom",
+    "progress_label": "Concluído:"
+  },
+  "onboarding": {
+    "welcome_label": "Bem-vindo ao Voicen",
+    "subtitle_label": "Descubra como o Voicen dá voz ao seu texto. Transforme a maneira como você vivencia documentos ouvindo em qualquer lugar. Inscreva-se agora e dê vida ao seu texto!"
+  },
+  "auth": {
+    "login_label": "Conecte-se",
+    "sign_up_label": "Inscrever-se",
+    "reset_password_label": "Redefinir senha",
+    "already_have_account_text": "Já tem uma conta?",
+    "email_label": "E-mail",
+    "password_label": "Senha",
+    "forgot_password_text": "Esqueceu sua senha?",
+    "create_new_account_text": "Criar uma conta?",
+    "signup_intro_title": "Criar uma conta",
+    "signup_intro_subtitle": "Crie uma conta agora para dar voz ao seu texto",
+    "login_intro_title": "Bem vindo de volta!",
+    "login_intro_subtitle": "Efetue login para acessar sua conta e continuar de onde parou.",
+    "reset_password_intro_title": "Redefinir senha",
+    "reset_password_intro_subtitle": "Insira o e-mail com o qual você criou sua conta.",
+    "forgot_password_intro_title": "Esqueceu sua senha?",
+    "forgot_password_intro_subtitle": "Insira seu endereço de e-mail e lhe enviaremos um link para redefinir sua senha."
+  },
+  "sliders": {
+    "speed_label": "Velocidade",
+    "speed_text_view_label": "Velocidade:",
+    "pitch_label": "Tom",
+    "pitch_text_view_label": "Tom:"
+  },
+  "home": {
+    "no_item_text": "Nenhum documento adicionado ainda. Clique no botão Adicionar para adicionar um documento.",
+    "recently_added_text": "Adicionado recentemente",
+    "currently_reading_text": "Lendo atualmente"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Atualizar para premium",
+    "premium_text": "Prêmio",
+    "group": {
+      "preferences_title": "PREFERÊNCIAS",
+      "about_title": "SOBRE",
+      "account_title": "CONTA",
+      "build_title": "CONSTRUIR"
+    },
+    "daily_tts_usage": "Uso diário do TTS",
+    "dark_mode": "Modo escuro",
+    "version": "Versão",
+    "terms_of_service": "Termos de serviço",
+    "privacy_policy": "política de Privacidade",
+    "language": "Linguagem",
+    "share": "Compartilhar Voicen",
+    "rate": "Avalie a voz",
+    "contact_us": "Contate-nos",
+    "restore_purchase": "Restaurar Compra",
+    "log_out": "Sair",
+    "delete_account": "Excluir conta"
+  },
+  "bottom_tab": {
+    "label_home": "Lar",
+    "label_add": "Adicionar",
+    "label_library": "Biblioteca",
+    "label_notes": "Notas"
+  },
+  "search": {
+    "home_placeholder": "Procurar...",
+    "library_placeholder": "Pesquisar na Biblioteca..."
+  },
+  "player": {
+    "speed_label_text": "Velocidade",
+    "voice_label_text": "Voz"
+  }
+}

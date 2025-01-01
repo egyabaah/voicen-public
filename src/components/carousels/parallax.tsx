@@ -1,4 +1,4 @@
-import * as React from "react";
+import React, {useState, useRef, useEffect} from "react";
 import { Dimensions, useWindowDimensions, View } from "react-native";
 import { useSharedValue } from "react-native-reanimated";
 import Carousel, {
@@ -10,6 +10,8 @@ import Colors from "../ui/colors";
 import { TBannerDetail } from "../../types/bannerDetail";
 import { more_banner_subtitle, more_banner_title, new_features_banner_subtitle, new_features_banner_title, special_offer_banner_subtitle, special_offer_banner_title, upgrade_banner_subtitle, upgrade_banner_title } from "../others/strings";
 import { Margins } from "../ui/styles/styles";
+import delay from "../utils/delay";
+import { useTranslation } from "react-i18next";
 
 
 
@@ -22,39 +24,41 @@ import { Margins } from "../ui/styles/styles";
 //   "#F1F1F1",
 // ];
 
-const banners: TBannerDetail[] = [
-    {
-        title: upgrade_banner_title,
-        subtitle: upgrade_banner_subtitle,
-        color: "#00637C",
-        imageLink: require("../../assets/images/bannerImage3.png")
-    },
-    {
-        title: new_features_banner_title,
-        subtitle: new_features_banner_subtitle,
-        color: "#0A7E8C",
-        imageLink: require("../../assets/images/bannerImage4.png")
-    },
-    {
-        title: special_offer_banner_title,
-        subtitle: special_offer_banner_subtitle,
-        color: "#008080",
-        imageLink: require("../../assets/images/bannerImage4.png")
-    },
-    {
-        title: more_banner_title,
-        subtitle: more_banner_subtitle,
-        color: "#014D4E",
-        imageLink: require("../../assets/images/bannerImage4.png")
-    },
-]
 
 function ParallaxBanner() {
-const PAGE_WIDTH = useWindowDimensions().width;
-  const [isVertical, setIsVertical] = React.useState(false);
-  const [autoPlay, setAutoPlay] = React.useState(true);
-  const [pagingEnabled, setPagingEnabled] = React.useState<boolean>(true);
-  const [snapEnabled, setSnapEnabled] = React.useState<boolean>(true);
+  const { t } = useTranslation();
+  const banners: TBannerDetail[] = [
+      {
+          title: t("banners.upgrade_title"),
+          subtitle: t("banners.upgrade_subtitle"),
+          color: "#00637C",
+          imageLink: require("../../assets/images/bannerImage3.png")
+      },
+      {
+          title: t("banners.new_features_title"),
+          subtitle: t("banners.new_features_subtitle"),
+          color: "#0A7E8C",
+          imageLink: require("../../assets/images/bannerImage4.png")
+      },
+      {
+          title: t("banners.special_offer_title"),
+          subtitle: t("banners.special_offer_subtitle"),
+          color: "#008080",
+          imageLink: require("../../assets/images/bannerImage4.png")
+      },
+      {
+          title: t("banners.more_title"),
+          subtitle: t("banners.more_subtitle"),
+          color: "#014D4E",
+          imageLink: require("../../assets/images/bannerImage4.png")
+      },
+  ]
+  const PAGE_WIDTH = useWindowDimensions().width;
+  const [isVertical, setIsVertical] = useState(false);
+  const [autoPlay, setAutoPlay] = useState(false);
+  const [pagingEnabled, setPagingEnabled] = useState<boolean>(true);
+  const [snapEnabled, setSnapEnabled] = useState<boolean>(true);
+  const [loop, setLoop] = useState<boolean>(false);
   const progress = useSharedValue<number>(0);
   const baseOptions = isVertical
     ? ({
@@ -69,7 +73,7 @@ const PAGE_WIDTH = useWindowDimensions().width;
         height: 185,
       } as const);
 
-  const ref = React.useRef<ICarouselInstance>(null);
+  const ref = useRef<ICarouselInstance>(null);
 
   const onPressPagination = (index: number) => {
     ref.current?.scrollTo({
@@ -81,6 +85,17 @@ const PAGE_WIDTH = useWindowDimensions().width;
       animated: true,
     });
   };
+
+  function enableLoop() {
+    delay(500).then(()=>{
+      setLoop(true);
+      setAutoPlay(true);
+    })
+  }
+
+  useEffect(()=>{
+    enableLoop()
+  }, [])
 
 
 
@@ -97,7 +112,7 @@ const PAGE_WIDTH = useWindowDimensions().width;
           width: PAGE_WIDTH,
         //   marginLeft: 0
         }}
-        loop
+        loop={loop}
         pagingEnabled={pagingEnabled}
         snapEnabled={snapEnabled}
         autoPlay={autoPlay}

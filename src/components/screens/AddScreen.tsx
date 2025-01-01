@@ -8,9 +8,16 @@ import BookService from "@/src/data/wmdb/services/BookService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
+import { useTranslation } from "react-i18next";
+import uploadFileToSupabase from "@/src/services/io/FileUploadService";
+import { MimeTypes } from "@/src/types/mimeTypes";
+import { useSelector } from "react-redux";
+import { RootState } from "@/src/state/redux/store";
 
 
 export default function AddScreen() : React.JSX.Element{
+  const user = useSelector((state: RootState) => state.auth.user)
+    const { t } = useTranslation();
     const handlePickFile = async () => {
         try {
           const result = await FileService.pickAndMoveDocument();
@@ -24,7 +31,7 @@ export default function AddScreen() : React.JSX.Element{
               [BookFields.FILE_SIZE]: result.size,
               [BookFields.FILE_TYPE]: result.mimeType,
               [BookFields.IS_DOWNLOADED]: true,
-              [BookFields.LAST_READ_AT]: new Date(),
+              [BookFields.LAST_READ_AT]: new Date(Date.now()),
               [BookFields.LAST_READ_PAGE]: 0,
               [BookFields.LAST_PARSED_PAGE]: 0,
               [BookFields.LAST_READ_SENTENCE]: 0,
@@ -32,16 +39,21 @@ export default function AddScreen() : React.JSX.Element{
               [BookFields.READ_PROGRESS]: 0,
               [BookFields.WORD_COUNT]: 0,
               [BookFields.IS_DELETED]: false,
-              [BookFields.CREATED_AT]: new Date(),
+              [BookFields.CREATED_AT]: new Date(Date.now()),
             })
 
             if (book) {
               console.log('Document added to library:', book);
+              if(user){
+
+                // await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
+              }
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`)
             }
             // Alert.alert('File Picked', `File saved at: ${result.path}`);
           }
         } catch (error) {
+          console.log('Error picking file:', error);
           Alert.alert('Error', 'Failed to add selected document.\nPlease try again.');
         }
       };
@@ -76,22 +88,22 @@ export default function AddScreen() : React.JSX.Element{
         <View style={styles.mainView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer}>
                 <SingleItemCard 
-                    title={add_text_title} 
-                    subtitle={add_text_subtitle} 
+                    title={t("add.text_title")} 
+                    subtitle={t("add.text_subtitle")} 
                     iconName="text-box-outline" 
                     position={1}
                     onPress={()=>{router.push(Routes.INPUTTEXT)}}
                 />
                 <SingleItemCard 
-                    title={add_document_title} 
-                    subtitle={add_document_subtitle} 
+                    title={t("add.document_title")} 
+                    subtitle={t("add.document_subtitle")} 
                     iconName="file-pdf-box" 
                     position={2}
                     onPress={handlePickFile}
                 />
                 <SingleItemCard 
-                    title={add_link_title} 
-                    subtitle={add_link_subtitle} 
+                    title={t("add.link_title")} 
+                    subtitle={t("add.link_subtitle")} 
                     iconName="link-variant" 
                     position={3}
                 />

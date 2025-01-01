@@ -5,12 +5,14 @@ import { TRippleViewProps } from "../../types/props";
 import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { StyleSheet } from "react-native";
 
-export default function RippleEffectView(props: TRippleViewProps) : React.JSX.Element {
+// export default function RippleEffectView(props: TRippleViewProps) : React.JSX.Element {
+const RippleEffectView = React.memo((props: TRippleViewProps) => {
     // const [rippleViewWidth] = useState(new Animated.Value(0))
     // const [rippleViewBorderRadius] = useState(new Animated.Value(1))
     const rippleViewWidth = useSharedValue(0);
     const rippleViewBorderRadius = useSharedValue(1);
     // const 
+
 
 
     const handlePressIn = () => {
@@ -25,7 +27,7 @@ export default function RippleEffectView(props: TRippleViewProps) : React.JSX.El
         //     })
         // ]).start();
         rippleViewWidth.value = withSpring(1, {
-            duration: props.duration ? props.duration : 100
+            duration: !Number.isNaN(props.duration) ? props.duration : 100
         })
         // rippleViewBorderRadius.value = withSpring(1)
 
@@ -92,7 +94,7 @@ export default function RippleEffectView(props: TRippleViewProps) : React.JSX.El
             props.color ? {backgroundColor: props.color} : null
         ]}></Animated.View>
     )
-}
+})
 
 const styles = StyleSheet.create({
     mainView: {
@@ -104,3 +106,5 @@ const styles = StyleSheet.create({
         alignSelf: "center"
     }
 })
+
+export default RippleEffectView;

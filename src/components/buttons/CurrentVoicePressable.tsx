@@ -6,8 +6,10 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_voice_label_text } from "../others/strings";
 import { TMainPlayerCustomPressableProps } from "../../types/props";
 import FlagSvg from "../utils/FlagSvg";
+import { useTranslation } from "react-i18next";
 
 export default function CurrentVoicePressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
+    const { t } = useTranslation();
     const [isPressedIn, setIsPressedIn] = useState(false);
 
     function handlePressIn(){
@@ -22,7 +24,7 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
             <View style={styles.mainView}>
                 <FlagSvg cc={props.cc || "gh"} width={"100%"} height={"100%"}/>
             </View>
-            <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{reading_voice_label_text}</Text>
+            <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{t("player.voice_label_text")}</Text>
             <RippleEffectView isPressedIn={isPressedIn}/>
         </Pressable>
     )

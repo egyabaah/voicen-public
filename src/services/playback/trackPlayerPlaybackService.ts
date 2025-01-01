@@ -1,27 +1,34 @@
 import TrackPlayer, { AppKilledPlaybackBehavior, Capability, Event } from "react-native-track-player";
-import Tts from "react-native-tts";
+import { PlaybackService } from "./PlaybackService";
 
 export const TrackPlayerPlaybackService = async function (){
+    const playbackService = PlaybackService.getInstance();
     // Event handlers
-    function handleRemotePlay(){
-
+    async function handleRemotePlay(){
+        await playbackService.play()
     }
-    function handleRemotePause(){
+    async function handleRemotePause(){
         // Tts.getInitStatus().then(()=>{
         //     Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         // })
+        await playbackService.pause();
     }
-    function handleRemoteSkipToNext(){
+    async function handleRemoteSkipToNext(){
+        // await playbackService.
+    }
+    async function handleRemoteSkipToPrevious(){
 
     }
-    function handleRemoteSkipToPrevious(){
-
+    async function handleRemoteStop(){
+        await playbackService.stop();
     }
-    function handleRemoteStop(){
-
+    async function handleRemoteJumpBackward(){
+        // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+        await playbackService.seekPrevious();
     }
-    function handleRemoteJumpBackward(){
-        Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+    async function handleRemoteJumpForward(){
+        // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+        await playbackService.seekForward();
     }
     // console.log("Herer////,a,mkdnanjdkdnjkjdfkhjhdkjhdhj")
     
@@ -32,7 +39,8 @@ export const TrackPlayerPlaybackService = async function (){
     TrackPlayer.addEventListener(Event.RemoteNext, handleRemoteSkipToNext);
     TrackPlayer.addEventListener(Event.RemotePrevious, handleRemoteSkipToPrevious);
     TrackPlayer.addEventListener(Event.RemoteStop, handleRemoteStop);
-    TrackPlayer.addEventListener(Event.RemoteJumpBackward, handleRemoteJumpBackward)
+    TrackPlayer.addEventListener(Event.RemoteJumpBackward, handleRemoteJumpBackward);
+    TrackPlayer.addEventListener(Event.RemoteJumpForward, handleRemoteJumpForward);
     // TrackPlayer.addEventListener(Event.PlaybackState, (event: PlaybackEvent)=>{})
 }
 
@@ -55,6 +63,8 @@ export async function setupTrackPlayer(){
                 Capability.Pause,
                 Capability.SkipToNext,
                 Capability.Stop,
+                Capability.JumpBackward, 
+                Capability.JumpForward
                 // Capability.Skip,
                 // Capability.Like
             ],
@@ -62,15 +72,15 @@ export async function setupTrackPlayer(){
             // Capabilities that will show up when the notification is in the compact form on Android
             compactCapabilities: [Capability.Play, Capability.Pause, Capability.JumpBackward, Capability.JumpForward],
             notificationCapabilities: [
-                Capability.SkipToPrevious,
+                // Capability.SkipToPrevious,
                 Capability.JumpBackward,
                 Capability.Play, 
                 Capability.Pause, 
-                Capability.Stop, 
                 Capability.JumpForward,
-                Capability.SkipToNext, 
+                // Capability.SkipToNext, 
+                Capability.Stop, 
             ],
-            color: 2
+            color: 0xFF245F96
         
             // Icons for the notification on Android (if you don't like the default ones)
             // playIcon: require('./play-icon.png'),

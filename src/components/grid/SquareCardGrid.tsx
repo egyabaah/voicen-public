@@ -3,17 +3,19 @@ import MediumSquareCard from "../cards/SquareCard";
 import { StyleSheet, View } from "react-native";
 import { completed_text, favourites_text, now_reading_text } from "../others/strings";
 import { Margins } from "../ui/styles/styles";
+import { useTranslation } from "react-i18next";
 
 export default function SquareCardGrid() : React.JSX.Element {
+    const { t } = useTranslation();
     return (
         <View style={styles.gridView}>
                 {/* <HomeSquareCard backgroundColor="#8B008B"/> */}
-                <MediumSquareCard backgroundColor="#487368" title={favourites_text}/>
+                <MediumSquareCard backgroundColor="#487368" title={t("library.favourites_text")}/>
                 {/* <HomeSquareCard backgroundColor="#8B0000"/> */}
-                <MediumSquareCard backgroundColor="#A05540" title={now_reading_text}/>
+                <MediumSquareCard backgroundColor="#A05540" title={t("library.now_reading_text")}/>
                 {/* <HomeSquareCard backgroundColor="#1E90FF"/> */}
                 {/* <HomeSquareCard backgroundColor="#008B"/> */}
-                <MediumSquareCard backgroundColor="#3C6277" title={completed_text}/>
+                <MediumSquareCard backgroundColor="#3C6277" title={t("library.completed_text")}/>
         </View>
     )
 }

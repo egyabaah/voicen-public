@@ -109,8 +109,11 @@ export default class PdfPageManager extends PageManager {
     processText(rawText: string, pageIndex: number){
         try {
             // this.rawText = rawText;
+            // console.log("RAWTEXT", rawText)
             const [originalText, normalizedText] = this.extractText(rawText);
-            this.setSentences(TextUtils.splitTextIntoSentences(normalizedText));
+            const splittedSentences = TextUtils.splitTextIntoSentences(normalizedText);
+            this.setWordCount(splittedSentences.wordCount);
+            this.setSentences(splittedSentences.sentences);
             // this.setSentences(TextUtils.splitTextIntoSentencesOldPhones(normalizedText));
             // this.split(normalizedText)
             if (this.getSpanRanges()?.length === 0) {
@@ -156,13 +159,20 @@ export default class PdfPageManager extends PageManager {
         if (fontAscentArr.length > 1) {
             for (let i = 0; i < fontAscentArr.length; i += 2) {
                 PdfPageManager.ascentCache.set(fontAscentArr[i], parseFloat(fontAscentArr[i + 1]))
-                console.log(PdfPageManager.ascentCache)
+                // console.log(PdfPageManager.ascentCache)
             }
         }
 
         let pageDimension: TPageDimension = { x: pageRect[0], y: pageRect[1], width: pageRect[2], height: pageRect[3] };
         let pageTransform: number[] = [1, 0, 0, -1, -pageRect[0], pageRect[1] + pageRect[3]];
         let lastAngle = 0;
+
+        // console.log(this.pageIndex)
+
+        if (pageContents[1] === "") {
+            this.setDimensions(pageDimension);
+            return ["", ""];
+        }
 
 
 

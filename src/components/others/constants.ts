@@ -46,3 +46,4 @@ export const TXT_MAX_CHUNKS_IN_MEMORY = 5; // Only keep 5 chunks in memory (curr
 export const BATCH_SIZE = 1; // Example batch size, can be any global const
 export const MAX_PAGES = 30;
 export const INITIAL_BATCH_SIZE = 1;
+export const SELECTED_VOICE_STORAGE_KEY = "selectedVoiceObject";

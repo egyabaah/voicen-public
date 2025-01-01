@@ -3,9 +3,14 @@ import WebViewService from "./webviewService";
 import DocumentProcessor from "../processors/document/DocumentProcessor";
 import { eventEmitter } from "@/src/components/utils/EventEmitter";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { Alert } from "react-native";
+import { requestResponseManager } from "./RequestResponseManager";
+import delay from "@/src/components/utils/delay";
+
+const batchEndText = "vcnact¬:p§§Text§§End§=";
 
 // utils/eventHandlers.js
-export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
+export const handleMessageEvent = async (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
     if (event) {
         let message = event.nativeEvent.data;
         if (message) {
@@ -53,6 +58,42 @@ export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor
                                 
                                 let pagesCount: number = parseInt(message.substring(action.length));
                                 documentProcessor.setTotalPageCount(pagesCount);
+                                // await delay(2000)
+                                // const batchSize = 20
+                                // // const batchSize = 20; // Define the size of each batch
+                                // // const batches = [];
+
+                                // // Create batches
+                                // for (let i = 1; i < pagesCount+1; i += batchSize) {
+                                //     const start = i; // PDFJS is 1 indexed
+                                //     const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
+                                //     // Create a request and get its ID and promise
+                                    
+                                //     const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
+                                //     webViewService.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}')`);
+                                //     // Wait for the promise to resolve or catch errors
+                                //     try {
+                                //         const batchResult = await promise;
+                                //         const pagesTexts = batchResult.split(batchEndText);
+                                //         pagesTexts.forEach((text, index) => {
+                                //             documentProcessor.processPage(text);
+                                //         });
+                                //         // console.log(`Batch ${start}-${end} result:`, batchResult.split(batchEndText));
+                                //         console.log(`Batch ${start}-${end} result:`, "DONE");
+
+                                //         // Process the batch result
+                                //         // documentProcessor.processBatch(batchResult);
+                                //     } catch (error) {
+                                //         console.error(`Batch ${start}-${end} failed:`, error);
+                                //     }
+                                // }
+                                // for (let i = 0; i < pagesCount; i++) {
+                                //     if (!documentProcessor.isPageSavedInStorage(i)){
+                                //         documentProcessor.getPageText(i);
+                                //     }
+                                //     // console.log("PAGE: " + i)
+                                // }
+                                // Alert.alert("PAGES READY")
                                 // setTotalPages(pagesCount);
                                 break;
                             } catch (error) {
@@ -78,7 +119,7 @@ export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor
 
                         case "pageText":
                             try {
-                                // console.log(message.substring(action.length))
+                                console.log(message.substring(0, action.length+6))
                                 documentProcessor.processPage(message.substring(action.length));
                                 break;
                             } catch (error) {
@@ -90,6 +131,38 @@ export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor
                         case "pageTextLayerRendered":
                             try {
                                 let pn = parseInt(message.substring(action.length));
+                                if (pn === 1){
+                                    const pagesCount = documentProcessor.totalPageCount;
+                                    let i = 1;
+
+                                    for (i; i < Math.min(pagesCount+1, 21); i++) {
+                                        if (!documentProcessor.isPageSavedInStorage(i)){
+                                            // documentProcessor.getPageText(i);
+                                            await getBatchPagesText(i, i)
+                                        }
+                                        // console.log("PAGE: " + i)
+                                    }
+                                    for (i; i < pagesCount+1; i++){
+                                        if (!documentProcessor.isPageSavedInStorage(i)){
+                                            // documentProcessor.getPageText(i);
+                                            // await getBatchPagesText(i, i)
+                                            i--;
+                                            break;
+                                        }
+                                    }
+                                    let batchSize = 20;
+                                    // const batchSize = 20; // Define the size of each batch
+                                    // const batches = [];
+
+                                    // Create batches
+                                    for (i; i < pagesCount+1; i += batchSize) {
+                                        const start = i; // PDFJS is 1 indexed
+                                        const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
+                                        // Create a request and get its ID and promise
+                                        
+                                        await getBatchPagesText(start, end);
+                                    }
+                                }
                                 console.log("Text Layer", pn);
                                 webViewService.createPageHighlights(pn - 1);
                                 break;
@@ -117,16 +190,51 @@ export const handleMessageEvent = (event: WebViewMessageEvent, documentProcessor
                                 break;
                             } catch (error) {
                                 // console.log("TLR:" + error)
+                                console.log(message);
                                 break;
                             }
+                        case "batchMessage":
+                            
+                            const messageParts = message.substring(action.length).split("=vxmt$%!§§batchId");
+                            // requestResponseManager.resolveRequest(requestId, pageText);
+                            const batchId = messageParts[0];
+                            const messageData = messageParts[1];
+                            // console.log("BATCH ID: ", batchId);
+                            // Resolve the request with the batch data
+                            requestResponseManager.resolveRequest(batchId, messageData);
+                            break;
+
 
 
                         default:
-                            console.warn(`Unknown action: ${actionName}`);
+                            // console.warn(`Unknown action: ${actionName}`);
                             break;
                     }
                 }
             }
+        }
+    }
+
+    async function getBatchPagesText(start: number, end: number) {
+        const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
+        webViewService.getBatchPageText(start, end);
+        // Wait for the promise to resolve or catch errors
+        try {
+            const batchResult = await promise;
+            const pagesTexts = batchResult.split(batchEndText);
+            // await Promise.all(pagesTexts.map(async (text) => {
+            //     await documentProcessor.processPage(text); // Make processPage async if it's not
+            // }));
+            pagesTexts.forEach((text, index) => {
+                documentProcessor.processPage(text, -2, false);
+                // documentProcessor.saveRawPage(text);
+            });
+            console.log(`Batch ${start}-${end} result:`, "DONE");
+
+            // Process the batch result
+            // documentProcessor.processBatch(batchResult);
+        } catch (error) {
+            console.error(`Batch ${start}-${end} failed:`, error);
         }
     }
 };

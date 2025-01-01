@@ -7,12 +7,16 @@ export default async function syncDB() {
         database,
         pullChanges: async ({ lastPulledAt, schemaVersion, migration }) => {
             const { data, error } = await supabase.rpc('pull', {
-                last_pulled_at: lastPulledAt,
+                last_pulled_at: lastPulledAt || 0,
+                // last_pulled_at: 0,
             })
+            // console.log("last pulled: ", lastPulledAt)
 
             if (error) {
                 console.log(error)
             }
+
+            // console.log(data.changes)
 
             const { changes, timestamp } = data as {
                 changes: SyncDatabaseChangeSet
@@ -20,19 +24,19 @@ export default async function syncDB() {
             }
             // console.log(new Date(lastPulledAt!))
 
-            console.log("pull changes87: ", data["changes"]);
+            // console.log("pull changes87: ", changes["books"]);
 
             return { changes, timestamp }
         },
         pushChanges: async ({ changes, lastPulledAt }) => {
-            // console.log("PUSH: ", changes["notes"])
+            // console.log("PUSH: ", changes["books"])
             let { data, error } = await supabase.rpc('push', {
                 changes, 
                 last_pulled_at: lastPulledAt, 
                 // user_id: uid
             })
             if (error) console.error(error)
-            else console.log(data)
+            // else console.log(data)
 
             const { data: { session } } = await supabase.auth.getSession();
             // let user = await supabase.auth.getSession()

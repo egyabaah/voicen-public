@@ -16,7 +16,9 @@ type TColorObject = {
     searchPlaceHolderText: ColorValue,
     searchText: ColorValue,
     titleText: ColorValue,
-    subtitleText: ColorValue
+    subtitleText: ColorValue,
+    iconInactiveTint: ColorValue,
+    danger: ColorValue,
 };
 type TNotesColorObject = {
     pink: ColorValue,
@@ -80,7 +82,9 @@ const Colors : TColorModeObject = {
         searchPlaceHolderText: "#777777",
         searchText: "#333333",
         titleText: "#333333",
-        subtitleText: "#666666"
+        subtitleText: "#666666",
+        iconInactiveTint: "#7C7C7C",
+        danger: "red"
         // primaryText: "red",
         // // background: "",
         // mainText: "",
@@ -111,7 +115,9 @@ const Colors : TColorModeObject = {
         searchPlaceHolderText: "#777777",
         searchText: "#333333",
         titleText: "#333333",
-        subtitleText: "#666666"
+        subtitleText: "#666666",
+        iconInactiveTint: "#7C7C7C",
+        danger: "red"
 
     },
     general: {

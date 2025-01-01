@@ -21,8 +21,11 @@ export default class TxtPageManager extends PageManager{
     
     processText(rawText: string){
         try {
-            // this.rawText = rawText;        
-            this.setSentences(TextUtils.splitTextIntoSentences(rawText));
+            // this.rawText = rawText;
+            const splittedSentences = TextUtils.splitTextIntoSentences(rawText);
+            this.setWordCount(splittedSentences.wordCount);
+            this.setSentences(splittedSentences.sentences);        
+            // this.setSentences(TextUtils.splitTextIntoSentences(rawText));
         } catch(e) {
             throw(`TXTPMPCT01: Failed to process page: ${e}`);
         }

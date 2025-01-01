@@ -1,6 +1,7 @@
 import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
 import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native"
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
+import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add this line
 import { Session, User } from "@supabase/supabase-js";
 import { StackScreenProps } from "@react-navigation/stack";
 import { ReactNode } from "react";
@@ -18,7 +19,8 @@ export type TAddOptionItemCardProps = {
     subtitle?: string,
     iconName?: string,
     position: number,
-    onPress?: ()=>void
+    onPress?: ()=>void,
+    noImageBackground?: boolean
 }
 
 export type THomeCardSquareProps = {
@@ -45,6 +47,36 @@ export type TFileListItemProps = {
     iconType?: TIconTypes,
     onPress?: ()=>void
 }
+export type TSettingListItemProps = {
+    name: string,
+    isLastItem? : boolean,
+    isFirstItem? : boolean,
+    iconName?: string,
+    iconType?: TIconTypes,
+    onPress?: ()=>void,
+    borderCorners?: boolean,
+    dropDownLabel?: string,
+    color?: ColorValue
+}
+export type TAppLanguageListItemProps = {
+    name: string,
+    languageCode: string,
+    isChecked: boolean,
+    onPress?: ()=>void,
+    // color?: ColorValue
+}
+export type TMenuListItemProps = {
+    name: string,
+    iconName: string,
+    iconType?: TIconTypes,
+    onPress?: ()=>void,
+    color?: ColorValue
+}
+export type TSettingsGroupView = {
+    title: string,
+    // items?: TSettingListItemProps[],
+    children: ReactNode
+}
 export type TVoiceListItemProps = {
     countryName?: string;
     isLastItem?: boolean,
@@ -56,7 +88,9 @@ export type TVoiceListItemProps = {
     // gender?: boolean,
     name?: string,
     SvgFlag: React.ReactNode,
-    voiceInfo: TVoiceObject
+    voiceInfo: TVoiceObject,
+    isSelected?: boolean,
+    onPress?: (voiceInfo: TVoiceObject)=>void
 }
 
 export type TListCardViewProps = {
@@ -71,7 +105,8 @@ export type TFileListCardProps = {
 
 export type TMemoizedFileIconProps = {
     iconName: string,
-    iconType: TIconTypes
+    iconType: TIconTypes,
+    iconSize?: number
 }
 
 export type TLanguageCardViewProps = {
@@ -92,6 +127,15 @@ export type TMainHeaderProps = BottomTabHeaderProps & {
     shouldShowSearchBar?: boolean,
     shouldShowSearchIcon?: boolean,
     title?: string
+    
+}
+export type TStackHeaderProps = NativeStackHeaderProps & {
+    shouldShowSearchMenu?: boolean,
+    shouldShowSearchBar?: boolean,
+    shouldShowSearchIcon?: boolean,
+    title?: string,
+    headerRight?: React.JSX.Element
+    // headerRight: React.JSX.Element
     
 }
 

@@ -10,8 +10,10 @@ import { DEFAULT_PITCH, DEFAULT_SPEED } from "../others/constants";
 import { TBaseTrueBottomSheetProps,  TSliderRef } from "../../types/props";
 import SliderAnimatedTextView from "../slider/components/SliderTextView";
 import { pitch_slider_label, pitch_slider_text_view_label, speed_slider_label, speed_slider_text_view_label } from "../others/strings";
+import { useTranslation } from "react-i18next";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
+    const { t } = useTranslation();
     // const sheetRef = useRef<TrueSheet>(null);
     // const sheetRef = useRef<BottomSheetModal>(null)
     const speedSliderRef = useRef<TSliderRef>(null)
@@ -52,7 +54,8 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
             backgroundColor={"white"}
         >
             <View style={styles.container}>
-                <View style={styles.leftView}>
+                {/* <View style={styles.leftView}> */}
+                <View style={{alignItems: "center", marginRight: "auto"}}>
                     <Slider 
                         isVertical={true} 
                         sliderLength={250} 
@@ -66,7 +69,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         initialValue={initialSpeed}
                         ref={speedSliderRef}
                     />
-                    <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText]}>{speed_slider_label}</Text>
+                    <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText, {width: 70}]}>{t("sliders.speed_label")}</Text>
                 </View>
 
                 <View style={styles.centerView}>
@@ -75,19 +78,19 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         text={speedText} 
                         onAddButtonPress={increaseSpeed} 
                         onMinusButtonPress={decreaseSpeed}
-                        label={speed_slider_text_view_label}
+                        label={t("sliders.speed_text_view_label")}
                     /> 
                     {/* PitchTextBox */}
                     <SliderAnimatedTextView 
                         text={pitchText} 
                         onAddButtonPress={increasePitch} 
                         onMinusButtonPress={decreasePitch}
-                        label={pitch_slider_text_view_label}
+                        label={t("sliders.pitch_text_view_label")}
                         marginTop={Margins.l}
                     /> 
                 </View>
 
-                <View>
+                <View style={{alignItems: "center", marginLeft: "auto"}}>
 
                     <Slider 
                         isVertical={true} 
@@ -102,7 +105,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         initialValue={initialPitch}
                         ref={pitchSliderRef}
                     />
-                    <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText]}>{pitch_slider_label}</Text>
+                    <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText, {width: 70}]}>{t("sliders.pitch_label")}</Text>
                 </View>
             </View>
 
@@ -118,14 +121,15 @@ const styles = StyleSheet.create({
     },
     container: {
         // paddingTop: 0,
-        paddingHorizontal: 20,
+        paddingHorizontal: 10,
         // flexGrow: 1,
         justifyContent: "center",
         // alignItems: "center",
         width: "100%",
         height: 330,
         flexDirection: "row",
-        alignSelf: "center"
+        alignSelf: "center",
+        paddingBottom: 80
         // marginVertical: "auto",
         // marginTop: -20,
         // backgroundColor: "red",

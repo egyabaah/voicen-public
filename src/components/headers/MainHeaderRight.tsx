@@ -7,6 +7,8 @@ import { THeaderRightProps } from '../../types/props';
 import RippleEffectView from '../utils/RippleEffectView';
 import { Margins } from '../ui/styles/styles';
 import PressableIcon from '../buttons/PressableIcon';
+import { router } from 'expo-router';
+import { Routes } from '@/src/types/Enums';
 
 export default function MainHeaderRight(
     props: THeaderRightProps,
@@ -19,6 +21,9 @@ export default function MainHeaderRight(
     }
     function handlePressOut(set: React.Dispatch<React.SetStateAction<boolean>>) {
         set(false);
+    }
+    function handleAccountPress() {
+        router.push(Routes.SETTINGS);
     }
     return (
         <View style={styles.rightView}>
@@ -67,6 +72,8 @@ export default function MainHeaderRight(
                 iconSize={30} 
                 materialCommunity={true}
                 pressableStyle={styles.iconPressable}
+                onPress={handleAccountPress}
+                rippleDuration={1}
             />
             
         </View>

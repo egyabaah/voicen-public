@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "文章",
+    "text_subtitle": "聞くにはテキストを入力または貼り付けてください",
+    "link_title": "Web リンクを貼り付ける",
+    "link_subtitle": "あらゆるウェブサイトのコンテンツを聴く",
+    "document_title": "PDF ファイルを追加する",
+    "document_subtitle": "デバイスから PDF ファイルを追加する",
+    "list_documents_title": "デバイス上のすべての PDF ファイル",
+    "list_documents_subtitle": "デバイス上のすべての PDF ファイルを一覧表示します",
+    "scan_title": "Web リンクを貼り付ける",
+    "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けてそのコンテンツを聴く",
+    "screen_title": "追加"
+  },
+  "banners": {
+    "upgrade_title": "プレミアムにアップグレード",
+    "upgrade_subtitle": "すべての機能に無制限にアクセスできます",
+    "new_features_title": "新機能",
+    "new_features_subtitle": "• ダークモード\n• オフライン音声",
+    "special_offer_title": "特別オファー",
+    "special_offer_subtitle": "近日公開...",
+    "more_title": "今後もさらに",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "新しいライブラリを作成する",
+    "reading_progress_text": "読書の進捗",
+    "screen_title": "図書館",
+    "favourites_text": "お気に入り",
+    "now_reading_text": "今読んでいる",
+    "completed_text": "完了"
+  },
+  "notes": {
+    "screen_title": "注記"
+  },
+  "reading": {
+    "speed_label": "スピード",
+    "pitch_label": "ピッチ",
+    "progress_label": "完了:"
+  },
+  "onboarding": {
+    "welcome_label": "Voicen へようこそ",
+    "subtitle_label": "Voicen がテキストに音声を与える仕組みをご覧ください。外出先で聴くことで、ドキュメントの体験方法が変わります。今すぐサインアップして、テキストに命を吹き込んでください。"
+  },
+  "auth": {
+    "login_label": "ログイン",
+    "sign_up_label": "サインアップ",
+    "reset_password_label": "パスワードをリセット",
+    "already_have_account_text": "すでにアカウントをお持ちですか?",
+    "email_label": "メール",
+    "password_label": "パスワード",
+    "forgot_password_text": "パスワードをお忘れですか？",
+    "create_new_account_text": "アカウントを作成する？",
+    "signup_intro_title": "アカウントを作成する",
+    "signup_intro_subtitle": "今すぐアカウントを作成して、テキストに声を与えましょう",
+    "login_intro_title": "おかえり！",
+    "login_intro_subtitle": "ログインしてアカウントにアクセスし、中断したところから続行してください。",
+    "reset_password_intro_title": "パスワードをリセット",
+    "reset_password_intro_subtitle": "アカウントを作成したメールアドレスを入力してください。",
+    "forgot_password_intro_title": "パスワードをお忘れですか？",
+    "forgot_password_intro_subtitle": "メールアドレスを入力すると、パスワードをリセットするためのリンクが送信されます。"
+  },
+  "sliders": {
+    "speed_label": "スピード",
+    "speed_text_view_label": "スピード：",
+    "pitch_label": "ピッチ",
+    "pitch_text_view_label": "ピッチ："
+  },
+  "home": {
+    "no_item_text": "まだドキュメントが追加されていません。ドキュメントを追加するには、「追加」ボタンをクリックします。",
+    "recently_added_text": "最近追加されたもの",
+    "currently_reading_text": "現在読んでいる"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "プレミアムにアップグレード",
+    "premium_text": "プレミアム",
+    "group": {
+      "preferences_title": "設定",
+      "about_title": "について",
+      "account_title": "アカウント",
+      "build_title": "建てる"
+    },
+    "daily_tts_usage": "毎日の TTS 使用状況",
+    "dark_mode": "ダークモード",
+    "version": "バージョン",
+    "terms_of_service": "利用規約",
+    "privacy_policy": "プライバシーポリシー",
+    "language": "言語",
+    "share": "シェアする",
+    "rate": "Voicen を評価する",
+    "contact_us": "お問い合わせ",
+    "restore_purchase": "購入を復元",
+    "log_out": "ログアウト",
+    "delete_account": "アカウントを削除"
+  },
+  "bottom_tab": {
+    "label_home": "家",
+    "label_add": "追加",
+    "label_library": "図書館",
+    "label_notes": "注記"
+  },
+  "search": {
+    "home_placeholder": "検索...",
+    "library_placeholder": "ライブラリを検索..."
+  },
+  "player": {
+    "speed_label_text": "スピード",
+    "voice_label_text": "声"
+  }
+}

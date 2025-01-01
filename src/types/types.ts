@@ -12,6 +12,10 @@ export type TVoiceObject = {
     name?: string;
     gender?: string;
 }
+export type TCurrentlySelectedVoiceObject = TVoiceObject & {
+    language: string;
+    cc: string;
+}
 
 export type TTTSVoiceModel = {
     id: string;

@@ -1,11 +1,12 @@
 import { PrefixType } from "./Enums";
 import { NonBreakingPrefixes } from "./NonBreakingPrefixes";
+import { TSentenceSplitterResult } from "./types";
 
 // TextUtils.js
 const TextUtils = {
-    splitTextIntoSentences(text: string): string[] {
+    splitTextIntoSentences(text: string): TSentenceSplitterResult {
         if (!text) {
-            return [];
+            return {sentences: [], wordCount: 0};
         }
         const placeholder = '#§$#$§#SPACE#?§#?§#';
         // console.log(text);
@@ -109,7 +110,11 @@ const TextUtils = {
         resultText = resultText.replaceAll(placeholder, ' ');
         // console.log(resultText.split('\n'))
 
-        return resultText.split('\n');
+        const wordCount = resultText.split(/ +/gu).length;
+
+        const sentences = resultText.split('\n');
+
+        return {sentences, wordCount}
     },
 
     /**

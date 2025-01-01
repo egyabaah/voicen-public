@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Texte",
+    "text_subtitle": "Tapez ou collez du texte pour écouter",
+    "link_title": "Coller un lien Web",
+    "link_subtitle": "Écoutez le contenu de n\\'importe quel site Web",
+    "document_title": "Ajouter un fichier PDF",
+    "document_subtitle": "Ajoutez un fichier PDF depuis votre appareil",
+    "list_documents_title": "Tous les fichiers PDF sur votre appareil",
+    "list_documents_subtitle": "Listez tous les fichiers PDF sur votre appareil",
+    "scan_title": "Coller un lien Web",
+    "scan_subtitle": "Collez un lien vers n\\'importe quel site Web pour écouter son contenu",
+    "screen_title": "Ajouter"
+  },
+  "banners": {
+    "upgrade_title": "Passer à Premium",
+    "upgrade_subtitle": "Bénéficiez d\\'un accès illimité à toutes les fonctionnalités",
+    "new_features_title": "Nouvelles fonctionnalités",
+    "new_features_subtitle": "• Mode sombre\n• Voix hors ligne",
+    "special_offer_title": "Offres spéciales",
+    "special_offer_subtitle": "À venir...",
+    "more_title": "Plus à venir",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Créer une nouvelle bibliothèque",
+    "reading_progress_text": "Progrès de la lecture",
+    "screen_title": "Bibliothèque",
+    "favourites_text": "Favoris",
+    "now_reading_text": "En train de lire",
+    "completed_text": "Complété"
+  },
+  "notes": {
+    "screen_title": "Remarques"
+  },
+  "reading": {
+    "speed_label": "Vitesse",
+    "pitch_label": "Pas",
+    "progress_label": "Complété:"
+  },
+  "onboarding": {
+    "welcome_label": "Bienvenue chez Voicen",
+    "subtitle_label": "Découvrez comment Voicen donne voix à votre texte. Transformez votre façon de lire vos documents en les écoutant où que vous soyez. Inscrivez-vous maintenant et donnez vie à vos textes !"
+  },
+  "auth": {
+    "login_label": "Se connecter",
+    "sign_up_label": "S\\'inscrire",
+    "reset_password_label": "Réinitialiser le mot de passe",
+    "already_have_account_text": "Vous avez déjà un compte ?",
+    "email_label": "E-mail",
+    "password_label": "Mot de passe",
+    "forgot_password_text": "Mot de passe oublié ?",
+    "create_new_account_text": "Créer un compte ?",
+    "signup_intro_title": "Créer un compte",
+    "signup_intro_subtitle": "Créez un compte maintenant pour donner de la voix à votre texte",
+    "login_intro_title": "Content de te revoir!",
+    "login_intro_subtitle": "Connectez-vous pour accéder à votre compte et continuer là où vous vous êtes arrêté.",
+    "reset_password_intro_title": "Réinitialiser le mot de passe",
+    "reset_password_intro_subtitle": "Veuillez saisir l\\'e-mail avec lequel vous avez créé votre compte.",
+    "forgot_password_intro_title": "Mot de passe oublié?",
+    "forgot_password_intro_subtitle": "Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe."
+  },
+  "sliders": {
+    "speed_label": "Vitesse",
+    "speed_text_view_label": "Vitesse:",
+    "pitch_label": "Pas",
+    "pitch_text_view_label": "Pas:"
+  },
+  "home": {
+    "no_item_text": "Aucun document n\\'a encore été ajouté. Cliquez sur le bouton Ajouter pour ajouter un document.",
+    "recently_added_text": "Ajouté récemment",
+    "currently_reading_text": "En train de lire"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Passer à la version premium",
+    "premium_text": "Prime",
+    "group": {
+      "preferences_title": "PRÉFÉRENCES",
+      "about_title": "À PROPOS",
+      "account_title": "COMPTE",
+      "build_title": "CONSTRUIRE"
+    },
+    "daily_tts_usage": "Utilisation quotidienne de TTS",
+    "dark_mode": "Mode sombre",
+    "version": "Version",
+    "terms_of_service": "Conditions d\\'utilisation",
+    "privacy_policy": "politique de confidentialité",
+    "language": "Langue",
+    "share": "Partager Voicen",
+    "rate": "Évaluer Voicen",
+    "contact_us": "Contactez-nous",
+    "restore_purchase": "Restaurer l\\'achat",
+    "log_out": "Se déconnecter",
+    "delete_account": "Supprimer le compte"
+  },
+  "bottom_tab": {
+    "label_home": "Maison",
+    "label_add": "Ajouter",
+    "label_library": "Bibliothèque",
+    "label_notes": "Remarques"
+  },
+  "search": {
+    "home_placeholder": "Recherche...",
+    "library_placeholder": "Rechercher dans la bibliothèque..."
+  },
+  "player": {
+    "speed_label_text": "Vitesse",
+    "voice_label_text": "Voix"
+  }
+}

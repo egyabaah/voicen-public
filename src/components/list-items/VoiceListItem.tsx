@@ -20,6 +20,11 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
 
     const translateXAnim = useRef(new Animated.Value(width)).current;
 
+    function handlePress(){
+        // setIsPressedIn(true);
+        // pText
+        props.onPress?.({...props.voiceInfo, name: props.voiceInfo.name ?? props.name})
+    }
     function handlePressIn(){
         setIsPressedIn(true);
         // pText
@@ -59,6 +64,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
             entering={SlideInRight}
+            onPress={handlePress}
         >
             <RippleEffectView isPressedIn={isPressedIn} />
 
@@ -66,7 +72,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                 <View style={[
                         styles.imageView,
                         {
-                            borderColor: isPressedIn ? Colors.light.primaryColor : Colors.light.primaryBackground,
+                            borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
                             borderWidth: 2
                         }
                     ]}
@@ -77,9 +83,13 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                     <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
                     <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
                 </View>
-                <View style={styles.checkBoxView}>
-                    <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
-                </View>
+
+                {props.isSelected ?
+                    <View style={styles.checkBoxView}>
+                        <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
+                    </View> :
+                    <></>
+                }
             </View>
             {props.isLastItem ? null : <Divider/>}
         </AnimatedPressable>

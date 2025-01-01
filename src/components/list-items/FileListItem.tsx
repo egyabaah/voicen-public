@@ -18,6 +18,7 @@ import PressableIcon from "../buttons/PressableIcon";
 import MemoizedFileIcon from "../utils/MemoizedFileIcon";
 import { FileIconNames } from "../others/constants";
 import delay from "../utils/delay";
+import { useSheet } from "../contexts/DefBottomSheetContext";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -26,6 +27,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     const {width} = useWindowDimensions()
     const transformValue = useSharedValue(width)
     const [showProgressBar, setShowProgressBar] = useState(false);
+    const {sheetRef} = useSheet();
 
     const translateXAnim = useRef(new Animated.Value(width)).current;
 
@@ -38,6 +40,9 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }
     function handlePress(){
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
+    }
+    function handleEllipsisPress(){
+        sheetRef.current?.present();
     }
 
     // function swipeIn() {
@@ -109,10 +114,11 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
             onPress={handlePress}
+            // entering={props.position > 2 ? SlideInRight: undefined}
             entering={SlideInRight}
         >
             {/* {props.isFirstItem ? null : <Divider/>} */}
-            <RippleEffectView isPressedIn={isPressedIn}/>
+            <RippleEffectView isPressedIn={isPressedIn} />
             <View style={styles.listItemView}>
                 <MemoizedFileIcon 
                     iconName={FileIconNames[props.fileType]} 
@@ -132,7 +138,9 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                     iconColor={Colors.general.black}
                     iconSize={24}
                     materialCommunity={true}
-                    // rippleDuration={1}
+                    hitSlop={10}
+                    onPress={handleEllipsisPress}
+                    rippleDuration={1}
                 />
                 {/* <Pressable style={styles.morePressable}>
                     <TouchableHighlight 

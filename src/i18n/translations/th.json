@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "ข้อความ",
+    "text_subtitle": "พิมพ์หรือวางข้อความเพื่อฟัง",
+    "link_title": "วางลิงค์เว็บไซต์",
+    "link_subtitle": "ฟังเนื้อหาจากเว็บไซต์ใด ๆ",
+    "document_title": "เพิ่มไฟล์ PDF",
+    "document_subtitle": "เพิ่มไฟล์ PDF จากอุปกรณ์ของคุณ",
+    "list_documents_title": "ไฟล์ PDF ทั้งหมดบนอุปกรณ์ของคุณ",
+    "list_documents_subtitle": "แสดงรายการไฟล์ PDF ทั้งหมดในอุปกรณ์ของคุณ",
+    "scan_title": "วางลิงค์เว็บไซต์",
+    "scan_subtitle": "วางลิงก์ไปยังเว็บไซต์ใด ๆ เพื่อฟังเนื้อหา",
+    "screen_title": "เพิ่ม"
+  },
+  "banners": {
+    "upgrade_title": "อัพเกรดเป็นพรีเมี่ยม",
+    "upgrade_subtitle": "เพลิดเพลินกับการเข้าถึงฟีเจอร์ต่างๆ ได้ไม่จำกัด",
+    "new_features_title": "คุณสมบัติใหม่",
+    "new_features_subtitle": "• โหมดมืด \n• เสียงออฟไลน์",
+    "special_offer_title": "ข้อเสนอพิเศษ",
+    "special_offer_subtitle": "เร็วๆ นี้...",
+    "more_title": "จะมีเพิ่มเติมมาอีก",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "สร้างห้องสมุดใหม่",
+    "reading_progress_text": "ความก้าวหน้าในการอ่าน",
+    "screen_title": "ห้องสมุด",
+    "favourites_text": "รายการโปรด",
+    "now_reading_text": "กำลังอ่านอยู่",
+    "completed_text": "สมบูรณ์"
+  },
+  "notes": {
+    "screen_title": "หมายเหตุ"
+  },
+  "reading": {
+    "speed_label": "ความเร็ว",
+    "pitch_label": "ขว้าง",
+    "progress_label": "สมบูรณ์:"
+  },
+  "onboarding": {
+    "welcome_label": "ยินดีต้อนรับสู่ Voicen",
+    "subtitle_label": "ค้นพบว่า Voicen ให้เสียงกับข้อความของคุณได้อย่างไร เปลี่ยนแปลงวิธีการอ่านเอกสารของคุณด้วยการฟังขณะเดินทาง ลงทะเบียนตอนนี้และทำให้ข้อความของคุณมีชีวิตชีวา!"
+  },
+  "auth": {
+    "login_label": "เข้าสู่ระบบ",
+    "sign_up_label": "สมัครสมาชิก",
+    "reset_password_label": "รีเซ็ตรหัสผ่าน",
+    "already_have_account_text": "มีบัญชีอยู่แล้วใช่ไหม?",
+    "email_label": "อีเมล",
+    "password_label": "รหัสผ่าน",
+    "forgot_password_text": "ลืมรหัสผ่าน?",
+    "create_new_account_text": "สร้างบัญชี?",
+    "signup_intro_title": "สร้างบัญชี",
+    "signup_intro_subtitle": "สร้างบัญชีตอนนี้เพื่อให้ข้อความของคุณมีเสียง",
+    "login_intro_title": "ยินดีต้อนรับกลับ!",
+    "login_intro_subtitle": "เข้าสู่ระบบเพื่อเข้าถึงบัญชีของคุณและดำเนินการต่อจากจุดที่คุณออก",
+    "reset_password_intro_title": "รีเซ็ตรหัสผ่าน",
+    "reset_password_intro_subtitle": "กรุณากรอกอีเมล์ที่คุณใช้สร้างบัญชี",
+    "forgot_password_intro_title": "ลืมรหัสผ่าน?",
+    "forgot_password_intro_subtitle": "ป้อนที่อยู่อีเมลของคุณและเราจะส่งลิงก์สำหรับรีเซ็ตรหัสผ่านของคุณ"
+  },
+  "sliders": {
+    "speed_label": "ความเร็ว",
+    "speed_text_view_label": "ความเร็ว:",
+    "pitch_label": "ขว้าง",
+    "pitch_text_view_label": "ขว้าง:"
+  },
+  "home": {
+    "no_item_text": "ยังไม่มีการเพิ่มเอกสาร คลิกปุ่มเพิ่มเพื่อเพิ่มเอกสาร",
+    "recently_added_text": "เพิ่มล่าสุด",
+    "currently_reading_text": "กำลังอ่านอยู่"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "อัพเกรดเป็นพรีเมี่ยม",
+    "premium_text": "พรีเมี่ยม",
+    "group": {
+      "preferences_title": "การตั้งค่า",
+      "about_title": "เกี่ยวกับ",
+      "account_title": "บัญชี",
+      "build_title": "สร้าง"
+    },
+    "daily_tts_usage": "การใช้งาน TTS รายวัน",
+    "dark_mode": "โหมดมืด",
+    "version": "เวอร์ชัน",
+    "terms_of_service": "เงื่อนไขการบริการ",
+    "privacy_policy": "นโยบายความเป็นส่วนตัว",
+    "language": "ภาษา",
+    "share": "แชร์เสียง",
+    "rate": "ให้คะแนนเสียง",
+    "contact_us": "ติดต่อเรา",
+    "restore_purchase": "คืนค่าการซื้อ",
+    "log_out": "ออกจากระบบ",
+    "delete_account": "ลบบัญชี"
+  },
+  "bottom_tab": {
+    "label_home": "บ้าน",
+    "label_add": "เพิ่ม",
+    "label_library": "ห้องสมุด",
+    "label_notes": "หมายเหตุ"
+  },
+  "search": {
+    "home_placeholder": "ค้นหา...",
+    "library_placeholder": "ค้นหาห้องสมุด..."
+  },
+  "player": {
+    "speed_label_text": "ความเร็ว",
+    "voice_label_text": "เสียง"
+  }
+}

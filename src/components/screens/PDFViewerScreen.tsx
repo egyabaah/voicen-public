@@ -23,7 +23,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
         animationStarted.then(async function () {
             if (!window.animationStarted){
 
-                MPF.getPageText = async function getPageText(pn) {
+                MPF.getPageText = async function getPageText(pn, isBatch = false) {
                     const pageNumber = parseInt(pn);
                     let page = await this.pdfDocument.getPage(pageNumber);
                     let textContent = await page.getTextContent({
@@ -46,8 +46,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                     let shouldBreak = false;
                     let lastString = "";
                     const styles = textContent.styles;
-                    let textString = "";
-                    textContent.items.map(function (s) {
+                    let textString = textContent.items.reduce(function (acc, s) {
                         if (s.str !== "" && s.str != undefined) {
                         let tm = s.transform;
                         let fontName = styles[s.fontName]["fontFamily"];
@@ -62,23 +61,62 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                             lastString = s.str;
                         }
                         // New transform
-                        textString += (isParagraph ? "vxmt$%!§§Paragraph=" : "") + "vxmt$%!§§Text=" + s.str + "vxmt$%!§§fontName=" + fontName + "vxmt$%!§§transform=" + \`\${tm[0]},\${tm[1]},\${tm[2]},\${tm[3]},\${tm[4]},\${tm[5]},\${s.width},\${isVerticalFont}\` + "vxmt$%!§§hasEOL=" + s.hasEOL + "vxmt$%!§§endObj";
+                        acc += (isParagraph ? "vxmt$%!§§Paragraph=" : "") + "vxmt$%!§§Text=" + s.str + "vxmt$%!§§fontName=" + fontName + "vxmt$%!§§transform=" + \`\${tm[0]},\${tm[1]},\${tm[2]},\${tm[3]},\${tm[4]},\${tm[5]},\${s.width},\${isVerticalFont}\` + "vxmt$%!§§hasEOL=" + s.hasEOL + "vxmt$%!§§endObj";
                         } else if (s.str == "") {
                         shouldBreak = true;
                         // console.log(s);
                         }
-                    });
+                        return acc;
+                    }, "");
                     textString = textString.substring(0, textString.length - 15);
                     // New changes 2
                     this.currentFonts = this.currentFonts.concat(newFontNames);
                     const result = \`\${pageNumber}=vxmt$%!§§pageNumber\${newFonts}=vxmt$%!§§fontAscent\${pageRect}=vxmt$%!§§pageRect\${textString}\`;
                     // Final changes
+                    if (isBatch){
+                        return result;
+                    }
                     let _window$ReactNativeWe4;
                     await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:pageText=" + result);
-                    // return result;
 
                 // New Code end
                 }
+
+                MPF.getBatchPagesText = async function (start, end) {
+                    try {
+                        const endText = "vcnact¬:p§§Text§§End§=";
+                        const tasksToProcess = [];
+                        for (let i = parseInt(start); i <= parseInt(end); i++) {
+                            tasksToProcess.push(i);
+                        }
+
+                        // Concurrently fetch text for pages in batches with a limit
+                        const concurrencyLimit = 10; // Adjust based on performance
+                        const batchResults = [];
+                        for (let i = 0; i < tasksToProcess.length; i += concurrencyLimit) {
+                            const batch = tasksToProcess.slice(i, i + concurrencyLimit);
+                            const results = await Promise.allSettled(batch.map((pageNumber) => this.getPageText(pageNumber, true)));
+                            results.forEach((res, index) => {
+                                if (res.status === "fulfilled" && res.value) {
+                                    batchResults.push(res.value);
+                                } else if (res.status === "rejected") {
+                                    const failedPageNumber = batch[index]; // Get the page number for the failed task
+                                    console.error(\`Failed to fetch text for page \${failedPageNumber}:\`, res.reason);
+                                }
+                            });
+                        }
+
+                        // Combine results and send to React Native
+                        const batchMessage = batchResults.join(endText);
+                        console.log(batchMessage)
+
+                        // Send the batch message to React Native
+                        let _window$ReactNativeWe4;
+                        await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:batchMessage=" + \`\${start}_\${end}=vxmt$%!§§batchId\` + batchMessage);
+                    } catch (e) {
+                        console.log("MPQ01: ", e);
+                    }
+                };
 
                 // Add a page to the queue with optional urgency
                 MPF.addPageToQueue = function addPageToQueue(pageNumber, isUrgent = false) {
@@ -86,6 +124,10 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                     if (!this.queue){
                         this.queue = []
                     }
+                    // // Check if the page is already queued
+                    // if (this.queue.some((task) => task.pageNumber === pageNumber)) {
+                    //     return;
+                    // }
 
                     // If urgent, add to the front of the queue
                     if (isUrgent) {
@@ -106,7 +148,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                     if (this.isProcessing) return; // Prevent concurrent processing
 
                     this.isProcessing = true;
-                    this.batchSize  = 1
+                    this.batchSize  = this.batchSize || 1;
 
                     // Process one page at a time
                     while (this.queue.length > 0) {
@@ -117,6 +159,8 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                         if (this.queue.length > 0) {
                         continue; // Process the next task
                         }
+
+                        
                     }
                     // alert("hello")
 
@@ -305,8 +349,14 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
     documentProcessor.setFileType(SupportedMimeTypes.PDF);
     documentProcessor.setDocumentUrl(uri);
     console.log("SETTING BOOK");
+    console.log("SETTING WEBVIEW KEY");
     useEffect(()=>{
         webviewService.setWebViewRef(webviewRef);
+        // webviewRef.current?.clearCache(true);
+        webviewRef.current?.clearCache(true);
+        webviewRef.current?.reload();
+        return () =>{
+        }
     }, [])
 
     const mainPlayerRef = useRef<TMainPlayerRef>(null)
@@ -338,7 +388,8 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                 originWhitelist={['*']}
                 javaScriptEnabled={true}
                 injectedJavaScript={script}
-                domStorageEnabled
+                // key={bookId}
+                // domStorageEnabled
                 allowsInlineMediaPlayback
                 allowFileAccess
                 allowFileAccessFromFileURLs ={true}
@@ -347,6 +398,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
                 onError={(error)=>{console.log(error)}}
                 onMessage={onMessage}
                 ref={webviewRef}
+                
             />
             <View style={{marginTop: 100}}>
                 <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>

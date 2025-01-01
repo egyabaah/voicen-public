@@ -1,0 +1,110 @@
+{
+  "add": {
+    "text_title": "Text",
+    "text_subtitle": "Geben Sie Text ein oder fügen Sie ihn ein, um ihn anzuhören",
+    "link_title": "Einfügen eines Weblinks",
+    "link_subtitle": "Hören Sie sich den Inhalt jeder beliebigen Website an",
+    "document_title": "Fügen Sie eine PDF-Datei hinzu",
+    "document_subtitle": "Fügen Sie eine PDF-Datei von Ihrem Gerät hinzu",
+    "list_documents_title": "Alle PDF-Dateien auf Ihrem Gerät",
+    "list_documents_subtitle": "Listen Sie alle PDF-Dateien auf Ihrem Gerät auf",
+    "scan_title": "Einfügen eines Weblinks",
+    "scan_subtitle": "Fügen Sie einen Link zu einer beliebigen Website ein, um deren Inhalt anzuhören",
+    "screen_title": "Hinzufügen"
+  },
+  "banners": {
+    "upgrade_title": "Upgrade auf Premium",
+    "upgrade_subtitle": "Genießen Sie uneingeschränkten Zugriff auf alle Funktionen",
+    "new_features_title": "Neue Features",
+    "new_features_subtitle": "• Dunkler Modus\n• Offline-Stimmen",
+    "special_offer_title": "Sonderangebote",
+    "special_offer_subtitle": "Demnächst verfügbar...",
+    "more_title": "Weitere folgen",
+    "more_subtitle": ""
+  },
+  "library": {
+    "create_fab_text": "Neue Bibliothek erstellen",
+    "reading_progress_text": "Lesefortschritt",
+    "screen_title": "Bibliothek",
+    "favourites_text": "Favoriten",
+    "now_reading_text": "Jetzt lesen",
+    "completed_text": "Vollendet"
+  },
+  "notes": {
+    "screen_title": "Hinweise"
+  },
+  "reading": {
+    "speed_label": "Geschwindigkeit",
+    "pitch_label": "Tonhöhe",
+    "progress_label": "Vollendet:"
+  },
+  "onboarding": {
+    "welcome_label": "Willkommen bei Voicen",
+    "subtitle_label": "Entdecken Sie, wie Voicen Ihrem Text eine Stimme verleiht. Verändern Sie Ihr Dokumentenerlebnis, indem Sie unterwegs zuhören. Melden Sie sich jetzt an und erwecken Sie Ihren Text zum Leben!"
+  },
+  "auth": {
+    "login_label": "Login",
+    "sign_up_label": "Melden Sie sich an",
+    "reset_password_label": "Passwort zurücksetzen",
+    "already_have_account_text": "Hast du schon ein Konto?",
+    "email_label": "E-Mail",
+    "password_label": "Passwort",
+    "forgot_password_text": "Passwort vergessen?",
+    "create_new_account_text": "Ein Konto erstellen?",
+    "signup_intro_title": "Benutzerkonto erstellen",
+    "signup_intro_subtitle": "Erstellen Sie jetzt ein Konto, um Ihrem Text eine Stimme zu geben",
+    "login_intro_title": "Willkommen zurück!",
+    "login_intro_subtitle": "Melden Sie sich an, um auf Ihr Konto zuzugreifen und dort fortzufahren, wo Sie aufgehört haben.",
+    "reset_password_intro_title": "Passwort zurücksetzen",
+    "reset_password_intro_subtitle": "Bitte geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Konto erstellt haben.",
+    "forgot_password_intro_title": "Passwort vergessen?",
+    "forgot_password_intro_subtitle": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts."
+  },
+  "sliders": {
+    "speed_label": "Geschwindigkeit",
+    "speed_text_view_label": "Geschwindigkeit:",
+    "pitch_label": "Tonhöhe",
+    "pitch_text_view_label": "Tonhöhe:"
+  },
+  "home": {
+    "no_item_text": "Noch kein Dokument hinzugefügt. Klicken Sie auf die Schaltfläche „Hinzufügen“, um ein Dokument hinzuzufügen.",
+    "recently_added_text": "Kürzlich hinzugefügt",
+    "currently_reading_text": "Derzeitiger Lesevorgang"
+  },
+  "settings": {
+    "upgrade_to_premium_text": "Upgrade auf Premium",
+    "premium_text": "Prämie",
+    "group": {
+      "preferences_title": "VOREINSTELLUNGEN",
+      "about_title": "UM",
+      "account_title": "KONTO",
+      "build_title": "BAUEN"
+    },
+    "daily_tts_usage": "Tägliche TTS-Nutzung",
+    "dark_mode": "Dunkler Modus",
+    "version": "Version",
+    "terms_of_service": "Servicebedingungen",
+    "privacy_policy": "Datenschutzrichtlinie",
+    "language": "Sprache",
+    "share": "Teilen Voicen",
+    "rate": "Bewerten Sie Voicen",
+    "contact_us": "Kontaktieren Sie uns",
+    "restore_purchase": "Kauf wiederherstellen",
+    "log_out": "Ausloggen",
+    "delete_account": "Konto löschen"
+  },
+  "bottom_tab": {
+    "label_home": "Heim",
+    "label_add": "Hinzufügen",
+    "label_library": "Bibliothek",
+    "label_notes": "Hinweise"
+  },
+  "search": {
+    "home_placeholder": "Suchen...",
+    "library_placeholder": "Bibliothek durchsuchen..."
+  },
+  "player": {
+    "speed_label_text": "Geschwindigkeit",
+    "voice_label_text": "Stimme"
+  }
+}

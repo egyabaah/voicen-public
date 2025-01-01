@@ -52,7 +52,10 @@
       "./app.plugin.js",
       "expo-router",
       [
-        "@morrowdigital/watermelondb-expo-plugin", { "disableJsi": true }
+        "@morrowdigital/watermelondb-expo-plugin",
+        {
+          "disableJsi": true
+        }
       ],
       [
         "expo-build-properties",
@@ -72,8 +75,35 @@
       ],
       "expo-secure-store",
       [
-        "expo-document-picker", {
+        "expo-document-picker",
+        {
           "iCloudContainerEnvironment": "Production"
+        }
+      ],
+      [
+        "react-native-share",
+        {
+          "ios": [
+            "fb",
+            "instagram",
+            "twitter",
+            "tiktoksharesdk"
+          ],
+          "android": [
+            "com.facebook.katana",
+            "com.instagram.android",
+            "com.twitter.android",
+            "com.zhiliaoapp.musically"
+          ]
+        }
+      ],
+      "expo-localization",
+      [
+        "react-native-edge-to-edge",
+        {
+          "android": {
+            "parentTheme": "Material3"
+          }
         }
       ]
     ],

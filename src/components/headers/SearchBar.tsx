@@ -5,6 +5,7 @@ import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { SlideInRight } from "react-native-reanimated";
+import { useTranslation } from "react-i18next";
 
 
 type TSearchBarProps = {
@@ -14,6 +15,7 @@ type TSearchBarProps = {
 }
 const isIOS = Platform.OS === "ios"
 export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
+    const {t} = useTranslation();
     const textInputRef = useRef<TextInput>(null)
     function focusOnTextInput(){
         if (textInputRef.current) {
@@ -55,7 +57,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
                     onFocus={props.onFocus}
                     onBlur={props.onBlur}
                     style={[styles.textInput, searchTerm ? styles.searchText : styles.placeholder]}
-                    placeholder="Search..."
+                    placeholder={t("search.home_placeholder")}
                     value={searchTerm}
                     onChangeText={text => {
                         setSearchTerm(text);

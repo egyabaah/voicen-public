@@ -66,3 +66,8 @@ export type TNormalizeResult = [originalText: string, normalizedText: string]
 export type TSentenceSpanRect = TSpanRect[];
 
 export type TPageSentencesRect = TSentenceSpanRect[];
+
+export type TSentenceSplitterResult = {
+    sentences: string[],
+    wordCount: number
+}
