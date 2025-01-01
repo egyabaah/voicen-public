@@ -31,7 +31,7 @@ export default function AddScreen() : React.JSX.Element{
               [BookFields.FILE_SIZE]: result.size,
               [BookFields.FILE_TYPE]: result.mimeType,
               [BookFields.IS_DOWNLOADED]: true,
-              [BookFields.LAST_READ_AT]: new Date(),
+              [BookFields.LAST_READ_AT]: new Date(Date.now()),
               [BookFields.LAST_READ_PAGE]: 0,
               [BookFields.LAST_PARSED_PAGE]: 0,
               [BookFields.LAST_READ_SENTENCE]: 0,
@@ -39,14 +39,14 @@ export default function AddScreen() : React.JSX.Element{
               [BookFields.READ_PROGRESS]: 0,
               [BookFields.WORD_COUNT]: 0,
               [BookFields.IS_DELETED]: false,
-              [BookFields.CREATED_AT]: new Date(),
+              [BookFields.CREATED_AT]: new Date(Date.now()),
             })
 
             if (book) {
               console.log('Document added to library:', book);
               if(user){
 
-                await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
+                // await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
               }
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`)
             }
