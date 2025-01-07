@@ -7,10 +7,17 @@ import { reading_voice_label_text } from "../others/strings";
 import { TMainPlayerCustomPressableProps } from "../../types/props";
 import FlagSvg from "../utils/FlagSvg";
 import { useTranslation } from "react-i18next";
+import storage from "@/src/data/rnmmkv/storage";
+import { useMMKVString } from "react-native-mmkv";
+import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
+import { TCurrentlySelectedVoiceObject } from "@/src/types/types";
 
 export default function CurrentVoicePressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
     const { t } = useTranslation();
     const [isPressedIn, setIsPressedIn] = useState(false);
+    const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
+    // Parse the stored voice from MMKV
+    const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
 
     function handlePressIn(){
         setIsPressedIn(true);
@@ -22,7 +29,7 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
     return (
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
             <View style={styles.mainView}>
-                <FlagSvg cc={props.cc || "gh"} width={"100%"} height={"100%"}/>
+                <FlagSvg cc={selectedVoice?.cc || "us"} width={"100%"} height={"100%"}/>
             </View>
             <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{t("player.voice_label_text")}</Text>
             <RippleEffectView isPressedIn={isPressedIn}/>
