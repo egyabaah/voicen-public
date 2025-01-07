@@ -26,6 +26,17 @@ export type TTTSVoiceModel = {
     notInstalled?: boolean;
     quality: number;
 }
+
+export type TTSVoices = {
+    [languageCode: string]: TVoiceObject[];
+};
+
+
+export type TPlatformSpecificVoices = {
+    android: TTSVoices;
+    ios: TTSVoices;
+};
+
 export type TTTSVoiceModelIOS = {
     id: string;
     language: string;
