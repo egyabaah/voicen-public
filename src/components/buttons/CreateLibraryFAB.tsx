@@ -13,6 +13,7 @@ export default function CreateLibraryFAB() : React.JSX.Element {
 
 const styles = {
     createLibraryFAB: {
-        marginBottom: Margins.xl
+        // marginBottom: Margins.xl
+        // marginBottom: 60
     }
 }

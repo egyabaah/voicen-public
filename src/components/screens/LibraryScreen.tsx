@@ -8,7 +8,7 @@ import LibraryList from "../utils/CreateLibraryList";
 export default function LibraryScreen() : React.JSX.Element {
     
     return (
-        <SafeAreaView style={styles.safeAreaView}>
+        <View style={styles.safeAreaView}>
             {/* <MainHeader/> */}
             {/* <View style={{margin: 10}}> */}
                 {/* <SquareCardGrid /> */}
@@ -16,18 +16,19 @@ export default function LibraryScreen() : React.JSX.Element {
                     ListHeaderComponent={<SquareCardGrid/>}
                     data={[]}
                 />
-                <View style={{flex: 0}}>
+                <View style={{flex: 0, position: "absolute", bottom: 56, left: 0, right: 0}}>
                     <CreateLibraryFAB />
                 </View>
             {/* </View> */}
-        </SafeAreaView>
+        </View>
     )
 }
 
 const styles = StyleSheet.create({
     safeAreaView: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground
+        backgroundColor: Colors.light.primaryBackground,
+        // paddingBottom: 40
     },
     header: {
         width: "100%"
