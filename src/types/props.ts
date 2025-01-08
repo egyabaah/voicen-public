@@ -370,7 +370,8 @@ export type TSliderProps = {
     sliderTintColor?: ColorValue,
     progressTintColor?: ColorValue,
     text?: SharedValue<string>,
-    initialValue?: number
+    initialValue?: number,
+    textOffset?: number
 }
 export type TSliderRef = {
     increaseValue: () => void;

@@ -91,6 +91,13 @@ export class PlaybackService {
     }
   }
 
+  async setRate(rate: number): Promise<void> {
+    await this.engine.setSpeechRate(rate);
+  }
+  async setPitch(pitch: number): Promise<void> {
+    await this.engine.setPitch(pitch);
+  }
+
   // async updateBookProgress(pageIndex: number, sentenceIndex: number){
   //   await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });
   // }
