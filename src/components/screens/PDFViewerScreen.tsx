@@ -1,12 +1,13 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, View } from "react-native";
+import { Platform, View, StyleSheet } from "react-native";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
 import { PDF_HTML } from "../pdf/viewer/pdf_source/pdf/html/viewer";
 import MainPlayerView from "../views/MainPlayerView";
+import Colors from "../ui/colors";
 
 
 
@@ -380,7 +381,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
 
     return (
         <View 
-            style={{flex: 1}}
+            style={styles.mainView}
         >
             <WebView
                 source={{html: PDF_HTML, baseUrl: baseUrl}}
@@ -406,3 +407,12 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    mainView: {
+        flex: 1, 
+        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
+        borderTopWidth: 0.7, 
+        elevation: -8
+    }
+})

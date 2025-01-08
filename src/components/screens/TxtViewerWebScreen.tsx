@@ -502,7 +502,9 @@ const styles = StyleSheet.create({
     // paddingHorizontal: 10,
     height: "100%",
     width: "100%",
-
+    borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
+    borderTopWidth: 0.7, 
+    elevation: -8
   },
   text: {
     marginBottom: 10,
