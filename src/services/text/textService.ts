@@ -56,8 +56,9 @@ export class TextService {
             
             // Exit if the page hasn't been processed yet
             if (!this.isPageProcessed(currentPageIndex)) {
-                console.log("PAGE NOT PROCESSED: EXITING");
-                break;
+                console.log("PAGE NOT PROCESSED: EXITING...");
+                await this.processPage(pageIndex);
+                // break;
             }
 
             const pageSentences = this.documentProcessor.getPageManager(currentPageIndex)?.getSentences();

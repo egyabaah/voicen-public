@@ -4,6 +4,10 @@ import { TProgressEvent, TUtteranceMarker } from '../../types/types';
 import DocumentProcessor from '../processors/document/DocumentProcessor';
 import PdfPageManager from '../processors/document/helpers/PdfPageManager';
 import { TWordMarker } from '../processors/document/helpers/types';
+import { requestResponseManager } from "./RequestResponseManager";
+
+const batchEndText = "vcnact¬:p§§Text§§End§=";
+
 
 class WebViewService {
     private static instance: WebViewService | null = null;
@@ -29,6 +33,29 @@ class WebViewService {
     public loadUrl(url: string): void {
         if (this.webViewRef && this.webViewRef.current) {
             this.webViewRef.current.injectJavaScript(`window.location.href = '${url}';`);
+        }
+    }
+
+    async getBatchPages(start: number, end: number) {
+        const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
+        this.getBatchPageText(start, end);
+        // Wait for the promise to resolve or catch errors
+        try {
+            const batchResult = await promise;
+            const pagesTexts = batchResult.split(batchEndText);
+            // await Promise.all(pagesTexts.map(async (text) => {
+            //     await documentProcessor.processPage(text); // Make processPage async if it's not
+            // }));
+            pagesTexts.forEach((text, index) => {
+                this.documentProcessor.processPage(text, -2, false);
+                // documentProcessor.saveRawPage(text);
+            });
+            console.log(`Batch ${start}-${end} result:`, "DONE");
+
+            // Process the batch result
+            // documentProcessor.processBatch(batchResult);
+        } catch (error) {
+            console.error(`Batch ${start}-${end} failed:`, error);
         }
     }
 
@@ -80,8 +107,9 @@ class WebViewService {
         }
     }
 
-    getPageText(pageNumber: number, isPriority: boolean = false){
-        this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
+    async getPageText(pageNumber: number, isPriority: boolean = false){
+        // this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
+        await this.getBatchPages(pageNumber, pageNumber)
     }
 
     getBatchPageText(start: number, end: number) {
