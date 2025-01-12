@@ -17,7 +17,10 @@ export enum BookFields {
     IS_DELETED = "isDeleted",
     IS_COMPLETED_READING = "isCompletedReading",
     CREATED_AT = "createdAt",
-    ID = "id"
+    ID = "id",
+    LANGUAGE = "language",
+    TOTAL_PAGES = "totalPages",
+    LAST_READ_WORD = "lastReadWord"
 }
 
 export enum NoteFields {
@@ -29,7 +32,8 @@ export enum NoteFields {
     CREATED_AT = "createdAt",
     UPDATED_AT = "updatedAt",
     BOOK_ID = "book",
-    IS_ORPHANED = "isOrphaned"
+    IS_ORPHANED = "isOrphaned",
+    COLOR = "color"
 }
 
 export enum LibraryFields {

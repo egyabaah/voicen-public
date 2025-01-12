@@ -19,6 +19,7 @@ export default class Note extends Model {
     @date(NoteColumns.CREATED_AT) createdAt!: Date;
     @date(NoteColumns.UPDATED_AT) updatedAt!: Date;
     @field(NoteColumns.IS_ORPHANED) isOrphaned!: boolean | null;
+    @text(NoteColumns.COLOR) color?: string | null;
     // @date("deleted_at") dateDeleted?: Date;
     @immutableRelation(TableNames.BOOKS, NoteColumns.BOOK_ID) book!: Relation<Book> | null;
 }

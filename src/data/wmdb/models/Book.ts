@@ -34,6 +34,9 @@ export default class Book extends Model {
     @field(BookColumns.IS_DOWNLOADED) isDownloaded!: boolean | null;
     @field(BookColumns.IS_DELETED) isDeleted!: boolean | null;
     @field(BookColumns.IS_COMPLETED_READING) isCompletedReading!: boolean | null;
+    @text(BookColumns.LANGUAGE) language!: string | null;
+    @field(BookColumns.TOTAL_PAGES) totalPages!: number | null;
+    @field(BookColumns.LAST_READ_WORD) lastReadWord!: number | null;
 
     @children(TableNames.NOTES) notes: Query<Note>
 

@@ -18,6 +18,9 @@ export type BookFieldTypes = {
     [BookFields.IS_COMPLETED_READING]?: boolean | null;
     [BookFields.IS_DOWNLOADED]?: boolean | null;
     [BookFields.CREATED_AT]: Date;
+    [BookFields.LANGUAGE]?: string | null;
+    [BookFields.TOTAL_PAGES]?: number | null;
+    [BookFields.LAST_READ_WORD]?: number | null;
 };
 
 // Library field types
@@ -44,6 +47,7 @@ export type NoteFieldTypes = {
     [NoteFields.CREATED_AT]: Date;
     [NoteFields.UPDATED_AT]?: Date | null;
     [NoteFields.IS_ORPHANED]?: boolean | null;
+    [NoteFields.COLOR]?: string | null;
 };
 
 // Phonetic field types

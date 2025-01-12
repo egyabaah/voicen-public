@@ -17,6 +17,9 @@ export enum BookColumns {
     IS_COMPLETED_READING = "is_completed_reading",
     IS_DOWNLOADED = "is_downloaded",
     CREATED_AT = "created_at",
+    TOTAL_PAGES = "total_pages",
+    LANGUAGE = "language",
+    LAST_READ_WORD = "last_read_word"
 }
 
 export enum NoteColumns {
@@ -28,7 +31,8 @@ export enum NoteColumns {
     CREATED_AT = "created_at",
     UPDATED_AT = "updated_at",
     BOOK_ID = "book_id",
-    IS_ORPHANED = "is_orphaned"
+    IS_ORPHANED = "is_orphaned",
+    COLOR = "color"
 }
 
 export enum LibraryColumns {
