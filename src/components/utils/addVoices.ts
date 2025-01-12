@@ -4,6 +4,7 @@ import { SupportedLanguages, SupportedVoices } from "../others/languages";
 import storage from "@/src/data/rnmmkv/storage";
 import { TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
 
+const languageMap: Record<string, string> = {"ar-001": "ar", "bg-BG": "bg-BG", "ca-ES": "ca-ES", "cs-CZ": "cs-CZ", "da-DK": "da-DK", "de-DE": "de-DE", "el-GR": "el-GR", "en-AU": "en-AU", "en-GB": "en-GB", "en-IE": "en-IE", "en-IN": "en-IN", "en-US": "en-US", "en-ZA": "en-ZA", "es-ES": "es-ES", "es-MX": "es-MX", "fi-FI": "fi-FI", "fr-CA": "fr-CA", "fr-FR": "fr-FR", "he-IL": "he-IL", "hi-IN": "hi-IN", "hr-HR": "hr-HR", "hu-HU": "hu-HU", "id-ID": "id-ID", "it-IT": "it-IT", "ja-JP": "ja-JP", "ko-KR": "ko-KR", "ms-MY": "ms-MY", "nb-NO": "nb-NO", "nl-BE": "nl-BE", "nl-NL": "nl-NL", "pl-PL": "pl-PL", "pt-BR": "pt-BR", "pt-PT": "pt-PT", "ro-RO": "ro-RO", "ru-RU": "ru-RU", "sk-SK": "sk-SK", "sv-SE": "sv-SE", "th-TH": "th-TH", "tr-TR": "tr-TR", "uk-UA": "uk-UA", "vi-VN": "vi-VN", "zh-CN": "zh-CN", "zh-HK": "zh-HK", "zh-TW": "zh-TW", "ar-SA": "ar", "no-NO": "nb-NO"}
 // Check using Array.some method
 function checkIdInLanguageArray(language: string, idToCheck: string, languageVoices: TVoiceObject[]): TVoiceObject | null {
     if (!languageVoices) return null; // If the language doesn't exist
@@ -43,6 +44,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     const finalVoices : Record<string, TVoiceObject[]> = {}
     for (let voice of deviceVoices) {
         try {
+            voice.language = languageMap[voice.language];
             // console.log(SupportedLanguages)
             const languageVoiceList = SupportedVoices[voice.language]
             if (languageVoiceList) {
