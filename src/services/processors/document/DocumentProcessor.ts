@@ -7,6 +7,8 @@ import TxtPageManager from "./helpers/TxtPageManager";
 import PageManager from "./commons/PageManager";
 import { loadFileChunk } from "@/src/components/utils/txtUtils";
 import WordCountManager from "../../duration/WordCountManager";
+import BookService from "@/src/data/wmdb/services/BookService";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
 // const BOOK_ID = "ES512AB23C"
 
@@ -22,7 +24,7 @@ export default class DocumentProcessor {
     // List of page numbers whose highlighters have been calculated
     pagesToBeHighlighted : Set<number>= new Set();
     // Number of pages
-    totalPageCount: number = 0;
+    totalPageCount: number = -2;
     
     private webViewService: WebViewService | null = null;
 
@@ -121,8 +123,19 @@ export default class DocumentProcessor {
         return this.webViewService
     }
 
-    setTotalPageCount(totalPageCount: number){
+    setTotalPageCount(totalPageCount: number, shouldUpdateDb: boolean = false){
         // this.totalPageCount = totalPageCount;
+        // shouldUpdateDb will only be true if pageCount is received from PDFViewer
+        // In such cases we only update book table if the book's total_pages column 
+        // is not already set else we return;
+        if (this.totalPageCount < 0 && shouldUpdateDb) {
+            console.log("TOTAL PAGES", totalPageCount, shouldUpdateDb);
+            // throw new Error('pagesCount is required to initialize DocumentProcessor');
+            BookService.updateBook(this.bookId, { [BookFields.TOTAL_PAGES]: totalPageCount });
+        }
+        else if (this.totalPageCount > 0 && shouldUpdateDb) {
+            return;
+        }
         this.init(totalPageCount);
     }
 
@@ -278,10 +291,10 @@ export default class DocumentProcessor {
         // console.log("DAE: ", this.getBookId())
         const isPageSaved = this.isPageSavedInStorage(pageIndex);
         if (!isPageSaved){
-            // console.log("PAGE NOT PROCESSED")
+            console.log("PAGE NOT FETCHED")
             switch(this.fileType) {
                 case SupportedMimeTypes.PDF:
-                    this.webViewService?.getPageText(pageIndex+1, isPriority);
+                    await this.webViewService?.getPageText(pageIndex+1, isPriority);
                     return;
                 case SupportedMimeTypes.TXT:
                     let chunk = await loadFileChunk(this.documentUrl, pageIndex);
@@ -292,7 +305,7 @@ export default class DocumentProcessor {
                 default:
                     break;
             }
-            this.webViewService?.getPageText(pageIndex+1, isPriority);
+            // this.webViewService?.getPageText(pageIndex+1, isPriority);
             return;
         }
         // console.log("RETRIEVING FROM MMKV......................")

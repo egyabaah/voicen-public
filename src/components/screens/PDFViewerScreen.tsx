@@ -12,7 +12,7 @@ import Colors from "../ui/colors";
 
 
 
-export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) : React.JSX.Element{
+export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentViewerProps) : React.JSX.Element{
     const script = `
         // // The offsetParent is not set until the PDF.js iframe or object is visible;
         // // waiting for first animation.
@@ -356,6 +356,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
         // webviewRef.current?.clearCache(true);
         webviewRef.current?.clearCache(true);
         webviewRef.current?.reload();
+        documentProcessor.setTotalPageCount(pageCount);
         return () =>{
         }
     }, [])

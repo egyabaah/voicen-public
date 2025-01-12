@@ -1,6 +1,8 @@
 import PDFViewerScreen from "@/src/components/screens/PDFViewerScreen";
-import { TDocumentViewerProps } from "@/src/types/props";
+import { TBaseDocumentViewerProps } from "@/src/types/props";
 
-export default function PDFViewer(props: TDocumentViewerProps): React.JSX.Element {
-    return <PDFViewerScreen {...props}/>;
+export default function PDFViewer(props: TBaseDocumentViewerProps): React.JSX.Element {
+    const pageCount = props.totalPageCount ?? -2;
+    console.log("INITIAL PAGE COUNT", pageCount)
+    return <PDFViewerScreen {...props} pageCount={pageCount}/>;
 }
