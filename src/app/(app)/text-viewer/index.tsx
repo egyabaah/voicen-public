@@ -1,14 +1,16 @@
 import { TXT_CHUNK_SIZE } from '@/src/components/others/constants';
 import TxtViewerScreen from '@/src/components/screens/TxtViewerWebScreen';
-import { TDocumentViewerProps } from '@/src/types/props';
+import { BookFields } from '@/src/data/wmdb/enums/ModelFields';
+import BookService from '@/src/data/wmdb/services/BookService';
+import { TBaseDocumentViewerProps } from '@/src/types/props';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import React, { useEffect, useRef, useState } from 'react';
 import { Text } from 'react-native';
 
 
-export default function TextViewer({ bookId, uri }: TDocumentViewerProps) {
+export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumentViewerProps) {
   const fileSize = useRef<number>(0);
-  const [pageCount, setPageCount] = useState<number | null>(null);
+  const [pageCount, setPageCount] = useState<number | null>(totalPageCount ?? null);
   const loadFileSize = async () => {
     try {
       // Expo  File System
@@ -31,6 +33,7 @@ export default function TextViewer({ bookId, uri }: TDocumentViewerProps) {
         const pagesCount = Math.ceil(fileInfo.size / TXT_CHUNK_SIZE);
         fileSize.current = pagesCount;
         setPageCount(pagesCount);
+        BookService.updateBook(bookId, { [BookFields.TOTAL_PAGES]: pagesCount });
       }
       // const fileExists = await RNFS.exists(fileUri);
     } catch (error) {
@@ -38,7 +41,9 @@ export default function TextViewer({ bookId, uri }: TDocumentViewerProps) {
     }
   };
   useEffect(() => {
-    loadFileSize();
+    if(!pageCount){
+      loadFileSize();
+    }
   }, []);
 
   if (pageCount === null) {

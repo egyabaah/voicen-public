@@ -2,10 +2,12 @@ import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
 import TrackPlayer, { RepeatMode } from 'react-native-track-player';
 import Tts, { TtsEvent } from 'react-native-tts';
-import { silentTrack } from '../../../components/others/constants';
+import { INITIAL_SPEED_STORAGE_KEY, INITIAL_PITCH_STORAGE_KEY, silentTrack } from '../../../components/others/constants';
 import { TProgressEvent, TSentenceDetail, TSentenceLocation } from '../../../types/types';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
 import { PlaybackStatus } from '../interface/IPlaybackEngine';
+import normalizeTtsRate from '@/src/components/utils/normalizeTtsRate';
+import storage from '@/src/data/rnmmkv/storage';
 
 
 
@@ -128,10 +130,19 @@ export class TTSEngine extends PlaybackEngineBase {
         // throw new Error('Method not implemented.');
     }
     async setSpeechRate(rate: number): Promise<void> {
-        throw new Error('Method not implemented.');
+        const normalizedRate = normalizeTtsRate(rate);
+        const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
+        await Tts.setDefaultRate(clampedRate);
+        await this.stop();
+        await this.play();
+        // console.log("CLAMPED RATE: ", clampedRate);
+        // throw new Error('Method not implemented.');
     }
     async setPitch(value: number): Promise<void> {
-        throw new Error('Method not implemented.');
+        await Tts.setDefaultPitch(value);
+        await this.stop();
+        await this.play();
+        // throw new Error('Method not implemented.');
     }
 
     async handleTtsStart(event: TtsEvent) {
@@ -181,9 +192,16 @@ export class TTSEngine extends PlaybackEngineBase {
 
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
         this.isPlaying = true;
+        const ttsRate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY);
+        const ttsPitch = storage.getNumber(INITIAL_PITCH_STORAGE_KEY);
         if (this.voiceId) {
             await Tts.setDefaultVoice(this.voiceId);
         }
+        const normalizedRate = normalizeTtsRate(ttsRate!);
+        const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
+        await Tts.setDefaultRate(clampedRate);
+        await Tts.setDefaultPitch(ttsPitch!);
+        console.log(`RATE: ${ttsRate}, PITCH: ${ttsPitch}`)
         // let initialSentences = this.textService.fetchSentenceBatch(0, 0);
         // console.log("SENTENCES: ", initialSentences)
         // if (!initialSentences){

@@ -1,41 +1,111 @@
-import React, { useEffect, useRef } from "react"
-import { StyleSheet, View, Animated, Text } from "react-native"
+import React, { useEffect, useRef, useState } from "react"
+import { StyleSheet, View, Animated, Text, Pressable } from "react-native"
 import Colors from "../ui/colors"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon"
 import PdfIcon from "../icons/DefPdfIcon"
-import { Margins } from "../ui/styles/styles"
+import { FontStyles, Margins } from "../ui/styles/styles"
 import { MimeTypes, SupportedMimeTypes } from "@/src/types/mimeTypes"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
-import { FileIconNames } from "../others/constants"
+import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames } from "../others/constants"
+import { useMMKVString } from "react-native-mmkv"
+import storage from "@/src/data/rnmmkv/storage"
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields"
+import BookService from "@/src/data/wmdb/services/BookService"
+import Book from "@/src/data/wmdb/models/Book"
+import useDatabaseItem from "@/src/hooks/useDatabaseItem"
+import { TableNames } from "@/src/data/wmdb/enums/TableNames"
+import { State, usePlaybackState } from "react-native-track-player"
+import ServiceManager from "@/src/services/ServiceManager"
+import PressableIcon from "../buttons/PressableIcon"
+import { router } from "expo-router"
+import { Routes } from "@/src/types/Enums"
 
 export default function MiniPlayerView() : React.JSX.Element {
-    const fileType = SupportedMimeTypes.PDF
+    // const fileType = SupportedMimeTypes.PDF
+    const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
+    // const [currentBook, setCurrentBook] = useState<Book>(null);
+    const currentBook = useDatabaseItem<Book>(TableNames.BOOKS, currentBookId || "");
+    const playbackState = usePlaybackState();
+    const isPlaying = playbackState.state === State.Playing;
+    const isBuffering = playbackState.state === State.Buffering;
+    const playbackService = ServiceManager.getService("PlaybackService");
+    if (!currentBook) {
+        return <></>; // Render nothing if book data is unavailable
+    }
+    const documentProcessor = ServiceManager.getService("DocumentProcessor");
+    const webviewService = ServiceManager.getService("WebViewService");
+    documentProcessor.setWebViewService(webviewService);
+    documentProcessor.setBookId(currentBookId || "");
+    documentProcessor.setFileType(SupportedMimeTypes.PDF);
+    documentProcessor.setDocumentUrl(currentBook?.localPath || "");
+    
+    const { title, fileType } = currentBook;
+    const iconName = FileIconNames[fileType as SupportedMimeTypes];
+    // const iconType = fileType === SupportedMimeTypes.PDF ? "FA6" : "MaterialCommunityIcons";
+
+    async function startPlayer(){
+        if (isBuffering || isPlaying){
+            await playbackService.pause();
+            return;
+        }
+        console.log(currentBook?.id)
+        if (!playbackService.getBookId){
+            await playbackService.setBookId(currentBook?.id!);
+        }
+
+        console.log("STARTING PLAYER")
+        await playbackService.play();
+        
+    }
+
+    function goToDocument(){
+        console.log("HERE")
+        router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
+    }
     
     return (
-        <View style={styles.mainView}>
-            <BoxProgressBar/>
+        <Pressable
+            onPress={goToDocument}
+            style={styles.mainView}
+        >
+            {/* <View style={styles.mainView}> */}
+                <BoxProgressBar/>
 
-            <View style={styles.contentView}>
-                <View style={styles.iconView}>
-                <MemoizedFileIcon 
-                    iconName={FileIconNames[fileType]} 
-                    iconType={fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
-                    iconSize={20}
-                />
-                </View>
-                <View style={styles.titleView}>
-                    <Text numberOfLines={1}>Ananse in the land</Text>
-                </View>
-                <View style={styles.rightView}>
+                <View style={styles.contentView}>
+                    <View style={styles.iconView}>
+                    <MemoizedFileIcon 
+                        iconName={iconName} 
+                        iconType={fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
+                        iconSize={20}
+                    />
+                    </View>
+                    <View style={styles.titleView}>
+                        <Text numberOfLines={1} style={styles.title}>{title}</Text>
+                    </View>
+                    <View style={styles.rightView}>
 
-                    <View style={styles.playIconView}>
-                        <MaterialCommunityIcon name="pause" size={30} 
-                            iconColor={Colors.general.black} />
+                        <View style={styles.playIconView}>
+                            {/* <MaterialCommunityIcon 
+                                name={isPlaying ? "pause" : "play"} 
+                                size={30} 
+                                iconColor={Colors.general.black} 
+                                
+                            /> */}
+                            <PressableIcon 
+                                iconName={isPlaying ? "pause" : "play"} 
+                                iconSize={30} 
+                                iconColor={Colors.general.black} 
+                                onPress={startPlayer}
+                                rippleDuration={0}
+                                materialCommunity={true}
+                                hitSlop={20}
+                            />
+                        </View>
                     </View>
                 </View>
-            </View>
-        </View>
+            {/* </View> */}
+        </Pressable>
     )
 }
 
@@ -69,10 +139,12 @@ const styles = StyleSheet.create({
         // alignSelf: "center"
     },
     title: {
-
+        fontFamily: FontStyles.title.fontName,
+        fontSize: FontStyles.title.fontSize
     },
     titleView: {
         marginHorizontal: Margins.l,
+        flex: 1
     },
     playIconView: {
         // position: "absolute",
@@ -80,8 +152,9 @@ const styles = StyleSheet.create({
         // marginRight: 10
     },
     rightView: {
-        position: "absolute",
-        right: 30
+        // position: "absolute",
+        // right: 30
+        marginRight: 10
     }
     
 })

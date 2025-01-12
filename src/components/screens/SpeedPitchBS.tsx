@@ -6,11 +6,14 @@ import Slider from "../slider/Slider";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
-import { DEFAULT_PITCH, DEFAULT_SPEED } from "../others/constants";
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY } from "../others/constants";
 import { TBaseTrueBottomSheetProps,  TSliderRef } from "../../types/props";
 import SliderAnimatedTextView from "../slider/components/SliderTextView";
 import { pitch_slider_label, pitch_slider_text_view_label, speed_slider_label, speed_slider_text_view_label } from "../others/strings";
 import { useTranslation } from "react-i18next";
+import { PlaybackService } from "@/src/services/playback/PlaybackService";
+import { useMMKV, useMMKVNumber, useMMKVString } from "react-native-mmkv";
+import storage from "@/src/data/rnmmkv/storage";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
     const { t } = useTranslation();
@@ -19,11 +22,16 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     const speedSliderRef = useRef<TSliderRef>(null)
     const pitchSliderRef = useRef<TSliderRef>(null)
 
-    const [value, setValue] = useState(0);
-    const initialSpeed = DEFAULT_SPEED;
-    const initialPitch = DEFAULT_PITCH
+    const playbackService = PlaybackService.getInstance();
 
-    const speedText = useSharedValue(initialSpeed.toFixed(2))
+    const [value, setValue] = useState(0);
+    const [initialSpeed, setInitialSpeed] = useMMKVNumber(INITIAL_SPEED_STORAGE_KEY, storage);
+    const [rawInitialPitch, setInitialPitch] = useMMKVNumber(INITIAL_PITCH_STORAGE_KEY, storage);
+    const initialPitch = (rawInitialPitch || DEFAULT_PITCH) - 0.5;
+    // const initialSpeed = DEFAULT_SPEED;
+    // const initialPitch = DEFAULT_PITCH
+
+    const speedText = useSharedValue((initialSpeed || DEFAULT_SPEED).toFixed(2))
     const pitchText = useSharedValue(initialPitch.toFixed(2))
 
     function decreaseSpeed(){
@@ -38,6 +46,15 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     function increasePitch(){
         pitchSliderRef.current?.increaseValue()
     }
+    function handleRateChange(value: number) {
+        setInitialSpeed(value);
+        playbackService.setRate(value);
+    }
+    function handlePitchChange(value: number) {
+        // console.log("PITCH :", value)
+        setInitialPitch(value);
+        playbackService.setPitch(value);
+    }
 
     const TopComponent = useMemo(() => {
         return (
@@ -49,7 +66,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
             shouldUseScrollView={true} 
-            snapPoints={[350]}
+            snapPoints={[370]}
             topComponent={TopComponent}
             backgroundColor={"white"}
         >
@@ -60,9 +77,9 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         isVertical={true} 
                         sliderLength={250} 
                         knobSize={10} 
-                        step={0.01} 
-                        onValueChange={(value)=>{console.log("VALE: ", value)}} 
-                        maxValue={5.0}
+                        step={0.1} 
+                        onValueChange={handleRateChange} 
+                        maxValue={3.0}
                         sliderTintColor={Colors.light.activeTabIconBackground}
                         progressTintColor={Colors.light.primaryColor}
                         text={speedText}
@@ -96,13 +113,14 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         isVertical={true} 
                         sliderLength={250} 
                         knobSize={10} 
-                        step={0.01} 
-                        onValueChange={(value)=>{console.log("VALE: ", value)}} 
-                        maxValue={25}
+                        step={0.1} 
+                        onValueChange={handlePitchChange} 
+                        maxValue={1.5}
                         sliderTintColor={Colors.light.activeTabIconBackground}
                         progressTintColor={Colors.light.primaryColor}
                         text={pitchText}
                         initialValue={initialPitch}
+                        textOffset={0.5}
                         ref={pitchSliderRef}
                     />
                     <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText, {width: 70}]}>{t("sliders.pitch_label")}</Text>
@@ -126,10 +144,11 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         // alignItems: "center",
         width: "100%",
-        height: 330,
+        height: 350,
         flexDirection: "row",
         alignSelf: "center",
-        paddingBottom: 80
+        // paddingBottom: 80,
+        paddingVertical: Margins.xl
         // marginVertical: "auto",
         // marginTop: -20,
         // backgroundColor: "red",

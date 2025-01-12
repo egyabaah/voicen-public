@@ -1,17 +1,18 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, View } from "react-native";
+import { Platform, View, StyleSheet } from "react-native";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
 import { PDF_HTML } from "../pdf/viewer/pdf_source/pdf/html/viewer";
 import MainPlayerView from "../views/MainPlayerView";
+import Colors from "../ui/colors";
 
 
 
 
-export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) : React.JSX.Element{
+export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentViewerProps) : React.JSX.Element{
     const script = `
         // // The offsetParent is not set until the PDF.js iframe or object is visible;
         // // waiting for first animation.
@@ -355,6 +356,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
         // webviewRef.current?.clearCache(true);
         webviewRef.current?.clearCache(true);
         webviewRef.current?.reload();
+        documentProcessor.setTotalPageCount(pageCount);
         return () =>{
         }
     }, [])
@@ -380,7 +382,7 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
 
     return (
         <View 
-            style={{flex: 1}}
+            style={styles.mainView}
         >
             <WebView
                 source={{html: PDF_HTML, baseUrl: baseUrl}}
@@ -406,3 +408,12 @@ export default function PDFViewerScreen({ bookId, uri }: TDocumentViewerProps) :
         </View>
     )
 }
+
+const styles = StyleSheet.create({
+    mainView: {
+        flex: 1, 
+        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
+        borderTopWidth: 0.7, 
+        elevation: -8
+    }
+})

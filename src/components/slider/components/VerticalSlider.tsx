@@ -9,7 +9,7 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
 // export default function VerticalSlider<>(props: VerticalSliderProps): React.JSX.Element {
   const VerticalSlider = forwardRef<TSliderRef, TSliderProps>((props, ref) => {
-  const { sliderLength, knobSize, onValueChange, maxValue, decimalPlaces, step:sliderStep, sliderTintColor, progressTintColor, text, initialValue } = props;
+  const { sliderLength, knobSize, onValueChange, maxValue, decimalPlaces, step:sliderStep, sliderTintColor, progressTintColor, text, initialValue, textOffset } = props;
   const step = sliderStep? (sliderStep / (maxValue??sliderLength)) * sliderLength : 1;
   const adjustedInitialValue = initialValue ? initialValue / (maxValue??sliderLength) * sliderLength : 0;
 
@@ -19,7 +19,8 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
   // Exported functions
   function increaseValue(){
-    console.log("HERE")
+    // console.log("HERE")
+    // console.log("OFFSET: ", textOffset);
     translateY.value = translateY.value + step;
   }
   function decreaseValue(){
@@ -72,10 +73,10 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
   useDerivedValue(()=>{
     if (text){
-      text.value = convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step).toFixed(2);
+      text.value = (convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step) + (textOffset || 0)).toFixed(2);
     }
     if (onValueChange && !isSliding.value) {
-        let value = convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step);
+        let value = convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step) + (textOffset || 0);
         runOnJS(onValueChange)(value)
     }
   }, [translateY])

@@ -31,6 +31,10 @@ export const AppSchema = appSchema({
                 { name: "is_completed_reading", type: "boolean", isOptional: true },
                 // Must not be uploaded
                 { name: "is_downloaded", type: "boolean", isOptional: true },
+                // New
+                { name: "language", type: "string", isOptional: true },
+                { name: "total_pages", type: "number", isOptional: true },
+                { name: "last_read_word", type: "number", isOptional: true },
             ]
         }),
         tableSchema({
@@ -44,10 +48,11 @@ export const AppSchema = appSchema({
                 { name: "created_at", type: "number" },
                 { name: "updated_at", type: "number"},
                 { name: "is_orphaned", type: "boolean", isOptional: true },
+                // New
+                { name: "color", type: "string", isIndexed: true, isOptional: true },
                 // { name: "deleted_at", type: "number", isOptional: true },
                 // { name: "deleted_at", type: "number", isOptional: true },
-                { name: "book_id", type: "string", isIndexed: true, isOptional: true }
-
+                { name: "book_id", type: "string", isIndexed: true, isOptional: true },
             ]
         }),
         tableSchema({

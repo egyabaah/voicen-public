@@ -7,7 +7,6 @@ import { Alert } from "react-native";
 import { requestResponseManager } from "./RequestResponseManager";
 import delay from "@/src/components/utils/delay";
 
-const batchEndText = "vcnact¬:p§§Text§§End§=";
 
 // utils/eventHandlers.js
 export const handleMessageEvent = async (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
@@ -57,7 +56,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             try {
                                 
                                 let pagesCount: number = parseInt(message.substring(action.length));
-                                documentProcessor.setTotalPageCount(pagesCount);
+                                documentProcessor.setTotalPageCount(pagesCount, true);
                                 // await delay(2000)
                                 // const batchSize = 20
                                 // // const batchSize = 20; // Define the size of each batch
@@ -138,7 +137,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                     for (i; i < Math.min(pagesCount+1, 21); i++) {
                                         if (!documentProcessor.isPageSavedInStorage(i)){
                                             // documentProcessor.getPageText(i);
-                                            await getBatchPagesText(i, i)
+                                            await webViewService.getBatchPages(i, i)
                                         }
                                         // console.log("PAGE: " + i)
                                     }
@@ -160,7 +159,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                         const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
                                         // Create a request and get its ID and promise
                                         
-                                        await getBatchPagesText(start, end);
+                                        await webViewService.getBatchPages(start, end);
                                     }
                                 }
                                 console.log("Text Layer", pn);
@@ -212,29 +211,6 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                     }
                 }
             }
-        }
-    }
-
-    async function getBatchPagesText(start: number, end: number) {
-        const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
-        webViewService.getBatchPageText(start, end);
-        // Wait for the promise to resolve or catch errors
-        try {
-            const batchResult = await promise;
-            const pagesTexts = batchResult.split(batchEndText);
-            // await Promise.all(pagesTexts.map(async (text) => {
-            //     await documentProcessor.processPage(text); // Make processPage async if it's not
-            // }));
-            pagesTexts.forEach((text, index) => {
-                documentProcessor.processPage(text, -2, false);
-                // documentProcessor.saveRawPage(text);
-            });
-            console.log(`Batch ${start}-${end} result:`, "DONE");
-
-            // Process the batch result
-            // documentProcessor.processBatch(batchResult);
-        } catch (error) {
-            console.error(`Batch ${start}-${end} failed:`, error);
         }
     }
 };

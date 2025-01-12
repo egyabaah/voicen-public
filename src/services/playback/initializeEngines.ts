@@ -3,20 +3,28 @@ import { setupTrackPlayer } from "./trackPlayerPlaybackService"
 import { Platform } from "react-native"
 import { TTTSVoiceModel } from "@/src/types/types"
 import addVoices from "@/src/components/utils/addVoices"
+import storage from "@/src/data/rnmmkv/storage"
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
 
 export async function initializePlayers() {
-    setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")})
+    setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")});
     Tts.getInitStatus().then(async ()=>{
         if (Platform.OS === "android"){
             await Tts.setDefaultEngine("com.google.android.tts");
         }
-        Tts.voices().then((voices: TTTSVoiceModel[])=>{
-            addVoices(voices);
-        });
-        console.log("Initialized TTS.......")
-        // await Tts.setDucking(true)
-        // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
-    })
+        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(TTS_OFFLINE_VOICES_STORAGE_KEY)) {
+            Tts.voices().then((voices: TTTSVoiceModel[])=>{
+                
+                addVoices(voices);
+            });
+            storage.set(INITIAL_SPEED_STORAGE_KEY, DEFAULT_SPEED);
+            storage.set(INITIAL_PITCH_STORAGE_KEY, DEFAULT_PITCH);
+            storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, true);
+            console.log("Initialized TTS.......")
+            // await Tts.setDucking(true)
+            // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+        }
+    });
 }
 
 export default async function initializePlayersAsync(){

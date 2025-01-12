@@ -7,17 +7,26 @@ import BookService from '@/src/data/wmdb/services/BookService';
 import Book from '@/src/data/wmdb/models/Book';
 import { BookFields } from '@/src/data/wmdb/enums/ModelFields';
 import { MimeTypes } from '@/src/types/mimeTypes';
+import { useMMKVString } from 'react-native-mmkv';
+import { CURRENT_BOOK_ID_STORAGE_KEY } from '@/src/components/others/constants';
+import storage from '@/src/data/rnmmkv/storage';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
   const bookId = Array.isArray(id) ? id[0] : id;
+  const [currentBook, setCurrentBook] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
 
 
   const [book, setBook] = useState<Book | null>(null);
 
   const fetchBook = async () => {
     const fetchedBook = await BookService.getBookById(bookId);
+    if (!fetchedBook) {
+      // Throw error
+    }
     setBook(fetchedBook);
+    storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
+    setCurrentBook(bookId);
   };
   // Fetch the book data using the bookId (from your BookService)
   useEffect(() => {
@@ -54,9 +63,9 @@ export default function DocumentViewer() {
   return (
     <>
       {isPdf ? (
-        <PDFViewer bookId={bookId} uri={book.localPath!}/>
+        <PDFViewer bookId={bookId} uri={book.localPath!} totalPageCount={book[BookFields.TOTAL_PAGES] || undefined}/>
       ) : (
-        <TextViewer bookId={bookId} uri={book.localPath!}/>
+        <TextViewer bookId={bookId} uri={book.localPath!} totalPageCount={book[BookFields.TOTAL_PAGES] || undefined}/>
       )}
     </>
   );

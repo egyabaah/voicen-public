@@ -3,7 +3,7 @@ import { NotesColors } from "../ui/colors";
 
 export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.green
 
-export const DEFAULT_PITCH = 0.0
+export const DEFAULT_PITCH = 1.0 // Will be 1.0 due to offset of +0.5
 export const DEFAULT_SPEED = 1.0
 
 export const silentTrack = {
@@ -47,3 +47,9 @@ export const BATCH_SIZE = 1; // Example batch size, can be any global const
 export const MAX_PAGES = 30;
 export const INITIAL_BATCH_SIZE = 1;
 export const SELECTED_VOICE_STORAGE_KEY = "selectedVoiceObject";
+export const INITIAL_SPEED_STORAGE_KEY = "initialTtsRate";
+export const INITIAL_PITCH_STORAGE_KEY = "initialTtsPitch";
+export const IS_TTS_INITIALIZED_STORAGE_KEY = "isTtsInitialized";
+export const CURRENT_BOOK_ID_STORAGE_KEY = "currentBookId";
+export const TTS_OFFLINE_VOICES_STORAGE_KEY = "offlineVoices";
+export const TTS_PREMIUM_VOICES_STORAGE_KEY = "premiumVoices";

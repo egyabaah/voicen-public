@@ -350,9 +350,12 @@ export type TBaseTrueBottomSheetProps = {
     onDismiss?: ()=>void,
 };
 
-export type TDocumentViewerProps = {
+export type TBaseDocumentViewerProps = {
     bookId: string,
     uri: string,
+    totalPageCount?: number
+}
+export type TDocumentViewerProps = TBaseDocumentViewerProps & {
     pageCount: number
 }
 
@@ -370,7 +373,8 @@ export type TSliderProps = {
     sliderTintColor?: ColorValue,
     progressTintColor?: ColorValue,
     text?: SharedValue<string>,
-    initialValue?: number
+    initialValue?: number,
+    textOffset?: number
 }
 export type TSliderRef = {
     increaseValue: () => void;

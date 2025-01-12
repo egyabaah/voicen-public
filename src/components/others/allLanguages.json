@@ -199,7 +199,7 @@
         "country_code": "NO",
         "language_local_name": "Bokmål"
     },
-    "in-ID": {
+    "id-ID": {
         "language_name": "Indonesian",
         "country_code": "ID",
         "language_local_name": "Bahasa Indonesia"
@@ -229,7 +229,7 @@
         "country_code": "IT",
         "language_local_name": "Italiano"
     },
-    "yue-HK": {
+    "zh-HK": {
         "language_name": "Cantonese",
         "country_code": "HK",
         "language_local_name": "粤语"
@@ -268,5 +268,45 @@
         "language_name": "Nepali",
         "country_code": "NP",
         "language_local_name": "नेपाली"
+    },
+    "bg-BG": {
+        "language_name": "Bulgarian",
+        "country_code": "BG",
+        "language_local_name": "български"
+    },
+    "ca-ES": {
+        "language_name": "Catalan",
+        "country_code": "ES",
+        "language_local_name": "Català"
+    },
+    "en-IE": {
+        "language_name": "English",
+        "country_code": "IE",
+        "language_local_name": "English"
+    },
+    "en-ZA": {
+        "language_name": "English",
+        "country_code": "ZA",
+        "language_local_name": "English"
+    },
+    "es-MX": {
+        "language_name": "Spanish",
+        "country_code": "MX",
+        "language_local_name": "Español"
+    },
+    "he-IL": {
+        "language_name": "Hebrew",
+        "country_code": "IL",
+        "language_local_name": "עברית"
+    },
+    "hr-HR": {
+        "language_name": "Croatian",
+        "country_code": "HR",
+        "language_local_name": "Hrvatski"
+    },
+    "nl-BE": {
+        "language_name": "Dutch",
+        "country_code": "BE",
+        "language_local_name": "Nederlands (België)"
     }
 }

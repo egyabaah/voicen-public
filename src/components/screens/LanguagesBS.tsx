@@ -13,23 +13,22 @@ import { ScrollView } from "react-native-gesture-handler";
 import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
 import BufferingSpinner from "../utils/BufferingSpinner";
+import { useMMKVObject } from "react-native-mmkv";
+import { TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
+import storage from "@/src/data/rnmmkv/storage";
+import { TVoiceObject } from "@/src/types/types";
 
 
-const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
-    return (
-        <LanguageCardView 
-            data={sortedFinalVoices[item]} 
-            title={SupportedLanguages[item].language_name} 
-            cc={SupportedLanguages[item].country_code} 
-        />
-    )
-
-}
 
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
-
+    
     // Is sheetPresented
     const [isSheetPresented, setIsSheetPresented] = useState(false);
+    
+    const [sortedFinalVoicesObj] = useMMKVObject(TTS_OFFLINE_VOICES_STORAGE_KEY, storage);
+    const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || []
+    
+    
 
     const handlePresent = () => {
         setIsSheetPresented(true);
@@ -67,6 +66,16 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             </>
         );
     }, [])
+    const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
+        return (
+            <LanguageCardView 
+                data={sortedFinalVoices[item]} 
+                title={SupportedLanguages[item].language_name} 
+                cc={SupportedLanguages[item].country_code} 
+            />
+        )
+    
+    }
     return (
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
