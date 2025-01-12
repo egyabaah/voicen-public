@@ -4,7 +4,7 @@ import { Platform } from "react-native"
 import { TTTSVoiceModel } from "@/src/types/types"
 import addVoices from "@/src/components/utils/addVoices"
 import storage from "@/src/data/rnmmkv/storage"
-import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY } from "@/src/components/others/constants"
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
 
 export async function initializePlayers() {
     setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")});
@@ -12,7 +12,7 @@ export async function initializePlayers() {
         if (Platform.OS === "android"){
             await Tts.setDefaultEngine("com.google.android.tts");
         }
-        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY)) {
+        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(TTS_OFFLINE_VOICES_STORAGE_KEY)) {
             Tts.voices().then((voices: TTTSVoiceModel[])=>{
                 
                 addVoices(voices);

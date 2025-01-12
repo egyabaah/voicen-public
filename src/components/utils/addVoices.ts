@@ -1,6 +1,8 @@
 import React from "react";
 import { TLanguageObject, TTTSVoiceModel, TVoiceObject } from "../../types/types";
 import { SupportedLanguages, SupportedVoices } from "../others/languages";
+import storage from "@/src/data/rnmmkv/storage";
+import { TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
 
 // Check using Array.some method
 function checkIdInLanguageArray(language: string, idToCheck: string, languageVoices: TVoiceObject[]): TVoiceObject | null {
@@ -70,4 +72,6 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     console.log(notInstalledVoices)
 
     // TODO: Add result to mmkv after deleting old key
+    storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+    storage.set(TTS_OFFLINE_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
 }
