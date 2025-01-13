@@ -18,11 +18,29 @@ import { Routes } from '../types/Enums';
 import "@/src/i18n";
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import * as Sentry from '@sentry/react-native';
 
 
 
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
+
+// Construct a new integration instance. This is needed to communicate between the integration and React
+// const navigationIntegration = Sentry.ReactNavigationInstrumentation({
+//   enableTimeToInitialDisplay: true,
+// });
+
+Sentry.init({
+  dsn: 'REDACTED_SENTRY_DSN',
+  debug: true, // If `true`, Sentry will try to print out useful debugging information if something goes wrong with sending the event. Set it to `false` in production
+  tracesSampleRate: 1.0, // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing. Adjusting this value in production.
+  // profilesSampleRate: 1.0,
+  integrations: [
+    // Pass integration
+    // navigationIntegration,
+  ],
+  // enableNativeFramesTracking: true, // Tracks slow and frozen frames in the application
+});
 
 function AppContent() : React.JSX.Element {
   const dispatch = useDispatch();
@@ -58,7 +76,7 @@ function AppContent() : React.JSX.Element {
   )
 }
 
-export default function RootLayout() {
+function RootLayout() {
   const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
@@ -92,3 +110,6 @@ export default function RootLayout() {
     </Provider>
   );
 }
+
+// Wrap the Root Layout route component with `Sentry.wrap` to capture gesture info and profiling data.
+export default Sentry.wrap(RootLayout);
