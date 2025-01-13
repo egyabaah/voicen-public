@@ -2,6 +2,7 @@ import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
 import { SyncProvider } from "@/src/components/contexts/SyncContext";
 import Colors from "@/src/components/ui/colors";
 import { FontStyles, Margins } from "@/src/components/ui/styles/styles";
+import AdsUserConsent from "@/src/components/views/UserAdConsentView";
 import { database } from "@/src/data/wmdb/database";
 import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
@@ -57,6 +58,7 @@ export default function AppLayout() {
                             }}
                         />
                     </Stack>
+                    <AdsUserConsent/>
                 </SyncProvider>
             </SheetProvider>
         </DatabaseProvider>
