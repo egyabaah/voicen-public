@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "voicen",
+    "name": "Voicen",
     "slug": "voicen",
     "version": "0.0.1",
     "orientation": "portrait",
@@ -26,20 +26,23 @@
         "UIBackgroundModes": [
           "audio"
         ]
-      }
+      },
+      "bundleIdentifier": "com.manny.voicen",
+      "googleServicesFile": "./firebase/GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./src/assets/images/adaptive-icon.png",
         "backgroundColor": "#ffffff"
       },
-      "package": "com.manny.voicen",
       "permissions": [
         "INTERNET",
         "WRITE_EXTERNAL_STORAGE",
         "READ_EXTERNAL_STORAGE",
         "MANAGE_EXTERNAL_STORAGE"
       ],
+      "package": "com.manny.voicen",
+      "googleServicesFile": "./firebase/google-services.json",
       "versionCode": 2,
       "versionName": "0.0.3"
     },
@@ -51,6 +54,9 @@
     "plugins": [
       "./app.plugin.js",
       "expo-router",
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/messaging",
       [
         "@morrowdigital/watermelondb-expo-plugin",
         {
@@ -69,7 +75,8 @@
             "newArchEnabled": false
           },
           "ios": {
-            "newArchEnabled": false
+            "newArchEnabled": false,
+            "useFrameworks": "static"
           }
         }
       ],
