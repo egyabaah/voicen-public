@@ -1,9 +1,10 @@
 import React, { useState, useRef } from 'react';
 import { Platform, View } from 'react-native';
 import { BannerAd, BannerAdSize, TestIds, useForeground } from 'react-native-google-mobile-ads';
+import { AdmobIds } from '../others/admobIds';
 
 // const adUnitId = __DEV__ ? TestIds.ADAPTIVE_BANNER : 'ca-app-pub-xxxxxxxxxxxxx/yyyyyyyyyyyyyy';
-const adUnitId = TestIds.ADAPTIVE_BANNER;
+const adUnitId = __DEV__ ? TestIds.ADAPTIVE_BANNER : AdmobIds.BANNER;
 
 export default function BannerTestAd() {
   const bannerRef = useRef<BannerAd>(null);
