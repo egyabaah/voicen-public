@@ -40,6 +40,7 @@ export const AppSchema = appSchema({
         tableSchema({
             name: TableNames.NOTES,
             columns: [
+                { name: "title", type: "string" },
                 { name: "book_title", type: "string" },
                 { name: "page", type: "number" },
                 { name: "sentence_index", type: "number" },

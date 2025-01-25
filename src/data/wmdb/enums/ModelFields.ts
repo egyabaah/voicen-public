@@ -24,6 +24,7 @@ export enum BookFields {
 }
 
 export enum NoteFields {
+    TITLE = "title",
     BOOK_TITLE = "bookTitle",
     PAGE = "page",
     SENTENCE_INDEX = "sentenceIndex",

@@ -39,6 +39,7 @@ export type LibraryBooksFieldTypes = {
 
 // Note field types
 export type NoteFieldTypes = {
+    [NoteFields.TITLE]: string;
     [NoteFields.BOOK_TITLE]: string;
     [NoteFields.PAGE]: number;
     [NoteFields.SENTENCE_INDEX]: number;
