@@ -116,7 +116,7 @@ export class TTSEngine extends PlaybackEngineBase {
         const newSentences = await this.fetchSeekForwardSentences();
         // this.reset();
         // this.addSentenceBatchToUtteranceMarkers(newSentences);
-        this.play("", newSentences)
+        await this.play("", newSentences)
         // throw new Error('Method not implemented.');
     }
     async seekPrevious(): Promise<void> {
@@ -124,7 +124,7 @@ export class TTSEngine extends PlaybackEngineBase {
         const newSentences = await this.fetchSeekPreviousSentences();
         // this.reset();
         // this.addSentenceBatchToUtteranceMarkers(newSentences);
-        this.play("", newSentences)
+        await this.play("", newSentences)
         // let sentences = this.textService.fetchPreviousSentenceBatch(this.currentUtteranceMarker);
         // this.addSentenceBatchToUtteranceMarkers(sentences);
         // throw new Error('Method not implemented.');
@@ -133,15 +133,19 @@ export class TTSEngine extends PlaybackEngineBase {
         const normalizedRate = normalizeTtsRate(rate);
         const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
         await Tts.setDefaultRate(clampedRate);
-        await this.stop();
-        await this.play();
+        if (this.isPlaying){
+            await this.stop();
+            await this.play();
+        }
         // console.log("CLAMPED RATE: ", clampedRate);
         // throw new Error('Method not implemented.');
     }
     async setPitch(value: number): Promise<void> {
         await Tts.setDefaultPitch(value);
-        await this.stop();
-        await this.play();
+        if (this.isPlaying){
+            await this.stop();
+            await this.play();
+        }
         // throw new Error('Method not implemented.');
     }
 
@@ -174,8 +178,12 @@ export class TTSEngine extends PlaybackEngineBase {
     async handleTtsFinish(event: TtsEvent) {
         // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
         // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
-        await super.handleSentenceFinished()
-
+        await super.handleSentenceFinished();
+        
+        const nextUtterance = this.utteranceMarkers.peek();
+        if (nextUtterance?.pageIndex === Infinity){
+            await this.stop()
+        }
     }
     async handleTtsError(event: TtsEvent) {
         
