@@ -1,3 +1,4 @@
+import React from 'react';
 import { useRouter, useLocalSearchParams } from 'expo-router';
 import { Text } from 'react-native';
 import PDFViewer from '../pdf-viewer';

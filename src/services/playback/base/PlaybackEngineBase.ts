@@ -9,7 +9,7 @@ import WebViewService from "../../webview/webviewService";
 export default abstract class PlaybackEngineBase {
     private bookId: string;
     protected utteranceMarkers: Queue<TUtteranceMarker> = new Queue();
-    protected currentUtteranceMarker: TUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0};
+    protected currentUtteranceMarker: TUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0, sentence: ""};
     protected markerPositionMap: Map<string, number> = new Map();
     protected textService: TextService;
     protected webViewService: WebViewService;
@@ -20,13 +20,32 @@ export default abstract class PlaybackEngineBase {
         this.textService = TextService.getInstance();
         this.webViewService = WebViewService.getInstance();
     }
+    getCurrentUtteranceMarker() {
+        return this.currentUtteranceMarker;
+    }
     async setBookId(bookId: string) {
         this.bookId = bookId;
         const book = await BookService.getBookById(bookId);
         if (book) {
             this.currentUtteranceMarker.pageIndex = book.lastReadPage!;
             this.currentUtteranceMarker.sentenceIndex = book.lastReadSentence!;
+            if (this.currentUtteranceMarker.pageIndex === 0 && this.currentUtteranceMarker.sentenceIndex === 0){
+                this.reset();
+                return;
+            }
+            const currentSentence = await this.textService.fetchSentenceBatch(
+                this.currentUtteranceMarker.pageIndex, 
+                this.currentUtteranceMarker.sentenceIndex, 
+                1
+            )
+            if (currentSentence[0]){
+                this.currentUtteranceMarker = {
+                    utteranceId: 0,
+                    ...currentSentence[0]
+                }
+            }
         }
+        this.reset();
     }
     protected reset(){
         this.utteranceMarkers.clear();
@@ -41,7 +60,7 @@ export default abstract class PlaybackEngineBase {
             }
         } catch(e){
             // TODO: Handle error
-            console.log(e)
+            console.log(e);
         }
     }
     protected async fetchNextSentence(){
@@ -49,6 +68,14 @@ export default abstract class PlaybackEngineBase {
         // console.log(`Next batch: ${nextSentence}`)
         if (nextSentence){
             this.addSentenceToUtteranceMarkers(nextSentence);
+        }
+        else if (nextSentence === null) {
+            this.utteranceMarkers.enqueue({
+                utteranceId: "",
+                sentenceIndex: Infinity,
+                pageIndex: Infinity,
+                sentence: ""
+            })
         }
     }
     protected async fetchPreviousSentence(){
@@ -70,8 +97,10 @@ export default abstract class PlaybackEngineBase {
     protected enqueueUtteranceMarker(sentenceDetail: TSentenceDetail){
         const utteranceMarker: TUtteranceMarker = {
             utteranceId: this.uid++,
-            pageIndex: sentenceDetail.pageIndex,
-            sentenceIndex: sentenceDetail.sentenceIndex
+            ...sentenceDetail
+            // pageIndex: sentenceDetail.pageIndex,
+            // sentenceIndex: sentenceDetail.sentenceIndex,
+            // sentence: sentenceDetail.sentence
         };
         
         // Enqueue the marker
@@ -86,8 +115,8 @@ export default abstract class PlaybackEngineBase {
     async handleSentenceClicked(event: TSentenceLocation){
         // console.log(this.utteranceMarkers.getValues());
         await this.handleSentenceFinished(); 
-        this.currentUtteranceMarker = {utteranceId: 0, pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex};
-        await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10}, true)
+        this.currentUtteranceMarker = {utteranceId: 0, pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, sentence: ""};
+        await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10, sentence: ""}, true)
     }
     handleHighlightWord(utteranceMarker: TUtteranceMarker, event: TProgressEvent){
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);

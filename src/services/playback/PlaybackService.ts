@@ -38,7 +38,7 @@ export class PlaybackService {
 
   async setBookId(bookId: string){
     this.bookId = bookId;
-    console.log("SETTING BOOK ID: ", bookId)
+    // console.log("SETTING BOOK ID: ", bookId)
     await this.engine.setBookId(bookId);
   }
 
@@ -68,6 +68,9 @@ export class PlaybackService {
   async seekPrevious() {
     await this.engine.seekPrevious();
     // await this.engine.;
+  }
+  getCurrentUtteranceMarker() {
+    return this.engine.getCurrentUtteranceMarker();
   }
 
   getStatus() {

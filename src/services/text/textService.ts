@@ -33,9 +33,10 @@ export class TextService {
      * 
      * @param startingIndex - The sentence index from which to start fetching.
      * @param pageIndex - The page index from which to start fetching. Defaults to the last added sentence page index.
+     * @param batchSize - The number of sentences to fetch
      * @returns An array of sentence details.
      */
-    async fetchSentenceBatch(pageIndex: number = -1, startingIndex: number): Promise<TSentenceDetail[]> {
+    async fetchSentenceBatch(pageIndex: number = -1, startingIndex: number, batchSize?: number): Promise<TSentenceDetail[]> {
         // if (!startingIndex) return [];
         if (pageIndex >= this.documentProcessor.totalPageCount){
             // Throw error:
@@ -46,7 +47,7 @@ export class TextService {
         const lastPage = pageIndex < 0 ? this.lastAddedSentencePageIndex : pageIndex;
         let currentSentenceIndex = startingIndex;
         let currentPageIndex = lastPage;
-        let remainingSentences = SENTENCE_BATCH_SIZE;
+        let remainingSentences = batchSize || SENTENCE_BATCH_SIZE;
         let newSentences: TSentenceDetail[] = [];
         if (!this.lastAddedPageSentences.length) {
             this.lastAddedPageSentences = this.documentProcessor.getPageManager(this.lastAddedSentencePageIndex)?.getSentences() || [];
