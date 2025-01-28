@@ -21,10 +21,14 @@ export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Elemen
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut} 
             style={[styles.pressable, props.pressableStyle]}
+            onPress={props.onPress}
             // onLongPress={}
         >
             <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
-            <RippleEffectView isPressedIn={isPressedIn}/>
+            {/* <RippleEffectView isPressedIn={isPressedIn}/> */}
+            {props.rippleDuration === 0 ? null :
+                <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
+            }
         </Pressable>
     )
 }

@@ -20,7 +20,7 @@ type TColorObject = {
     iconInactiveTint: ColorValue,
     danger: ColorValue,
 };
-type TNotesColorObject = {
+export type TNotesColorObject = {
     pink: ColorValue,
     tomato: ColorValue,
     green: ColorValue,

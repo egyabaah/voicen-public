@@ -1,7 +1,7 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
 
-export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.green
+export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.blue
 
 export const DEFAULT_PITCH = 1.0 // Will be 1.0 due to offset of +0.5
 export const DEFAULT_SPEED = 1.0
@@ -53,3 +53,4 @@ export const IS_TTS_INITIALIZED_STORAGE_KEY = "isTtsInitialized";
 export const CURRENT_BOOK_ID_STORAGE_KEY = "currentBookId";
 export const TTS_OFFLINE_VOICES_STORAGE_KEY = "offlineVoices";
 export const TTS_PREMIUM_VOICES_STORAGE_KEY = "premiumVoices";
+export const NOTE_ID_COUNTER_STORAGE_KEY = "noteIdCounter"

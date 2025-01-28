@@ -32,7 +32,7 @@ export enum NoteFields {
     CURRENT_TEXT = "currentText",
     CREATED_AT = "createdAt",
     UPDATED_AT = "updatedAt",
-    BOOK_ID = "book",
+    BOOK = "book",
     IS_ORPHANED = "isOrphaned",
     COLOR = "color"
 }

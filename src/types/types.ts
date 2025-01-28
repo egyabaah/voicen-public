@@ -1,3 +1,5 @@
+import { ColorValue } from "react-native";
+
 export type TLanguageObject = {
     // code: string; 
     language_name: string; 
@@ -59,6 +61,7 @@ export type TUtteranceMarker = {
     utteranceId : number | string,
     sentenceIndex: number;
     pageIndex: number;
+    sentence: string;
 }
 
 export type TSentenceDetail = {

@@ -13,6 +13,8 @@ import { SharedValue } from "react-native-reanimated";
 import Book from "../data/wmdb/models/Book";
 import { SupportedMimeTypes } from "./mimeTypes";
 import Library from "../data/wmdb/models/Library";
+import { TNotesColorObject } from "../components/ui/colors";
+import Note from "../data/wmdb/models/Note";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -353,7 +355,7 @@ export type TBaseTrueBottomSheetProps = {
 export type TBaseDocumentViewerProps = {
     bookId: string,
     uri: string,
-    totalPageCount?: number
+    totalPageCount?: number,
 }
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
     pageCount: number
@@ -418,4 +420,21 @@ export type TNoItemViewProps = {
 export type TLibraryListProps = {
     ListHeaderComponent?: React.JSX.Element,
     data: Library[]
+}
+
+export type ColorSwatchProps = {
+    colors: TNotesColorObject;                  // Array of color strings (e.g., hex codes)
+    onSelect: (color: ColorValue) => void;  // Function to handle color selection
+    selectedColor?: ColorValue;             // Currently selected color (optional)
+}
+
+export type TAddNoteModalProps = {
+    visible: boolean,
+    changeVisibility: (value: boolean)=>void,
+    note?: Note,
+    onDismissModal?: ()=>void
+}
+export type TAddNoteFABProps = {
+    onPress: ()=>void,
+    
 }

@@ -1,35 +1,48 @@
+import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import Colors from "../ui/colors";
-import BoxProgressBar from "../utils/BoxProgressBar";
-import { Margins } from "../ui/styles/styles";
-import PressableIcon from "../buttons/PressableIcon";
-import CurrentVoicePressable from "../buttons/CurrentVoicePressable";
-import ReadingSpeedPressable from "../buttons/ReadingSpeedPressable";
-import AddNoteFAB from "../buttons/AddNoteFAB";
-import SpeedPitchBS from "../screens/SpeedPitchBS";
+import { State, usePlaybackState } from "react-native-track-player";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
+import AddNoteFAB from "../buttons/AddNoteFAB";
+import CurrentVoicePressable from "../buttons/CurrentVoicePressable";
+import PressableIcon from "../buttons/PressableIcon";
+import ReadingSpeedPressable from "../buttons/ReadingSpeedPressable";
 import LanguagesBottomSheetView from "../screens/LanguagesBS";
-import { TrueSheet } from "@lodev09/react-native-true-sheet";
-import TrackPlayer, { RepeatMode, State, usePlaybackState } from "react-native-track-player";
-import { CustomPlayBackState } from "../../types/Enums";
+import SpeedPitchBS from "../screens/SpeedPitchBS";
+import Colors from "../ui/colors";
+import { Margins } from "../ui/styles/styles";
+import BoxProgressBar from "../utils/BoxProgressBar";
 import BufferingSpinner from "../utils/BufferingSpinner";
 // import Tts from "react-native-tts";
+import { NoteFields } from "@/src/data/wmdb/enums/ModelFields";
+import Note from "@/src/data/wmdb/models/Note";
+import BookService from "@/src/data/wmdb/services/BookService";
+import NoteService from "@/src/data/wmdb/services/NoteService";
+import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
+import AddNoteModal from "../modals/AddNoteModal";
+import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
+    const [noteModalVisible, setNoteModalVisible] = useState(false);
     const { setModalVisible } = props;
     const playbackState = usePlaybackState();
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
     const playbackService = ServiceManager.getService("PlaybackService");
+    const [note, setNote] = useState<Note>();
 
-    async function setPlaybackBookId(){
+    function changeNoteModalVisible(value: boolean) {
+        // console.log("NOTE MODAL PRESSED")
+        setNoteModalVisible(value)
+    }
+
+    async function setPlaybackBookId() {
         await playbackService.setBookId(props.bookId);
     }
 
-    useEffect(()=>{
+    useEffect(() => {
         // console.log(playbackService)
         // playbackService.setBookId(props.bookId)
         setPlaybackBookId();
@@ -38,57 +51,101 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
 
-    function dismissBottomSheetModal(){
+    function dismissBottomSheetModal() {
         speedPitchSheetRef.current?.dismiss();
         languageSheetRef.current?.dismiss();
     }
 
-    function showSpeedPitchBS(){
+    function showSpeedPitchBS() {
         speedPitchSheetRef.current?.present();
         setModalVisible(true);
     }
 
-    function showLanguageBS(){
+    function showLanguageBS() {
         languageSheetRef.current?.present();
         setModalVisible(true);
     }
 
-    useImperativeHandle(ref, ()=>({
+    async function createNote(){
+        const currentUtteranceMarker = playbackService.getCurrentUtteranceMarker();
+        const book = await BookService.getBookById(props.bookId)
+        if (currentUtteranceMarker.sentence === "" || !book){
+            return null;
+        }
+        return await NoteService.createNote({
+            [NoteFields.BOOK]: book,
+            [NoteFields.TITLE]: NoteService.generateNoteNumber(),
+            [NoteFields.BOOK_TITLE]: "",
+            [NoteFields.PAGE]: currentUtteranceMarker.pageIndex,
+            [NoteFields.SENTENCE_INDEX]: currentUtteranceMarker.sentenceIndex,
+            [NoteFields.INITIAL_TEXT]: currentUtteranceMarker.sentence,
+            [NoteFields.CREATED_AT]: new Date(Date.now()),
+            [NoteFields.COLOR]: DEFAULT_NOTE_BACKGROUND_COLOR as string,
+
+        })
+    }
+
+    async function handleAddNoteFABPress() {
+        // console.log(playbackService.getCurrentUtteranceMarker())
+        const note = await createNote();
+        if (!note){
+            // TODO: Dispay no sentence current read toast error;
+            return;
+        }
+        setNote(note);
+        // console.log(note);
+        Snackbar.show({
+            text: 'New note added',
+            duration: Snackbar.LENGTH_LONG,
+            action: {
+                text: 'EDIT',
+                textColor: Colors.light.primaryColor as string,
+                onPress: () => { changeNoteModalVisible(true) },
+            },
+        });
+    }
+    function handleNoteModalOnDismiss(){
+        setNote(undefined);
+    }
+
+    useImperativeHandle(ref, () => ({
         dismissBottomSheetModal
     }))
 
-    
 
-    async function startPlayer(){
-        if (isBuffering || isPlaying){
+
+    async function startPlayer() {
+        if (isBuffering || isPlaying) {
             await playbackService.pause();
             return;
         }
 
         await playbackService.play();
-        
+
     }
-    async function seekForward(){
+    async function seekForward() {
         await playbackService.seekForward();
     }
-    async function seekPrevious(){
+    async function seekPrevious() {
         await playbackService.seekPrevious();
     }
-    const MemoizedBufferingSpinner = useMemo(()=>{
-        return (<BufferingSpinner/>)
+    const MemoizedBufferingSpinner = useMemo(() => {
+        return (<BufferingSpinner />)
     }, [])
     return (
         <View style={styles.topView}>
-            <AddNoteFAB/>
+            <AddNoteFAB
+                onPress={handleAddNoteFABPress}
+            />
             <View style={styles.mainView}>
                 <BoxProgressBar />
                 <View style={styles.contentView}>
                     <View style={styles.leftView}>
-                            <ReadingSpeedPressable onPress={showSpeedPitchBS}/>
+                        <ReadingSpeedPressable onPress={showSpeedPitchBS} />
                     </View>
 
                     <View style={styles.centerView}>
-                    
+
 
                         <PressableIcon
                             iconName="replay-5"
@@ -100,9 +157,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             {isBuffering && (
                                 MemoizedBufferingSpinner
                             )}
-                            
-                            <PressableIcon 
-                                pressableStyle={styles.playPressable} 
+
+                            <PressableIcon
+                                pressableStyle={styles.playPressable}
                                 iconName={isPlaying ? "pause-circle" : "play-circle"}
                                 iconColor={Colors.light.primaryColor}
                                 iconSize={60}
@@ -115,15 +172,21 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             iconColor={Colors.light.primaryColor}
                             onPress={seekForward}
                         />
-                        
+
                     </View>
                     <View style={styles.rightView}>
-                        <CurrentVoicePressable onPress={showLanguageBS}/>
+                        <CurrentVoicePressable onPress={showLanguageBS} />
                     </View>
                 </View>
             </View>
-            <SpeedPitchBS sheetRef={speedPitchSheetRef}/>
-            <LanguagesBottomSheetView sheetRef={languageSheetRef}/>
+            <SpeedPitchBS sheetRef={speedPitchSheetRef} />
+            <LanguagesBottomSheetView sheetRef={languageSheetRef} />
+            <AddNoteModal
+                visible={noteModalVisible}
+                changeVisibility={changeNoteModalVisible}
+                note={note}
+                onDismissModal={handleNoteModalOnDismiss}
+            />
         </View>
     )
 })
@@ -132,7 +195,7 @@ const styles = StyleSheet.create({
     topView: {
         width: "100%",
         position: "absolute",
-        bottom: 0,        
+        bottom: 0,
         marginTop: 100,
         // backgroundColor: "green"
     },
@@ -141,7 +204,7 @@ const styles = StyleSheet.create({
         height: 100,
         backgroundColor: Colors.general.white,
         // backgroundColor: "transparent",
-        
+
         // marginTop: 200,
         padding: 10,
         borderTopColor: Colors.general.listBottomDivider,
@@ -158,7 +221,7 @@ const styles = StyleSheet.create({
         marginHorizontal: "auto",
     },
     rotateLeft: {
-        transform: [{rotate: "270deg"}]
+        transform: [{ rotate: "270deg" }]
     },
     notePressable: {
         marginLeft: "auto"
@@ -174,11 +237,11 @@ const styles = StyleSheet.create({
         alignItems: "flex-start"
     },
     contentView: {
-        width: "100%", 
-        flexDirection: "row", 
-        flex: 1, 
-        justifyContent: "center", 
-        alignItems: "center", 
+        width: "100%",
+        flexDirection: "row",
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
         marginTop: Margins.l
     },
     container: {
@@ -190,7 +253,7 @@ const styles = StyleSheet.create({
         position: 'absolute',
         zIndex: 1,  // Ensure spinner is behind the icon
     },
-    
+
 })
 
 export default MainPlayerView;

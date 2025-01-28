@@ -1,4 +1,6 @@
+import { Relation } from "@nozbe/watermelondb"
 import { BookFields, LibraryBooksFields, LibraryFields, NoteFields, PhoneticFields } from "../enums/ModelFields";
+import Book from "../models/Book";
 
 export type BookFieldTypes = {
     [BookFields.TITLE]: string;
@@ -41,6 +43,7 @@ export type LibraryBooksFieldTypes = {
 export type NoteFieldTypes = {
     [NoteFields.TITLE]: string;
     [NoteFields.BOOK_TITLE]: string;
+    [NoteFields.BOOK]: Book;
     [NoteFields.PAGE]: number;
     [NoteFields.SENTENCE_INDEX]: number;
     [NoteFields.INITIAL_TEXT]: string;
