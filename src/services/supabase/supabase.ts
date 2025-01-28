@@ -7,15 +7,16 @@ const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
 const mmkvStorageConfig = {
-    setItem: (key: string, data: string | number | boolean | Uint8Array) => {
+    setItem: async (key: string, data: string | number | boolean | Uint8Array) => {
         // console.log("settingsITEM: ", key); 
+        supabaseStorage.delete(key);
         supabaseStorage.set(key, `${data}`)
     },
-    getItem: (key: string) : string | null => {
+    getItem: async (key: string) : Promise<string | null> => {
         // console.log(`gettingITEM: key: ${key} \n\n Value: ${supabaseStorage.getString(key)}`); 
         return supabaseStorage.getString(key) ?? null
     },
-    removeItem: (key: string) => {
+    removeItem: async (key: string) => {
         // console.log("removingITEM: ", key); 
         supabaseStorage.delete(key)
     },
