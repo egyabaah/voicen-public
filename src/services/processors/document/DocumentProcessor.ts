@@ -260,7 +260,8 @@ export default class DocumentProcessor {
     }
 
     public isPageProcessed(pageIndex: number): boolean {
-        return this.processedPages.has(pageIndex);
+        // return this.processedPages.has(pageIndex);
+        return this.pagesData.has(pageIndex);
     }
 
     public isPageSavedInStorage(pageIndex: number): boolean {
