@@ -88,7 +88,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                                         {height: 120, textAlignVertical: "top"},
                                         description ? styles.inputText : styles.placeholder
                                     ]}
-                                    placeholder="Enter title"
+                                    placeholder="Enter Note"
                                 />
                             </View>
                             <View style={styles.colorsView}>

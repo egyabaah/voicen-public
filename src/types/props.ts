@@ -428,13 +428,20 @@ export type ColorSwatchProps = {
     selectedColor?: ColorValue;             // Currently selected color (optional)
 }
 
-export type TAddNoteModalProps = {
+export type TDefaultModalProps = {
     visible: boolean,
     changeVisibility: (value: boolean)=>void,
-    note?: Note,
     onDismissModal?: ()=>void
+}
+
+export type TAddNoteModalProps = TDefaultModalProps & {
+    note?: Note,
 }
 export type TAddNoteFABProps = {
     onPress: ()=>void,
+    
+}
+
+export type TLoadingModalProps = TDefaultModalProps & {
     
 }
