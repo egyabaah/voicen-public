@@ -42,7 +42,7 @@ export class TextService {
             // Throw error:
             return [];
         }
-        console.log("PaGE inDEX: ", pageIndex)
+        // console.log("PaGE inDEX: ", pageIndex)
 
         const lastPage = pageIndex < 0 ? this.lastAddedSentencePageIndex : pageIndex;
         let currentSentenceIndex = startingIndex;
@@ -57,13 +57,14 @@ export class TextService {
             
             // Exit if the page hasn't been processed yet
             if (!this.isPageProcessed(currentPageIndex)) {
-                console.log("PAGE NOT PROCESSED: EXITING...");
-                await this.processPage(pageIndex);
+                // console.log("PAGE NOT PROCESSED: EXITING...");
+                await this.processPage(currentPageIndex);
                 // break;
             }
 
             const pageSentences = this.documentProcessor.getPageManager(currentPageIndex)?.getSentences();
             if (pageSentences === undefined) {
+                // console.log("BREAKING.........................")
                 break;
             }
             let sentenceDetails: TSentenceDetail[] = [];
@@ -317,28 +318,28 @@ export class TextService {
     
     private async moveToNextPage(): Promise<void> {
         const nextPageIndex = this.lastAddedSentencePageIndex + 1;
-        const nextPageManager = this.documentProcessor.getPageManager(nextPageIndex);
         
-        if (!this.documentProcessor.isPageProcessed(nextPageIndex) || !nextPageManager) {
+        if (!this.documentProcessor.isPageProcessed(nextPageIndex)) {
             await this.processPage(nextPageIndex)
-            throw("TSMTNP01: Next page not processed");
+            // throw("TSMTNP01: Next page not processed");
         };
+        const nextPageManager = this.documentProcessor.getPageManager(nextPageIndex);
         this.lastAddedSentencePageIndex = nextPageIndex;
-        this.lastAddedPageSentences = nextPageManager.getSentences();
+        this.lastAddedPageSentences = nextPageManager!.getSentences();
         this.lastAddedSentenceIndex = 0;  // Reset to the first sentence of the next page
     }
     
     private async moveToPreviousPage(): Promise<void> {
         const prevPageIndex = this.lastAddedSentencePageIndex - 1;
-        const prevPageManager = this.documentProcessor.getPageManager(prevPageIndex);
-        if (prevPageIndex < 0 || !this.documentProcessor.isPageProcessed(prevPageIndex) || !prevPageManager) {
+        if (prevPageIndex < 0 || !this.documentProcessor.isPageProcessed(prevPageIndex)) {
             await this.processPage(prevPageIndex);
-            throw("TSMTPP01: Previous page not processed");
+            // throw("TSMTPP01: Previous page not processed");
             // return;
         }
+        const prevPageManager = this.documentProcessor.getPageManager(prevPageIndex);
 
         this.lastAddedSentencePageIndex = prevPageIndex;
-        this.lastAddedPageSentences = prevPageManager.getSentences();
+        this.lastAddedPageSentences = prevPageManager!.getSentences();
         this.lastAddedSentenceIndex = this.lastAddedPageSentences.length - 1;  // Move to the last sentence of the previous page
         // this.lastAddedSentencePageIndex--;
         // this.lastAddedPageSentences = this.documentProcessor.pagesSentences[this.lastAddedSentencePageIndex];
