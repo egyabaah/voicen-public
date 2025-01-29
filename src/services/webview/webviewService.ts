@@ -36,9 +36,9 @@ class WebViewService {
         }
     }
 
-    async getBatchPages(start: number, end: number) {
-        const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
-        this.getBatchPageText(start, end);
+    async getBatchPages(start: number, end: number, requester: string = "") {
+        const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
+        this.getBatchPageText(start, end, requester);
         // Wait for the promise to resolve or catch errors
         try {
             const batchResult = await promise;
@@ -112,8 +112,8 @@ class WebViewService {
         await this.getBatchPages(pageNumber, pageNumber)
     }
 
-    getBatchPageText(start: number, end: number) {
-        this.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}')`);
+    getBatchPageText(start: number, end: number, requester: string) {
+        this.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}', '${requester}')`);
     }
 
     goToPage(pageNumber: number){

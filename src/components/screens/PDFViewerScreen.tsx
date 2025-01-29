@@ -83,7 +83,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentVie
                 // New Code end
                 }
 
-                MPF.getBatchPagesText = async function (start, end) {
+                MPF.getBatchPagesText = async function (start, end, requester) {
                     try {
                         const endText = "vcnact¬:p§§Text§§End§=";
                         const tasksToProcess = [];
@@ -113,7 +113,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentVie
 
                         // Send the batch message to React Native
                         let _window$ReactNativeWe4;
-                        await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:batchMessage=" + \`\${start}_\${end}=vxmt$%!§§batchId\` + batchMessage);
+                        await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:batchMessage=" + \`\${start}_\${end}_\${requester}=vxmt$%!§§batchId\` + batchMessage);
                     } catch (e) {
                         console.log("MPQ01: ", e);
                     }

@@ -137,10 +137,12 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                     for (i; i < Math.min(pagesCount+1, 21); i++) {
                                         if (!documentProcessor.isPageSavedInStorage(i)){
                                             // documentProcessor.getPageText(i);
-                                            await webViewService.getBatchPages(i, i)
+                                            await webViewService.getBatchPages(i, i, "hMEPTLR")
                                         }
                                         // console.log("PAGE: " + i)
                                     }
+                                    eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+
                                     for (i; i < pagesCount+1; i++){
                                         if (!documentProcessor.isPageSavedInStorage(i)){
                                             // documentProcessor.getPageText(i);
@@ -159,7 +161,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                         const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
                                         // Create a request and get its ID and promise
                                         
-                                        await webViewService.getBatchPages(start, end);
+                                        await webViewService.getBatchPages(start, end, "hMEPTLR");
                                     }
                                 }
                                 console.log("Text Layer", pn);
