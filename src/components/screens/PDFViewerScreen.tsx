@@ -1,18 +1,18 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, View, StyleSheet } from "react-native";
+import { Platform, StyleSheet, View } from "react-native";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
 import { PDF_HTML } from "../pdf/viewer/pdf_source/pdf/html/viewer";
-import MainPlayerView from "../views/MainPlayerView";
 import Colors from "../ui/colors";
+import MainPlayerView from "../views/MainPlayerView";
 
 
 
 
-export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentViewerProps) : React.JSX.Element{
+export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TDocumentViewerProps) : React.JSX.Element{
     const script = `
         // // The offsetParent is not set until the PDF.js iframe or object is visible;
         // // waiting for first animation.
@@ -403,7 +403,12 @@ export default function PDFViewerScreen({ bookId, uri, pageCount }: TDocumentVie
                 
             />
             <View style={{marginTop: 100}}>
-                <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>
+                <MainPlayerView 
+                    ref={mainPlayerRef} 
+                    setModalVisible={handleModalVisible} 
+                    bookId={bookId}
+                    language={language}
+                />
             </View>
         </View>
     )

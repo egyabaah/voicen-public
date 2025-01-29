@@ -356,6 +356,7 @@ export type TBaseDocumentViewerProps = {
     bookId: string,
     uri: string,
     totalPageCount?: number,
+    language?: string
 }
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
     pageCount: number
@@ -399,6 +400,7 @@ export type TSliderAnimatedTextViewProps = {
 export type TMainPlayerProps = {
     bookId: string;
     setModalVisible: (value: boolean)=>void;
+    language?: string;
 }
 
 export type TMainPlayerRef = {

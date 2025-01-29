@@ -14,7 +14,7 @@ import { Margins } from "../ui/styles/styles";
 import BoxProgressBar from "../utils/BoxProgressBar";
 import BufferingSpinner from "../utils/BufferingSpinner";
 // import Tts from "react-native-tts";
-import { NoteFields } from "@/src/data/wmdb/enums/ModelFields";
+import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
 import Note from "@/src/data/wmdb/models/Note";
 import BookService from "@/src/data/wmdb/services/BookService";
 import NoteService from "@/src/data/wmdb/services/NoteService";
@@ -22,20 +22,63 @@ import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
 import AddNoteModal from "../modals/AddNoteModal";
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
+import LoadingModal from "../modals/LoadingModal";
+import { router } from "expo-router";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { eventEmitter } from "../utils/EventEmitter";
+import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const [noteModalVisible, setNoteModalVisible] = useState(false);
+    const [loadingModalVisible, setLoadingModalVisible] = useState(true);
     const { setModalVisible } = props;
     const playbackState = usePlaybackState();
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
     const playbackService = ServiceManager.getService("PlaybackService");
+    const textService = ServiceManager.getService("TextService");
     const [note, setNote] = useState<Note>();
+
+    
+    async function handlePageCountReady(){
+        // console.log("HDPCR: ", props.language)  
+        if (!props.language){
+            const sentences = await textService.fetchSentenceBatch(0, 0, 10);
+            let sentence: string;
+            let lang: string;
+            // console.log("SENTENCES: ", sentences)
+            if (!sentences){
+                // console.log("SENTENCES EMPTY")
+                lang = "en";
+            } else {
+                // console.log(sentences.length)
+                sentence = sentences.reduce((acc, current)=>{
+                    acc += " " + current.sentence;
+                    return acc;
+                }, "");
+                // console.log(sentence);
+                lang = await IdentifyLanguages.identify(sentence);
+                if (lang === "und"){
+                    lang = "en"
+                }
+                BookService.updateBook(props.bookId, {
+                    [BookFields.LANGUAGE]: lang
+                })
+            }
+            
+            // console.log("LANGUAGE: ", lang);
+        }      
+        setLoadingModalVisible(false); 
+    }
 
     function changeNoteModalVisible(value: boolean) {
         // console.log("NOTE MODAL PRESSED")
         setNoteModalVisible(value)
+    }
+    function changeLoadingModalVisible(value: boolean) {
+        // console.log("NOTE MODAL PRESSED")
+        setLoadingModalVisible(value)
     }
 
     async function setPlaybackBookId() {
@@ -43,9 +86,13 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     useEffect(() => {
+        eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady)
         // console.log(playbackService)
         // playbackService.setBookId(props.bookId)
         setPlaybackBookId();
+        return  ()=>{
+            eventEmitter.removeAllListeners(EventEmitterEvents.PAGE_COUNT_READY);
+        }
     }, [props.bookId])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
@@ -106,6 +153,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
     function handleNoteModalOnDismiss(){
         setNote(undefined);
+    }
+
+    function handleLoadingModalOnDismiss(){
+        if (router.canGoBack()){
+            router.back();
+        }
     }
 
     useImperativeHandle(ref, () => ({
@@ -186,6 +239,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 changeVisibility={changeNoteModalVisible}
                 note={note}
                 onDismissModal={handleNoteModalOnDismiss}
+            />
+            <LoadingModal
+                visible={loadingModalVisible} 
+                changeVisibility={changeLoadingModalVisible}
+                onDismissModal={handleLoadingModalOnDismiss}
             />
         </View>
     )
