@@ -66,7 +66,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                     [BookFields.LANGUAGE]: lang
                 })
             }
-            
+
             // console.log("LANGUAGE: ", lang);
         }      
         setLoadingModalVisible(false); 
@@ -265,9 +265,9 @@ const styles = StyleSheet.create({
 
         // marginTop: 200,
         padding: 10,
-        borderTopColor: Colors.general.listBottomDivider,
-        borderTopWidth: 1,
-        elevation: 2
+        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
+        borderTopWidth: 0.7,
+        // elevation: 8
     },
     playPressable: {
         marginHorizontal: 20,
