@@ -83,7 +83,8 @@
           },
           "ios": {
             "newArchEnabled": false,
-            "useFrameworks": "static"
+            "useFrameworks": "static",
+            "deploymentTarget": "15.5"
           }
         }
       ],
