@@ -28,7 +28,8 @@
         ]
       },
       "bundleIdentifier": "com.manny.voicen",
-      "googleServicesFile": "./firebase/GoogleService-Info.plist"
+      "googleServicesFile": "./firebase/GoogleService-Info.plist",
+      "appleTeamId": "YOUR_APPLE_TEAM_ID"
     },
     "android": {
       "adaptiveIcon": {
