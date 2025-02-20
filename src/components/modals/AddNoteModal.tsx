@@ -10,8 +10,13 @@ import Colors, { NotesColors } from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles } from "../ui/styles/styles";
 import ColorSwatch from "../views/ColorSwatch";
+import { useTranslation } from "react-i18next";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+
 
 export default function AddNoteModal({visible, changeVisibility, note, onDismissModal}: TAddNoteModalProps): React.JSX.Element {
+    const {t} = useTranslation();
+
     // const [modalVisible, setModalVisible] = useState(true);
     const [title, setTitle] = useState<string>(note?.title || "");
     const [description, setDescription] = useState<string>(note?.currentText || note?.initialText || "");
@@ -64,9 +69,9 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                         <Pressable style={styles.mainView}>
                             <Text 
                                 style={[GeneralStyles.centerAlignedText, GeneralStyles.titleText]} 
-                            >Edit Note</Text>
+                            >{t("modal.edit_note_label_text")}</Text>
                             <View style={styles.noteTitle}>
-                                <Text style={styles.noteTitleText}>Title</Text>
+                                <Text style={styles.noteTitleText}>{t("modal.edit_note_note_title_label")}</Text>
                                 <TextInput
                                     value={title}
                                     onChangeText={onTitleChange}
@@ -74,12 +79,12 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                                         styles.textInput,
                                         title ? styles.inputText : styles.placeholder
                                     ]}
-                                    placeholder="Enter title"
+                                    placeholder={t("modal.edit_note_note_title_placeholder_text")}
                                 />
 
                             </View>
                             <View>
-                                <Text style={styles.noteTitleText}>Note</Text>
+                                <Text style={styles.noteTitleText}>{t("modal.edit_note_note_description_label")}</Text>
                                 <TextInput
                                     value={description}
                                     onChangeText={onDescriptionChange}
@@ -89,7 +94,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                                         {height: 120, textAlignVertical: "top"},
                                         description ? styles.inputText : styles.placeholder
                                     ]}
-                                    placeholder="Enter Note"
+                                    placeholder={t("modal.edit_note_note_description_placeholder_text")}
                                 />
                             </View>
                             <View style={styles.colorsView}>
@@ -101,7 +106,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                             </View>
                             <View style={styles.buttonsView}>
                                 <TextButton 
-                                    labelText={"DISMISS"} 
+                                    labelText={t("modal.edit_note_dismiss_text")} 
                                     // onPress={navigateToResetPassword}
                                     onPress={dismissModal}
                                     marginTop={0}
@@ -111,7 +116,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                                     textColor={Colors.light.primaryColor}
                                 />
                                 <PrimaryButton
-                                    labelText="SAVE"
+                                    labelText={t("modal.edit_note_save_text")}
                                     onPress={updateNote}
                                     marginTop={0}
                                     marginBottom={0}
