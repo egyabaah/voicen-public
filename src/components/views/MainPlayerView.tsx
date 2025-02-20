@@ -27,9 +27,11 @@ import { router } from "expo-router";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { eventEmitter } from "../utils/EventEmitter";
 import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
+import { useTranslation } from "react-i18next";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
+    const {t} = useTranslation();
     const [noteModalVisible, setNoteModalVisible] = useState(false);
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
     const { setModalVisible } = props;
@@ -62,14 +64,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 if (lang === "und"){
                     lang = "en"
                 }
-                BookService.updateBook(props.bookId, {
+                await BookService.updateBook(props.bookId, {
                     [BookFields.LANGUAGE]: lang
                 })
             }
 
             // console.log("LANGUAGE: ", lang);
         }      
-        setLoadingModalVisible(false); 
+        changeLoadingModalVisible(false); 
     }
 
     function changeNoteModalVisible(value: boolean) {
@@ -77,7 +79,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         setNoteModalVisible(value)
     }
     function changeLoadingModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED")
+        console.log("NOTE MODAL PRESSED")
         setLoadingModalVisible(value)
     }
 
@@ -142,10 +144,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         setNote(note);
         // console.log(note);
         Snackbar.show({
-            text: 'New note added',
+            text: t("snackbar.note_added_text"),
             duration: Snackbar.LENGTH_LONG,
             action: {
-                text: 'EDIT',
+                text: t("snackbar.note_added_action_text"),
                 textColor: Colors.light.primaryColor as string,
                 onPress: () => { changeNoteModalVisible(true) },
             },
