@@ -8,6 +8,10 @@ import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
 import { PDF_HTML } from "../pdf/viewer/pdf_source/pdf/html/viewer";
 import Colors from "../ui/colors";
 import MainPlayerView from "../views/MainPlayerView";
+import * as RNFS from '@dr.pogodin/react-native-fs';
+import { toByteArray } from "react-native-quick-base64";
+import { eventEmitter } from "../utils/EventEmitter";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 
 
 
@@ -331,16 +335,25 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             
                 MPF.open({
                     url: '${uri}'
-                    // url: 'file:///android_asset/fonts/assets.bundle/def.pdf'
+                    // url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf'
+                    // url: 'file:///var/mobile/Containers/Data/Application/0146F468-C199-4EF3-A66E-0B44EA45DF7E/Documents/files/sample(1)(2).pdf'
+                    // data: pdfData
                 });
+                var _window$ReactNativeWe5;
+                (_window$ReactNativeWe5 = window.ReactNativeWebView) === null || _window$ReactNativeWe5 === void 0 || _window$ReactNativeWe5.postMessage("vcnact¬:scriptLoaded=");
                 window.animationStarted = true;
             }
         });
     `
     console.log(uri)
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
+    // const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : `file://${RNFS.MainBundlePath}/external/assets.bundle`;
 
     const webviewRef = useRef<WebView>(null)
+    const pdfData = useRef<Uint8Array>();
+    const fileLength = useRef<number>();
+    const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
+    const [dataLoaded, setDataLoaded] = useState<boolean>(false)
     
     // const isFocused = useIsFocused();
     const documentProcessor = ServiceManager.getService("DocumentProcessor");
@@ -351,12 +364,64 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     documentProcessor.setDocumentUrl(uri);
     console.log("SETTING BOOK");
     console.log("SETTING WEBVIEW KEY");
+
+    async function fetchBookData() {
+        const file = await RNFS.stat(uri);
+        // file.then((f)=>{
+
+            console.log("FILE: ", file)
+        // })/
+        if (Platform.OS === 'ios'){
+            // Fetch the book data using the bookId (from your BookService)
+            const b64 = await RNFS.readFile(uri, "base64");
+            const byteArray = toByteArray(b64);
+            pdfData.current = byteArray;
+            setDataLoaded(true);
+            // console.log("DATA", b64);
+            // return byteArray;
+        }
+    }
+    async function fetchInitialBookData() {
+        const file = await RNFS.stat(uri);
+        // // file.then((f)=>{
+
+        //     console.log("FILE: ", file)
+        // })
+        if (Platform.OS === 'ios' && file){
+            // Fetch the book data using the bookId (from your BookService)
+            // const b64 = await RNFS.readFile(uri, "base64");
+            fileLength.current = file.size;
+            const byteArray = await documentProcessor.fetchPdfChunk(0, 4000);
+            pdfData.current = byteArray;
+            setDataLoaded(true);
+            // console.log("DATA", b64);
+            // return byteArray;
+        }
+    }
+
+    function handleScriptLoaded(){
+        setScriptLoaded(true);
+    }
+
+    useEffect(()=>{
+        if (dataLoaded && scriptLoaded) {
+            // console.log("DATA", pdfData.current);
+            
+            webviewService.injectInitialPdfData(fileLength.current!, pdfData.current!);
+
+        }
+    }, [scriptLoaded, dataLoaded])
+
+    // fetchBookData().then((d)=>{});
     useEffect(()=>{
         webviewService.setWebViewRef(webviewRef);
         // webviewRef.current?.clearCache(true);
-        webviewRef.current?.clearCache(true);
+        // fetchBookData().then(()=>{});
+        fetchInitialBookData().then(()=>{});
+        webviewRef.current?.clearCache?.(true);
         webviewRef.current?.reload();
         documentProcessor.setTotalPageCount(pageCount);
+        eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, handleScriptLoaded)
         return () =>{
         }
     }, [])
@@ -394,10 +459,12 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
                 // domStorageEnabled
                 allowsInlineMediaPlayback
                 allowFileAccess
-                allowFileAccessFromFileURLs ={true}
+                allowFileAccessFromFileURLs={true}
                 mediaPlaybackRequiresUserAction={false}
+                allowUniversalAccessFromFileURLs={true}
+                allowingReadAccessToURL={uri} 
                 webviewDebuggingEnabled={true}
-                onError={(error)=>{console.log(error)}}
+                onError={(error)=>{console.log(error.nativeEvent)}}
                 onMessage={onMessage}
                 ref={webviewRef}
                 

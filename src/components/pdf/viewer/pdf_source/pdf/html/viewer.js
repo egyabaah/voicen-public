@@ -46,6 +46,49 @@ const VIEWER = `
           window.isLandScape = false;
           window.highlightedWordSpans = [];
           window.animationStarted =  false;
+
+          class RequestResponseManager {
+            constructor() {
+              this.requests = new Map();
+              this.currentId = 0;
+            }
+
+            generateId() {
+              return this.currentId++;
+            }
+
+            createRequest(customId = "") {
+              const id = customId || \`\${this.generateId()}\`;
+
+              const promise = new Promise((resolve, reject) => {
+                this.requests.set(id, { resolve, reject });
+              });
+
+              return { id, promise };
+            }
+
+            resolveRequest(id, data) {
+              const handlers = this.requests.get(id);
+              if (handlers) {
+                handlers.resolve(data);
+                this.requests.delete(id);
+              } else {
+                console.warn(\`Request with id \${id} not found.\`);
+              }
+            }
+
+            rejectRequest(id, error) {
+              const handlers = this.requests.get(id);
+              if (handlers) {
+                handlers.reject(error);
+                this.requests.delete(id);
+              } else {
+                console.warn(\`Request with id \${id} not found.\`);
+              }
+            }
+          }
+
+
           const MPF = {
             pdfLoadingTask: null,
             pdfDocument: null,
@@ -60,6 +103,32 @@ const VIEWER = `
             _touchUnusedTicks: 0,
             // Custom Variable
             currentFonts: [],
+            requestResponseManager: null,
+            rangeRequestResponseHandler(id, data, responseType = "resolve"){
+              // alert("HI");
+              if(responseType === "resolve") {
+                MPF.requestResponseManager.resolveRequest(id, data);
+
+              } else {
+              
+              }
+            },
+            rangeRequestHandler(start, end){
+              const reqId = \`\${start}_\${end}\`
+              const requestInfo = MPF.requestResponseManager.createRequest(reqId);
+              const { id, promise } = requestInfo;
+              // alert("HI")
+              var _window$ReactNativeWe2;
+              (_window$ReactNativeWe2 = window.ReactNativeWebView) === null || _window$ReactNativeWe2 === void 0 || _window$ReactNativeWe2.postMessage("vcnact¬:fetchData=" + reqId);
+              // promise.then((chunk)=>{
+
+              // })
+              // .catch(()=>{})
+              return promise;
+
+
+              
+            },
             /**
             * Opens PDF document specified by URL.
             * @returns {Promise} - Returns the promise, which is resolved when document
@@ -78,16 +147,54 @@ const VIEWER = `
               const self = this;
               // this.setTitleUsingUrl(url);
 
-              // Loading document.
-              const loadingTask = pdfjsLib.getDocument({
-                data: data !== null && data !== void 0 ? data : data,
-                url: url !== null && url !== void 0 ? url : url,
-                // maxImageSize: MAX_IMAGE_SIZE,
-                cMapUrl: CMAP_URL,
-                cMapPacked: CMAP_PACKED,
-                standardFontDataUrl: STANDARD_FONT_URL
-                // useSystemFonts: true
-              });
+              this.requestResponseManager = new RequestResponseManager();
+              
+              let loadingTask;
+              
+              if (params.shouldUseRange) {
+                window.fetches = 0;
+                window.subArrays = [];
+                window.initialDataLength = 4000;
+                // alert(params.fileLength)
+                const transport = new pdfjsLib.PDFDataRangeTransport(parseInt(params.fileLength), params.initialData);
+                transport.requestDataRange = async function (begin, end) {
+                  
+                  try {
+                    fetches++;
+                    // Fetch chunk
+                    // console.log()
+                    // alert(MPF.rangeRequestHandler);
+                    const chunk = await MPF.rangeRequestHandler(begin, end);
+                    // alert("hgdg")
+                    
+                    subArrays.push(chunk);
+
+                    transport.onDataProgress(initialDataLength);
+                    transport.onDataRange(begin, chunk);  // Notify PDF.js of the data chunk
+                  } catch (error) {
+                    console.error(\`Error reading range [\${begin}, \${end}]: \`, error);
+                  }
+                };
+                loadingTask = pdfjsLib.getDocument({ 
+                  range: transport,
+                  cMapUrl: CMAP_URL,
+                  cMapPacked: CMAP_PACKED,
+                  standardFontDataUrl: STANDARD_FONT_URL 
+                });
+
+              } else {
+                // Loading document.
+                loadingTask = pdfjsLib.getDocument({
+                  data: data !== null && data !== void 0 ? data : data,
+                  url: url !== null && url !== void 0 ? url : url,
+                  // maxImageSize: MAX_IMAGE_SIZE,
+                  cMapUrl: CMAP_URL,
+                  cMapPacked: CMAP_PACKED,
+                  standardFontDataUrl: STANDARD_FONT_URL
+                  // useSystemFonts: true
+                });
+              }
+
 
               this.pdfLoadingTask = loadingTask;
               loadingTask.onProgress = function (progressData) {

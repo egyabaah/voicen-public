@@ -32,7 +32,7 @@ class RequestResponseManager<T = any> {
             handlers.resolve(data);
             this.requests.delete(id);
         } else {
-            console.warn(`Request with id ${id} not found.`);
+            console.warn(`Request with id ${id} not found in resolver.`);
         }
     }
 

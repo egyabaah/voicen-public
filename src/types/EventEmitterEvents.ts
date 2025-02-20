@@ -2,5 +2,6 @@ export  enum EventEmitterEvents {
     TXT_SENTENCE_CLICKED = "sentenceClicked",
     SELECT_TXT_SENTENCE_PREFIX = "selectSentence",
     HIGHLIGHT_TXT_WORD_PREFIX = "highlightTxtWord",
-    PAGE_COUNT_READY = "pageCountReady"
+    PAGE_COUNT_READY = "pageCountReady",
+    MPF_SCRIPT_LOADED = "scriptLoaded",
 }

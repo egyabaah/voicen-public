@@ -9,6 +9,7 @@ import { loadFileChunk } from "@/src/components/utils/txtUtils";
 import WordCountManager from "../../duration/WordCountManager";
 import BookService from "@/src/data/wmdb/services/BookService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
+import FileService from "../../io/FileService";
 
 // const BOOK_ID = "ES512AB23C"
 
@@ -152,6 +153,10 @@ export default class DocumentProcessor {
         }catch (e) {
             console.log(`DPSRP01: Failed to process pdf page ${e}`)
         }
+    }
+
+    async fetchPdfChunk(start: number, end: number){
+        return FileService.loadPDFFileChunk(this.documentUrl, start, end);
     }
 
     /**

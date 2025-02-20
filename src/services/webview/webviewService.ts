@@ -65,6 +65,38 @@ class WebViewService {
         this.webViewRef?.current?.injectJavaScript(script);
     }
 
+    injectInitialPdfData(fileLength: number, pdfData: Uint8Array) {
+        const script = `
+            async function showPdf(){
+                try{
+                    await MPF.open({
+                        initialData: new Uint8Array([${pdfData}]),
+                        fileLength: '${fileLength}',
+                        shouldUseRange: 'true'
+                    }); 
+                    // alert("Here")
+                }
+                catch(e){
+                    console.log(e)
+                }
+                return true;
+            }
+            showPdf()
+        `
+        this.webViewRef?.current?.injectJavaScript(script);
+    }
+
+    injectRangeRequestResponse(rangeId: string, chunk?: Uint8Array, type = "resolve") {
+        if (type === "resolve") {
+
+            this.injectJavaScript(`
+                MPF.rangeRequestResponseHandler('${rangeId}',  new Uint8Array([${chunk}]),"resolve")
+            `);
+        } else {
+            
+        }
+    }
+
     createPageHighlights(pageIndex: number){
         if (!this.documentProcessor.isPageProcessed(pageIndex)){
             this.documentProcessor.addPageToPagesToBeHighlighted(pageIndex)

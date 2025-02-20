@@ -3,6 +3,10 @@ import { TFileResult } from '@/src/types/types';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import * as RNFS from '@dr.pogodin/react-native-fs';
+import { Platform } from 'react-native';
+import { B64_ENCODING, TXT_CHUNK_SIZE, TXT_ENCODING } from '@/src/components/others/constants';
+import { loadFileChunk } from '@/src/components/utils/txtUtils';
+import { toByteArray } from 'react-native-quick-base64';
 
 
 
@@ -32,7 +36,8 @@ const FileService = {
                 throw new Error(`FSPM02: Unsupported file type: ${mimeType}`);
             }
             const filesDir = await FileService.ensureFilesDirectoryExists();
-            const destinationUri = `${filesDir}${name}`;
+            // const destinationUri = `${filesDir}${name}`;
+            const destinationUri = await FileService.ensureUniqueFileName(filesDir, name);
             
             await RNFS.copyFile(uri, destinationUri);
             const fileInfo = await RNFS.stat(destinationUri);
@@ -40,7 +45,13 @@ const FileService = {
 
             // console.log(`File copied to: ${destinationUri}`);
 
-            return { path: destinationUri, name, size, mimeType, lastModified: mtime };
+            return { 
+                path: Platform.OS === "ios" ? `file://${destinationUri}` : destinationUri, 
+                name, 
+                size, 
+                mimeType, 
+                lastModified: mtime 
+            };
         } catch (error) {
             console.error('Error moving file:', error);
             throw new Error(`FSPMD01: ${error}`);
@@ -82,7 +93,9 @@ const FileService = {
     },
     ensureUniqueFileName: async (filesDir: string, fileName: string): Promise<string> => {
         let uniqueFileName = fileName;
-        let fileExists = await RNFS.exists(`${filesDir}${uniqueFileName}`);
+        let fullPath = `${filesDir}${uniqueFileName}`;
+        let fileExists = await RNFS.exists(fullPath);
+        console.log("filname: ", fullPath)
         let counter = 1;
     
         // Loop to find a unique file name
@@ -90,11 +103,12 @@ const FileService = {
             const fileExtension = uniqueFileName.substring(uniqueFileName.lastIndexOf('.'));
             const baseName = uniqueFileName.substring(0, uniqueFileName.lastIndexOf('.'));
             uniqueFileName = `${baseName}(${counter})${fileExtension}`;
-            fileExists = await RNFS.exists(`${filesDir}${uniqueFileName}`);
+            fullPath = `${filesDir}${uniqueFileName}`;
+            fileExists = await RNFS.exists(fullPath);
             counter++;
         }
     
-        return uniqueFileName;
+        return fullPath;
     },
     ensureFilesDirectoryExists: async (): Promise<string> => {
         const filesDir = `${RNFS.DocumentDirectoryPath}/files/`;
@@ -103,6 +117,55 @@ const FileService = {
             await RNFS.mkdir(filesDir);
         }
         return filesDir;
+    },
+    loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
+        try {
+          console.log("FILE EXISTS: ", fileUri)
+          const fileExists = await RNFS.exists(fileUri);
+          // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
+          // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
+          // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
+          // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
+          // console.log("file: ", file)
+          console.log("FILE EXISTS: ", fileUri)
+          // console.log("FILE FOLDER ", folder)
+        //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
+    
+          const length = end - start;
+          console.log("START: ", start);
+    
+          // RNFS
+          const chunk = await RNFS.read(
+            fileUri, 
+            length,
+            start,
+            B64_ENCODING
+          )
+          
+          // Expo FileSystem Alternative NB: Chunk does not work for utf-8 here
+          // const chunk = await FileSystem.readAsStringAsync(fileUri, {
+          //   encoding: ENCODING,
+          //   position: offset,
+          //   length: CHUNK_SIZE,
+          // });
+          
+        //   console.log('File chunk:', chunk);
+          
+          // Manage memory by keeping only a limited number of chunks
+        //   setFileContentChunks((prevChunks) => {
+        //     // Trim the chunk list to fit the window (MAX_CHUNKS_IN_MEMORY)
+        //     const updatedChunks = [...prevChunks, chunk];
+        //     if (updatedChunks.length > MAX_CHUNKS_IN_MEMORY) {
+        //       updatedChunks.shift(); // Remove the oldest chunk if we've exceeded the limit
+        //     }
+        //     return updatedChunks;
+        //   });
+    
+            return toByteArray(chunk)
+        //   setOffset(prev => prev + CHUNK_SIZE); // Update the offset
+        } catch (error) {
+          console.error('Error reading file:', error);
+        } 
     }
 };
 

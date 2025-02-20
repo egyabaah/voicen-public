@@ -112,7 +112,8 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             break;
 
                         case "scriptLoaded":
-                            console.log("Script Loaded");
+                            // console.log("Script Loaded");
+                            eventEmitter.emit(EventEmitterEvents.MPF_SCRIPT_LOADED);
                             // props.onScriptLoaded();
                             break;
 
@@ -203,6 +204,32 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             // console.log("BATCH ID: ", batchId);
                             // Resolve the request with the batch data
                             requestResponseManager.resolveRequest(batchId, messageData);
+                            console.log("Batch Message", "HERE", message.substring(0, action.length))
+                            break;
+
+                        case "fetchData":
+                            const fetchBatchId = message.substring(action.length);
+                            const parts = fetchBatchId.split("_");
+                            // requestResponseManager.resolveRequest(requestId, pageText);
+                            const start = parseInt(parts[0]);
+                            const end = parseInt(parts[1]);
+                            documentProcessor.fetchPdfChunk(start, end).then((chunk) => {
+                                if (chunk) {
+                                    // console.log("FETCH DATA CHUNK: ", chunk);
+                                    console.log("FETCH DATA CHUNK: ", fetchBatchId);
+                                    // webViewService.injectJavaScript(`MPF.getBatchPagesText('${start}_${end}', '${chunk}')`);
+                                    // webViewService.injectJavaScript(`
+                                    //     MPF.rangeRequestResponseHandler('${fetchBatchId}',  new Uint8Array([${chunk}]),"resolve")
+                                    // `);
+                                    webViewService.injectRangeRequestResponse(fetchBatchId, chunk);
+                                } else{
+                                    // Reject promise
+                                }
+                            })
+                            console.log("FETCH DATA BATCH ID: ", parts);
+                            // console.log("BATCH ID: ", batchId);
+                            // Resolve the request with the batch data
+                            // requestResponseManager.resolveRequest(batchId, messageData);
                             break;
 
 
