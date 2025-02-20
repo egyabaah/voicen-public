@@ -3,6 +3,7 @@ import { ActivityIndicator, BackHandler, Modal, StyleSheet, View } from "react-n
 import PressableIcon from "../buttons/PressableIcon";
 import Colors from "../ui/colors";
 import { TLoadingModalProps } from "@/src/types/props";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function LoadingModal({visible, changeVisibility, onDismissModal}: TLoadingModalProps): React.JSX.Element {
     // const [visible, setVisible] = useState<boolean>(true)
@@ -10,13 +11,16 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal}
         onDismissModal?.();
         changeVisibility(false);
     }
+
+    const insets = useSafeAreaInsets()
     return(
         <Modal
             visible={visible}
+            // visible={false}
             onRequestClose={dismissModal}
         >
-            <View style={styles.mainView}>
-                <View style={styles.closeView}>
+            <View style={[styles.mainView]}>
+                <View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
                     <PressableIcon 
                         iconName={"close"} 
                         iconSize={30} 
@@ -35,11 +39,13 @@ const styles = StyleSheet.create({
     mainView:{
         flex:1, 
         justifyContent: "center", 
-        backgroundColor: Colors.general.white
+        backgroundColor: Colors.general.white,
+        // borderColor: "red",
+        // borderWidth: 2
     },
     closeView:{
         position: "absolute", 
         right: 20, 
-        top: 20,
+        top: 0,
     }
 })

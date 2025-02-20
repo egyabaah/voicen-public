@@ -36,6 +36,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
         dismissModal();
         onDismissModal?.();
     }
+    const insets = useSafeAreaInsets();
     useEffect(() => {
         if (note) {
             setTitle(note.title)
@@ -55,7 +56,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
             >
 
                 <KeyboardAwareScrollView
-                    style={[styles.container, {height: height}]}
+                    style={[styles.container, {height: height, paddingTop: insets.top, paddingBottom: insets.bottom}]}
                     contentContainerStyle={{justifyContent: "center", marginVertical: "auto"}}
                     
                 >
