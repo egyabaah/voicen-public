@@ -11,6 +11,9 @@ import { database } from "../database";
  */
 export async function getRecordById<T extends Model>(tableName: TableNames, id: string): Promise<T | null> {
     try {
+        if(!id){
+            return null;
+        }
         return await database.get<T>(tableName).find(id);
     } catch (error) {
         console.error(`Record with ID ${id} not found in table ${tableName}.`);
