@@ -119,7 +119,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                         case "pageText":
                             try {
                                 console.log(message.substring(0, action.length+6))
-                                documentProcessor.processPage(message.substring(action.length));
+                                await documentProcessor.processPage(message.substring(action.length));
                                 break;
                             } catch (error) {
                                 console.log("PT:" + error)

@@ -160,7 +160,7 @@ export default class DocumentProcessor {
      * @param pageNumber Page number of page (1 indexed)
      * @returns 
      */
-    processPdfPage(text: string, addToPagesData: boolean = true){
+    async processPdfPage(text: string, addToPagesData: boolean = true){
         try {
             const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
             const pageIndex = pageNumber - 1;
@@ -183,7 +183,7 @@ export default class DocumentProcessor {
             // console.log(decompressedString)
             const pageManager = new PdfPageManager(pageIndex);
             pageManager.processText(rawText, pageIndex);
-            this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
+            await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
             if (!addToPagesData){
                 return;
             }
@@ -209,7 +209,7 @@ export default class DocumentProcessor {
         }
     }
 
-    processTxtPage(text: string, pageIndex: number) {
+    async processTxtPage(text: string, pageIndex: number) {
         try {
             if (this.isPageProcessed(pageIndex)) {
                 console.log(`Page ${pageIndex} already processed.`);
@@ -220,7 +220,7 @@ export default class DocumentProcessor {
             const pageManager = new TxtPageManager(pageIndex);
     
             pageManager.processText(text);
-            this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
+            await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
 
             this.pagesData.set(pageIndex, pageManager);
             
@@ -236,7 +236,7 @@ export default class DocumentProcessor {
         }
     }
 
-    public processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
+    public async processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
         // if (pageIndex < 0) {
         //     this.processPdfPage(text);
         // }
@@ -245,10 +245,10 @@ export default class DocumentProcessor {
         // }
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
-                this.processPdfPage(text, addToPagesData);
+                await this.processPdfPage(text, addToPagesData);
                 break;
             case SupportedMimeTypes.TXT:
-                this.processTxtPage(text, pageIndex);
+                await this.processTxtPage(text, pageIndex);
                 break;
             default:
                 break;
@@ -300,7 +300,7 @@ export default class DocumentProcessor {
                 case SupportedMimeTypes.TXT:
                     let chunk = await loadFileChunk(this.documentUrl, pageIndex);
                     if (chunk){
-                        this.processPage(chunk, pageIndex);
+                        await this.processPage(chunk, pageIndex);
                     }
                     return;
                 default:

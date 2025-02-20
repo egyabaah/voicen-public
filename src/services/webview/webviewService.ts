@@ -37,6 +37,7 @@ class WebViewService {
     }
 
     async getBatchPages(start: number, end: number, requester: string = "") {
+        console.log("ID: ", start, end)
         const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
         this.getBatchPageText(start, end, requester);
         // Wait for the promise to resolve or catch errors
@@ -46,8 +47,8 @@ class WebViewService {
             // await Promise.all(pagesTexts.map(async (text) => {
             //     await documentProcessor.processPage(text); // Make processPage async if it's not
             // }));
-            pagesTexts.forEach((text, index) => {
-                this.documentProcessor.processPage(text, -2, false);
+            pagesTexts.forEach(async (text, index) => {
+                await this.documentProcessor.processPage(text, -2, false);
                 // documentProcessor.saveRawPage(text);
             });
             console.log(`Batch ${start}-${end} result:`, "DONE");
