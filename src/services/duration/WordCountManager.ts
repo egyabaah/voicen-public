@@ -1,4 +1,6 @@
+import BookService from "@/src/data/wmdb/services/BookService";
 import storage from "../../data/rnmmkv/storage";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
 
 type WordCounts = Record<number, number>;
@@ -50,7 +52,7 @@ export default class WordCountManager {
     /**
      * Save the current word counts to MMKV storage.
      */
-    private saveWordCounts(): void {
+    private async saveWordCounts(): Promise<void> {
         const key = this.createKey();
         storage.delete(key);
         storage.set(key, JSON.stringify(this.wordCounts));
@@ -61,10 +63,12 @@ export default class WordCountManager {
      * @param pageIndex - The index of the page.
      * @param wordCount - The word count of the page.
      */
-    public saveWordCount(pageIndex: number, wordCount: number): void {
+    public async saveWordCount(pageIndex: number, wordCount: number): Promise<void> {
         this.wordCounts[pageIndex] = wordCount;
         // console.log(this.wordCounts);
-        this.saveWordCounts(); // Persist the changes
+        await this.saveWordCounts(); // Persist the changes
+        const totalPageCount = this.getTotalWordCount();
+        await BookService.updateBook(this.bookId, { [BookFields.WORD_COUNT]: totalPageCount });
     }
 
     /**
@@ -86,6 +90,7 @@ export default class WordCountManager {
         return (processedPages / totalPages) * 100;
     }
     public getTotalWordCount() {
+        // console.log("WORD COUNTS: ", this.wordCounts);
         return Object.values(this.wordCounts).reduce((sum, count) => sum + count, 0);
     }
     public getCumulativeCount(pageIndex: number): number {
