@@ -16,7 +16,7 @@
     "upgrade_title": "Upgrade auf Premium",
     "upgrade_subtitle": "Genießen Sie uneingeschränkten Zugriff auf alle Funktionen",
     "new_features_title": "Neue Features",
-    "new_features_subtitle": "• Dunkler Modus\n• Offline-Stimmen",
+    "new_features_subtitle": "• Dunkler Modus • Offline-Stimmen",
     "special_offer_title": "Sonderangebote",
     "special_offer_subtitle": "Demnächst verfügbar...",
     "more_title": "Weitere folgen",
@@ -91,7 +91,8 @@
     "contact_us": "Kontaktieren Sie uns",
     "restore_purchase": "Kauf wiederherstellen",
     "log_out": "Ausloggen",
-    "delete_account": "Konto löschen"
+    "delete_account": "Konto löschen",
+    "auto_start_reading": "Dokument automatisch vorlesen lassen"
   },
   "bottom_tab": {
     "label_home": "Heim",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Geschwindigkeit",
     "voice_label_text": "Stimme"
+  },
+  "modal": {
+    "edit_note_label_text": "Notiz bearbeiten",
+    "edit_note_note_title_label": "Titel",
+    "edit_note_note_title_placeholder_text": "Notiztitel eingeben",
+    "edit_note_note_description_label": "Notiz",
+    "edit_note_note_description_placeholder_text": "Notiz eingeben",
+    "edit_note_save_text": "SPEICHERN",
+    "edit_note_dismiss_text": "ZURÜCKWEISEN"
+  },
+  "snackbar": {
+    "note_added_text": "Neue Notiz hinzugefügt",
+    "note_added_action_text": "BEARBEITEN"
   }
 }

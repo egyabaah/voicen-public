@@ -16,7 +16,7 @@
     "upgrade_title": "Passer à Premium",
     "upgrade_subtitle": "Bénéficiez d\\'un accès illimité à toutes les fonctionnalités",
     "new_features_title": "Nouvelles fonctionnalités",
-    "new_features_subtitle": "• Mode sombre\n• Voix hors ligne",
+    "new_features_subtitle": "• Mode sombre • Voix hors ligne",
     "special_offer_title": "Offres spéciales",
     "special_offer_subtitle": "À venir...",
     "more_title": "Plus à venir",
@@ -91,7 +91,8 @@
     "contact_us": "Contactez-nous",
     "restore_purchase": "Restaurer l\\'achat",
     "log_out": "Se déconnecter",
-    "delete_account": "Supprimer le compte"
+    "delete_account": "Supprimer le compte",
+    "auto_start_reading": "Commencer à lire le document automatiquement"
   },
   "bottom_tab": {
     "label_home": "Maison",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Vitesse",
     "voice_label_text": "Voix"
+  },
+  "modal": {
+    "edit_note_label_text": "Modifier la note",
+    "edit_note_note_title_label": "Titre",
+    "edit_note_note_title_placeholder_text": "Entrez le titre de la note",
+    "edit_note_note_description_label": "Note",
+    "edit_note_note_description_placeholder_text": "Entrer une note",
+    "edit_note_save_text": "SAUVEGARDER",
+    "edit_note_dismiss_text": "REJETER"
+  },
+  "snackbar": {
+    "note_added_text": "Nouvelle note ajoutée",
+    "note_added_action_text": "MODIFIER"
   }
 }

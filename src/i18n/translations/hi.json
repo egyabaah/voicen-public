@@ -16,7 +16,7 @@
     "upgrade_title": "प्रीमियम में अपग्रेड करें",
     "upgrade_subtitle": "सभी सुविधाओं तक असीमित पहुंच का आनंद लें",
     "new_features_title": "नई सुविधाओं",
-    "new_features_subtitle": "• डार्क मोड\n• ऑफ़लाइन वॉयस",
+    "new_features_subtitle": "• डार्क मोड • ऑफ़लाइन वॉयस",
     "special_offer_title": "खास पेशकश",
     "special_offer_subtitle": "जल्द आ रहा है...",
     "more_title": "और भी आने को है",
@@ -86,12 +86,13 @@
     "terms_of_service": "सेवा की शर्तें",
     "privacy_policy": "गोपनीयता नीति",
     "language": "भाषा",
-    "share": "आवाज़ साझा करें",
+    "share": "शेयर करें",
     "rate": "रेटिंग आवाज़",
     "contact_us": "हमसे संपर्क करें",
     "restore_purchase": "पुनःस्थापन क्रय",
     "log_out": "लॉग आउट",
-    "delete_account": "खाता हटा दो"
+    "delete_account": "खाता हटा दो",
+    "auto_start_reading": "दस्तावेज़ को स्वचालित रूप से पढ़ना प्रारंभ करें"
   },
   "bottom_tab": {
     "label_home": "घर",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "रफ़्तार",
     "voice_label_text": "आवाज़"
+  },
+  "modal": {
+    "edit_note_label_text": "नोट संपादित करें",
+    "edit_note_note_title_label": "शीर्षक",
+    "edit_note_note_title_placeholder_text": "नोट का शीर्षक दर्ज करें",
+    "edit_note_note_description_label": "टिप्पणी",
+    "edit_note_note_description_placeholder_text": "नोट दर्ज करें",
+    "edit_note_save_text": "बचाना",
+    "edit_note_dismiss_text": "नकार देना"
+  },
+  "snackbar": {
+    "note_added_text": "नया नोट जोड़ा गया",
+    "note_added_action_text": "संपादन करना"
   }
 }

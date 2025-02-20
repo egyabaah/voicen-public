@@ -16,7 +16,7 @@
     "upgrade_title": "Premium\\'a yükseltin",
     "upgrade_subtitle": "Tüm özelliklere sınırsız erişimin keyfini çıkarın",
     "new_features_title": "Yeni Özellikler",
-    "new_features_subtitle": "• Karanlık Mod \n• Çevrimdışı Sesler",
+    "new_features_subtitle": "• Karanlık Mod • Çevrimdışı Sesler",
     "special_offer_title": "Özel Teklifler",
     "special_offer_subtitle": "Yakında gelecek...",
     "more_title": "Daha fazlası yakında",
@@ -91,7 +91,8 @@
     "contact_us": "Bize Ulaşın",
     "restore_purchase": "Satın Alma İşlemini Geri Yükle",
     "log_out": "Çıkış Yap",
-    "delete_account": "Hesabı Sil"
+    "delete_account": "Hesabı Sil",
+    "auto_start_reading": "Belgeyi otomatik olarak okumaya başla"
   },
   "bottom_tab": {
     "label_home": "Ev",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Hız",
     "voice_label_text": "Ses"
+  },
+  "modal": {
+    "edit_note_label_text": "Notu Düzenle",
+    "edit_note_note_title_label": "Başlık",
+    "edit_note_note_title_placeholder_text": "Not başlığını girin",
+    "edit_note_note_description_label": "Not",
+    "edit_note_note_description_placeholder_text": "Not girin",
+    "edit_note_save_text": "KAYDETMEK",
+    "edit_note_dismiss_text": "AZLETMEK"
+  },
+  "snackbar": {
+    "note_added_text": "Yeni not eklendi",
+    "note_added_action_text": "DÜZENLEMEK"
   }
 }

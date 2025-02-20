@@ -2,13 +2,13 @@
   "add": {
     "text_title": "文本",
     "text_subtitle": "输入或粘贴文本即可收听",
-    "link_title": "粘贴网页链接",
+    "link_title": "粘贴 Web 链接",
     "link_subtitle": "收听任何网站的内容",
     "document_title": "添加 PDF 文件",
     "document_subtitle": "从您的设备添加 PDF 文件",
     "list_documents_title": "您设备上的所有 PDF 文件",
     "list_documents_subtitle": "列出设备上的所有 PDF 文件",
-    "scan_title": "粘贴网页链接",
+    "scan_title": "粘贴 Web 链接",
     "scan_subtitle": "粘贴任意网站的链接即可收听其内容",
     "screen_title": "添加"
   },
@@ -16,7 +16,7 @@
     "upgrade_title": "升级至高级版",
     "upgrade_subtitle": "享受无限制使用所有功能",
     "new_features_title": "新功能",
-    "new_features_subtitle": "• 暗黑模式 \n• 离线语音",
+    "new_features_subtitle": "• 暗黑模式 • 离线语音",
     "special_offer_title": "特别优惠",
     "special_offer_subtitle": "即将推出...",
     "more_title": "更多精彩",
@@ -52,9 +52,9 @@
     "forgot_password_text": "忘记密码？",
     "create_new_account_text": "创建一个帐号？",
     "signup_intro_title": "创建账户",
-    "signup_intro_subtitle": "立即创建帐号，为您的文本发声",
+    "signup_intro_subtitle": "立即创建帐号，为您的文字发声",
     "login_intro_title": "欢迎回来！",
-    "login_intro_subtitle": "登录以访问您的帐号并继续您上次中断的操作。",
+    "login_intro_subtitle": "登录以访问您的帐号并继续您上次中断的地方。",
     "reset_password_intro_title": "重设密码",
     "reset_password_intro_subtitle": "请输入您创建帐号时使用的电子邮件。",
     "forgot_password_intro_title": "忘记密码？",
@@ -91,7 +91,8 @@
     "contact_us": "联系我们",
     "restore_purchase": "恢复购买",
     "log_out": "登出",
-    "delete_account": "删除帐号"
+    "delete_account": "删除帐号",
+    "auto_start_reading": "自动开始阅读文档"
   },
   "bottom_tab": {
     "label_home": "家",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "速度",
     "voice_label_text": "嗓音"
+  },
+  "modal": {
+    "edit_note_label_text": "編輯譯註釋",
+    "edit_note_note_title_label": "标题",
+    "edit_note_note_title_placeholder_text": "输入笔记标题",
+    "edit_note_note_description_label": "笔记",
+    "edit_note_note_description_placeholder_text": "输入备注",
+    "edit_note_save_text": "节省",
+    "edit_note_dismiss_text": "解雇"
+  },
+  "snackbar": {
+    "note_added_text": "已添加新注释",
+    "note_added_action_text": "编辑"
   }
 }

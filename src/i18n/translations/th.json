@@ -16,7 +16,7 @@
     "upgrade_title": "อัพเกรดเป็นพรีเมี่ยม",
     "upgrade_subtitle": "เพลิดเพลินกับการเข้าถึงฟีเจอร์ต่างๆ ได้ไม่จำกัด",
     "new_features_title": "คุณสมบัติใหม่",
-    "new_features_subtitle": "• โหมดมืด \n• เสียงออฟไลน์",
+    "new_features_subtitle": "• โหมดมืด • เสียงออฟไลน์",
     "special_offer_title": "ข้อเสนอพิเศษ",
     "special_offer_subtitle": "เร็วๆ นี้...",
     "more_title": "จะมีเพิ่มเติมมาอีก",
@@ -91,7 +91,8 @@
     "contact_us": "ติดต่อเรา",
     "restore_purchase": "คืนค่าการซื้อ",
     "log_out": "ออกจากระบบ",
-    "delete_account": "ลบบัญชี"
+    "delete_account": "ลบบัญชี",
+    "auto_start_reading": "เริ่มอ่านเอกสารโดยอัตโนมัติ"
   },
   "bottom_tab": {
     "label_home": "บ้าน",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "ความเร็ว",
     "voice_label_text": "เสียง"
+  },
+  "modal": {
+    "edit_note_label_text": "แก้ไขหมายเหตุ",
+    "edit_note_note_title_label": "ชื่อ",
+    "edit_note_note_title_placeholder_text": "กรอกหัวเรื่องหมายเหตุ",
+    "edit_note_note_description_label": "บันทึก",
+    "edit_note_note_description_placeholder_text": "ป้อนหมายเหตุ",
+    "edit_note_save_text": "บันทึก",
+    "edit_note_dismiss_text": "อนุญาตให้ออกไป"
+  },
+  "snackbar": {
+    "note_added_text": "เพิ่มหมายเหตุใหม่",
+    "note_added_action_text": "แก้ไข"
   }
 }

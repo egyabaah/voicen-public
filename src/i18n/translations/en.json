@@ -16,7 +16,7 @@
     "upgrade_title": "Upgrade to Premium",
     "upgrade_subtitle": "Enjoy unlimited access to all features",
     "new_features_title": "New Features",
-    "new_features_subtitle": "• Dark Mode \n• Offline Voices",
+    "new_features_subtitle": "• Dark Mode \\n• Offline Voices",
     "special_offer_title": "Special Offers",
     "special_offer_subtitle": "Coming soon...",
     "more_title": "More to come",
@@ -91,7 +91,8 @@
     "contact_us": "Contact Us",
     "restore_purchase": "Restore Purchase",
     "log_out": "Log Out",
-    "delete_account": "Delete Account"
+    "delete_account": "Delete Account",
+    "auto_start_reading": "Start reading document automatically"
   },
   "bottom_tab": {
     "label_home": "Home",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Speed",
     "voice_label_text": "Voice"
+  },
+  "modal": {
+    "edit_note_label_text": "Edit Note",
+    "edit_note_note_title_label": "Title",
+    "edit_note_note_title_placeholder_text": "Enter note title",
+    "edit_note_note_description_label": "Note",
+    "edit_note_note_description_placeholder_text": "Enter note",
+    "edit_note_save_text": "SAVE",
+    "edit_note_dismiss_text": "DISMISS"
+  },
+  "snackbar": {
+    "note_added_text": "New note added",
+    "note_added_action_text": "EDIT"
   }
 }

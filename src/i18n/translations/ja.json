@@ -16,7 +16,7 @@
     "upgrade_title": "プレミアムにアップグレード",
     "upgrade_subtitle": "すべての機能に無制限にアクセスできます",
     "new_features_title": "新機能",
-    "new_features_subtitle": "• ダークモード\n• オフライン音声",
+    "new_features_subtitle": "• ダークモード • オフライン音声",
     "special_offer_title": "特別オファー",
     "special_offer_subtitle": "近日公開...",
     "more_title": "今後もさらに",
@@ -91,7 +91,8 @@
     "contact_us": "お問い合わせ",
     "restore_purchase": "購入を復元",
     "log_out": "ログアウト",
-    "delete_account": "アカウントを削除"
+    "delete_account": "アカウントを削除",
+    "auto_start_reading": "ドキュメントを自動的に読み始める"
   },
   "bottom_tab": {
     "label_home": "家",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "スピード",
     "voice_label_text": "声"
+  },
+  "modal": {
+    "edit_note_label_text": "メモを編集",
+    "edit_note_note_title_label": "タイトル",
+    "edit_note_note_title_placeholder_text": "メモのタイトルを入力",
+    "edit_note_note_description_label": "注記",
+    "edit_note_note_description_placeholder_text": "メモを入力",
+    "edit_note_save_text": "保存",
+    "edit_note_dismiss_text": "却下する"
+  },
+  "snackbar": {
+    "note_added_text": "新しいメモが追加されました",
+    "note_added_action_text": "編集"
   }
 }

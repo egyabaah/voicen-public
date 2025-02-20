@@ -16,7 +16,7 @@
     "upgrade_title": "Actualizar a Premium",
     "upgrade_subtitle": "Disfrute de acceso ilimitado a todas las funciones.",
     "new_features_title": "Nuevas funciones",
-    "new_features_subtitle": "• Modo oscuro\n• Voces sin conexión",
+    "new_features_subtitle": "• Modo oscuro • Voces sin conexión",
     "special_offer_title": "Ofertas especiales",
     "special_offer_subtitle": "Muy pronto...",
     "more_title": "Más por venir",
@@ -91,7 +91,8 @@
     "contact_us": "Contáctenos",
     "restore_purchase": "Restaurar compra",
     "log_out": "Finalizar la sesión",
-    "delete_account": "Eliminar cuenta"
+    "delete_account": "Eliminar cuenta",
+    "auto_start_reading": "Comenzar a leer el documento automáticamente"
   },
   "bottom_tab": {
     "label_home": "Hogar",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Velocidad",
     "voice_label_text": "Voz"
+  },
+  "modal": {
+    "edit_note_label_text": "Editar nota",
+    "edit_note_note_title_label": "Título",
+    "edit_note_note_title_placeholder_text": "Introducir título de la nota",
+    "edit_note_note_description_label": "Nota",
+    "edit_note_note_description_placeholder_text": "Introducir nota",
+    "edit_note_save_text": "AHORRAR",
+    "edit_note_dismiss_text": "DESPEDIR"
+  },
+  "snackbar": {
+    "note_added_text": "Nueva nota añadida",
+    "note_added_action_text": "EDITAR"
   }
 }

@@ -16,7 +16,7 @@
     "upgrade_title": "프리미엄으로 업그레이드",
     "upgrade_subtitle": "모든 기능에 무제한으로 접근하세요",
     "new_features_title": "새로운 기능",
-    "new_features_subtitle": "• 다크 모드 \n• 오프라인 음성",
+    "new_features_subtitle": "• 다크 모드 • 오프라인 음성",
     "special_offer_title": "특별 제공",
     "special_offer_subtitle": "곧 출시됩니다...",
     "more_title": "더 많은 것이 올 것입니다",
@@ -91,7 +91,8 @@
     "contact_us": "문의하기",
     "restore_purchase": "구매 복원",
     "log_out": "로그아웃",
-    "delete_account": "계정 삭제"
+    "delete_account": "계정 삭제",
+    "auto_start_reading": "자동으로 문서 읽기 시작"
   },
   "bottom_tab": {
     "label_home": "집",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "속도",
     "voice_label_text": "목소리"
+  },
+  "modal": {
+    "edit_note_label_text": "편집 노트",
+    "edit_note_note_title_label": "제목",
+    "edit_note_note_title_placeholder_text": "메모 제목을 입력하세요",
+    "edit_note_note_description_label": "메모",
+    "edit_note_note_description_placeholder_text": "메모를 입력하세요",
+    "edit_note_save_text": "구하다",
+    "edit_note_dismiss_text": "해고하다"
+  },
+  "snackbar": {
+    "note_added_text": "새로운 메모가 추가되었습니다",
+    "note_added_action_text": "편집하다"
   }
 }

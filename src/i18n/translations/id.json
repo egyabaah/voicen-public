@@ -16,10 +16,10 @@
     "upgrade_title": "Tingkatkan ke Premium",
     "upgrade_subtitle": "Nikmati akses tak terbatas ke semua fitur",
     "new_features_title": "Fitur Baru",
-    "new_features_subtitle": "• Mode Gelap \n• Suara Offline",
+    "new_features_subtitle": "• Mode Gelap • Suara Offline",
     "special_offer_title": "Penawaran Khusus",
     "special_offer_subtitle": "Segera hadir...",
-    "more_title": "Masih banyak lagi yang akan datang",
+    "more_title": "Akan ada lebih banyak lagi",
     "more_subtitle": ""
   },
   "library": {
@@ -91,7 +91,8 @@
     "contact_us": "Hubungi kami",
     "restore_purchase": "Pulihkan Pembelian",
     "log_out": "Keluar",
-    "delete_account": "Hapus Akun"
+    "delete_account": "Hapus Akun",
+    "auto_start_reading": "Mulai membaca dokumen secara otomatis"
   },
   "bottom_tab": {
     "label_home": "Rumah",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Kecepatan",
     "voice_label_text": "Suara"
+  },
+  "modal": {
+    "edit_note_label_text": "Edit Catatan",
+    "edit_note_note_title_label": "Judul",
+    "edit_note_note_title_placeholder_text": "Masukkan judul catatan",
+    "edit_note_note_description_label": "Catatan",
+    "edit_note_note_description_placeholder_text": "Masukkan catatan",
+    "edit_note_save_text": "MENYIMPAN",
+    "edit_note_dismiss_text": "MEMBUBARKAN"
+  },
+  "snackbar": {
+    "note_added_text": "Catatan baru ditambahkan",
+    "note_added_action_text": "SUNTING"
   }
 }

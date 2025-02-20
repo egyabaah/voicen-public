@@ -16,7 +16,7 @@
     "upgrade_title": "الترقية إلى الإصدار المميز",
     "upgrade_subtitle": "استمتع بإمكانية الوصول غير المحدود إلى جميع الميزات",
     "new_features_title": "الميزات الجديدة",
-    "new_features_subtitle": "• الوضع الداكن\n• الأصوات غير المتصلة بالإنترنت",
+    "new_features_subtitle": "• الوضع الداكن • الأصوات غير المتصلة بالإنترنت",
     "special_offer_title": "العروض الخاصة",
     "special_offer_subtitle": "قريباً...",
     "more_title": "المزيد قادم",
@@ -91,7 +91,8 @@
     "contact_us": "اتصل بنا",
     "restore_purchase": "استعادة الشراء",
     "log_out": "تسجيل الخروج",
-    "delete_account": "حذف الحساب"
+    "delete_account": "حذف الحساب",
+    "auto_start_reading": "ابدأ قراءة المستند تلقائيًا"
   },
   "bottom_tab": {
     "label_home": "بيت",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "سرعة",
     "voice_label_text": "صوت"
+  },
+  "modal": {
+    "edit_note_label_text": "تعديل الملاحظة",
+    "edit_note_note_title_label": "عنوان",
+    "edit_note_note_title_placeholder_text": "أدخل عنوان الملاحظة",
+    "edit_note_note_description_label": "ملحوظة",
+    "edit_note_note_description_placeholder_text": "أدخل الملاحظة",
+    "edit_note_save_text": "يحفظ",
+    "edit_note_dismiss_text": "رفض"
+  },
+  "snackbar": {
+    "note_added_text": "تمت إضافة ملاحظة جديدة",
+    "note_added_action_text": "يحرر"
   }
 }

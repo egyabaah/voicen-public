@@ -16,7 +16,7 @@
     "upgrade_title": "Atualize para Premium",
     "upgrade_subtitle": "Aproveite o acesso ilimitado a todos os recursos",
     "new_features_title": "Novos recursos",
-    "new_features_subtitle": "• Modo escuro\n• Vozes offline",
+    "new_features_subtitle": "• Modo escuro • Vozes offline",
     "special_offer_title": "Ofertas especiais",
     "special_offer_subtitle": "Em breve...",
     "more_title": "Mais por vir",
@@ -80,7 +80,7 @@
       "account_title": "CONTA",
       "build_title": "CONSTRUIR"
     },
-    "daily_tts_usage": "Uso diário do TTS",
+    "daily_tts_usage": "Uso diário de TTS",
     "dark_mode": "Modo escuro",
     "version": "Versão",
     "terms_of_service": "Termos de serviço",
@@ -91,7 +91,8 @@
     "contact_us": "Contate-nos",
     "restore_purchase": "Restaurar Compra",
     "log_out": "Sair",
-    "delete_account": "Excluir conta"
+    "delete_account": "Excluir conta",
+    "auto_start_reading": "Comece a ler o documento automaticamente"
   },
   "bottom_tab": {
     "label_home": "Lar",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Velocidade",
     "voice_label_text": "Voz"
+  },
+  "modal": {
+    "edit_note_label_text": "Editar Nota",
+    "edit_note_note_title_label": "Título",
+    "edit_note_note_title_placeholder_text": "Insira o título da nota",
+    "edit_note_note_description_label": "Observação",
+    "edit_note_note_description_placeholder_text": "Insira a nota",
+    "edit_note_save_text": "SALVAR",
+    "edit_note_dismiss_text": "LIBERAR"
+  },
+  "snackbar": {
+    "note_added_text": "Nova nota adicionada",
+    "note_added_action_text": "EDITAR"
   }
 }

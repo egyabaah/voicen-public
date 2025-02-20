@@ -16,7 +16,7 @@
     "upgrade_title": "Uaktualnij do wersji Premium",
     "upgrade_subtitle": "Ciesz się nieograniczonym dostępem do wszystkich funkcji",
     "new_features_title": "Nowe funkcje",
-    "new_features_subtitle": "• Tryb ciemny\n• Głosy offline",
+    "new_features_subtitle": "• Tryb ciemny • Głosy offline",
     "special_offer_title": "Oferty specjalne",
     "special_offer_subtitle": "Już wkrótce...",
     "more_title": "Więcej wkrótce",
@@ -58,7 +58,7 @@
     "reset_password_intro_title": "Zresetuj hasło",
     "reset_password_intro_subtitle": "Proszę wpisać adres e-mail użyty do utworzenia konta.",
     "forgot_password_intro_title": "Zapomniałeś hasła?",
-    "forgot_password_intro_subtitle": "Wprowadź swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła."
+    "forgot_password_intro_subtitle": "Podaj swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła."
   },
   "sliders": {
     "speed_label": "Prędkość",
@@ -91,7 +91,8 @@
     "contact_us": "Skontaktuj się z nami",
     "restore_purchase": "Przywróć zakup",
     "log_out": "Wyloguj się",
-    "delete_account": "Usuń konto"
+    "delete_account": "Usuń konto",
+    "auto_start_reading": "Rozpocznij czytanie dokumentu automatycznie"
   },
   "bottom_tab": {
     "label_home": "Dom",
@@ -106,5 +107,18 @@
   "player": {
     "speed_label_text": "Prędkość",
     "voice_label_text": "Głos"
+  },
+  "modal": {
+    "edit_note_label_text": "Edytuj notatkę",
+    "edit_note_note_title_label": "Tytuł",
+    "edit_note_note_title_placeholder_text": "Wprowadź tytuł notatki",
+    "edit_note_note_description_label": "Notatka",
+    "edit_note_note_description_placeholder_text": "Wprowadź notatkę",
+    "edit_note_save_text": "RATOWAĆ",
+    "edit_note_dismiss_text": "ODRZUCAĆ"
+  },
+  "snackbar": {
+    "note_added_text": "Dodano nową notatkę",
+    "note_added_action_text": "REDAGOWAĆ"
   }
 }
