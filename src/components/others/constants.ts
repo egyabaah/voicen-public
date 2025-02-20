@@ -53,4 +53,5 @@ export const IS_TTS_INITIALIZED_STORAGE_KEY = "isTtsInitialized";
 export const CURRENT_BOOK_ID_STORAGE_KEY = "currentBookId";
 export const TTS_OFFLINE_VOICES_STORAGE_KEY = "offlineVoices";
 export const TTS_PREMIUM_VOICES_STORAGE_KEY = "premiumVoices";
-export const NOTE_ID_COUNTER_STORAGE_KEY = "noteIdCounter"
+export const NOTE_ID_COUNTER_STORAGE_KEY = "noteIdCounter";
+export const B64_ENCODING = "base64";
