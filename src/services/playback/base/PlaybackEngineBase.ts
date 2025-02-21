@@ -7,7 +7,7 @@ import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
 
 export default abstract class PlaybackEngineBase {
-    private bookId: string;
+    protected bookId: string;
     protected utteranceMarkers: Queue<TUtteranceMarker> = new Queue();
     protected currentUtteranceMarker: TUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0, sentence: ""};
     protected markerPositionMap: Map<string, number> = new Map();
