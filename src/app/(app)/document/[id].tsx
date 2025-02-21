@@ -11,11 +11,13 @@ import { MimeTypes } from '@/src/types/mimeTypes';
 import { useMMKVString } from 'react-native-mmkv';
 import { CURRENT_BOOK_ID_STORAGE_KEY } from '@/src/components/others/constants';
 import storage from '@/src/data/rnmmkv/storage';
+import ServiceManager from '@/src/services/ServiceManager';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
   const bookId = Array.isArray(id) ? id[0] : id;
   const [currentBook, setCurrentBook] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
+  const playbackService = ServiceManager.getService("PlaybackService");
 
 
   const [book, setBook] = useState<Book | null>(null);
@@ -27,7 +29,10 @@ export default function DocumentViewer() {
     }
     setBook(fetchedBook);
     storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
-    setCurrentBook(bookId);
+    if (bookId !== currentBook) {
+      await playbackService.stop();
+      setCurrentBook(bookId);
+    }
   };
   // Fetch the book data using the bookId (from your BookService)
   useEffect(() => {
