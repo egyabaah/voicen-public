@@ -67,6 +67,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 await BookService.updateBook(props.bookId, {
                     [BookFields.LANGUAGE]: lang
                 })
+                // TODO: Display alert that language is unsupported hence user should manually select a voice else select the default voice for the supported language
             }
 
             // console.log("LANGUAGE: ", lang);

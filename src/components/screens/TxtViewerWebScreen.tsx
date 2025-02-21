@@ -8,6 +8,8 @@ import WebView, { WebViewMessageEvent } from "react-native-webview";
 import { BATCH_SIZE, INITIAL_BATCH_SIZE, MAX_PAGES } from "../others/constants";
 import Colors from "../ui/colors";
 import MainPlayerView from "../views/MainPlayerView";
+import { eventEmitter } from "../utils/EventEmitter";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 
 type WebViewOnScrollNativeEvent = {
   nativeEvent: {
@@ -217,6 +219,8 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessor.setBookId(bookId);
     documentProcessor.setFileType(SupportedMimeTypes.TXT);
     documentProcessor.setDocumentUrl(uri);
+    // console.log("ABOUT TO EMIT EVENT.....................")
+    eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
   async function loadInitialData() {

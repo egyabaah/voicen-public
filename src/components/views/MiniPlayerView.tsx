@@ -34,7 +34,10 @@ export default function MiniPlayerView() : React.JSX.Element {
     const webviewService = ServiceManager.getService("WebViewService");
     documentProcessor.setWebViewService(webviewService);
     documentProcessor.setBookId(currentBookId || "");
-    documentProcessor.setFileType(SupportedMimeTypes.PDF);
+    if (currentBook){
+
+        documentProcessor.setFileType(currentBook!.fileType as SupportedMimeTypes);
+    }
     documentProcessor.setDocumentUrl(currentBook?.localPath || "");
     const [bookId, setBookId] = useState<string>(""); 
 
