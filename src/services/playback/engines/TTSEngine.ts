@@ -142,6 +142,7 @@ export class TTSEngine extends PlaybackEngineBase {
     }
     async setPitch(value: number): Promise<void> {
         await Tts.setDefaultPitch(value);
+        // console.log("ISPLAYING PITCH: ", this.isPlaying)
         if (this.isPlaying){
             await this.stop();
             await this.play();
@@ -199,7 +200,6 @@ export class TTSEngine extends PlaybackEngineBase {
 
 
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
-        this.isPlaying = true;
         const ttsRate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY);
         const ttsPitch = storage.getNumber(INITIAL_PITCH_STORAGE_KEY);
         if (this.voiceId) {
@@ -209,7 +209,7 @@ export class TTSEngine extends PlaybackEngineBase {
         const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
         await Tts.setDefaultRate(clampedRate);
         await Tts.setDefaultPitch(ttsPitch!);
-        console.log(`RATE: ${ttsRate}, PITCH: ${ttsPitch}`)
+        // console.log(`RATE: ${ttsRate}, PITCH: ${ttsPitch}`)
         // let initialSentences = this.textService.fetchSentenceBatch(0, 0);
         // console.log("SENTENCES: ", initialSentences)
         // if (!initialSentences){
@@ -217,6 +217,8 @@ export class TTSEngine extends PlaybackEngineBase {
             //     return;
             // }
         // console.log("SENTENCES 2: ", await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex))
+        // console.log("SID: ", this.bookId)
+        // console.log("CURR PAGE: ", this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex)
         const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex);
         // console.log("SENTENCES: ", sentencesToRead)
         // await Tts.stop();  // Stop any existing TTS
@@ -226,6 +228,8 @@ export class TTSEngine extends PlaybackEngineBase {
         await TrackPlayer.add(silentTrack);
         await TrackPlayer.setRepeatMode(RepeatMode.Track);
         this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
+        this.isPlaying = true;
+
         // Tts.speak(this.text);
         // Tts.pause();
         await TrackPlayer.play();
