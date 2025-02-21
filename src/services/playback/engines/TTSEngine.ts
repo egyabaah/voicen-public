@@ -240,14 +240,17 @@ export class TTSEngine extends PlaybackEngineBase {
     async pause(): Promise<void> {
         this.isPlaying = false;
         await TrackPlayer.pause();
-        await Tts.pause();  // Note: Pausing might need custom handling
-        await this.stop();
+        await Tts.stop();  // Note: Pausing might need custom handling
+        // await this.stop();
+        await super.handleSentenceFinished();
+        this.utteranceMarkers.clear();
+        this.position = 0;
     }
 
     async stop(): Promise<void> {
         this.isPlaying = false;
         // this.utteranceMarkers = [];
-        await super.handleSentenceFinished()
+        await super.handleSentenceFinished();
         await Tts.stop();
         await TrackPlayer.stop();
         this.utteranceMarkers.clear();
