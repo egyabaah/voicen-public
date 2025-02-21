@@ -30,15 +30,28 @@ export default function MiniPlayerView() : React.JSX.Element {
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
     const playbackService = ServiceManager.getService("PlaybackService");
-    if (!currentBook) {
-        return <></>; // Render nothing if book data is unavailable
-    }
     const documentProcessor = ServiceManager.getService("DocumentProcessor");
     const webviewService = ServiceManager.getService("WebViewService");
     documentProcessor.setWebViewService(webviewService);
     documentProcessor.setBookId(currentBookId || "");
     documentProcessor.setFileType(SupportedMimeTypes.PDF);
     documentProcessor.setDocumentUrl(currentBook?.localPath || "");
+    const [bookId, setBookId] = useState<string>(""); 
+
+    useEffect(() => {
+        if (currentBook && currentBook.id !== bookId){
+            documentProcessor.setBookId(currentBook.id);
+            documentProcessor.setTotalPageCount(currentBook.totalPages!);
+            documentProcessor.setFileType(currentBook.fileType as SupportedMimeTypes);
+            documentProcessor.setDocumentUrl(currentBook.localPath || "");
+            setBookId(currentBook.id);
+
+        }
+    }, [currentBook])
+
+    if (!currentBook) {
+        return <></>; // Render nothing if book data is unavailable
+    }
     
     const { title, fileType } = currentBook;
     const iconName = FileIconNames[fileType as SupportedMimeTypes];
@@ -49,18 +62,22 @@ export default function MiniPlayerView() : React.JSX.Element {
             await playbackService.pause();
             return;
         }
-        console.log(currentBook?.id)
-        if (!playbackService.getBookId){
-            await playbackService.setBookId(currentBook?.id!);
+        // console.log("CURRENT BOOK ID: ", currentBook?.id)
+        if (!playbackService.getBookId()){
+            await playbackService.setBookId(currentBook?.id || "");
         }
+        if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
+            goToDocument()
+        }
+        // TODO: Handle if file does not exist
 
-        console.log("STARTING PLAYER")
+        // console.log("STARTING PLAYER")
         await playbackService.play();
         
     }
 
     function goToDocument(){
-        console.log("HERE")
+        // console.log("HERE")
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
     }
     
