@@ -1,25 +1,27 @@
-import React from "react";
-import { Alert, ScrollView, StyleSheet, Text, View } from "react-native";
-import SingleItemCard from "../cards/SingleItemCard";
-import { add_document_subtitle, add_document_title, add_link_subtitle, add_link_title, add_list_documents_subtitle, add_list_documents_title, add_text_subtitle, add_text_title } from "../others/strings";
-import Colors from "../ui/colors";
-import FileService from "@/src/services/io/FileService";
-import BookService from "@/src/data/wmdb/services/BookService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
-import { router } from "expo-router";
-import { Routes } from "@/src/types/Enums";
-import { useTranslation } from "react-i18next";
-import uploadFileToSupabase from "@/src/services/io/FileUploadService";
-import { MimeTypes } from "@/src/types/mimeTypes";
-import { useSelector } from "react-redux";
+import BookService from "@/src/data/wmdb/services/BookService";
+import FileService from "@/src/services/io/FileService";
 import { RootState } from "@/src/state/redux/store";
+import { Routes } from "@/src/types/Enums";
+import { router } from "expo-router";
+import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
+import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { useSelector } from "react-redux";
+import SingleItemCard from "../cards/SingleItemCard";
+import { useSync } from "../contexts/SyncContext";
+import LoadingModal from "../modals/LoadingModal";
+import Colors from "../ui/colors";
 
 
 export default function AddScreen() : React.JSX.Element{
   const user = useSelector((state: RootState) => state.auth.user)
-    const { t } = useTranslation();
+  const { t } = useTranslation();
+  const [loadingModalVisible, setLoadingModalVisible] = useState(false);
+  const { enqueueFileUpload } = useSync();
     const handlePickFile = async () => {
         try {
+          setLoadingModalVisible(true);
           const result = await FileService.pickAndMoveDocument();
           if (result) {
             // console.log('File successfully picked and moved:', result);
@@ -43,17 +45,22 @@ export default function AddScreen() : React.JSX.Element{
             })
 
             if (book) {
+              // console.log("enqueeFileUp", enqueueFileUpload)
+              enqueueFileUpload(book.id);
               console.log('Document added to library:', book);
-              if(user){
-
-                // await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
-              }
-              router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`)
-            }
+              // Makes back button redirect to home
+              await router.replace(Routes.HOME);
+              router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
+              setLoadingModalVisible(false);
+              return;
+            } 
             // Alert.alert('File Picked', `File saved at: ${result.path}`);
           }
+          setLoadingModalVisible(false);
+          
         } catch (error) {
           console.log('Error picking file:', error);
+          setLoadingModalVisible(false);
           Alert.alert('Error', 'Failed to add selected document.\nPlease try again.');
         }
       };
@@ -114,6 +121,10 @@ export default function AddScreen() : React.JSX.Element{
                 {/* TODO:
                     Add Scan Image
                  */}
+                <LoadingModal
+                  visible={loadingModalVisible} 
+                  changeVisibility={(value: boolean)=>{}}
+                />
             </ScrollView>
         </View>
     )
