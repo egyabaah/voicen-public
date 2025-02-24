@@ -55,3 +55,7 @@ export const TTS_OFFLINE_VOICES_STORAGE_KEY = "offlineVoices";
 export const TTS_PREMIUM_VOICES_STORAGE_KEY = "premiumVoices";
 export const NOTE_ID_COUNTER_STORAGE_KEY = "noteIdCounter";
 export const B64_ENCODING = "base64";
+export const FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY = "filesToBeUploadedIds";
+export const FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY = "filesToBeDownloadedIds";
+export const SUPABASE_STORAGE_URL = "storage/v1/object";
+export const DOCUMENTS_BUCKET = "documents";
