@@ -19,7 +19,7 @@ const FileService = {
     pickAndMoveDocument: async (): Promise<TFileResult | null> => {
         try {
             const result = await DocumentPicker.getDocumentAsync({
-                type: supportedMimeTypes, 
+                type: supportedMimeTypes,
                 copyToCacheDirectory: false,
                 multiple: false,
             });
@@ -31,26 +31,26 @@ const FileService = {
             }
 
             const { uri, name, mimeType, lastModified } = result.assets[0];
-            
+
             if (!mimeType || !supportedMimeTypes.includes(mimeType)) {
                 throw new Error(`FSPM02: Unsupported file type: ${mimeType}`);
             }
             const filesDir = await FileService.ensureFilesDirectoryExists();
             // const destinationUri = `${filesDir}${name}`;
             const destinationUri = await FileService.ensureUniqueFileName(filesDir, name);
-            
+
             await RNFS.copyFile(uri, destinationUri);
             const fileInfo = await RNFS.stat(destinationUri);
             const { size, mtime } = fileInfo;
 
             // console.log(`File copied to: ${destinationUri}`);
 
-            return { 
-                path: Platform.OS === "ios" ? `file://${destinationUri}` : destinationUri, 
-                name, 
-                size, 
-                mimeType, 
-                lastModified: mtime 
+            return {
+                path: Platform.OS === "ios" ? `file://${destinationUri}` : destinationUri,
+                name,
+                size,
+                mimeType,
+                lastModified: mtime
             };
         } catch (error) {
             console.error('Error moving file:', error);
@@ -97,7 +97,7 @@ const FileService = {
         let fileExists = await RNFS.exists(fullPath);
         console.log("filname: ", fullPath)
         let counter = 1;
-    
+
         // Loop to find a unique file name
         while (fileExists) {
             const fileExtension = uniqueFileName.substring(uniqueFileName.lastIndexOf('.'));
@@ -107,7 +107,7 @@ const FileService = {
             fileExists = await RNFS.exists(fullPath);
             counter++;
         }
-    
+
         return fullPath;
     },
     ensureFilesDirectoryExists: async (): Promise<string> => {
@@ -120,52 +120,56 @@ const FileService = {
     },
     loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
         try {
-          console.log("FILE EXISTS: ", fileUri)
-          const fileExists = await RNFS.exists(fileUri);
-          // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
-          // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
-          // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
-          // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
-          // console.log("file: ", file)
-          console.log("FILE EXISTS: ", fileUri)
-          // console.log("FILE FOLDER ", folder)
-        //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
-    
-          const length = end - start;
-          console.log("START: ", start);
-    
-          // RNFS
-          const chunk = await RNFS.read(
-            fileUri, 
-            length,
-            start,
-            B64_ENCODING
-          )
-          
-          // Expo FileSystem Alternative NB: Chunk does not work for utf-8 here
-          // const chunk = await FileSystem.readAsStringAsync(fileUri, {
-          //   encoding: ENCODING,
-          //   position: offset,
-          //   length: CHUNK_SIZE,
-          // });
-          
-        //   console.log('File chunk:', chunk);
-          
-          // Manage memory by keeping only a limited number of chunks
-        //   setFileContentChunks((prevChunks) => {
-        //     // Trim the chunk list to fit the window (MAX_CHUNKS_IN_MEMORY)
-        //     const updatedChunks = [...prevChunks, chunk];
-        //     if (updatedChunks.length > MAX_CHUNKS_IN_MEMORY) {
-        //       updatedChunks.shift(); // Remove the oldest chunk if we've exceeded the limit
-        //     }
-        //     return updatedChunks;
-        //   });
-    
+            console.log("FILE EXISTS: ", fileUri)
+            const fileExists = await RNFS.exists(fileUri);
+            // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
+            // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
+            // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
+            // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
+            // console.log("file: ", file)
+            console.log("FILE EXISTS: ", fileUri)
+            // console.log("FILE FOLDER ", folder)
+            //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
+
+            const length = end - start;
+            console.log("START: ", start);
+
+            // RNFS
+            const chunk = await RNFS.read(
+                fileUri,
+                length,
+                start,
+                B64_ENCODING
+            )
+
+            // Expo FileSystem Alternative NB: Chunk does not work for utf-8 here
+            // const chunk = await FileSystem.readAsStringAsync(fileUri, {
+            //   encoding: ENCODING,
+            //   position: offset,
+            //   length: CHUNK_SIZE,
+            // });
+
+            //   console.log('File chunk:', chunk);
+
+            // Manage memory by keeping only a limited number of chunks
+            //   setFileContentChunks((prevChunks) => {
+            //     // Trim the chunk list to fit the window (MAX_CHUNKS_IN_MEMORY)
+            //     const updatedChunks = [...prevChunks, chunk];
+            //     if (updatedChunks.length > MAX_CHUNKS_IN_MEMORY) {
+            //       updatedChunks.shift(); // Remove the oldest chunk if we've exceeded the limit
+            //     }
+            //     return updatedChunks;
+            //   });
+
             return toByteArray(chunk)
-        //   setOffset(prev => prev + CHUNK_SIZE); // Update the offset
+            //   setOffset(prev => prev + CHUNK_SIZE); // Update the offset
         } catch (error) {
-          console.error('Error reading file:', error);
-        } 
+            console.error('Error reading file:', error);
+        }
+    },
+    exists: async (path: string): Promise<boolean> => {
+        const results = await RNFS.exists(path);
+        return results;
     }
 };
 
