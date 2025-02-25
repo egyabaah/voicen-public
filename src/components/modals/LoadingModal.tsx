@@ -1,11 +1,11 @@
-import React, { useState } from "react";
-import { ActivityIndicator, BackHandler, Modal, StyleSheet, View } from "react-native";
+import React from "react";
+import { TLoadingModalProps } from "@/src/types/props";
+import { ActivityIndicator, Modal, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PressableIcon from "../buttons/PressableIcon";
 import Colors from "../ui/colors";
-import { TLoadingModalProps } from "@/src/types/props";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function LoadingModal({visible, changeVisibility, onDismissModal}: TLoadingModalProps): React.JSX.Element {
+export default function LoadingModal({visible, changeVisibility, onDismissModal, disableClosePressable, loadingText}: TLoadingModalProps): React.JSX.Element {
     // const [visible, setVisible] = useState<boolean>(true)
     function dismissModal(){
         onDismissModal?.();
@@ -20,7 +20,7 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal}
             onRequestClose={dismissModal}
         >
             <View style={[styles.mainView]}>
-                <View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
+                {!disableClosePressable && (<View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
                     <PressableIcon 
                         iconName={"close"} 
                         iconSize={30} 
@@ -28,8 +28,11 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal}
                         onPress={dismissModal}
                         hitSlop={20}
                     />
+                </View>)}
+                <View style={styles.loadingContainer}>
+                    <ActivityIndicator size={"large"} color={"black"}/>
+                    <Text style={styles.loadingText}>{loadingText}</Text>
                 </View>
-                <ActivityIndicator size={"large"} color={"black"}/>
             </View>
         </Modal>
     )
@@ -47,5 +50,14 @@ const styles = StyleSheet.create({
         position: "absolute", 
         right: 20, 
         top: 0,
+    },
+    loadingContainer: {
+        alignItems: 'center',
+        gap: 16,
+    },
+    loadingText: {
+        fontSize: 16,
+        color: Colors.light.primaryColor,
+        textAlign: 'center',
     }
 })

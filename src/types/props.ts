@@ -445,5 +445,6 @@ export type TAddNoteFABProps = {
 }
 
 export type TLoadingModalProps = TDefaultModalProps & {
-    
+    disableClosePressable?: boolean,
+    loadingText?: string
 }
