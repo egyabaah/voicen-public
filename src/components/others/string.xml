@@ -96,5 +96,6 @@
     <string name="download_progress_bs_waiting_prefix_text">Waiting to</string>
     <string name="download_progress_bs_waiting_download_text">download</string>
     <string name="download_progress_bs_waiting_upload_text">upload</string>
+    <string name="listcard_more_text">More</string>
     
 </resources>
