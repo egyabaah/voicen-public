@@ -1,12 +1,18 @@
-import React, { createContext, RefObject, useContext, useRef } from 'react';
+import React, { createContext, ReactNode, RefObject, useContext, useRef, useState } from 'react';
 import { TrueSheet } from '@lodev09/react-native-true-sheet';
 
 type TSheetContextProviderValue = {
-    sheetRef: RefObject<TrueSheet>
+    fileMenuSheetRef: RefObject<TrueSheet>,
+    downloadSheetRef: RefObject<TrueSheet>,
+    sheetChildren?: ReactNode
+    setSheetChildren: (children?: ReactNode) => void
 }
 // Create the Context
 const SheetContext = createContext<TSheetContextProviderValue>({
-    sheetRef: {current: null}
+    fileMenuSheetRef: {current: null},
+    downloadSheetRef: {current: null},
+    sheetChildren: null,
+    setSheetChildren: () => {}
 });
 
 // Custom Hook to Use the Context
@@ -19,9 +25,14 @@ export const useSheet = () => {
 };
 // Provider Component
 export const SheetProvider = ({ children }: { children: React.ReactNode }) => {
-    const sheetRef = useRef<TrueSheet>(null);
+    const fileMenuSheetRef = useRef<TrueSheet>(null);
+    const downloadSheetRef = useRef<TrueSheet>(null);
+    const [sheetChildren, setSheetChildrenInternal] = useState<ReactNode>();
+    function setSheetChildren(children?: ReactNode) {
+        setSheetChildrenInternal(children);
+    }
     return (
-        <SheetContext.Provider value={{ sheetRef }}>
+        <SheetContext.Provider value={{ fileMenuSheetRef, downloadSheetRef, sheetChildren, setSheetChildren }}>
             {children}
         </SheetContext.Provider>
     );

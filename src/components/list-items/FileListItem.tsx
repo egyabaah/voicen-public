@@ -27,7 +27,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     const {width} = useWindowDimensions()
     const transformValue = useSharedValue(width)
     const [showProgressBar, setShowProgressBar] = useState(false);
-    const {sheetRef} = useSheet();
+    const { fileMenuSheetRef } = useSheet();
 
     const translateXAnim = useRef(new Animated.Value(width)).current;
 
@@ -42,7 +42,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
     }
     function handleEllipsisPress(){
-        sheetRef.current?.present();
+        fileMenuSheetRef.current?.present();
     }
 
     // function swipeIn() {
