@@ -8,7 +8,7 @@ import DocumentProcessor from "../pdf/DocumentProcessor";
 import ServiceManager from "@/src/services/ServiceManager";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import Colors from "../ui/colors";
-import { FlashList, ViewToken, ListRenderItem} from "@irisjae/flash-list";
+import { FlashList, ViewToken, ListRenderItem} from "@shopify/flash-list";
 import { text } from "@nozbe/watermelondb/decorators";
 import PageManager from "@/src/services/processors/document/commons/PageManager";
 import debounce from 'lodash/debounce';

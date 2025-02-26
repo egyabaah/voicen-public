@@ -10,7 +10,7 @@ import BottomSheetButton from "../buttons/BottomSheetButton";
 import LanguageCardView from "../cards/LanguageCardView";
 import BSCurrentlySelectedVoice from "../views/BSCurrentlySelectedVoice";
 import { sortedFinalVoices } from "../utils/addVoices";
-import { FlashList } from "@irisjae/flash-list";
+import { FlashList } from "@shopify/flash-list";
 import { SupportedLanguages } from "../others/languages";
 import BSTopMenu from "../views/BSTopMenu";
 import DefBottomSheetModalView from "../views/BottomSheetView";

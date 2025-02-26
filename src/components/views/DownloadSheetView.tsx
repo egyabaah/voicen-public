@@ -4,7 +4,7 @@ import storage from "@/src/data/rnmmkv/storage";
 import { useMMKVObject } from "react-native-mmkv";
 import { FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY } from "../others/constants";
 import { TDownloadQueueItem } from "@/src/types/props";
-import { FlashList, ListRenderItem } from "@irisjae/flash-list";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
 
 export default function DownloadSheetView(): React.JSX.Element {
     const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);

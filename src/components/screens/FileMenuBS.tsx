@@ -1,5 +1,5 @@
 import { SupportedAppLanguages } from "@/src/i18n/languages";
-import { FlashList, ListRenderItem as LI1 } from "@irisjae/flash-list";
+import { FlashList, ListRenderItem as LI1 } from "@shopify/flash-list";
 import React, { useMemo, useState } from "react";
 import { ActivityIndicator, ListRenderItem, StyleSheet, View, Text, ScrollView } from "react-native";
 import { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";

@@ -1,5 +1,5 @@
 import storage from "@/src/data/rnmmkv/storage";
-import { FlashList, ListRenderItem } from "@irisjae/flash-list";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import React, { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
