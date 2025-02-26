@@ -17,6 +17,7 @@ import { debounceTime, filter, skip } from "rxjs";
 import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants";
 import storage from "@/src/data/rnmmkv/storage";
 import { TDownloadQueueItem } from "@/src/types/props";
+import { Alert } from "react-native";
 
 type TSyncProviderValue = {
     isSyncing: boolean;
@@ -145,6 +146,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
                     setCurrentTransferId(fileId);
                     setCurrentTransferProgress(0);
+                    if (!book.remoteUrl) {
+                        Alert.alert("Error", `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`);
+                        continue;
+                    }
                     const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id, onProgress);
                     await BookService.updateBook(book.id, { [BookFields.LOCAL_PATH] : localPath } );
                     // setIdsToBeDownloaded(prev=> prev?.filter(id => id !== fileId));
@@ -189,7 +194,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         // Trigger sync on network reachability
         const unsubscribe = addEventListener(async (state) => {
             if (state.isInternetReachable) {
-                console.log("Internet reachable, triggering sync.");
+                // console.log("Internet reachable, triggering sync.");
                 try {
                     await sync();
                 } catch (error) {
@@ -218,8 +223,12 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         
         return () => {
             channel.unsubscribe()
-            .then((value) => console.log("Unsubscribed from supabase channel: ", value))
-            .catch((error) => console.error("Error unsubscribing from supabase channel: ", error));
+            .then((value) => {
+                // console.log("Unsubscribed from supabase channel: ", value)
+            })
+            .catch((error) => {
+                // console.error("Error unsubscribing from supabase channel: ", error)
+            });
         }
     }, [])
 
