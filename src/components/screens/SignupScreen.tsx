@@ -33,8 +33,8 @@ export default function SignUpScreen () : React.JSX.Element {
 
     async function signUpWithEmail() {
 
-        console.log("EMAIL: ", email)
-        console.log("PASSWORD: ", password)
+        // console.log("EMAIL: ", email)
+        // console.log("PASSWORD: ", password)
 
         // await supabase.auth.signOut();
         const {
@@ -45,7 +45,7 @@ export default function SignUpScreen () : React.JSX.Element {
             password: password,
         })
 
-        console.log("OS: ", session)
+        // console.log("OS: ", session)
     
         if (error) {
             Alert.alert(error.message);

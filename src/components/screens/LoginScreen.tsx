@@ -56,7 +56,7 @@ export default function LoginScreen () : React.JSX.Element {
             console.log(error.message);
             return;
         } else {
-            console.log(data.session);
+            // console.log(data.session);
         }
         // dispatch(setAuthState({ user: data.user, session: data.session}));
         // router.replace(Routes.HOME);

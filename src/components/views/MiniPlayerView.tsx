@@ -149,7 +149,7 @@ export default function MiniPlayerView() : React.JSX.Element {
         // console.log("HERE")
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
     }
-    console.log("EMPTY IS: ", hasDownloads, idsToBeDownloaded, idsToBeUploaded);
+    // console.log("EMPTY IS: ", hasDownloads, idsToBeDownloaded, idsToBeUploaded);
     
     return (
         <View style={styles.mainView}>

@@ -113,7 +113,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
                         // Combine results and send to React Native
                         const batchMessage = batchResults.join(endText);
-                        console.log(batchMessage)
+                        // console.log(batchMessage)
 
                         // Send the batch message to React Native
                         let _window$ReactNativeWe4;
@@ -329,7 +329,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
                         addStyle();
                     } else{
                         removeStyle();
-                        console.log("StyleRemoved")
+                        // console.log("StyleRemoved")
                     }
                 }
             
@@ -345,7 +345,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             }
         });
     `
-    console.log(uri)
+    // console.log(uri)
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
     // const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : `file://${RNFS.MainBundlePath}/external/assets.bundle`;
 
@@ -362,14 +362,14 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     documentProcessor.setBookId(bookId);
     documentProcessor.setFileType(SupportedMimeTypes.PDF);
     documentProcessor.setDocumentUrl(uri);
-    console.log("SETTING BOOK");
-    console.log("SETTING WEBVIEW KEY");
+    // console.log("SETTING BOOK");
+    // console.log("SETTING WEBVIEW KEY");
 
     async function fetchBookData() {
         const file = await RNFS.stat(uri);
         // file.then((f)=>{
 
-            console.log("FILE: ", file)
+            // console.log("FILE: ", file)
         // })/
         if (Platform.OS === 'ios'){
             // Fetch the book data using the bookId (from your BookService)

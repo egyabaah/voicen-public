@@ -80,7 +80,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         setNoteModalVisible(value)
     }
     function changeLoadingModalVisible(value: boolean) {
-        console.log("NOTE MODAL PRESSED")
         setLoadingModalVisible(value)
     }
 

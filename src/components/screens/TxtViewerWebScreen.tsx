@@ -71,7 +71,7 @@ const script = `
   }
 
   MPF.handleSentenceClick = function handleSentenceClick(event) {
-    console.log("CLICKED SENTENCE: ", event.target.classList[0].split("vcnsen")[1]);
+    // console.log("CLICKED SENTENCE: ", event.target.classList[0].split("vcnsen")[1]);
     // Sentence click handler
     var _window$ReactNativeWe4;
     (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
@@ -107,7 +107,7 @@ const script = `
       currentSelection.forEach(function (span) {
           return span.classList.remove("vcnselectedsen");
       });
-      console.log("SELECTING SENTENCE: ", className)
+      // console.log("SELECTING SENTENCE: ", className)
       let newSpans = document.querySelectorAll(\`.\${className}\`);
       newSpans.forEach(function (span) {
           return span.classList.add("vcnselectedsen");
@@ -168,12 +168,12 @@ const script = `
           addStyle();
       } else{
           removeStyle();
-          console.log("StyleRemoved")
+          // console.log("StyleRemoved")
       }
   }
   window.addContent = function addContent(content){
     // alert(content);
-    console.log(content);
+    // console.log(content);
     const container = document.getElementById("container");
     container.innerHTML += content;
   }
@@ -287,8 +287,8 @@ async function loadNextBatch() {
         setIsLoading(true); 
 
         // if  
-        console.log("LOADING NEXT BATCH");
-        console.log("CHUNK END: ", chunkEndOffset.current)
+        // console.log("LOADING NEXT BATCH");
+        // console.log("CHUNK END: ", chunkEndOffset.current)
 
         // Calculate the batch range
         const batchEnd = Math.min(chunkEndOffset.current + BATCH_SIZE, pageCount);
@@ -491,7 +491,7 @@ async function loadNextBatch() {
         onLoad={onLoad}
         onScroll={onScroll}
         onContentSizeChange={({nativeEvent})=>{
-          console.log("CONTENT SIZE: ", nativeEvent)
+          // console.log("CONTENT SIZE: ", nativeEvent)
         }}
         // onCustomMenuSelection={}
         // menuItems={}

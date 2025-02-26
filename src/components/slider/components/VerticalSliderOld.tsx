@@ -69,7 +69,7 @@ export default function VerticalSlider() : React.JSX.Element {
 
       // Event listeners 
       useDerivedValue(()=>{
-          console.log("VALUE: ", Math.round((translateY.value/SLIDER_HEIGHT) * 20))
+        //   console.log("VALUE: ", Math.round((translateY.value/SLIDER_HEIGHT) * 20))
         //   console.log("VALUE: ", translateY.value, SLIDER_HEIGHT, 20)
       }, [translateY])
     return (

@@ -71,7 +71,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     sortedKeys.forEach((language)=>{
         sortedFinalVoices[language] = finalVoices[language]
     })
-    console.log(notInstalledVoices)
+    // console.log(notInstalledVoices)
 
     // TODO: Add result to mmkv after deleting old key
     storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);

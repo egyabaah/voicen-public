@@ -66,7 +66,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
         // Automatically add first 3 items to data to be displayed on first render
         // cursor.current = 0;
         addFiles(true);
-        console.log(props.data.length)
+        // console.log(props.data.length)
     }, [props.data])
 
     return (

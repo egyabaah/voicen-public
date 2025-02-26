@@ -23,7 +23,7 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
     }
     function handlePress(){
         // router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
-        console.log("Pressed")
+        // console.log("Pressed")
     }
     
     return (

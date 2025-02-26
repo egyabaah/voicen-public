@@ -47,7 +47,7 @@ export default function AddScreen() : React.JSX.Element{
             if (book) {
               // console.log("enqueeFileUp", enqueueFileUpload)
               enqueueFileUpload(book.id);
-              console.log('Document added to library:', book);
+              // console.log('Document added to library:', book);
               // Makes back button redirect to home
               await router.replace(Routes.HOME);
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
