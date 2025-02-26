@@ -19,6 +19,7 @@ import MemoizedFileIcon from "../utils/MemoizedFileIcon";
 import { FileIconNames } from "../others/constants";
 import delay from "../utils/delay";
 import { useSheet } from "../contexts/DefBottomSheetContext";
+import { useTranslation } from "react-i18next";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -28,6 +29,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     const transformValue = useSharedValue(width)
     const [showProgressBar, setShowProgressBar] = useState(false);
     const { fileMenuSheetRef } = useSheet();
+    const { t } = useTranslation();
 
     const translateXAnim = useRef(new Animated.Value(width)).current;
 
@@ -128,7 +130,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>
                     <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {  }]}>{read_progress_label}</Text>
+                    <Text style={[GeneralStyles.subtitleText, {  }]}>{t("reading.progress_label")}</Text>
                     {showProgressBar ? <ProgressBar /> : null}
                 </View>
 
