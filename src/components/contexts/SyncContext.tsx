@@ -11,10 +11,12 @@ import { MimeTypes } from "@/src/types/mimeTypes";
 import { addEventListener } from "@react-native-community/netinfo";
 import { RealtimeChannel } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { useMMKV, useMMKVObject } from "react-native-mmkv";
+import { useMMKV, useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { useSelector } from "react-redux";
 import { debounceTime, filter, skip } from "rxjs";
-import { FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants";
+import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants";
+import storage from "@/src/data/rnmmkv/storage";
+import { TDownloadQueueItem } from "@/src/types/props";
 
 type TSyncProviderValue = {
     isSyncing: boolean;
@@ -39,17 +41,18 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const isSyncingRef = useRef(false);
     const user = useSelector((state: RootState) => state.auth.user)
     const isUploading = useRef(false);
-    const MMKV = useMMKV({id: "general"})
-    // A
-    const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<string[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, MMKV);
-    const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<string[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, MMKV);
+    const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
+    const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
+    const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
+    const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
+
 
     async function sync() {
-        console.log("Syncing...", isSyncingRef.current);
+        // console.log("Syncing...", isSyncingRef.current);
         if (isSyncingRef.current === false) {
             try {
                 isSyncingRef.current = true;
-                console.log("Syncing...");
+                // console.log("Syncing...");
                 if (!user?.id){
                     return;
                 }
@@ -67,22 +70,27 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         }
     }
 
+    function onProgress(progress: number) {
+        setCurrentTransferProgress(progress);
+    }
+
     // Queue operations
-    const enqueueId = (fileId: string, setList: (value: string[] | ((prevValue: string[] | undefined) => string[] | undefined) | undefined) => void) => {
-        console.log("Adding to queue: ", fileId);
+    const enqueueId = (fileId: string, type: 'upload' | 'download', setList: (value: TDownloadQueueItem[] | ((prevValue: TDownloadQueueItem[] | undefined) => TDownloadQueueItem[] | undefined) | undefined) => void) => {
+        // console.log("Adding to queue: ", fileId);
+        const newItem = { id: fileId, type };
         setList(prev => {
             // Avoid duplicates
-            if (prev?.includes(fileId)) return prev;
-            return [...(prev || []), fileId];
+            if (prev?.some(item=>item.id === fileId)) return prev;
+            return [...(prev || []), newItem];
         });
     };
 
-    const removeFromList = (fileId: string, setList: (value: string[] | ((prevValue: string[] | undefined) => string[] | undefined) | undefined) => void) => {
-        setList(prev => prev?.filter(id => id !== fileId));
+    const removeFromList = (fileId: string, setList: (value: TDownloadQueueItem[] | ((prevValue: TDownloadQueueItem[] | undefined) => TDownloadQueueItem[] | undefined) | undefined) => void) => {
+        setList(prev => prev?.filter(item => item.id !== fileId));
     };
 
-    const enqueueFileUpload = (fileId: string) => enqueueId(fileId, setIdsToBeUploaded);
-    const enqueueFileDownload = (fileId: string) => enqueueId(fileId, setIdsToBeDownloaded);
+    const enqueueFileUpload = (fileId: string) => enqueueId(fileId, "upload", setIdsToBeUploaded);
+    const enqueueFileDownload = (fileId: string) => enqueueId(fileId, "download", setIdsToBeDownloaded);
     const removeFileFromUploadQueue = (fileId: string) => removeFromList(fileId, setIdsToBeUploaded);
     const removeFileFromDownloadQueue = (fileId: string) => removeFromList(fileId, setIdsToBeDownloaded);
 
@@ -91,44 +99,53 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         // uploadQueueRef.current = []; // Clear the queue
         if (!idsToBeUploaded) return;
 
-        console.log("Uploading...");
-        console.log(idsToBeUploaded);
-        console.log("Uploading...");
-        for (const fileId of [...(idsToBeUploaded || [])]) {
+        // console.log("Uploading...");
+        // console.log(idsToBeUploaded);
+        // console.log("Uploading...");
+        for (const item of [...(idsToBeUploaded || [])]) {
+            const fileId = item.id;
             try {
                 const book = await BookService.getBookById(fileId);
                 if (book && user){
 
-                    await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id);
+                    setCurrentTransferId(fileId);
+                    setCurrentTransferProgress(0);
+                    await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id, onProgress);
                     // setIdsToBeUploaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful upload
                     removeFileFromUploadQueue(fileId);
-                    console.log("IDS to be uploaded: ", idsToBeUploaded);
+                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                 }
 
             } catch (error: any) {
                 if (error?.statusCode && error?.statusCode === "409"){
                     removeFileFromUploadQueue(fileId);
-                    console.log("IDS to be uploaded: ", idsToBeUploaded);
+                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                     continue;
                 }
                 console.error('Upload exception:', error);
                 // Re-queue failed uploads
+            } finally {
+                storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
             }
         }
     }
 
     // ProcessFileDownloads
     async function ProcessFileDownloads() {
-        // if (!idsToBeDownloaded) return;
+        if (!idsToBeDownloaded) return;
 
-        for (const fileId of [...(idsToBeDownloaded || [])]) {
+        for (const item of [...(idsToBeDownloaded || [])]) {
+            const fileId = item.id;
             try {
                 const book = await BookService.getBookById(fileId);
                 if (book && user){
-                    console.log(book)
+                    // console.log(book)
 
-                    const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id);
+                    setCurrentTransferId(fileId);
+                    setCurrentTransferProgress(0);
+                    const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id, onProgress);
                     await BookService.updateBook(book.id, { [BookFields.LOCAL_PATH] : localPath } );
                     // setIdsToBeDownloaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful download
@@ -138,6 +155,9 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             } catch (error) {
                 console.error('Upload exception:', error);
                 // Re-queue failed uploads
+            } finally {
+                storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
             }
         }
 

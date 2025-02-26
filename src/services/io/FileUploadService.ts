@@ -17,7 +17,7 @@ async function checkFileExists(path: string): Promise<boolean> {
         if (typeof data === 'boolean') {
             return data;
         }
-        console.log("DAAAAAAAAA...............:", data)
+        // console.log("DAAAAAAAAA...............:", data)
         if (error) {
             console.error('Error checking file existence:', error);
             return false;
@@ -30,7 +30,7 @@ async function checkFileExists(path: string): Promise<boolean> {
     }
 }
 
-export default async function uploadFileToSupabase(localPath: string, fileName: string,  mimeType: MimeTypes, userId: string) {
+export default async function uploadFileToSupabase(localPath: string, fileName: string,  mimeType: MimeTypes, userId: string, onProgress?: (progress: number) => void) {
     console.log("UPLOADING FILE TO SUPABASE.......")
 
     try {
@@ -70,7 +70,10 @@ export default async function uploadFileToSupabase(localPath: string, fileName: 
                         'x-upsert': 'false'  // Prevent overwriting if file exists
                     },
                     onUploadProgress(progressEvent: any) {
-                        console.log("Progress: ", progressEvent)
+                        // console.log("Progress: ", progressEvent)
+                        if (onProgress && progressEvent.progress) {
+                            onProgress(progressEvent.progress); // Call this during download
+                        }
                     },
                 }
             )

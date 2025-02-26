@@ -24,6 +24,13 @@ export type TAddOptionItemCardProps = {
     onPress?: ()=>void,
     noImageBackground?: boolean
 }
+export type TDownloadProgressItemCardProps = {
+    bookId: string,
+    type: "download" | "upload",
+    isActive: boolean,
+    progress: number,
+    noImageBackground?: boolean,
+}
 
 export type THomeCardSquareProps = {
     iconName?: string,
@@ -447,4 +454,11 @@ export type TAddNoteFABProps = {
 export type TLoadingModalProps = TDefaultModalProps & {
     disableClosePressable?: boolean,
     loadingText?: string
+}
+
+export type TDownloadQueueItem = {
+    id: string;
+    type: 'upload' | 'download';
+    // isActive?: boolean;
+    // progress?: number;
 }

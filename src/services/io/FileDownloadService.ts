@@ -3,7 +3,7 @@ import { writeFile } from "@dr.pogodin/react-native-fs";
 import supabaseApi from "../api/axios";
 import FileService from "./FileService";
 
-export default async function downloadFileFromSupabase(remoteUrl: string, userId: string) {
+export default async function downloadFileFromSupabase(remoteUrl: string, userId: string, onProgress?: (progress: number) => void) {
     console.log("DOWNLOADING FILE FROM SUPABASE.......", remoteUrl)
 
     try {
@@ -26,7 +26,10 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
         const { data } = await supabaseApi.get(downloadUrl, {
             responseType: 'blob',
             onDownloadProgress(progressEvent) {
-                console.log("Progress: ", progressEvent)
+                // console.log("Progress: ", progressEvent)
+                if (onProgress && progressEvent.progress) {
+                    onProgress(progressEvent.progress); // Call this during download
+                }
             },
         })
 

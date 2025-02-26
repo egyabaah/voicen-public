@@ -57,5 +57,7 @@ export const NOTE_ID_COUNTER_STORAGE_KEY = "noteIdCounter";
 export const B64_ENCODING = "base64";
 export const FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY = "filesToBeUploadedIds";
 export const FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY = "filesToBeDownloadedIds";
+export const CURRENT_TRANSFER_ID_STORAGE_KEY = "currentTransferId";
+export const CURRENT_TRANSFER_PROGRESS_STORAGE_KEY = "currentTransferProgress";
 export const SUPABASE_STORAGE_URL = "storage/v1/object";
 export const DOCUMENTS_BUCKET = "documents";
