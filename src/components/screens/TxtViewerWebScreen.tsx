@@ -205,7 +205,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
   const currentlyDisplayedPagesCount = useRef<number>(0);
   const isLoadingRef = useRef<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
-  const mainPlayerRef = useRef<TMainPlayerRef>(null)
+  const mainPlayerRef = useRef<TMainPlayerRef>(null);
 
   
   const [content, setContent] = useState<string>("Hello world");
@@ -220,6 +220,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessor.setFileType(SupportedMimeTypes.TXT);
     documentProcessor.setDocumentUrl(uri);
     // console.log("ABOUT TO EMIT EVENT.....................")
+    // console.log("ABOUT TO EMIT EVENT.....................", uri)
     eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
@@ -235,6 +236,12 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
   }
   useEffect(() => {
     webviewService.setWebViewRef(webviewRef);
+        // webviewRef.current?.clearCache(true);
+        // fetchBookData().then(()=>{});
+        // fetchInitialBookData().then(()=>{});
+    webviewRef.current?.clearCache?.(true);
+    webviewRef.current?.reload();
+    // documentProcessor.setTotalPageCount(pageCount);
     
     loadFileAsync();
   }, []);

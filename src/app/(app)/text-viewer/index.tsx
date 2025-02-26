@@ -32,8 +32,8 @@ export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumen
         fileSize.current = fileInfo.size;
         const pagesCount = Math.ceil(fileInfo.size / TXT_CHUNK_SIZE);
         fileSize.current = pagesCount;
+        await BookService.updateBook(bookId, { [BookFields.TOTAL_PAGES]: pagesCount });
         setPageCount(pagesCount);
-        BookService.updateBook(bookId, { [BookFields.TOTAL_PAGES]: pagesCount });
       }
       // const fileExists = await RNFS.exists(fileUri);
     } catch (error) {
@@ -41,9 +41,15 @@ export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumen
     }
   };
   useEffect(() => {
-    if(!pageCount){
-      loadFileSize();
-    }
+    const fetchFileSize = async () => {
+      if (!pageCount) {
+        await loadFileSize();
+      }
+    };
+    fetchFileSize();
+    // if(!pageCount){
+    //   loadFileSize();
+    // }
   }, []);
 
   if (pageCount === null) {
