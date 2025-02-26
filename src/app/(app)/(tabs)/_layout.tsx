@@ -16,12 +16,13 @@ import FileMenuBottomSheetView from '@/src/components/screens/FileMenuBS';
 import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import { useSheet } from '@/src/components/contexts/DefBottomSheetContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import DownloadBottomSheetView from '@/src/components/screens/DownloadBS';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
   const colorScheme = useColorScheme();
   const { t } = useTranslation();
-  const {sheetRef} = useSheet();
+  const {fileMenuSheetRef, downloadSheetRef} = useSheet();
 
   return (
     <View style={{ flex: 1, paddingTop: insets.top, }}>
@@ -96,7 +97,8 @@ export default function TabLayout() {
         />
       </Tabs>
       <MiniPlayerView/>
-      <FileMenuBottomSheetView sheetRef={sheetRef}/>
+      <FileMenuBottomSheetView sheetRef={fileMenuSheetRef} />
+      <DownloadBottomSheetView sheetRef={downloadSheetRef} />
     </View>
   );
 }

@@ -3,17 +3,18 @@
     <string name="add_text_subtitle">Type or paste text to listen</string>
     <string name="add_link_title">Paste a Web Link</string>
     <string name="add_link_subtitle">Listen to the content of any website</string>
-    <string name="add_document_title">Add a PDF file</string>
-    <string name="add_document_subtitle">Add a PDF file from your device</string>
+    <string name="add_document_title">Add a document</string>
+    <string name="add_document_subtitle">Add a PDF or TXT file from your device</string>
     <string name="add_list_documents_title">All PDF files on your device</string>
     <string name="add_list_documents_subtitle">List all PDF files on your device</string>
     <string name="add_scan_title">Paste a Web Link</string>
     <string name="add_scan_subtitle">Paste a link to any website to listen to its content</string>
     <string name="add_screen_title">Add</string>
+    <string name="add_screen_loading_modal_text">Preparing document...</string>
     <string name="banners_upgrade_title">Upgrade to Premium</string>
     <string name="banners_upgrade_subtitle">Enjoy unlimited access to all features</string>
     <string name="banners_new_features_title">New Features</string>
-    <string name="banners_new_features_subtitle">• Dark Mode \n• Offline Voices</string>
+    <string name="banners_new_features_subtitle">• Dark Mode &#10;• Offline Voices</string>
     <string name="banners_special_offer_title">Special Offers</string>
     <string name="banners_special_offer_subtitle">Coming soon...</string>
     <string name="banners_more_title">More to come</string>
@@ -45,7 +46,7 @@
     <string name="auth_reset_password_intro_title">Reset Password</string>
     <string name="auth_reset_password_intro_subtitle">Please enter the email you created your account with.</string>
     <string name="auth_forgot_password_intro_title">Forgot Password?</string>
-    <string name="auth_forgot_password_intro_subtitle">Enter your email address and we'll send you a link to reset your password.</string>
+    <string name="auth_forgot_password_intro_subtitle">Enter your email address and we will send you a link to reset your password.</string>
     <string name="sliders_speed_label">Speed</string>
     <string name="sliders_speed_text_view_label">Speed:</string>
     <string name="sliders_pitch_label">Pitch</string>
@@ -80,6 +81,7 @@
     <string name="search_library_placeholder">Search Library...</string>
     <string name="player_speed_label_text">Speed</string>
     <string name="player_voice_label_text">Voice</string>
+    <string name="player_loading_modal_text">Processing document...</string>
     <string name="modal_edit_note_label_text">Edit Note</string>
     <string name="modal_edit_note_note_title_label">Title</string>
     <string name="modal_edit_note_note_title_placeholder_text">Enter note title</string>
@@ -89,4 +91,10 @@
     <string name="modal_edit_note_dismiss_text">DISMISS</string>
     <string name="snackbar_note_added_text">New note added</string>
     <string name="snackbar_note_added_action_text">EDIT</string>
+    <string name="download_progress_bs_downloading_text">Downloading</string>
+    <string name="download_progress_bs_uploading_text">Uploading</string>
+    <string name="download_progress_bs_waiting_prefix_text">Waiting to</string>
+    <string name="download_progress_bs_waiting_download_text">download</string>
+    <string name="download_progress_bs_waiting_upload_text">upload</string>
+    
 </resources>

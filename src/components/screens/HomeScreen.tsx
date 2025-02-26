@@ -80,6 +80,6 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.light.primaryBackground,
     },
     scrollViewContentContainer: {
-        paddingBottom: 100,
+        paddingBottom: 140,
     },
 })

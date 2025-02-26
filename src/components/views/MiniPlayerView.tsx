@@ -1,29 +1,98 @@
-import React, { useEffect, useRef, useState } from "react"
-import { StyleSheet, View, Animated, Text, Pressable } from "react-native"
-import Colors from "../ui/colors"
-import BoxProgressBar from "../utils/BoxProgressBar"
-import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon"
-import PdfIcon from "../icons/DefPdfIcon"
-import { FontStyles, Margins } from "../ui/styles/styles"
-import { MimeTypes, SupportedMimeTypes } from "@/src/types/mimeTypes"
-import MemoizedFileIcon from "../utils/MemoizedFileIcon"
-import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames } from "../others/constants"
-import { useMMKVString } from "react-native-mmkv"
 import storage from "@/src/data/rnmmkv/storage"
-import { BookFields } from "@/src/data/wmdb/enums/ModelFields"
-import BookService from "@/src/data/wmdb/services/BookService"
+import { TableNames } from "@/src/data/wmdb/enums/TableNames"
 import Book from "@/src/data/wmdb/models/Book"
 import useDatabaseItem from "@/src/hooks/useDatabaseItem"
-import { TableNames } from "@/src/data/wmdb/enums/TableNames"
-import { State, usePlaybackState } from "react-native-track-player"
 import ServiceManager from "@/src/services/ServiceManager"
-import PressableIcon from "../buttons/PressableIcon"
-import { router } from "expo-router"
 import { Routes } from "@/src/types/Enums"
+import { SupportedMimeTypes } from "@/src/types/mimeTypes"
+import { router } from "expo-router"
+import React, { useEffect, useState } from "react"
+import { Pressable, StyleSheet, Text, View } from "react-native"
+import { MMKV, useMMKVObject, useMMKVString } from "react-native-mmkv"
+import { State, usePlaybackState } from "react-native-track-player"
+import PressableIcon from "../buttons/PressableIcon"
+import { useSheet } from "../contexts/DefBottomSheetContext"
+import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon"
+import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants"
+import Colors from "../ui/colors"
+import { FontStyles, Margins } from "../ui/styles/styles"
+import BoxProgressBar from "../utils/BoxProgressBar"
+import MemoizedFileIcon from "../utils/MemoizedFileIcon"
+import { TDownloadQueueItem } from "@/src/types/props"
+
+// Then, extract the content view into a separate component
+function PlayerContent({ 
+    title, 
+    fileType, 
+    isPlaying, 
+    onPlayPress, 
+    onPress 
+}: { 
+    title: string;
+    fileType: SupportedMimeTypes;
+    isPlaying: boolean;
+    onPlayPress: () => void;
+    onPress: () => void;
+}) {
+    const iconName = FileIconNames[fileType];
+    
+    return (
+        <Pressable onPress={onPress} style={styles.miniPlayerPressable}>
+            <BoxProgressBar/>
+            <View style={styles.contentView}>
+                <View style={styles.iconView}>
+                    <MemoizedFileIcon 
+                        iconName={iconName} 
+                        iconType={fileType === SupportedMimeTypes.PDF ? "FA6" : "MaterialCommunityIcons"}
+                        iconSize={20}
+                    />
+                </View>
+                <View style={styles.titleView}>
+                    <Text numberOfLines={1} style={styles.title}>{title}</Text>
+                </View>
+                <View style={styles.rightView}>
+                    <View style={styles.playIconView}>
+                        <PressableIcon 
+                            iconName={isPlaying ? "pause" : "play"} 
+                            iconSize={30} 
+                            iconColor={Colors.general.black} 
+                            onPress={onPlayPress}
+                            rippleDuration={0}
+                            materialCommunity={true}
+                            hitSlop={20}
+                        />
+                    </View>
+                </View>
+            </View>
+        </Pressable>
+    );
+}
+
+// First, extract the download button into a separate component
+function DownloadButton({ onPress }: { onPress: () => void }) {
+    return (
+        <Pressable
+            style={styles.downloadPressable}
+            onPress={onPress}
+        >
+            <MaterialCommunityIcon 
+                name="progress-download"
+                iconColor={Colors.light.primaryColor}
+                size={30}
+            />
+        </Pressable>
+    );
+}
 
 export default function MiniPlayerView() : React.JSX.Element {
     // const fileType = SupportedMimeTypes.PDF
     const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
+    const { downloadSheetRef, setSheetChildren} = useSheet();
+    const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
+    const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
+
+    const hasDownloads = (idsToBeDownloaded && idsToBeDownloaded?.length > 0) || (idsToBeUploaded && idsToBeUploaded?.length > 0);
+
     // const [currentBook, setCurrentBook] = useState<Book>(null);
     const currentBook = useDatabaseItem<Book>(TableNames.BOOKS, currentBookId || "");
     const playbackState = usePlaybackState();
@@ -41,6 +110,10 @@ export default function MiniPlayerView() : React.JSX.Element {
     documentProcessor.setDocumentUrl(currentBook?.localPath || "");
     const [bookId, setBookId] = useState<string>(""); 
 
+    function displayDownloadProgressView(){
+        downloadSheetRef.current?.present();
+    }
+
     useEffect(() => {
         if (currentBook && currentBook.id !== bookId){
             documentProcessor.setBookId(currentBook.id);
@@ -52,15 +125,8 @@ export default function MiniPlayerView() : React.JSX.Element {
         }
     }, [currentBook])
 
-    if (!currentBook) {
-        return <></>; // Render nothing if book data is unavailable
-    }
     
-    const { title, fileType } = currentBook;
-    const iconName = FileIconNames[fileType as SupportedMimeTypes];
-    // const iconType = fileType === SupportedMimeTypes.PDF ? "FA6" : "MaterialCommunityIcons";
-
-    async function startPlayer(){
+    async function handlePlayPress(){
         if (isBuffering || isPlaying){
             await playbackService.pause();
             return;
@@ -83,60 +149,54 @@ export default function MiniPlayerView() : React.JSX.Element {
         // console.log("HERE")
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
     }
+    console.log("EMPTY IS: ", hasDownloads, idsToBeDownloaded, idsToBeUploaded);
     
     return (
-        <Pressable
-            onPress={goToDocument}
-            style={styles.mainView}
-        >
-            {/* <View style={styles.mainView}> */}
-                <BoxProgressBar/>
-
-                <View style={styles.contentView}>
-                    <View style={styles.iconView}>
-                    <MemoizedFileIcon 
-                        iconName={iconName} 
-                        iconType={fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
-                        iconSize={20}
+        <View style={styles.mainView}>
+            {!currentBook ? (
+                hasDownloads && <DownloadButton onPress={displayDownloadProgressView} />
+            ) : (
+                <>
+                    {hasDownloads && <DownloadButton onPress={displayDownloadProgressView} />}
+                    <PlayerContent 
+                        title={currentBook.title}
+                        fileType={currentBook.fileType as SupportedMimeTypes}
+                        isPlaying={isPlaying}
+                        onPlayPress={handlePlayPress}
+                        onPress={goToDocument}
                     />
-                    </View>
-                    <View style={styles.titleView}>
-                        <Text numberOfLines={1} style={styles.title}>{title}</Text>
-                    </View>
-                    <View style={styles.rightView}>
-
-                        <View style={styles.playIconView}>
-                            {/* <MaterialCommunityIcon 
-                                name={isPlaying ? "pause" : "play"} 
-                                size={30} 
-                                iconColor={Colors.general.black} 
-                                
-                            /> */}
-                            <PressableIcon 
-                                iconName={isPlaying ? "pause" : "play"} 
-                                iconSize={30} 
-                                iconColor={Colors.general.black} 
-                                onPress={startPlayer}
-                                rippleDuration={0}
-                                materialCommunity={true}
-                                hitSlop={20}
-                            />
-                        </View>
-                    </View>
-                </View>
-            {/* </View> */}
-        </Pressable>
+                </>
+            )}
+        </View>
     )
 }
 
 const styles = StyleSheet.create({
     mainView: {
+        position: "absolute",
+        bottom: 56,
+        width: "100%",
+        // marginTop: Margins.xl,
+    },
+    downloadPressable: {
+        marginRight: Margins.xl,
+        marginLeft: "auto",
+        backgroundColor: Colors.general.white,
+        height: 40,
+        width: 40,
+        justifyContent: "center",
+        alignItems: "center",
+        borderRadius: 20,
+        borderWidth: 2,
+        borderColor: Colors.light.primaryBackground,
+        elevation: 5,
+    },
+    miniPlayerPressable: {
         width: "100%",
         height: 50,
         backgroundColor: "white",
-        position: "absolute",
-        bottom: 56,
-        marginTop: Margins.xl,
+        
+        marginTop: Margins.m,
         borderTopWidth: 0.7,
         borderTopColor: Colors.general.listBottomDivider,
 

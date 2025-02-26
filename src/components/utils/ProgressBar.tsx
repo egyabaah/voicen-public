@@ -8,9 +8,9 @@ import { useIsFocused } from "@react-navigation/native";
 
 export default function ProgressBar() : React.JSX.Element {
     // const progressValue = useSharedValue(0)
-    const progressValueAnim = useRef(new Animated.Value(0)).current
+    const progressValueAnim = useRef(new Animated.Value(0)).current;
     // const progressText = useSharedValue("0%")
-    const [progressText, setProgressText] = useState("0%")
+    const [progressText, setProgressText] = useState("0%");
     // const animatedWidth = useAnimatedStyle(()=>({
     //     width: `${progressValue.value}%`
     // }))

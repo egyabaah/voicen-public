@@ -47,7 +47,7 @@ const styles = StyleSheet.create({
         alignSelf: "flex-end"
     },
     flashlistContentContainer: {
-        paddingBottom: 100,
+        paddingBottom: 140,
         paddingTop: 10
     },
 })

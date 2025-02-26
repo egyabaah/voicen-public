@@ -124,6 +124,8 @@ export default function AddScreen() : React.JSX.Element{
                 <LoadingModal
                   visible={loadingModalVisible} 
                   changeVisibility={(value: boolean)=>{}}
+                  disableClosePressable={true}
+                  loadingText="Preparing document..."
                 />
             </ScrollView>
         </View>
@@ -138,7 +140,7 @@ const styles = StyleSheet.create({
         flex: 1
     },
     scrollViewContentContainer: {
-        paddingBottom: 100,
+        paddingBottom: 140,
         paddingTop: 10
     }
 })
