@@ -1,6 +1,6 @@
 import React from 'react';
-import { useRouter, useLocalSearchParams } from 'expo-router';
-import { Text } from 'react-native';
+import { useRouter, useLocalSearchParams, router } from 'expo-router';
+import { Alert, Text } from 'react-native';
 import PDFViewer from '../pdf-viewer';
 import TextViewer from '../text-viewer';
 import { useEffect, useState } from 'react';
@@ -12,20 +12,45 @@ import { useMMKVString } from 'react-native-mmkv';
 import { CURRENT_BOOK_ID_STORAGE_KEY } from '@/src/components/others/constants';
 import storage from '@/src/data/rnmmkv/storage';
 import ServiceManager from '@/src/services/ServiceManager';
+import FileService from '@/src/services/io/FileService';
+import { useSync } from '@/src/components/contexts/SyncContext';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
   const bookId = Array.isArray(id) ? id[0] : id;
   const [currentBook, setCurrentBook] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
   const playbackService = ServiceManager.getService("PlaybackService");
+  const { enqueueFileDownload } = useSync();
 
 
   const [book, setBook] = useState<Book | null>(null);
+
+  const checkIfFileExistsLocally = async (path: string | null) => {
+    if (!path) {
+      return false;
+    }
+    const bookExists = await FileService.exists(path);
+    return bookExists;
+  };
+
+  const navigateBack = () => {
+    router.back();
+  };
 
   const fetchBook = async () => {
     const fetchedBook = await BookService.getBookById(bookId);
     if (!fetchedBook) {
       // Throw error
+      Alert.alert("Error", "Document not found.");
+      navigateBack();
+      return;
+    }
+    const bookExistsLocally = await checkIfFileExistsLocally(fetchedBook[BookFields.LOCAL_PATH]);
+    if (!bookExistsLocally) {
+      enqueueFileDownload(fetchedBook[BookFields.ID])
+      Alert.alert("ATTENTION", "Sorry, file not downloaded yet. Please try again later.");
+      navigateBack();
+      return;
     }
     setBook(fetchedBook);
     storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
@@ -60,7 +85,8 @@ export default function DocumentViewer() {
     }
   };
 
-  if (!book) return <Text>Loading...</Text>;  // Handle loading state
+  // if (!book) return <Text>Loading...</Text>;  // Handle loading state
+  if (!book) return <></>;  // Handle loading state
   
   // TODO: Get document from wmdb using documentId then use file type to do routing
   // Determine whether it's a PDF or text-based document.

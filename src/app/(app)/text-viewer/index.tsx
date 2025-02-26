@@ -47,7 +47,8 @@ export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumen
   }, []);
 
   if (pageCount === null) {
-    return <Text>Loading...</Text>
+    // return <Text>Loading...</Text>
+    return <></>
   }
   return <TxtViewerScreen bookId={bookId} uri={uri} pageCount={pageCount}/>
 }
