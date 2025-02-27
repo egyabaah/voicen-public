@@ -172,7 +172,7 @@ export default class DocumentProcessor {
             // console.log(pageIndex)
             // Check if the page has already been processed TODO: Also check if page has already been fetched or not;
             if (this.isPageProcessed(pageIndex)) {
-                console.log(`Page ${pageNumber} already processed.`);
+                // console.log(`Page ${pageNumber} already processed.`);
                 return;
             }
             // if(pageNumber === this.totalPageCount){
@@ -203,7 +203,7 @@ export default class DocumentProcessor {
             this.addProcessedPage(pageIndex);
     
             if (this.shouldAddHighlightsToPage(pageIndex)){
-                console.log("Should Highlight")
+                // console.log("Should Highlight")
                 // eventEmitter.emit("applyHighlights", pageIndex);
                 this.webViewService?.createPageHighlights(pageIndex);
                 this.removePageFromPagesToBeHighlighted(pageIndex);
@@ -217,7 +217,7 @@ export default class DocumentProcessor {
     async processTxtPage(text: string, pageIndex: number) {
         try {
             if (this.isPageProcessed(pageIndex)) {
-                console.log(`Page ${pageIndex} already processed.`);
+                // console.log(`Page ${pageIndex} already processed.`);
                 return;
             }
             this.storageService.savePage(this.getBookId(), pageIndex, text);
@@ -269,6 +269,11 @@ export default class DocumentProcessor {
         return this.pagesData.has(pageIndex);
     }
 
+    /**
+     * 
+     * @param pageIndex 1-indexed
+     * @returns 
+     */
     public isPageSavedInStorage(pageIndex: number): boolean {
         return this.storageService.isPageSaved(this.getBookId(), pageIndex);
     }
@@ -285,7 +290,7 @@ export default class DocumentProcessor {
 
 
     public getPdfPageManager(pageIndex: number): PdfPageManager | null {
-        console.log("GETTING PAGE MANAGER")
+        // console.log("GETTING PAGE MANAGER")
         return this.pagesData.get(pageIndex) as PdfPageManager || null;
     }
 
@@ -297,7 +302,7 @@ export default class DocumentProcessor {
         // console.log("DAE: ", this.getBookId())
         const isPageSaved = this.isPageSavedInStorage(pageIndex);
         if (!isPageSaved){
-            console.log("PAGE NOT FETCHED")
+            // console.log("PAGE NOT FETCHED")
             switch(this.fileType) {
                 case SupportedMimeTypes.PDF:
                     await this.webViewService?.getPageText(pageIndex+1, isPriority);
@@ -319,10 +324,10 @@ export default class DocumentProcessor {
         // console.log(pageText)
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
-                this.processPdfPage(pageText!);
+                await this.processPdfPage(pageText!);
                 return;
             case SupportedMimeTypes.TXT:
-                this.processTxtPage(pageText!, pageIndex);
+                await this.processTxtPage(pageText!, pageIndex);
                 return;
             default:
                 break;
