@@ -1,5 +1,5 @@
-import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
+import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import { StyleSheet, View } from "react-native";
 import { State, usePlaybackState } from "react-native-track-player";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
@@ -18,16 +18,16 @@ import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
 import Note from "@/src/data/wmdb/models/Note";
 import BookService from "@/src/data/wmdb/services/BookService";
 import NoteService from "@/src/data/wmdb/services/NoteService";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
+import { router } from "expo-router";
+import { useTranslation } from "react-i18next";
 import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
 import AddNoteModal from "../modals/AddNoteModal";
-import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import LoadingModal from "../modals/LoadingModal";
-import { router } from "expo-router";
-import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import { eventEmitter } from "../utils/EventEmitter";
-import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
-import { useTranslation } from "react-i18next";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
@@ -246,6 +246,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 visible={loadingModalVisible} 
                 changeVisibility={changeLoadingModalVisible}
                 onDismissModal={handleLoadingModalOnDismiss}
+                loadingText={t("player.loading_modal_text")}
             />
         </View>
     )
