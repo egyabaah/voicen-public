@@ -53,9 +53,10 @@ export default function DocumentViewer() {
       return;
     }
     setBook(fetchedBook);
-    storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
+    // setCurrentBook(bookId);
     if (bookId !== currentBook) {
       await playbackService.stop();
+      storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
       setCurrentBook(bookId);
     }
   };
