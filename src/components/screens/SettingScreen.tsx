@@ -1,4 +1,4 @@
-import { Linking, Platform, StyleSheet, Text, View } from "react-native";
+import { Alert, Linking, Platform, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "../ui/colors";
 import SettingListItem from "../list-items/SettingListItem";
@@ -10,18 +10,26 @@ import { ScrollView } from "react-native-gesture-handler";
 import Share, { ShareOptions } from 'react-native-share';
 import { settings_contact_us, settings_daily_tts_usage, settings_delete_account, settings_group_about_title, settings_group_account_title, settings_group_build_title, settings_group_preferences_title, settings_language, settings_log_out, settings_privacy_policy, settings_rate, settings_restore_purchase, settings_share, settings_upgrade_to_premium } from "../others/strings";
 import { useTranslation } from "react-i18next";
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import AppLanguageBottomSheetView from "./AppLanguageBS";
 import { useMMKVString } from "react-native-mmkv";
 import { useMMKV } from "react-native-mmkv";
 import { SupportedAppLanguages } from "@/src/i18n/languages";
+import { useDispatch, useSelector } from "react-redux";
+import { signOut } from "@/src/state/redux/auth/authSlice";
+import { AppDispatch, RootState } from "@/src/state/redux/store";
+import LoadingModal from "../modals/LoadingModal";
 
 export default function SettingScreen() : React.JSX.Element {
     const { t } = useTranslation();
     const MMKV = useMMKV({id: "general"});
     const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
-    const appLanguageBSRef = useRef<TrueSheet>(null)
+    const [loading, setLoading] = useState(false);
+    const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Loading..."
+
+    const appLanguageBSRef = useRef<TrueSheet>(null);
+    const dispatch = useDispatch<AppDispatch>();
     const url = 'https://apps.apple.com/us/app/ug-partner/id6448349079';
     const title = 'Past Questions App';
     const message = 'Hello friend, kindly access all your UG past questions and also calculate your FGPA from this newly updated app.\n\nIOS:\nhttps://apps.apple.com/us/app/ug-partner/id6448349079\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.uggradespartner\n';
@@ -52,6 +60,7 @@ export default function SettingScreen() : React.JSX.Element {
         message: `${message} ${url}`,
       },
     });
+
     async function handleShare(){
         try {
             await Share.open(shareOptions);
@@ -61,6 +70,7 @@ export default function SettingScreen() : React.JSX.Element {
             console.log(error)
         }
     }
+
     async function handleRate(){
         try {
             const androidPackageName = 'com.uggradespartner';
@@ -81,14 +91,32 @@ export default function SettingScreen() : React.JSX.Element {
             console.log(error)
         }
     }
+    
     async function handleLanguage() {
         appLanguageBSRef.current?.present();
     }
+
+    const handleSignOut = async () => {
+        try {
+            setLoading(true);
+            await dispatch(signOut()).unwrap();
+            // Handle successful signout if needed
+        } catch (error: any) {
+            // Handle any errors
+            Alert.alert(
+                'Sign Out Failed',
+                error.message || 'Failed to sign out'
+            );
+            console.error('SignOut Error:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
     return (
         // <SafeAreaView style={styles.scrollView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
                 <SingleItemCard 
-                    title="user6@example.com" 
+                    title={userEmail} 
                     iconName="account-circle" 
                     position={0}
                     subtitle={t("settings.upgrade_to_premium_text")}
@@ -142,6 +170,7 @@ export default function SettingScreen() : React.JSX.Element {
                         name={t("settings.log_out")}
                         iconName="logout-variant"
                         color={Colors.light.danger}
+                        onPress={handleSignOut}
                     />
                     <SettingListItem 
                         name={t("settings.delete_account")}
@@ -159,6 +188,12 @@ export default function SettingScreen() : React.JSX.Element {
                 </SettingsGroupView>
                 <AppLanguageBottomSheetView
                     sheetRef={appLanguageBSRef}
+                />
+                <LoadingModal 
+                    visible={loading} 
+                    changeVisibility={()=>{}}
+                    loadingText="Signing out..."
+                    disableClosePressable={true}
                 />
             </ScrollView>
 
