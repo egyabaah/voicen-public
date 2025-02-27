@@ -42,13 +42,14 @@ export class TextService {
             // Throw error:
             return [];
         }
-        // console.log("PaGE inDEX: ", pageIndex)
-
+        
         const lastPage = pageIndex < 0 ? this.lastAddedSentencePageIndex : pageIndex;
         let currentSentenceIndex = startingIndex;
         let currentPageIndex = lastPage;
         let remainingSentences = batchSize || SENTENCE_BATCH_SIZE;
         let newSentences: TSentenceDetail[] = [];
+        // console.log("PaGE inDEX: ", pageIndex)
+        // console.log("PaGE inDEX: ", this.documentProcessor.totalPageCount)
         if (!this.lastAddedPageSentences.length) {
             this.lastAddedPageSentences = this.documentProcessor.getPageManager(this.lastAddedSentencePageIndex)?.getSentences() || [];
         }
@@ -63,6 +64,7 @@ export class TextService {
             }
 
             const pageSentences = this.documentProcessor.getPageManager(currentPageIndex)?.getSentences();
+            // console.log(pageSentences);
             if (pageSentences === undefined) {
                 // console.log("BREAKING.........................")
                 break;
