@@ -1,3 +1,4 @@
+import React, { useEffect, useState } from "react"
 import storage from "@/src/data/rnmmkv/storage"
 import { TableNames } from "@/src/data/wmdb/enums/TableNames"
 import Book from "@/src/data/wmdb/models/Book"
@@ -5,10 +6,10 @@ import useDatabaseItem from "@/src/hooks/useDatabaseItem"
 import ServiceManager from "@/src/services/ServiceManager"
 import { Routes } from "@/src/types/Enums"
 import { SupportedMimeTypes } from "@/src/types/mimeTypes"
+import { TDownloadQueueItem } from "@/src/types/props"
 import { router } from "expo-router"
-import React, { useEffect, useState } from "react"
 import { Pressable, StyleSheet, Text, View } from "react-native"
-import { MMKV, useMMKVObject, useMMKVString } from "react-native-mmkv"
+import { useMMKVObject, useMMKVString } from "react-native-mmkv"
 import { State, usePlaybackState } from "react-native-track-player"
 import PressableIcon from "../buttons/PressableIcon"
 import { useSheet } from "../contexts/DefBottomSheetContext"
@@ -18,7 +19,6 @@ import Colors from "../ui/colors"
 import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
-import { TDownloadQueueItem } from "@/src/types/props"
 
 // Then, extract the content view into a separate component
 function PlayerContent({ 
@@ -31,7 +31,7 @@ function PlayerContent({
     title: string;
     fileType: SupportedMimeTypes;
     isPlaying: boolean;
-    onPlayPress: () => void;
+    onPlayPress: () => Promise<void>;
     onPress: () => void;
 }) {
     const iconName = FileIconNames[fileType];
@@ -87,7 +87,7 @@ function DownloadButton({ onPress }: { onPress: () => void }) {
 export default function MiniPlayerView() : React.JSX.Element {
     // const fileType = SupportedMimeTypes.PDF
     const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
-    const { downloadSheetRef, setSheetChildren} = useSheet();
+    const { downloadSheetRef } = useSheet();
     const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
     const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
 
@@ -102,12 +102,12 @@ export default function MiniPlayerView() : React.JSX.Element {
     const documentProcessor = ServiceManager.getService("DocumentProcessor");
     const webviewService = ServiceManager.getService("WebViewService");
     documentProcessor.setWebViewService(webviewService);
-    documentProcessor.setBookId(currentBookId || "");
-    if (currentBook){
-
-        documentProcessor.setFileType(currentBook!.fileType as SupportedMimeTypes);
-    }
-    documentProcessor.setDocumentUrl(currentBook?.localPath || "");
+    // if (currentBook){
+        
+    //     documentProcessor.setBookId(currentBookId!);
+    //     documentProcessor.setFileType(currentBook!.fileType as SupportedMimeTypes);
+    //     documentProcessor.setDocumentUrl(currentBook?.localPath || "");
+    // }
     const [bookId, setBookId] = useState<string>(""); 
 
     function displayDownloadProgressView(){
@@ -131,15 +131,21 @@ export default function MiniPlayerView() : React.JSX.Element {
             await playbackService.pause();
             return;
         }
+        if(!currentBook?.id){
+            return;
+        }
         // console.log("CURRENT BOOK ID: ", currentBook?.id)
         if (!playbackService.getBookId()){
-            await playbackService.setBookId(currentBook?.id || "");
+            // console.log("SETTING BOOKID: ..................");
+            await playbackService.setBookId(currentBook?.id);
+            // console.log("DONE SETTING BOOKID: ..................", playbackService.getBookId());
         }
         if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
             goToDocument()
         }
         // TODO: Handle if file does not exist
-
+        
+        // console.log("DONE SETTING BOOKID: ..................");
         // console.log("STARTING PLAYER")
         await playbackService.play();
         
