@@ -4,7 +4,7 @@ import supabaseApi from "../api/axios";
 import FileService from "./FileService";
 
 export default async function downloadFileFromSupabase(remoteUrl: string, userId: string, onProgress?: (progress: number) => void) {
-    console.log("DOWNLOADING FILE FROM SUPABASE.......", remoteUrl)
+    // console.log("DOWNLOADING FILE FROM SUPABASE.......", remoteUrl)
 
     try {
         const filesDir = await FileService.ensureFilesDirectoryExists();
@@ -56,7 +56,7 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
         // Write to local file
         await writeFile(localPath, base64Content, B64_ENCODING);
         
-        console.log('File downloaded successfully:', localPath);
+        // console.log('File downloaded successfully:', localPath);
         return localPath;
 
     } catch (err) {

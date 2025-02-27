@@ -31,7 +31,7 @@ async function checkFileExists(path: string): Promise<boolean> {
 }
 
 export default async function uploadFileToSupabase(localPath: string, fileName: string,  mimeType: MimeTypes, userId: string, onProgress?: (progress: number) => void) {
-    console.log("UPLOADING FILE TO SUPABASE.......")
+    // console.log("UPLOADING FILE TO SUPABASE.......")
 
     try {
         // const userId = user?.id;
@@ -40,7 +40,7 @@ export default async function uploadFileToSupabase(localPath: string, fileName: 
         // }
         // delay(3000)
         const uri ="file://" + localPath;
-        console.log("URI: ", uri);
+        // console.log("URI: ", uri);
         // const fileName = fileName;
         const arraybuffer = await fetch(uri).then((res) => res.arrayBuffer())
 
@@ -84,11 +84,11 @@ export default async function uploadFileToSupabase(localPath: string, fileName: 
     
             // if (error) throw error;
     
-            console.log('File uploaded successfully:', data);
+            // console.log('File uploaded successfully:', data);
     
             return data;
         }
-        console.log("File already uploaded")
+        // console.log("File already uploaded")
         return {fullPath: filePath, path: finalFileName, id: "00000000001"};
     } catch (err) {
         console.error('File upload failed:', err);
