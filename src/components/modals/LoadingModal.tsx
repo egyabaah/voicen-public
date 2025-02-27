@@ -30,7 +30,7 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
                     />
                 </View>)}
                 <View style={styles.loadingContainer}>
-                    <ActivityIndicator size={"large"} color={"black"}/>
+                    <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
                     <Text style={styles.loadingText}>{loadingText}</Text>
                 </View>
             </View>
