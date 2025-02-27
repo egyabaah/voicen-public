@@ -32,7 +32,7 @@
     <string name="onboarding_welcome_label">Welcome to Voicen</string>
     <string name="onboarding_subtitle_label">Discover how Voicen gives voice to your text. Transform the way you experience documents by listening on the go. Sign up now and bring your text to life!</string>
     <string name="auth_login_label">Login</string>
-    <string name="auth_sign_up_label">Sign Up</string>
+    <string name="auth_sign_up_label">Register</string>
     <string name="auth_reset_password_label">Reset password</string>
     <string name="auth_already_have_account_text">Already have an account?</string>
     <string name="auth_email_label">Email</string>
@@ -47,6 +47,15 @@
     <string name="auth_reset_password_intro_subtitle">Please enter the email you created your account with.</string>
     <string name="auth_forgot_password_intro_title">Forgot Password?</string>
     <string name="auth_forgot_password_intro_subtitle">Enter your email address and we will send you a link to reset your password.</string>
+    <string name="auth_sign_up_error_title">Sign Up Error</string>
+    <string name="auth_login_error_title">Login Error</string>
+    <string name="auth_unexpected_error_text">An unexpected error occurred</string>
+    <string name="auth_email_required">Email is required</string>
+    <string name="auth_password_required">Password is required</string>
+    <string name="auth_password_length_error">Password must be at least 8 characters</string>
+    <string name="auth_validation_error_title_text">Validation Error</string>
+    <string name="auth_verification_required_error_title_text">Verification Required</string>
+    <string name="auth_verification_required_error_message_text">Please check your inbox for email verification!</string>
     <string name="sliders_speed_label">Speed</string>
     <string name="sliders_speed_text_view_label">Speed:</string>
     <string name="sliders_pitch_label">Pitch</string>
