@@ -302,7 +302,8 @@ export type TButtonProps = {
     textColor?: ColorValue,
     alignSelf?: "auto" | FlexAlignType | undefined,
     borderColor?: ColorValue,
-    pressableStyle?: StyleProp<ViewStyle>
+    pressableStyle?: StyleProp<ViewStyle>,
+    disabled?: boolean,
 }
 
 export type TBottomSheetButtonProps = {

@@ -26,10 +26,12 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
                     marginLeft: props.marginLeft ?? undefined,
                     marginRight: props.marginRight ?? undefined,
                     alignSelf: props.alignSelf ?? undefined,
+                    opacity: props.disabled ? 0.5 : 1
                     // backgroundColor: "red"
                 }
             ]}
             onPress={props.onPress}
+            disabled={props.disabled}
             hitSlop={5}
         >
             {/* <RippleEffectView isPressedIn={isPressedIn} color={Colors.light.primaryColor}/> */}

@@ -24,10 +24,12 @@ export default function PrimaryButton(props: TButtonProps) : React.JSX.Element {
                     borderRadius: props.roundedCorners == false ? 8: 20,
                     marginTop: props.marginTop ?? Margins.xl,
                     marginBottom: props.marginBottom ?? Margins.xl,
+                    opacity: props.disabled ? 0.5 : 1
                 },
                 props.pressableStyle
             ]}
             onPress={props.onPress}
+            disabled={props.disabled}
         >
             <RippleEffectView isPressedIn={isPressedIn} />
             <View style={[
