@@ -1,35 +1,22 @@
-import React, { useEffect, useRef, useState } from "react";
-import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, Animated, useWindowDimensions } from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
-import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
-import { TAddOptionItemCardProps, TDownloadProgressItemCardProps } from "../../types/props";
-import GeneralStyles from "../ui/styles/generalStyles";
-import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { useIsFocused } from "@react-navigation/native";
-import { Margins } from "../ui/styles/styles";
-import { ImageBackground } from 'expo-image';
-import { SlideInRight } from "react-native-reanimated";
-import ProgressTracker from "../progress/ProgressTracker";
-import { SupportedMimeTypes } from "@/src/types/mimeTypes";
-import { FileIconNames } from "../others/constants";
-import MemoizedFileIcon from "../utils/MemoizedFileIcon";
-import BookService from "@/src/data/wmdb/services/BookService";
-import useDatabaseItem from "@/src/hooks/useDatabaseItem";
-import Book from "@/src/data/wmdb/models/Book";
 import { TableNames } from "@/src/data/wmdb/enums/TableNames";
+import Book from "@/src/data/wmdb/models/Book";
+import useDatabaseItem from "@/src/hooks/useDatabaseItem";
+import { SupportedMimeTypes } from "@/src/types/mimeTypes";
+import { ImageBackground } from 'expo-image';
+import React from "react";
+import { useTranslation } from "react-i18next";
+import { StyleSheet, Text, View } from "react-native";
+import { TDownloadProgressItemCardProps } from "../../types/props";
+import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
+import { FileIconNames } from "../others/constants";
+import ProgressTracker from "../progress/ProgressTracker";
+import Colors from "../ui/colors";
+import GeneralStyles from "../ui/styles/generalStyles";
+import { Margins } from "../ui/styles/styles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function DownloadProgressItemCard(props : TDownloadProgressItemCardProps): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
-
-    function handlePressIn(){
-        setIsPressedIn(true);
-        // pText
-    }
-    function handlePressOut(){
-        setIsPressedIn(false);
-    }
+    const { t } = useTranslation();
 
     const book = useDatabaseItem<Book>(TableNames.BOOKS, props.bookId)
     
@@ -73,7 +60,7 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, ]} numberOfLines={1}>{book.title}</Text>
-                    {props.type && (<Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={1}>{props.isActive? (props.type=== "download"? "Downloading" : "Uploading") : `Waiting to ${props.type === "download"? "download": "upload"}...` }</Text>)}
+                    {props.type && (<Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={1}>{props.isActive? (props.type=== "download"? t("download.progress_bs_downloading_text") : t("download.progress_bs_uploading_text")) : `${t("download.progress_bs_waiting_prefix_text")} ${props.type === "download"? t("download.progress_bs_waiting_download_text") : t("download.progress_bs_waiting_upload_text")}...` }</Text>)}
                 </View>
                 <View style={styles.progressBarView}>
                     <ProgressTracker
