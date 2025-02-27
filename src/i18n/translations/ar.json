@@ -4,19 +4,20 @@
     "text_subtitle": "اكتب أو الصق النص للاستماع",
     "link_title": "لصق رابط الويب",
     "link_subtitle": "استمع إلى محتوى أي موقع ويب",
-    "document_title": "أضف ملف PDF",
-    "document_subtitle": "أضف ملف PDF من جهازك",
+    "document_title": "إضافة مستند",
+    "document_subtitle": "أضف ملف PDF أو TXT من جهازك",
     "list_documents_title": "جميع ملفات PDF الموجودة على جهازك",
     "list_documents_subtitle": "قم بإدراج جميع ملفات PDF الموجودة على جهازك",
     "scan_title": "لصق رابط الويب",
     "scan_subtitle": "قم بلصق رابط لأي موقع للاستماع إلى محتواه",
-    "screen_title": "يضيف"
+    "screen_title": "يضيف",
+    "screen_loading_modal_text": "تحضير الوثيقة..."
   },
   "banners": {
     "upgrade_title": "الترقية إلى الإصدار المميز",
     "upgrade_subtitle": "استمتع بإمكانية الوصول غير المحدود إلى جميع الميزات",
     "new_features_title": "الميزات الجديدة",
-    "new_features_subtitle": "• الوضع الداكن \n• الأصوات غير المتصلة بالإنترنت",
+    "new_features_subtitle": "• الوضع الداكن • الأصوات غير المتصلة بالإنترنت",
     "special_offer_title": "العروض الخاصة",
     "special_offer_subtitle": "قريباً...",
     "more_title": "المزيد قادم",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "تسجيل الدخول",
-    "sign_up_label": "اشتراك",
+    "sign_up_label": "يسجل",
     "reset_password_label": "إعادة تعيين كلمة المرور",
     "already_have_account_text": "هل لديك حساب بالفعل؟",
     "email_label": "بريد إلكتروني",
@@ -54,11 +55,20 @@
     "signup_intro_title": "إنشاء حساب",
     "signup_intro_subtitle": "قم بإنشاء حساب الآن لإعطاء صوت لنصك",
     "login_intro_title": "مرحبًا بعودتك!",
-    "login_intro_subtitle": "قم بتسجيل الدخول للوصول إلى حسابك والمتابعة من حيث توقفت.",
+    "login_intro_subtitle": "قم بتسجيل الدخول للوصول إلى حسابك ومتابعة من حيث توقفت.",
     "reset_password_intro_title": "إعادة تعيين كلمة المرور",
     "reset_password_intro_subtitle": "الرجاء إدخال البريد الإلكتروني الذي قمت بإنشاء حسابك به.",
     "forgot_password_intro_title": "هل نسيت كلمة السر؟",
-    "forgot_password_intro_subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك."
+    "forgot_password_intro_subtitle": "أدخل عنوان بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور الخاصة بك.",
+    "sign_up_error_title": "خطأ في التسجيل",
+    "login_error_title": "خطأ في تسجيل الدخول",
+    "unexpected_error_text": "حدث خطأ غير متوقع",
+    "email_required": "البريد الإلكتروني مطلوب",
+    "password_required": "كلمة المرور مطلوبة",
+    "password_length_error": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل",
+    "validation_error_title_text": "خطأ التحقق",
+    "verification_required_error_title_text": "مطلوب التحقق",
+    "verification_required_error_message_text": "يرجى التحقق من صندوق الوارد الخاص بك للتحقق من البريد الإلكتروني!"
   },
   "sliders": {
     "speed_label": "سرعة",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "سرعة",
-    "voice_label_text": "صوت"
+    "voice_label_text": "صوت",
+    "loading_modal_text": "معالجة الوثيقة..."
   },
   "modal": {
     "edit_note_label_text": "تعديل الملاحظة",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "تمت إضافة ملاحظة جديدة",
     "note_added_action_text": "يحرر"
+  },
+  "download": {
+    "progress_bs_downloading_text": "جاري التنزيل",
+    "progress_bs_uploading_text": "جاري التحميل",
+    "progress_bs_waiting_prefix_text": "في انتظار",
+    "progress_bs_waiting_download_text": "تحميل",
+    "progress_bs_waiting_upload_text": "رفع"
+  },
+  "listcard": {
+    "more_text": "أكثر"
   }
 }

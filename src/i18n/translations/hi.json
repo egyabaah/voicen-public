@@ -1,22 +1,23 @@
 {
   "add": {
     "text_title": "मूलपाठ",
-    "text_subtitle": "सुनने के लिए टेक्स्ट टाइप करें या पेस्ट करें",
+    "text_subtitle": "सुनने के लिए टेक्स्ट टाइप या पेस्ट करें",
     "link_title": "वेब लिंक चिपकाएँ",
     "link_subtitle": "किसी भी वेबसाइट की सामग्री सुनें",
-    "document_title": "एक पीडीएफ फाइल जोड़ें",
-    "document_subtitle": "अपने डिवाइस से PDF फ़ाइल जोड़ें",
+    "document_title": "दस्तावेज़ जोड़ें",
+    "document_subtitle": "अपने डिवाइस से PDF या TXT फ़ाइल जोड़ें",
     "list_documents_title": "आपके डिवाइस पर सभी PDF फ़ाइलें",
     "list_documents_subtitle": "अपने डिवाइस पर सभी PDF फ़ाइलों की सूची बनाएं",
     "scan_title": "वेब लिंक चिपकाएँ",
     "scan_subtitle": "किसी भी वेबसाइट की सामग्री सुनने के लिए उसका लिंक चिपकाएँ",
-    "screen_title": "जोड़ना"
+    "screen_title": "जोड़ना",
+    "screen_loading_modal_text": "दस्तावेज़ तैयार कर रहा हूँ..."
   },
   "banners": {
     "upgrade_title": "प्रीमियम में अपग्रेड करें",
     "upgrade_subtitle": "सभी सुविधाओं तक असीमित पहुंच का आनंद लें",
     "new_features_title": "नई सुविधाओं",
-    "new_features_subtitle": "• डार्क मोड \n• ऑफ़लाइन वॉयस",
+    "new_features_subtitle": "• डार्क मोड • ऑफ़लाइन वॉयस",
     "special_offer_title": "खास पेशकश",
     "special_offer_subtitle": "जल्द आ रहा है...",
     "more_title": "और भी आने को है",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "लॉग इन करें",
-    "sign_up_label": "साइन अप करें",
+    "sign_up_label": "पंजीकरण करवाना",
     "reset_password_label": "पासवर्ड रीसेट",
     "already_have_account_text": "क्या आपके पास पहले से एक खाता मौजूद है?",
     "email_label": "ईमेल",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "पासवर्ड रीसेट",
     "reset_password_intro_subtitle": "कृपया वह ईमेल दर्ज करें जिससे आपने अपना खाता बनाया था.",
     "forgot_password_intro_title": "पासवर्ड भूल गए?",
-    "forgot_password_intro_subtitle": "अपना ईमेल पता दर्ज करें और हम आपको अपना पासवर्ड रीसेट करने के लिए एक लिंक भेजेंगे."
+    "forgot_password_intro_subtitle": "अपना ईमेल पता दर्ज करें और हम आपको अपना पासवर्ड रीसेट करने के लिए एक लिंक भेजेंगे.",
+    "sign_up_error_title": "साइन अप त्रुटि",
+    "login_error_title": "लॉगिन त्रुटि",
+    "unexpected_error_text": "एक अप्रत्याशित त्रुटि हुई",
+    "email_required": "ईमेल की जरूरत है",
+    "password_required": "पासवर्ड आवश्यक है",
+    "password_length_error": "पासवर्ड कम से कम 8 वर्णों का होना चाहिए",
+    "validation_error_title_text": "सत्यापन त्रुटि",
+    "verification_required_error_title_text": "सत्यापन आवश्यक है",
+    "verification_required_error_message_text": "कृपया ईमेल सत्यापन के लिए अपना इनबॉक्स जांचें!"
   },
   "sliders": {
     "speed_label": "रफ़्तार",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "रफ़्तार",
-    "voice_label_text": "आवाज़"
+    "voice_label_text": "आवाज़",
+    "loading_modal_text": "दस्तावेज़ संसाधित किया जा रहा है..."
   },
   "modal": {
     "edit_note_label_text": "नोट संपादित करें",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "नया नोट जोड़ा गया",
     "note_added_action_text": "संपादन करना"
+  },
+  "download": {
+    "progress_bs_downloading_text": "डाउनलोड",
+    "progress_bs_uploading_text": "अपलोड हो रहा है",
+    "progress_bs_waiting_prefix_text": "प्रतीक्षा कर रहा हूँ",
+    "progress_bs_waiting_download_text": "डाउनलोड करना",
+    "progress_bs_waiting_upload_text": "अपलोड करें"
+  },
+  "listcard": {
+    "more_text": "अधिक"
   }
 }

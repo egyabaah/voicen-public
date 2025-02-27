@@ -4,19 +4,20 @@
     "text_subtitle": "Ketik atau tempel teks untuk mendengarkan",
     "link_title": "Tempel Tautan Web",
     "link_subtitle": "Dengarkan konten situs web mana pun",
-    "document_title": "Tambahkan file PDF",
-    "document_subtitle": "Tambahkan file PDF dari perangkat Anda",
+    "document_title": "Tambahkan dokumen",
+    "document_subtitle": "Tambahkan file PDF atau TXT dari perangkat Anda",
     "list_documents_title": "Semua file PDF di perangkat Anda",
     "list_documents_subtitle": "Daftar semua file PDF di perangkat Anda",
     "scan_title": "Tempel Tautan Web",
     "scan_subtitle": "Tempel tautan ke situs web mana pun untuk mendengarkan kontennya",
-    "screen_title": "Menambahkan"
+    "screen_title": "Menambahkan",
+    "screen_loading_modal_text": "Mempersiapkan dokumen..."
   },
   "banners": {
     "upgrade_title": "Tingkatkan ke Premium",
     "upgrade_subtitle": "Nikmati akses tak terbatas ke semua fitur",
     "new_features_title": "Fitur Baru",
-    "new_features_subtitle": "• Mode Gelap \n• Suara Offline",
+    "new_features_subtitle": "• Mode Gelap • Suara Offline",
     "special_offer_title": "Penawaran Khusus",
     "special_offer_subtitle": "Segera hadir...",
     "more_title": "Akan ada lebih banyak lagi",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "Login",
-    "sign_up_label": "Mendaftar",
+    "sign_up_label": "Daftar",
     "reset_password_label": "Setel ulang kata sandi",
     "already_have_account_text": "Sudah punya akun?",
     "email_label": "E-mail",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Setel Ulang Kata Sandi",
     "reset_password_intro_subtitle": "Silakan masukkan email yang Anda gunakan untuk membuat akun.",
     "forgot_password_intro_title": "Lupa Kata Sandi?",
-    "forgot_password_intro_subtitle": "Masukkan alamat email Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda."
+    "forgot_password_intro_subtitle": "Masukkan alamat email Anda dan kami akan mengirimkan tautan untuk mengatur ulang kata sandi Anda.",
+    "sign_up_error_title": "Kesalahan Pendaftaran",
+    "login_error_title": "Kesalahan Masuk",
+    "unexpected_error_text": "Terjadi kesalahan tak terduga",
+    "email_required": "Email diperlukan",
+    "password_required": "Kata sandi diperlukan",
+    "password_length_error": "Kata sandi harus minimal 8 karakter",
+    "validation_error_title_text": "Kesalahan Validasi",
+    "verification_required_error_title_text": "Verifikasi Diperlukan",
+    "verification_required_error_message_text": "Silakan periksa kotak masuk Anda untuk verifikasi email!"
   },
   "sliders": {
     "speed_label": "Kecepatan",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Kecepatan",
-    "voice_label_text": "Suara"
+    "voice_label_text": "Suara",
+    "loading_modal_text": "Sedang memproses dokumen..."
   },
   "modal": {
     "edit_note_label_text": "Edit Catatan",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Catatan baru ditambahkan",
     "note_added_action_text": "SUNTING"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Sedang mengunduh",
+    "progress_bs_uploading_text": "Mengunggah",
+    "progress_bs_waiting_prefix_text": "Menunggu untuk",
+    "progress_bs_waiting_download_text": "Unduh",
+    "progress_bs_waiting_upload_text": "mengunggah"
+  },
+  "listcard": {
+    "more_text": "Lagi"
   }
 }

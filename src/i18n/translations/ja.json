@@ -4,19 +4,20 @@
     "text_subtitle": "聞くにはテキストを入力または貼り付けてください",
     "link_title": "Web リンクを貼り付ける",
     "link_subtitle": "あらゆるウェブサイトのコンテンツを聴く",
-    "document_title": "PDF ファイルを追加する",
-    "document_subtitle": "デバイスから PDF ファイルを追加する",
+    "document_title": "ドキュメントを追加する",
+    "document_subtitle": "デバイスから PDF または TXT ファイルを追加する",
     "list_documents_title": "デバイス上のすべての PDF ファイル",
     "list_documents_subtitle": "デバイス上のすべての PDF ファイルを一覧表示します",
     "scan_title": "Web リンクを貼り付ける",
     "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けてそのコンテンツを聴く",
-    "screen_title": "追加"
+    "screen_title": "追加",
+    "screen_loading_modal_text": "ドキュメントを準備しています..."
   },
   "banners": {
     "upgrade_title": "プレミアムにアップグレード",
     "upgrade_subtitle": "すべての機能に無制限にアクセスできます",
     "new_features_title": "新機能",
-    "new_features_subtitle": "• ダークモード \n• オフライン音声",
+    "new_features_subtitle": "• ダークモード • オフライン音声",
     "special_offer_title": "特別オファー",
     "special_offer_subtitle": "近日公開...",
     "more_title": "今後もさらに",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "ログイン",
-    "sign_up_label": "サインアップ",
+    "sign_up_label": "登録する",
     "reset_password_label": "パスワードをリセット",
     "already_have_account_text": "すでにアカウントをお持ちですか?",
     "email_label": "メール",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "パスワードをリセット",
     "reset_password_intro_subtitle": "アカウントを作成したメールアドレスを入力してください。",
     "forgot_password_intro_title": "パスワードをお忘れですか？",
-    "forgot_password_intro_subtitle": "メールアドレスを入力すると、パスワードをリセットするためのリンクが送信されます。"
+    "forgot_password_intro_subtitle": "メールアドレスを入力すると、パスワードをリセットするためのリンクが送信されます。",
+    "sign_up_error_title": "サインアップエラー",
+    "login_error_title": "ログインエラー",
+    "unexpected_error_text": "予期しないエラーが発生しました",
+    "email_required": "メールアドレスは必須です",
+    "password_required": "パスワードが必要です",
+    "password_length_error": "パスワードは 8 文字以上でなければなりません",
+    "validation_error_title_text": "検証エラー",
+    "verification_required_error_title_text": "確認が必要です",
+    "verification_required_error_message_text": "メールの確認のため受信トレイを確認してください。"
   },
   "sliders": {
     "speed_label": "スピード",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "スピード",
-    "voice_label_text": "声"
+    "voice_label_text": "声",
+    "loading_modal_text": "ドキュメントを処理中..."
   },
   "modal": {
     "edit_note_label_text": "メモを編集",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "新しいメモが追加されました",
     "note_added_action_text": "編集"
+  },
+  "download": {
+    "progress_bs_downloading_text": "ダウンロード中",
+    "progress_bs_uploading_text": "アップロード中",
+    "progress_bs_waiting_prefix_text": "待っています",
+    "progress_bs_waiting_download_text": "ダウンロード",
+    "progress_bs_waiting_upload_text": "アップロード"
+  },
+  "listcard": {
+    "more_text": "もっと"
   }
 }

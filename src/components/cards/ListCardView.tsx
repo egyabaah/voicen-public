@@ -11,11 +11,13 @@ import Book from "@/src/data/wmdb/models/Book";
 import Divider from "../utils/Divider";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
+import { useTranslation } from "react-i18next";
 
 const positionMapper = [3, 2, 1]
 
 export default function ListCardView(props: TListCardViewProps): React.JSX.Element {
     const [data, setData] = useState<Book[]>([]);
+    const { t } = useTranslation();
     const RenderBookItem: ListRenderItem<Book> = ({ item, index }) => {
         return (
             <FileListItem
@@ -83,7 +85,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                     nestedScrollEnabled
                 />
                 {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>
-                    <Text style={GeneralStyles.titleText}>{more_text}</Text>
+                    <Text style={GeneralStyles.titleText}>{t("listcard.more_text")}</Text>
                 </Pressable>)
                 }
             </View>

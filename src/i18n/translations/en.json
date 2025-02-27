@@ -4,13 +4,14 @@
     "text_subtitle": "Type or paste text to listen",
     "link_title": "Paste a Web Link",
     "link_subtitle": "Listen to the content of any website",
-    "document_title": "Add a PDF file",
-    "document_subtitle": "Add a PDF file from your device",
+    "document_title": "Add a document",
+    "document_subtitle": "Add a PDF or TXT file from your device",
     "list_documents_title": "All PDF files on your device",
     "list_documents_subtitle": "List all PDF files on your device",
     "scan_title": "Paste a Web Link",
     "scan_subtitle": "Paste a link to any website to listen to its content",
-    "screen_title": "Add"
+    "screen_title": "Add",
+    "screen_loading_modal_text": "Preparing document..."
   },
   "banners": {
     "upgrade_title": "Upgrade to Premium",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "Login",
-    "sign_up_label": "Sign Up",
+    "sign_up_label": "Register",
     "reset_password_label": "Reset password",
     "already_have_account_text": "Already have an account?",
     "email_label": "Email",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Reset Password",
     "reset_password_intro_subtitle": "Please enter the email you created your account with.",
     "forgot_password_intro_title": "Forgot Password?",
-    "forgot_password_intro_subtitle": "Enter your email address and we'll send you a link to reset your password."
+    "forgot_password_intro_subtitle": "Enter your email address and we will send you a link to reset your password.",
+    "sign_up_error_title": "Sign Up Error",
+    "login_error_title": "Login Error",
+    "unexpected_error_text": "An unexpected error occurred",
+    "email_required": "Email is required",
+    "password_required": "Password is required",
+    "password_length_error": "Password must be at least 8 characters",
+    "validation_error_title_text": "Validation Error",
+    "verification_required_error_title_text": "Verification Required",
+    "verification_required_error_message_text": "Please check your inbox for email verification!"
   },
   "sliders": {
     "speed_label": "Speed",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Speed",
-    "voice_label_text": "Voice"
+    "voice_label_text": "Voice",
+    "loading_modal_text": "Processing document..."
   },
   "modal": {
     "edit_note_label_text": "Edit Note",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "New note added",
     "note_added_action_text": "EDIT"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Downloading",
+    "progress_bs_uploading_text": "Uploading",
+    "progress_bs_waiting_prefix_text": "Waiting to",
+    "progress_bs_waiting_download_text": "download",
+    "progress_bs_waiting_upload_text": "upload"
+  },
+  "listcard": {
+    "more_text": "More"
   }
 }

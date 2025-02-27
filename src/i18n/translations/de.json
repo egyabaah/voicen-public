@@ -4,19 +4,20 @@
     "text_subtitle": "Geben Sie Text ein oder fügen Sie ihn ein, um ihn anzuhören",
     "link_title": "Einfügen eines Weblinks",
     "link_subtitle": "Hören Sie sich den Inhalt jeder beliebigen Website an",
-    "document_title": "Fügen Sie eine PDF-Datei hinzu",
-    "document_subtitle": "Fügen Sie eine PDF-Datei von Ihrem Gerät hinzu",
+    "document_title": "Hinzufügen eines Dokuments",
+    "document_subtitle": "Fügen Sie eine PDF- oder TXT-Datei von Ihrem Gerät hinzu",
     "list_documents_title": "Alle PDF-Dateien auf Ihrem Gerät",
     "list_documents_subtitle": "Listen Sie alle PDF-Dateien auf Ihrem Gerät auf",
     "scan_title": "Einfügen eines Weblinks",
     "scan_subtitle": "Fügen Sie einen Link zu einer beliebigen Website ein, um deren Inhalt anzuhören",
-    "screen_title": "Hinzufügen"
+    "screen_title": "Hinzufügen",
+    "screen_loading_modal_text": "Dokument wird vorbereitet..."
   },
   "banners": {
     "upgrade_title": "Upgrade auf Premium",
     "upgrade_subtitle": "Genießen Sie uneingeschränkten Zugriff auf alle Funktionen",
     "new_features_title": "Neue Features",
-    "new_features_subtitle": "• Dunkler Modus \n• Offline-Stimmen",
+    "new_features_subtitle": "• Dunkler Modus • Offline-Stimmen",
     "special_offer_title": "Sonderangebote",
     "special_offer_subtitle": "Demnächst verfügbar...",
     "more_title": "Weitere folgen",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "Login",
-    "sign_up_label": "Melden Sie sich an",
+    "sign_up_label": "Registrieren",
     "reset_password_label": "Passwort zurücksetzen",
     "already_have_account_text": "Hast du schon ein Konto?",
     "email_label": "E-Mail",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Passwort zurücksetzen",
     "reset_password_intro_subtitle": "Bitte geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Konto erstellt haben.",
     "forgot_password_intro_title": "Passwort vergessen?",
-    "forgot_password_intro_subtitle": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts."
+    "forgot_password_intro_subtitle": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
+    "sign_up_error_title": "Fehler bei der Anmeldung",
+    "login_error_title": "Anmeldefehler",
+    "unexpected_error_text": "Ein unerwarteter Fehler ist aufgetreten",
+    "email_required": "E-Mail ist erforderlich",
+    "password_required": "Passwort erforderlich ist",
+    "password_length_error": "Das Passwort muss mindestens 8 Zeichen lang sein",
+    "validation_error_title_text": "Validierungsfehler",
+    "verification_required_error_title_text": "Überprüfung erforderlich",
+    "verification_required_error_message_text": "Bitte überprüfen Sie Ihren Posteingang auf E-Mail-Bestätigung!"
   },
   "sliders": {
     "speed_label": "Geschwindigkeit",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Geschwindigkeit",
-    "voice_label_text": "Stimme"
+    "voice_label_text": "Stimme",
+    "loading_modal_text": "Dokument wird verarbeitet..."
   },
   "modal": {
     "edit_note_label_text": "Notiz bearbeiten",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Neue Notiz hinzugefügt",
     "note_added_action_text": "BEARBEITEN"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Herunterladen",
+    "progress_bs_uploading_text": "Hochladen",
+    "progress_bs_waiting_prefix_text": "Warten auf",
+    "progress_bs_waiting_download_text": "herunterladen",
+    "progress_bs_waiting_upload_text": "hochladen"
+  },
+  "listcard": {
+    "more_text": "Mehr"
   }
 }

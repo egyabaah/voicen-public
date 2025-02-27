@@ -4,19 +4,20 @@
     "text_subtitle": "Nhập hoặc dán văn bản để nghe",
     "link_title": "Dán một liên kết web",
     "link_subtitle": "Nghe nội dung của bất kỳ trang web nào",
-    "document_title": "Thêm một tập tin PDF",
-    "document_subtitle": "Thêm tệp PDF từ thiết bị của bạn",
+    "document_title": "Thêm một tài liệu",
+    "document_subtitle": "Thêm tệp PDF hoặc TXT từ thiết bị của bạn",
     "list_documents_title": "Tất cả các tập tin PDF trên thiết bị của bạn",
     "list_documents_subtitle": "Liệt kê tất cả các tệp PDF trên thiết bị của bạn",
     "scan_title": "Dán một liên kết web",
     "scan_subtitle": "Dán liên kết đến bất kỳ trang web nào để nghe nội dung của nó",
-    "screen_title": "Thêm vào"
+    "screen_title": "Thêm vào",
+    "screen_loading_modal_text": "Đang chuẩn bị tài liệu..."
   },
   "banners": {
     "upgrade_title": "Nâng cấp lên Premium",
     "upgrade_subtitle": "Tận hưởng quyền truy cập không giới hạn vào tất cả các tính năng",
     "new_features_title": "Tính năng mới",
-    "new_features_subtitle": "• Chế độ tối \n• Giọng nói ngoại tuyến",
+    "new_features_subtitle": "• Chế độ tối • Giọng nói ngoại tuyến",
     "special_offer_title": "Khuyến mại đặc biệt",
     "special_offer_subtitle": "Sắp ra mắt...",
     "more_title": "Sẽ có thêm nữa",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Đặt lại mật khẩu",
     "reset_password_intro_subtitle": "Vui lòng nhập email bạn dùng để tạo tài khoản.",
     "forgot_password_intro_title": "Quên mật khẩu?",
-    "forgot_password_intro_subtitle": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu."
+    "forgot_password_intro_subtitle": "Nhập địa chỉ email của bạn và chúng tôi sẽ gửi cho bạn liên kết để đặt lại mật khẩu.",
+    "sign_up_error_title": "Lỗi Đăng ký",
+    "login_error_title": "Lỗi đăng nhập",
+    "unexpected_error_text": "Đã xảy ra lỗi không mong muốn",
+    "email_required": "Email là bắt buộc",
+    "password_required": "Mật khẩu là bắt buộc",
+    "password_length_error": "Mật khẩu phải có ít nhất 8 ký tự",
+    "validation_error_title_text": "Lỗi xác thực",
+    "verification_required_error_title_text": "Yêu cầu xác minh",
+    "verification_required_error_message_text": "Vui lòng kiểm tra hộp thư đến của bạn để xác minh email!"
   },
   "sliders": {
     "speed_label": "Tốc độ",
@@ -80,7 +90,7 @@
       "account_title": "TÀI KHOẢN",
       "build_title": "XÂY DỰNG"
     },
-    "daily_tts_usage": "Sử dụng TTS hằng ngày",
+    "daily_tts_usage": "Sử dụng TTS hàng ngày",
     "dark_mode": "Chế độ tối",
     "version": "Phiên bản",
     "terms_of_service": "Điều khoản dịch vụ",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Tốc độ",
-    "voice_label_text": "Tiếng nói"
+    "voice_label_text": "Tiếng nói",
+    "loading_modal_text": "Đang xử lý tài liệu..."
   },
   "modal": {
     "edit_note_label_text": "Chỉnh sửa Ghi chú",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Ghi chú mới được thêm vào",
     "note_added_action_text": "BIÊN TẬP"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Đang tải xuống",
+    "progress_bs_uploading_text": "Đang tải lên",
+    "progress_bs_waiting_prefix_text": "Đang chờ đợi",
+    "progress_bs_waiting_download_text": "tải về",
+    "progress_bs_waiting_upload_text": "tải lên"
+  },
+  "listcard": {
+    "more_text": "Hơn"
   }
 }

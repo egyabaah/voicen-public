@@ -3,20 +3,21 @@
     "text_title": "Tekst",
     "text_subtitle": "Wpisz lub wklej tekst, aby posłuchać",
     "link_title": "Wklej link internetowy",
-    "link_subtitle": "Słuchaj zawartości dowolnej witryny internetowej",
-    "document_title": "Dodaj plik PDF",
-    "document_subtitle": "Dodaj plik PDF ze swojego urządzenia",
+    "link_subtitle": "Posłuchaj zawartości dowolnej witryny internetowej",
+    "document_title": "Dodaj dokument",
+    "document_subtitle": "Dodaj plik PDF lub TXT ze swojego urządzenia",
     "list_documents_title": "Wszystkie pliki PDF na Twoim urządzeniu",
     "list_documents_subtitle": "Wyświetl wszystkie pliki PDF na swoim urządzeniu",
     "scan_title": "Wklej link internetowy",
     "scan_subtitle": "Wklej link do dowolnej witryny internetowej, aby posłuchać jej zawartości",
-    "screen_title": "Dodać"
+    "screen_title": "Dodać",
+    "screen_loading_modal_text": "Przygotowywanie dokumentu..."
   },
   "banners": {
     "upgrade_title": "Uaktualnij do wersji Premium",
     "upgrade_subtitle": "Ciesz się nieograniczonym dostępem do wszystkich funkcji",
     "new_features_title": "Nowe funkcje",
-    "new_features_subtitle": "• Tryb ciemny \n• Głosy offline",
+    "new_features_subtitle": "• Tryb ciemny • Głosy offline",
     "special_offer_title": "Oferty specjalne",
     "special_offer_subtitle": "Już wkrótce...",
     "more_title": "Więcej wkrótce",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "Login",
-    "sign_up_label": "Zapisać się",
+    "sign_up_label": "Rejestr",
     "reset_password_label": "Zresetuj hasło",
     "already_have_account_text": "Masz już konto?",
     "email_label": "E-mail",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Zresetuj hasło",
     "reset_password_intro_subtitle": "Proszę wpisać adres e-mail użyty do utworzenia konta.",
     "forgot_password_intro_title": "Zapomniałeś hasła?",
-    "forgot_password_intro_subtitle": "Podaj swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła."
+    "forgot_password_intro_subtitle": "Wprowadź swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła.",
+    "sign_up_error_title": "Błąd rejestracji",
+    "login_error_title": "Błąd logowania",
+    "unexpected_error_text": "Wystąpił nieoczekiwany błąd",
+    "email_required": "Adres e-mail jest wymagany",
+    "password_required": "Hasło jest wymagane",
+    "password_length_error": "Hasło musi mieć co najmniej 8 znaków",
+    "validation_error_title_text": "Błąd walidacji",
+    "verification_required_error_title_text": "Wymagana weryfikacja",
+    "verification_required_error_message_text": "Sprawdź swoją skrzynkę odbiorczą pod kątem weryfikacji adresu e-mail!"
   },
   "sliders": {
     "speed_label": "Prędkość",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Prędkość",
-    "voice_label_text": "Głos"
+    "voice_label_text": "Głos",
+    "loading_modal_text": "Przetwarzanie dokumentu..."
   },
   "modal": {
     "edit_note_label_text": "Edytuj notatkę",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Dodano nową notatkę",
     "note_added_action_text": "REDAGOWAĆ"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Ściąganie",
+    "progress_bs_uploading_text": "Przesyłanie",
+    "progress_bs_waiting_prefix_text": "Czekam na",
+    "progress_bs_waiting_download_text": "pobierać",
+    "progress_bs_waiting_upload_text": "wgrywać"
+  },
+  "listcard": {
+    "more_text": "Więcej"
   }
 }

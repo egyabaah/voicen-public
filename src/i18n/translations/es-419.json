@@ -4,19 +4,20 @@
     "text_subtitle": "Escribe o pega el texto para escuchar",
     "link_title": "Pegar un enlace web",
     "link_subtitle": "Escuche el contenido de cualquier sitio web",
-    "document_title": "Agregar un archivo PDF",
-    "document_subtitle": "Añade un archivo PDF desde tu dispositivo",
+    "document_title": "Agregar un documento",
+    "document_subtitle": "Añade un archivo PDF o TXT desde tu dispositivo",
     "list_documents_title": "Todos los archivos PDF en su dispositivo",
     "list_documents_subtitle": "Listar todos los archivos PDF en su dispositivo",
     "scan_title": "Pegar un enlace web",
     "scan_subtitle": "Pegue un enlace a cualquier sitio web para escuchar su contenido.",
-    "screen_title": "Agregar"
+    "screen_title": "Agregar",
+    "screen_loading_modal_text": "Preparando documento..."
   },
   "banners": {
     "upgrade_title": "Actualizar a Premium",
     "upgrade_subtitle": "Disfrute de acceso ilimitado a todas las funciones.",
     "new_features_title": "Nuevas funciones",
-    "new_features_subtitle": "• Modo oscuro \n• Voces sin conexión",
+    "new_features_subtitle": "• Modo oscuro • Voces sin conexión",
     "special_offer_title": "Ofertas especiales",
     "special_offer_subtitle": "Muy pronto...",
     "more_title": "Más por venir",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "Acceso",
-    "sign_up_label": "Inscribirse",
+    "sign_up_label": "Registro",
     "reset_password_label": "Restablecer contraseña",
     "already_have_account_text": "¿Ya tienes una cuenta?",
     "email_label": "Correo electrónico",
@@ -56,9 +57,18 @@
     "login_intro_title": "¡Bienvenido de nuevo!",
     "login_intro_subtitle": "Inicia sesión para acceder a tu cuenta y continuar donde lo dejaste.",
     "reset_password_intro_title": "Restablecer contraseña",
-    "reset_password_intro_subtitle": "Por favor, introduzca el correo electrónico con el que creó su cuenta.",
+    "reset_password_intro_subtitle": "Por favor ingrese el correo electrónico con el que creó su cuenta.",
     "forgot_password_intro_title": "¿Has olvidado tu contraseña?",
-    "forgot_password_intro_subtitle": "Ingrese su dirección de correo electrónico y le enviaremos un enlace para restablecer su contraseña."
+    "forgot_password_intro_subtitle": "Ingrese su dirección de correo electrónico y le enviaremos un enlace para restablecer su contraseña.",
+    "sign_up_error_title": "Error de registro",
+    "login_error_title": "Error de inicio de sesión",
+    "unexpected_error_text": "Se produjo un error inesperado",
+    "email_required": "Se requiere correo electrónico",
+    "password_required": "Se requiere contraseña",
+    "password_length_error": "La contraseña debe tener al menos 8 caracteres",
+    "validation_error_title_text": "Error de validación",
+    "verification_required_error_title_text": "Se requiere verificación",
+    "verification_required_error_message_text": "¡Por favor revise su bandeja de entrada para verificar el correo electrónico!"
   },
   "sliders": {
     "speed_label": "Velocidad",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Velocidad",
-    "voice_label_text": "Voz"
+    "voice_label_text": "Voz",
+    "loading_modal_text": "Procesando documento..."
   },
   "modal": {
     "edit_note_label_text": "Editar nota",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Nueva nota añadida",
     "note_added_action_text": "EDITAR"
+  },
+  "download": {
+    "progress_bs_downloading_text": "Descargando",
+    "progress_bs_uploading_text": "Subiendo",
+    "progress_bs_waiting_prefix_text": "Esperando a",
+    "progress_bs_waiting_download_text": "descargar",
+    "progress_bs_waiting_upload_text": "subir"
+  },
+  "listcard": {
+    "more_text": "Más"
   }
 }

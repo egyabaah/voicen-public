@@ -4,19 +4,20 @@
     "text_subtitle": "พิมพ์หรือวางข้อความเพื่อฟัง",
     "link_title": "วางลิงค์เว็บไซต์",
     "link_subtitle": "ฟังเนื้อหาจากเว็บไซต์ใด ๆ",
-    "document_title": "เพิ่มไฟล์ PDF",
-    "document_subtitle": "เพิ่มไฟล์ PDF จากอุปกรณ์ของคุณ",
+    "document_title": "เพิ่มเอกสาร",
+    "document_subtitle": "เพิ่มไฟล์ PDF หรือ TXT จากอุปกรณ์ของคุณ",
     "list_documents_title": "ไฟล์ PDF ทั้งหมดบนอุปกรณ์ของคุณ",
     "list_documents_subtitle": "แสดงรายการไฟล์ PDF ทั้งหมดในอุปกรณ์ของคุณ",
     "scan_title": "วางลิงค์เว็บไซต์",
     "scan_subtitle": "วางลิงก์ไปยังเว็บไซต์ใด ๆ เพื่อฟังเนื้อหา",
-    "screen_title": "เพิ่ม"
+    "screen_title": "เพิ่ม",
+    "screen_loading_modal_text": "กำลังเตรียมเอกสาร..."
   },
   "banners": {
     "upgrade_title": "อัพเกรดเป็นพรีเมี่ยม",
     "upgrade_subtitle": "เพลิดเพลินกับการเข้าถึงฟีเจอร์ต่างๆ ได้ไม่จำกัด",
     "new_features_title": "คุณสมบัติใหม่",
-    "new_features_subtitle": "• โหมดมืด \n• เสียงออฟไลน์",
+    "new_features_subtitle": "• โหมดมืด • เสียงออฟไลน์",
     "special_offer_title": "ข้อเสนอพิเศษ",
     "special_offer_subtitle": "เร็วๆ นี้...",
     "more_title": "จะมีเพิ่มเติมมาอีก",
@@ -44,7 +45,7 @@
   },
   "auth": {
     "login_label": "เข้าสู่ระบบ",
-    "sign_up_label": "สมัครสมาชิก",
+    "sign_up_label": "ลงทะเบียน",
     "reset_password_label": "รีเซ็ตรหัสผ่าน",
     "already_have_account_text": "มีบัญชีอยู่แล้วใช่ไหม?",
     "email_label": "อีเมล",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "รีเซ็ตรหัสผ่าน",
     "reset_password_intro_subtitle": "กรุณากรอกอีเมล์ที่คุณใช้สร้างบัญชี",
     "forgot_password_intro_title": "ลืมรหัสผ่าน?",
-    "forgot_password_intro_subtitle": "ป้อนที่อยู่อีเมลของคุณและเราจะส่งลิงก์สำหรับรีเซ็ตรหัสผ่านของคุณ"
+    "forgot_password_intro_subtitle": "ป้อนที่อยู่อีเมลของคุณและเราจะส่งลิงก์สำหรับรีเซ็ตรหัสผ่านของคุณ",
+    "sign_up_error_title": "ลงทะเบียนผิดพลาด",
+    "login_error_title": "ข้อผิดพลาดในการเข้าสู่ระบบ",
+    "unexpected_error_text": "เกิดข้อผิดพลาดที่ไม่คาดคิด",
+    "email_required": "จำเป็นต้องระบุอีเมล",
+    "password_required": "จำเป็นต้องมีรหัสผ่าน",
+    "password_length_error": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+    "validation_error_title_text": "ข้อผิดพลาดในการตรวจสอบ",
+    "verification_required_error_title_text": "จำเป็นต้องมีการตรวจสอบ",
+    "verification_required_error_message_text": "กรุณาตรวจสอบกล่องจดหมายของคุณเพื่อยืนยันอีเมล์!"
   },
   "sliders": {
     "speed_label": "ความเร็ว",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "ความเร็ว",
-    "voice_label_text": "เสียง"
+    "voice_label_text": "เสียง",
+    "loading_modal_text": "กำลังดำเนินการเอกสาร..."
   },
   "modal": {
     "edit_note_label_text": "แก้ไขหมายเหตุ",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "เพิ่มหมายเหตุใหม่",
     "note_added_action_text": "แก้ไข"
+  },
+  "download": {
+    "progress_bs_downloading_text": "กำลังดาวน์โหลด",
+    "progress_bs_uploading_text": "การอัพโหลด",
+    "progress_bs_waiting_prefix_text": "กำลังรอที่จะ",
+    "progress_bs_waiting_download_text": "ดาวน์โหลด",
+    "progress_bs_waiting_upload_text": "อัพโหลด"
+  },
+  "listcard": {
+    "more_text": "มากกว่า"
   }
 }

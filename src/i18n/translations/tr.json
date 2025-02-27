@@ -4,19 +4,20 @@
     "text_subtitle": "Dinlemek için metin yazın veya yapıştırın",
     "link_title": "Bir Web Bağlantısı Yapıştır",
     "link_subtitle": "Herhangi bir web sitesinin içeriğini dinleyin",
-    "document_title": "PDF dosyası ekle",
-    "document_subtitle": "Cihazınızdan bir PDF dosyası ekleyin",
+    "document_title": "Bir belge ekle",
+    "document_subtitle": "Cihazınızdan bir PDF veya TXT dosyası ekleyin",
     "list_documents_title": "Cihazınızdaki tüm PDF dosyaları",
     "list_documents_subtitle": "Cihazınızdaki tüm PDF dosyalarını listeleyin",
     "scan_title": "Bir Web Bağlantısı Yapıştır",
     "scan_subtitle": "İçeriğini dinlemek için herhangi bir web sitesinin bağlantısını yapıştırın",
-    "screen_title": "Eklemek"
+    "screen_title": "Eklemek",
+    "screen_loading_modal_text": "Belge hazırlanıyor..."
   },
   "banners": {
-    "upgrade_title": "Premium'a yükseltin",
+    "upgrade_title": "Premium\\'a yükseltin",
     "upgrade_subtitle": "Tüm özelliklere sınırsız erişimin keyfini çıkarın",
     "new_features_title": "Yeni Özellikler",
-    "new_features_subtitle": "• Karanlık Mod \n• Çevrimdışı Sesler",
+    "new_features_subtitle": "• Karanlık Mod • Çevrimdışı Sesler",
     "special_offer_title": "Özel Teklifler",
     "special_offer_subtitle": "Yakında gelecek...",
     "more_title": "Daha fazlası yakında",
@@ -39,12 +40,12 @@
     "progress_label": "Tamamlanmış:"
   },
   "onboarding": {
-    "welcome_label": "Voicen'a Hoş Geldiniz",
-    "subtitle_label": "Voicen'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
+    "welcome_label": "Voicen\\'a Hoş Geldiniz",
+    "subtitle_label": "Voicen\\'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
   },
   "auth": {
     "login_label": "Giriş yapmak",
-    "sign_up_label": "Üye olmak",
+    "sign_up_label": "Kayıt olmak",
     "reset_password_label": "Şifreyi sıfırla",
     "already_have_account_text": "Zaten bir hesabınız var mı?",
     "email_label": "E-posta",
@@ -58,7 +59,16 @@
     "reset_password_intro_title": "Şifreyi Sıfırla",
     "reset_password_intro_subtitle": "Lütfen hesabınızı oluştururken kullandığınız e-postayı giriniz.",
     "forgot_password_intro_title": "Parolanızı mı unuttunuz?",
-    "forgot_password_intro_subtitle": "E-posta adresinizi girin, size şifrenizi sıfırlamanız için bir bağlantı gönderelim."
+    "forgot_password_intro_subtitle": "E-posta adresinizi girin, size şifrenizi sıfırlamanız için bir bağlantı gönderelim.",
+    "sign_up_error_title": "Kayıt Hatası",
+    "login_error_title": "Giriş Hatası",
+    "unexpected_error_text": "Beklenmeyen bir hata oluştu",
+    "email_required": "E-posta gereklidir",
+    "password_required": "Şifre gerekli",
+    "password_length_error": "Şifre en az 8 karakter olmalıdır",
+    "validation_error_title_text": "Doğrulama Hatası",
+    "verification_required_error_title_text": "Doğrulama Gerekli",
+    "verification_required_error_message_text": "Lütfen e-posta doğrulaması için gelen kutunuzu kontrol edin!"
   },
   "sliders": {
     "speed_label": "Hız",
@@ -72,7 +82,7 @@
     "currently_reading_text": "Şu anda okunuyor"
   },
   "settings": {
-    "upgrade_to_premium_text": "Premium'a yükseltin",
+    "upgrade_to_premium_text": "Premium\\'a yükseltin",
     "premium_text": "prim",
     "group": {
       "preferences_title": "TERCİHLER",
@@ -106,7 +116,8 @@
   },
   "player": {
     "speed_label_text": "Hız",
-    "voice_label_text": "Ses"
+    "voice_label_text": "Ses",
+    "loading_modal_text": "Belge işleniyor..."
   },
   "modal": {
     "edit_note_label_text": "Notu Düzenle",
@@ -120,5 +131,15 @@
   "snackbar": {
     "note_added_text": "Yeni not eklendi",
     "note_added_action_text": "DÜZENLEMEK"
+  },
+  "download": {
+    "progress_bs_downloading_text": "İndiriliyor",
+    "progress_bs_uploading_text": "Yükleme",
+    "progress_bs_waiting_prefix_text": "Beklemek",
+    "progress_bs_waiting_download_text": "indirmek",
+    "progress_bs_waiting_upload_text": "yüklemek"
+  },
+  "listcard": {
+    "more_text": "Daha"
   }
 }
