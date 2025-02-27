@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
@@ -13,16 +13,12 @@ import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import delay from "../utils/delay";
 
 export default function SignUpScreen () : React.JSX.Element {
     const { t } = useTranslation();
-    const safeAreaInsets = useSafeAreaInsets();
 
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
-
-    const onLayout = () => {
-        setScrollViewHeight(Dimensions.get('window').height)
-    }
 
     const [email, setEmail] = useState("")
     const emailTextInputRef = useRef<TextInput>(null)
@@ -30,28 +26,68 @@ export default function SignUpScreen () : React.JSX.Element {
     const passwordTextInputRef = useRef<TextInput>(null)
     const [confirmPassword, setConfirmPassword] = useState("")
     const confirmPasswordTextInputRef = useRef<TextInput>(null);
+    const [isLoading, setIsLoading] = useState(false);
+    
+    const validateInputs = (): string | null => {
+        if (!email.trim() || email.trim().length < 3) {
+            return t("auth.email_required");
+        }
+        if (!password.trim()) {
+            return t("auth.password_required");
+        }
+        if (password.length < 8) {
+            return t("auth.password_length_error");
+        }
+        // Add more validation as needed
+        return null;
+    };
 
     async function signUpWithEmail() {
 
-        // console.log("EMAIL: ", email)
-        // console.log("PASSWORD: ", password)
+        try {
+            // Validate inputs
+            const validationError = validateInputs();
+            if (validationError) {
+                Alert.alert(t("auth.validation_error_title_text"), validationError);
+                return;
+            }
 
-        // await supabase.auth.signOut();
-        const {
-            data: { session },
-            error,
-        } = await supabase.auth.signUp({
-            email: email,
-            password: password,
-        })
+            setIsLoading(true);
+            moveFocusTo("lose"); // Blur all inputs
+            // await delay(20000)
 
-        // console.log("OS: ", session)
-    
-        if (error) {
-            Alert.alert(error.message);
-            console.log("ERROR: ", error)
+            const { data, error } = await supabase.auth.signUp({
+                email: email.trim(),
+                password: password,
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            if (!data.session) {
+                Alert.alert(
+                    t("auth.verification_required_error_title_text"),
+                    t("auth.verification_required_error_message_text"),
+                    [
+                        {
+                            text: 'OK',
+                            onPress: () => router.replace(Routes.SIGNIN)
+                        }
+                    ]
+                );
+            }
+            // Success case is handled by auth state change listener
+        } catch (error: any) {
+            console.log(error.code)
+            Alert.alert(
+                t("auth.sign_up_error_title"),
+                error.message || t("auth.unexpected_error_text")
+            );
+            console.error('SignUp Error:', error);
+        } finally {
+            setIsLoading(false);
         }
-        if (!session) Alert.alert('Please check your inbox for email verification!')
         // if (session) navigation.navigate("MainBottomTabNavigator")
     }
     
@@ -67,13 +103,17 @@ export default function SignUpScreen () : React.JSX.Element {
                 confirmPasswordTextInputRef.current?.focus();
                 break;
             default:
+                emailTextInputRef.current?.blur();
+                passwordTextInputRef.current?.blur();
+                confirmPasswordTextInputRef.current?.blur();
                 break;
         }
     }
 
     function navigateToLoginScreen(){
-        // navigation.navigate("Login");
-        router.replace(Routes.SIGNIN);
+        if (!isLoading) {
+            router.replace(Routes.SIGNIN);
+        }
     }
     return (
         <KeyboardAwareScrollView 
@@ -88,7 +128,10 @@ export default function SignUpScreen () : React.JSX.Element {
                 source={require("../../assets/images/mainBg1.png")}
                 style={[styles.fixed, styles.imageContainer]}
             > */}
-                <IntroText title={t("auth.signup_intro_title")} subtitle={t("auth.signup_intro_subtitle")}/>
+                <IntroText 
+                    title={t("auth.signup_intro_title")} 
+                    subtitle={t("auth.signup_intro_subtitle")}
+                />
                 <FormTextInput 
                     mainLabel={t("auth.email_label")} 
                     supportingText="Required*" 
@@ -115,12 +158,21 @@ export default function SignUpScreen () : React.JSX.Element {
                     setInputValue={setConfirmPassword}
                     textInputRef={confirmPasswordTextInputRef}
                 /> */}
-                <PrimaryButton labelText={t("auth.sign_up_label")} onPress={signUpWithEmail} width={"100%"} />
+                {isLoading && (
+                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                )}
+                <PrimaryButton 
+                    labelText={t("auth.sign_up_label")} 
+                    onPress={signUpWithEmail} 
+                    width={"100%"} 
+                    disabled={isLoading}
+                />
 
                 <TextButton 
                     labelText={t("auth.already_have_account_text")} 
                     onPress={navigateToLoginScreen}
                     marginTop={0}
+                    disabled={isLoading}
                 />
             {/* </ImageBackground> */}
         </KeyboardAwareScrollView>

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
@@ -18,21 +18,26 @@ import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 
 export default function LoginScreen () : React.JSX.Element {
     const { t } = useTranslation();
-    const safeAreaInsets = useSafeAreaInsets();
-
-    const dispatch = useDispatch();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
-
-    const onLayout = () => {
-        setScrollViewHeight(Dimensions.get('window').height)
-    }
 
     const [email, setEmail] = useState("")
     const emailTextInputRef = useRef<TextInput>(null)
     const [password, setPassword] = useState("")
     const passwordTextInputRef = useRef<TextInput>(null)
     const [confirmPassword, setConfirmPassword] = useState("")
-    const confirmPasswordTextInputRef = useRef<TextInput>(null)
+    const confirmPasswordTextInputRef = useRef<TextInput>(null);
+    const [isLoading, setIsLoading] = useState(false);
+
+
+    const validateInputs = (): string | null => {
+        if (!email.trim() || email.trim().length < 3) {
+            return t("auth.email_required");
+        }
+        if (!password.trim()) {
+            return t("auth.password_required");
+        }
+        return null;
+    };
     
     function moveFocusTo(fieldName: string){
         switch (fieldName){
@@ -46,30 +51,64 @@ export default function LoginScreen () : React.JSX.Element {
                 confirmPasswordTextInputRef.current?.focus();
                 break;
             default:
+                emailTextInputRef.current?.blur();
+                passwordTextInputRef.current?.blur();
                 break;
         }
     }
 
     async function signIn() {
-        const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
-        if (error) {
-            console.log(error.message);
-            return;
-        } else {
-            // console.log(data.session);
+        try {
+            // Validate inputs
+            const validationError = validateInputs();
+            if (validationError) {
+                Alert.alert(t("auth.login_error_title"), validationError);
+                return;
+            }
+
+            setIsLoading(true);
+            moveFocusTo("lose"); // Blur all inputs
+
+            const { data, error } = await supabase.auth.signInWithPassword({ 
+                email: email.trim(), 
+                password: password 
+            });
+
+            if (error) {
+                throw error;
+            }
+
+            // Success case - handled by auth state listener
+        } catch (error: any) {
+            Alert.alert(
+                t("auth.login_error_title"),
+                error.message || t("auth.unexpected_error_text")
+            );
+            console.error('SignIn Error:', error);
+        } finally {
+            setIsLoading(false);
         }
+        // const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
+        // if (error) {
+        //     console.log(error.message);
+        //     return;
+        // } else {
+        //     // console.log(data.session);
+        // }
         // dispatch(setAuthState({ user: data.user, session: data.session}));
         // router.replace(Routes.HOME);
     }
 
     function navigateToSignupScreen(){
-        // navigation.navigate("Signup")
-        router.replace(Routes.SIGNUP);
+        if (!isLoading){
+            router.replace(Routes.SIGNUP);
+        }
     }
 
     function navigateToResetPassword(){
-        // navigation.navigate("ResetPassword")
-        router.push(Routes.FORGOT_PASSWORD)
+        if (!isLoading){
+            router.push(Routes.FORGOT_PASSWORD)
+        }
     }
     return (
         <KeyboardAwareScrollView 
@@ -107,6 +146,7 @@ export default function LoginScreen () : React.JSX.Element {
                 alignSelf="flex-end"
                 textColor={Colors.light.primaryColor}
                 marginBottom={0}
+                disabled={isLoading}
             />
             {/* <PasswordTextInput
                 mainLabel="Confirm Password" 
@@ -115,12 +155,20 @@ export default function LoginScreen () : React.JSX.Element {
                 setInputValue={setConfirmPassword}
                 textInputRef={confirmPasswordTextInputRef}
             /> */}
-            <PrimaryButton labelText={t("auth.login_label")} onPress={signIn} width={"100%"} />
+            {isLoading && (
+                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                )}
+            <PrimaryButton 
+                labelText={t("auth.login_label")} 
+                onPress={signIn} width={"100%"}
+                disabled={isLoading}
+            />
 
             <TextButton 
                 labelText={t("auth.create_new_account_text")} 
                 onPress={navigateToSignupScreen}
                 marginTop={0}
+                disabled={isLoading}
             />
         </KeyboardAwareScrollView>
     )
