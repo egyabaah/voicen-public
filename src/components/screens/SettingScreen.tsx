@@ -192,7 +192,7 @@ export default function SettingScreen() : React.JSX.Element {
                 <LoadingModal 
                     visible={loading} 
                     changeVisibility={()=>{}}
-                    loadingText="Signing out..."
+                    loadingText={t("settings.modal_signout_loading_text")}
                     disableClosePressable={true}
                 />
             </ScrollView>
