@@ -1,20 +1,17 @@
-import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs"
-import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native"
+import { SheetSize, TrueSheet } from "@lodev09/react-native-true-sheet";
+import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs";
 import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
 import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add this line
 import { Session, User } from "@supabase/supabase-js";
-import { StackScreenProps } from "@react-navigation/stack";
 import { ReactNode } from "react";
-import { SheetSize, TrueSheet } from "@lodev09/react-native-true-sheet";
-import { TIconTypes, TVoiceObject } from "./types";
-import BottomSheet from "@gorhom/bottom-sheet/lib/typescript/components/bottomSheet/BottomSheet";
-import { BottomSheetModal } from "@gorhom/bottom-sheet";
+import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native";
 import { SharedValue } from "react-native-reanimated";
-import Book from "../data/wmdb/models/Book";
-import { SupportedMimeTypes } from "./mimeTypes";
-import Library from "../data/wmdb/models/Library";
 import { TNotesColorObject } from "../components/ui/colors";
+import Book from "../data/wmdb/models/Book";
+import Library from "../data/wmdb/models/Library";
 import Note from "../data/wmdb/models/Note";
+import { SupportedMimeTypes } from "./mimeTypes";
+import { TIconTypes, TVoiceObject } from "./types";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -155,10 +152,10 @@ export type TAuthStackParamList = {
     ResetPassword: undefined;
 };
 
-export type TOnboardingProps = StackScreenProps<TAuthStackParamList, "Onboarding">
-export type TSignUpProps = StackScreenProps<TAuthStackParamList, "Signup">
-export type TLoginProps = StackScreenProps<TAuthStackParamList, "Login">
-export type TResetPasswordProps = StackScreenProps<TAuthStackParamList, "ResetPassword">
+// export type TOnboardingProps = StackScreenProps<TAuthStackParamList, "Onboarding">
+// export type TSignUpProps = StackScreenProps<TAuthStackParamList, "Signup">
+// export type TLoginProps = StackScreenProps<TAuthStackParamList, "Login">
+// export type TResetPasswordProps = StackScreenProps<TAuthStackParamList, "ResetPassword">
 
 export type TAuthenticatedStackParamList = {
     MainBottomTabNavigator: undefined;
@@ -169,9 +166,9 @@ export type TAuthenticatedStackParamList = {
     // Login: undefined;
 };
 
-export type TMainBottomTabNavigatorProps = StackScreenProps<TAuthenticatedStackParamList, "MainBottomTabNavigator">
-export type TPDFViewerScreenProps = StackScreenProps<TAuthenticatedStackParamList, "PDFViewerScreen">
-export type TTextScreenProps = StackScreenProps<TAuthenticatedStackParamList, "TextScreen">
+// export type TMainBottomTabNavigatorProps = StackScreenProps<TAuthenticatedStackParamList, "MainBottomTabNavigator">
+// export type TPDFViewerScreenProps = StackScreenProps<TAuthenticatedStackParamList, "PDFViewerScreen">
+// export type TTextScreenProps = StackScreenProps<TAuthenticatedStackParamList, "TextScreen">
 
 
 export type TRootBottomTabParamList = {
@@ -342,7 +339,7 @@ export type TBaseBottomSheetProps = {
     shouldUseScrollView?: boolean,
     style?: StyleProp<ViewStyle>,
     // sheetRef: React.RefObject<TrueSheet>,
-    sheetRef: React.RefObject<BottomSheetModal>,
+    // sheetRef: React.RefObject<OBottomSheetModal>,
     stickyHeaderIndices?: number[],
     snapPoints?: (string | number)[],
 
@@ -372,7 +369,7 @@ export type TDocumentViewerProps = TBaseDocumentViewerProps & {
 }
 
 export type TDefBottomSheetProps = {
-    sheetRef: React.RefObject<BottomSheetModal>
+    // sheetRef: React.RefObject<BottomSheetModal>
 }
 
 export type TSliderProps = {
@@ -444,6 +441,10 @@ export type TDefaultModalProps = {
     changeVisibility: (value: boolean)=>void,
     onDismissModal?: ()=>void,
     children?: ReactNode
+}
+
+export type TAddTextInputDialogProps = TDefaultModalProps & {
+    onSave: (title: string)=>Promise<void>
 }
 
 // export type TBaseDialogModalProps = TDefaultModalProps & {
