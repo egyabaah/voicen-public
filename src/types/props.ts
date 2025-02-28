@@ -304,6 +304,7 @@ export type TButtonProps = {
     borderColor?: ColorValue,
     pressableStyle?: StyleProp<ViewStyle>,
     disabled?: boolean,
+    hitSlop?: number,
 }
 
 export type TBottomSheetButtonProps = {

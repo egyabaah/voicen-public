@@ -30,6 +30,7 @@ export default function SecondaryButton(props: TButtonProps) : React.JSX.Element
             ]}
             onPress={props.onPress}
             disabled={props.disabled}
+            hitSlop={props.hitSlop}
         >
             <RippleEffectView isPressedIn={isPressedIn} />
             <View style={[

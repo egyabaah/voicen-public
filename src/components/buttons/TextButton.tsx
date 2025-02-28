@@ -32,7 +32,7 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
             ]}
             onPress={props.onPress}
             disabled={props.disabled}
-            hitSlop={5}
+            hitSlop={props.hitSlop ?? 5}
         >
             {/* <RippleEffectView isPressedIn={isPressedIn} color={Colors.light.primaryColor}/> */}
             {/* <View style={[

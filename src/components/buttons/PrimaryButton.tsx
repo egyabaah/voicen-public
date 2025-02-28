@@ -29,6 +29,7 @@ export default function PrimaryButton(props: TButtonProps) : React.JSX.Element {
                 props.pressableStyle
             ]}
             onPress={props.onPress}
+            hitSlop={props.hitSlop}
             disabled={props.disabled}
         >
             <RippleEffectView isPressedIn={isPressedIn} />
