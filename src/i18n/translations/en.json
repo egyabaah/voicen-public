@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "More"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Required Field",
+    "add_text_input_dialog_error_message": "Please enter a title to continue.",
+    "input_text_dialog_error_title": "Required Input",
+    "input_text_dialog_error_message": "Please enter some text before continuing.",
+    "add_document_error": "Failed to add selected document. Please try again."
+  },
   "general": {
     "continue_text": "Continue",
     "error_text": "Error",
-    "success_text": "Success"
+    "success_text": "Success",
+    "attention_text": "Attention",
+    "warning_text": "Warning"
   }
 }

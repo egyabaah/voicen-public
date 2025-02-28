@@ -18,7 +18,7 @@
     "upgrade_title": "الترقية إلى الإصدار المميز",
     "upgrade_subtitle": "استمتع بإمكانية الوصول غير المحدود إلى جميع الميزات",
     "new_features_title": "الميزات الجديدة",
-    "new_features_subtitle": "• الوضع الداكن • الأصوات غير المتصلة بالإنترنت",
+    "new_features_subtitle": "• الوضع الداكن \n• الأصوات غير المتصلة بالإنترنت",
     "special_offer_title": "العروض الخاصة",
     "special_offer_subtitle": "قريباً...",
     "more_title": "المزيد قادم",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "أكثر"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "حقل مطلوب",
+    "add_text_input_dialog_error_message": "الرجاء إدخال عنوان للمواصلة.",
+    "input_text_dialog_error_title": "المدخلات المطلوبة",
+    "input_text_dialog_error_message": "يرجى إدخال بعض النص قبل الاستمرار.",
+    "add_document_error": "فشل في إضافة المستند المحدد. من فضلك حاول مرة أخرى."
+  },
   "general": {
     "continue_text": "يكمل",
     "error_text": "خطأ",
-    "success_text": "نجاح"
+    "success_text": "نجاح",
+    "attention_text": "انتباه",
+    "warning_text": "تحذير"
   }
 }

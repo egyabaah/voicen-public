@@ -18,7 +18,7 @@
     "upgrade_title": "Actualizar a Premium",
     "upgrade_subtitle": "Disfrute de acceso ilimitado a todas las funciones.",
     "new_features_title": "Nuevas funciones",
-    "new_features_subtitle": "• Modo oscuro • Voces sin conexión",
+    "new_features_subtitle": "• Modo oscuro \n• Voces sin conexión",
     "special_offer_title": "Ofertas especiales",
     "special_offer_subtitle": "Muy pronto...",
     "more_title": "Más por venir",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Más"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Campo obligatorio",
+    "add_text_input_dialog_error_message": "Introduzca un título para continuar.",
+    "input_text_dialog_error_title": "Entrada requerida",
+    "input_text_dialog_error_message": "Por favor, introduzca algún texto antes de continuar.",
+    "add_document_error": "No se pudo agregar el documento seleccionado. Por favor, inténtalo de nuevo."
+  },
   "general": {
     "continue_text": "Continuar",
     "error_text": "Error",
-    "success_text": "Éxito"
+    "success_text": "Éxito",
+    "attention_text": "Atención",
+    "warning_text": "Advertencia"
   }
 }

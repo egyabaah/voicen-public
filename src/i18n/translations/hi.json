@@ -18,7 +18,7 @@
     "upgrade_title": "प्रीमियम में अपग्रेड करें",
     "upgrade_subtitle": "सभी सुविधाओं तक असीमित पहुंच का आनंद लें",
     "new_features_title": "नई सुविधाओं",
-    "new_features_subtitle": "• डार्क मोड • ऑफ़लाइन वॉयस",
+    "new_features_subtitle": "• डार्क मोड \n• ऑफ़लाइन वॉयस",
     "special_offer_title": "खास पेशकश",
     "special_offer_subtitle": "जल्द आ रहा है...",
     "more_title": "और भी आने को है",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "अधिक"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "आवश्यक क्षेत्र",
+    "add_text_input_dialog_error_message": "कृपया जारी रखने के लिए शीर्षक दर्ज करें.",
+    "input_text_dialog_error_title": "आवश्यक इनपुट",
+    "input_text_dialog_error_message": "कृपया आगे बढ़ने से पहले कुछ पाठ दर्ज करें.",
+    "add_document_error": "चयनित दस्तावेज़ जोड़ने में विफल. कृपया पुन: प्रयास करें."
+  },
   "general": {
     "continue_text": "जारी रखना",
     "error_text": "गलती",
-    "success_text": "सफलता"
+    "success_text": "सफलता",
+    "attention_text": "ध्यान",
+    "warning_text": "चेतावनी"
   }
 }

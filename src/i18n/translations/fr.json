@@ -3,22 +3,22 @@
     "text_title": "Texte",
     "text_subtitle": "Tapez ou collez du texte pour écouter",
     "link_title": "Coller un lien Web",
-    "link_subtitle": "Écoutez le contenu de n\\'importe quel site Web",
+    "link_subtitle": "Écoutez le contenu de n'importe quel site Web",
     "document_title": "Ajouter un document",
     "document_subtitle": "Ajoutez un fichier PDF ou TXT depuis votre appareil",
     "list_documents_title": "Tous les fichiers PDF sur votre appareil",
     "list_documents_subtitle": "Listez tous les fichiers PDF sur votre appareil",
     "scan_title": "Coller un lien Web",
-    "scan_subtitle": "Collez un lien vers n\\'importe quel site Web pour écouter son contenu",
+    "scan_subtitle": "Collez un lien vers n'importe quel site Web pour écouter son contenu",
     "screen_title": "Ajouter",
     "screen_loading_modal_text": "Préparation du document...",
     "input_text_placeholder": "Tapez, collez ou modifiez du texte ici pour écouter"
   },
   "banners": {
     "upgrade_title": "Passer à Premium",
-    "upgrade_subtitle": "Bénéficiez d\\'un accès illimité à toutes les fonctionnalités",
+    "upgrade_subtitle": "Bénéficiez d'un accès illimité à toutes les fonctionnalités",
     "new_features_title": "Nouvelles fonctionnalités",
-    "new_features_subtitle": "• Mode sombre • Voix hors ligne",
+    "new_features_subtitle": "• Mode sombre \n• Voix hors ligne",
     "special_offer_title": "Offres spéciales",
     "special_offer_subtitle": "À venir...",
     "more_title": "Plus à venir",
@@ -58,18 +58,18 @@
     "login_intro_title": "Content de te revoir!",
     "login_intro_subtitle": "Connectez-vous pour accéder à votre compte et continuer là où vous vous êtes arrêté.",
     "reset_password_intro_title": "Réinitialiser le mot de passe",
-    "reset_password_intro_subtitle": "Veuillez saisir l\\'e-mail avec lequel vous avez créé votre compte.",
+    "reset_password_intro_subtitle": "Veuillez saisir l'e-mail avec lequel vous avez créé votre compte.",
     "forgot_password_intro_title": "Mot de passe oublié?",
     "forgot_password_intro_subtitle": "Entrez votre adresse e-mail et nous vous enverrons un lien pour réinitialiser votre mot de passe.",
-    "sign_up_error_title": "Erreur d\\'inscription",
+    "sign_up_error_title": "Erreur d'inscription",
     "login_error_title": "Erreur de connexion",
-    "unexpected_error_text": "Une erreur inattendue s\\'est produite",
-    "email_required": "L\\'email est obligatoire",
+    "unexpected_error_text": "Une erreur inattendue s'est produite",
+    "email_required": "L'email est obligatoire",
     "password_required": "Le mot de passe est requis",
     "password_length_error": "Le mot de passe doit contenir au moins 8 caractères",
     "validation_error_title_text": "Erreur de validation",
     "verification_required_error_title_text": "Vérification requise",
-    "verification_required_error_message_text": "Veuillez vérifier votre boîte de réception pour la vérification de l\\'e-mail !"
+    "verification_required_error_message_text": "Veuillez vérifier votre boîte de réception pour la vérification de l'e-mail !"
   },
   "sliders": {
     "speed_label": "Vitesse",
@@ -78,7 +78,7 @@
     "pitch_text_view_label": "Pas:"
   },
   "home": {
-    "no_item_text": "Aucun document n\\'a encore été ajouté. Cliquez sur le bouton Ajouter pour ajouter un document.",
+    "no_item_text": "Aucun document n'a encore été ajouté. Cliquez sur le bouton Ajouter pour ajouter un document.",
     "recently_added_text": "Ajouté récemment",
     "currently_reading_text": "En train de lire"
   },
@@ -94,13 +94,13 @@
     "daily_tts_usage": "Utilisation quotidienne de TTS",
     "dark_mode": "Mode sombre",
     "version": "Version",
-    "terms_of_service": "Conditions d\\'utilisation",
+    "terms_of_service": "Conditions d'utilisation",
     "privacy_policy": "politique de confidentialité",
     "language": "Langue",
     "share": "Partager Voicen",
     "rate": "Évaluer Voicen",
     "contact_us": "Contactez-nous",
-    "restore_purchase": "Restaurer l\\'achat",
+    "restore_purchase": "Restaurer l'achat",
     "log_out": "Se déconnecter",
     "delete_account": "Supprimer le compte",
     "auto_start_reading": "Commencer à lire le document automatiquement",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Plus"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Champ obligatoire",
+    "add_text_input_dialog_error_message": "Veuillez entrer un titre pour continuer.",
+    "input_text_dialog_error_title": "Entrée requise",
+    "input_text_dialog_error_message": "Veuillez saisir du texte avant de continuer.",
+    "add_document_error": "Échec de l'ajout du document sélectionné. Veuillez réessayer."
+  },
   "general": {
     "continue_text": "Continuer",
     "error_text": "Erreur",
-    "success_text": "Succès"
+    "success_text": "Succès",
+    "attention_text": "Attention",
+    "warning_text": "Avertissement"
   }
 }

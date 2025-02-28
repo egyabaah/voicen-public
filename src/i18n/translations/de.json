@@ -18,7 +18,7 @@
     "upgrade_title": "Upgrade auf Premium",
     "upgrade_subtitle": "Genießen Sie uneingeschränkten Zugriff auf alle Funktionen",
     "new_features_title": "Neue Features",
-    "new_features_subtitle": "• Dunkler Modus • Offline-Stimmen",
+    "new_features_subtitle": "• Dunkler Modus \n• Offline-Stimmen",
     "special_offer_title": "Sonderangebote",
     "special_offer_subtitle": "Demnächst verfügbar...",
     "more_title": "Weitere folgen",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Mehr"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Pflichtfeld",
+    "add_text_input_dialog_error_message": "Bitte geben Sie einen Titel ein, um fortzufahren.",
+    "input_text_dialog_error_title": "Erforderliche Eingabe",
+    "input_text_dialog_error_message": "Bitte geben Sie einen Text ein, bevor Sie fortfahren.",
+    "add_document_error": "Das Hinzufügen des ausgewählten Dokuments ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
   "general": {
     "continue_text": "Weitermachen",
     "error_text": "Fehler",
-    "success_text": "Erfolg"
+    "success_text": "Erfolg",
+    "attention_text": "Aufmerksamkeit",
+    "warning_text": "Warnung"
   }
 }

@@ -18,7 +18,7 @@
     "upgrade_title": "Tingkatkan ke Premium",
     "upgrade_subtitle": "Nikmati akses tak terbatas ke semua fitur",
     "new_features_title": "Fitur Baru",
-    "new_features_subtitle": "• Mode Gelap • Suara Offline",
+    "new_features_subtitle": "• Mode Gelap \n• Suara Offline",
     "special_offer_title": "Penawaran Khusus",
     "special_offer_subtitle": "Segera hadir...",
     "more_title": "Akan ada lebih banyak lagi",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Lagi"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Bidang yang wajib diisi",
+    "add_text_input_dialog_error_message": "Silakan masukkan judul untuk melanjutkan.",
+    "input_text_dialog_error_title": "Masukan yang Diperlukan",
+    "input_text_dialog_error_message": "Harap masukkan beberapa teks sebelum melanjutkan.",
+    "add_document_error": "Gagal menambahkan dokumen yang dipilih. Silakan coba lagi."
+  },
   "general": {
     "continue_text": "Melanjutkan",
     "error_text": "Kesalahan",
-    "success_text": "Kesuksesan"
+    "success_text": "Kesuksesan",
+    "attention_text": "Perhatian",
+    "warning_text": "Peringatan"
   }
 }

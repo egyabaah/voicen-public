@@ -18,7 +18,7 @@
     "upgrade_title": "Atualize para Premium",
     "upgrade_subtitle": "Aproveite o acesso ilimitado a todos os recursos",
     "new_features_title": "Novos recursos",
-    "new_features_subtitle": "• Modo escuro • Vozes offline",
+    "new_features_subtitle": "• Modo escuro \n• Vozes offline",
     "special_offer_title": "Ofertas especiais",
     "special_offer_subtitle": "Em breve...",
     "more_title": "Mais por vir",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Mais"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Campo obrigatório",
+    "add_text_input_dialog_error_message": "Insira um título para continuar.",
+    "input_text_dialog_error_title": "Entrada necessária",
+    "input_text_dialog_error_message": "Por favor, insira algum texto antes de continuar.",
+    "add_document_error": "Falha ao adicionar o documento selecionado. Por favor, tente novamente."
+  },
   "general": {
     "continue_text": "Continuar",
     "error_text": "Erro",
-    "success_text": "Sucesso"
+    "success_text": "Sucesso",
+    "attention_text": "Atenção",
+    "warning_text": "Aviso"
   }
 }

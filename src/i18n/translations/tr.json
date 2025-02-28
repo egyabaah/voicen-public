@@ -15,10 +15,10 @@
     "input_text_placeholder": "Dinlemek için buraya metin yazın, yapıştırın veya düzenleyin"
   },
   "banners": {
-    "upgrade_title": "Premium\\'a yükseltin",
+    "upgrade_title": "Premium'a yükseltin",
     "upgrade_subtitle": "Tüm özelliklere sınırsız erişimin keyfini çıkarın",
     "new_features_title": "Yeni Özellikler",
-    "new_features_subtitle": "• Karanlık Mod • Çevrimdışı Sesler",
+    "new_features_subtitle": "• Karanlık Mod \n• Çevrimdışı Sesler",
     "special_offer_title": "Özel Teklifler",
     "special_offer_subtitle": "Yakında gelecek...",
     "more_title": "Daha fazlası yakında",
@@ -41,8 +41,8 @@
     "progress_label": "Tamamlanmış:"
   },
   "onboarding": {
-    "welcome_label": "Voicen\\'a Hoş Geldiniz",
-    "subtitle_label": "Voicen\\'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
+    "welcome_label": "Voicen'a Hoş Geldiniz",
+    "subtitle_label": "Voicen'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
   },
   "auth": {
     "login_label": "Giriş yapmak",
@@ -83,7 +83,7 @@
     "currently_reading_text": "Şu anda okunuyor"
   },
   "settings": {
-    "upgrade_to_premium_text": "Premium\\'a yükseltin",
+    "upgrade_to_premium_text": "Premium'a yükseltin",
     "premium_text": "prim",
     "group": {
       "preferences_title": "TERCİHLER",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Daha"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Gerekli Alan",
+    "add_text_input_dialog_error_message": "Devam etmek için lütfen bir başlık girin.",
+    "input_text_dialog_error_title": "Gerekli Giriş",
+    "input_text_dialog_error_message": "Devam etmeden önce lütfen bir miktar metin girin.",
+    "add_document_error": "Seçilen belge eklenemedi. Lütfen tekrar deneyin."
+  },
   "general": {
     "continue_text": "Devam etmek",
     "error_text": "Hata",
-    "success_text": "Başarı"
+    "success_text": "Başarı",
+    "attention_text": "Dikkat",
+    "warning_text": "Uyarı"
   }
 }

@@ -18,7 +18,7 @@
     "upgrade_title": "プレミアムにアップグレード",
     "upgrade_subtitle": "すべての機能に無制限にアクセスできます",
     "new_features_title": "新機能",
-    "new_features_subtitle": "• ダークモード • オフライン音声",
+    "new_features_subtitle": "• ダークモード \n• オフライン音声",
     "special_offer_title": "特別オファー",
     "special_offer_subtitle": "近日公開...",
     "more_title": "今後もさらに",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "もっと"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "必須フィールド",
+    "add_text_input_dialog_error_message": "続行するにはタイトルを入力してください。",
+    "input_text_dialog_error_title": "必須入力",
+    "input_text_dialog_error_message": "続行する前にテキストを入力してください。",
+    "add_document_error": "選択したドキュメントを追加できませんでした。もう一度お試しください。"
+  },
   "general": {
     "continue_text": "続く",
     "error_text": "エラー",
-    "success_text": "成功"
+    "success_text": "成功",
+    "attention_text": "注意",
+    "warning_text": "警告"
   }
 }

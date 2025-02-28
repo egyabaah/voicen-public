@@ -18,7 +18,7 @@
     "upgrade_title": "Nâng cấp lên Premium",
     "upgrade_subtitle": "Tận hưởng quyền truy cập không giới hạn vào tất cả các tính năng",
     "new_features_title": "Tính năng mới",
-    "new_features_subtitle": "• Chế độ tối • Giọng nói ngoại tuyến",
+    "new_features_subtitle": "• Chế độ tối \n• Giọng nói ngoại tuyến",
     "special_offer_title": "Khuyến mại đặc biệt",
     "special_offer_subtitle": "Sắp ra mắt...",
     "more_title": "Sẽ có thêm nữa",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "Hơn"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "Trường bắt buộc",
+    "add_text_input_dialog_error_message": "Vui lòng nhập tiêu đề để tiếp tục.",
+    "input_text_dialog_error_title": "Đầu vào bắt buộc",
+    "input_text_dialog_error_message": "Vui lòng nhập văn bản trước khi tiếp tục.",
+    "add_document_error": "Không thêm được tài liệu đã chọn. Vui lòng thử lại."
+  },
   "general": {
     "continue_text": "Tiếp tục",
     "error_text": "Lỗi",
-    "success_text": "Thành công"
+    "success_text": "Thành công",
+    "attention_text": "Chú ý",
+    "warning_text": "Cảnh báo"
   }
 }

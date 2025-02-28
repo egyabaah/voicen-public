@@ -18,7 +18,7 @@
     "upgrade_title": "อัพเกรดเป็นพรีเมี่ยม",
     "upgrade_subtitle": "เพลิดเพลินกับการเข้าถึงฟีเจอร์ต่างๆ ได้ไม่จำกัด",
     "new_features_title": "คุณสมบัติใหม่",
-    "new_features_subtitle": "• โหมดมืด • เสียงออฟไลน์",
+    "new_features_subtitle": "• โหมดมืด \n• เสียงออฟไลน์",
     "special_offer_title": "ข้อเสนอพิเศษ",
     "special_offer_subtitle": "เร็วๆ นี้...",
     "more_title": "จะมีเพิ่มเติมมาอีก",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "มากกว่า"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "ช่องที่จำเป็น",
+    "add_text_input_dialog_error_message": "กรุณาใส่ชื่อเรื่องเพื่อดำเนินการต่อ",
+    "input_text_dialog_error_title": "ข้อมูลที่จำเป็น",
+    "input_text_dialog_error_message": "กรุณากรอกข้อความก่อนดำเนินการต่อ",
+    "add_document_error": "ไม่สามารถเพิ่มเอกสารที่เลือกได้ กรุณาลองอีกครั้ง."
+  },
   "general": {
     "continue_text": "ดำเนินการต่อ",
     "error_text": "ข้อผิดพลาด",
-    "success_text": "ความสำเร็จ"
+    "success_text": "ความสำเร็จ",
+    "attention_text": "ความสนใจ",
+    "warning_text": "คำเตือน"
   }
 }

@@ -18,7 +18,7 @@
     "upgrade_title": "升级至高级版",
     "upgrade_subtitle": "享受无限制使用所有功能",
     "new_features_title": "新功能",
-    "new_features_subtitle": "• 暗黑模式 • 离线语音",
+    "new_features_subtitle": "• 暗黑模式 \n• 离线语音",
     "special_offer_title": "特别优惠",
     "special_offer_subtitle": "即将推出...",
     "more_title": "更多精彩",
@@ -145,9 +145,18 @@
   "listcard": {
     "more_text": "更多的"
   },
+  "alert": {
+    "add_text_input_dialog_error_title": "必填字段",
+    "add_text_input_dialog_error_message": "请输入标题以继续。",
+    "input_text_dialog_error_title": "必需输入",
+    "input_text_dialog_error_message": "继续之前请输入一些文本。",
+    "add_document_error": "无法添加选定的文档。请重试。"
+  },
   "general": {
     "continue_text": "继续",
     "error_text": "错误",
-    "success_text": "成功"
+    "success_text": "成功",
+    "attention_text": "注意力",
+    "warning_text": "警告"
   }
 }
