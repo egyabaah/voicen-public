@@ -11,7 +11,8 @@
     "scan_title": "Tempel Tautan Web",
     "scan_subtitle": "Tempel tautan ke situs web mana pun untuk mendengarkan kontennya",
     "screen_title": "Menambahkan",
-    "screen_loading_modal_text": "Mempersiapkan dokumen..."
+    "screen_loading_modal_text": "Mempersiapkan dokumen...",
+    "input_text_placeholder": "Ketik, tempel, atau edit teks di sini untuk mendengarkan"
   },
   "banners": {
     "upgrade_title": "Tingkatkan ke Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Pulihkan Pembelian",
     "log_out": "Keluar",
     "delete_account": "Hapus Akun",
-    "auto_start_reading": "Mulai membaca dokumen secara otomatis"
+    "auto_start_reading": "Mulai membaca dokumen secara otomatis",
+    "modal_signout_loading_text": "Keluar..."
   },
   "bottom_tab": {
     "label_home": "Rumah",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Edit Catatan",
-    "edit_note_note_title_label": "Judul",
+    "title_label": "Judul",
+    "add_text_input_add_title_placeholder": "Masukkan judul teks",
     "edit_note_note_title_placeholder_text": "Masukkan judul catatan",
     "edit_note_note_description_label": "Catatan",
     "edit_note_note_description_placeholder_text": "Masukkan catatan",
-    "edit_note_save_text": "MENYIMPAN",
-    "edit_note_dismiss_text": "MEMBUBARKAN"
+    "save_text": "MENYIMPAN",
+    "dismiss_text": "MEMBUBARKAN"
   },
   "snackbar": {
     "note_added_text": "Catatan baru ditambahkan",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Lagi"
+  },
+  "general": {
+    "continue_text": "Melanjutkan",
+    "error_text": "Kesalahan",
+    "success_text": "Kesuksesan"
   }
 }

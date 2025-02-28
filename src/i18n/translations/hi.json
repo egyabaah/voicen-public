@@ -11,7 +11,8 @@
     "scan_title": "वेब लिंक चिपकाएँ",
     "scan_subtitle": "किसी भी वेबसाइट की सामग्री सुनने के लिए उसका लिंक चिपकाएँ",
     "screen_title": "जोड़ना",
-    "screen_loading_modal_text": "दस्तावेज़ तैयार कर रहा हूँ..."
+    "screen_loading_modal_text": "दस्तावेज़ तैयार कर रहा हूँ...",
+    "input_text_placeholder": "सुनने के लिए यहां टेक्स्ट टाइप करें, पेस्ट करें या संपादित करें"
   },
   "banners": {
     "upgrade_title": "प्रीमियम में अपग्रेड करें",
@@ -102,7 +103,8 @@
     "restore_purchase": "पुनःस्थापन क्रय",
     "log_out": "लॉग आउट",
     "delete_account": "खाता हटा दो",
-    "auto_start_reading": "दस्तावेज़ को स्वचालित रूप से पढ़ना प्रारंभ करें"
+    "auto_start_reading": "दस्तावेज़ को स्वचालित रूप से पढ़ना प्रारंभ करें",
+    "modal_signout_loading_text": "साइन आउट हो रहा है..."
   },
   "bottom_tab": {
     "label_home": "घर",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "नोट संपादित करें",
-    "edit_note_note_title_label": "शीर्षक",
+    "title_label": "शीर्षक",
+    "add_text_input_add_title_placeholder": "पाठ का शीर्षक दर्ज करें",
     "edit_note_note_title_placeholder_text": "नोट का शीर्षक दर्ज करें",
     "edit_note_note_description_label": "टिप्पणी",
     "edit_note_note_description_placeholder_text": "नोट दर्ज करें",
-    "edit_note_save_text": "बचाना",
-    "edit_note_dismiss_text": "नकार देना"
+    "save_text": "बचाना",
+    "dismiss_text": "नकार देना"
   },
   "snackbar": {
     "note_added_text": "नया नोट जोड़ा गया",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "अधिक"
+  },
+  "general": {
+    "continue_text": "जारी रखना",
+    "error_text": "गलती",
+    "success_text": "सफलता"
   }
 }

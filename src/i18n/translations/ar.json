@@ -11,7 +11,8 @@
     "scan_title": "لصق رابط الويب",
     "scan_subtitle": "قم بلصق رابط لأي موقع للاستماع إلى محتواه",
     "screen_title": "يضيف",
-    "screen_loading_modal_text": "تحضير الوثيقة..."
+    "screen_loading_modal_text": "تحضير الوثيقة...",
+    "input_text_placeholder": "اكتب أو الصق أو حرر النص هنا للاستماع إليه"
   },
   "banners": {
     "upgrade_title": "الترقية إلى الإصدار المميز",
@@ -102,7 +103,8 @@
     "restore_purchase": "استعادة الشراء",
     "log_out": "تسجيل الخروج",
     "delete_account": "حذف الحساب",
-    "auto_start_reading": "ابدأ قراءة المستند تلقائيًا"
+    "auto_start_reading": "ابدأ قراءة المستند تلقائيًا",
+    "modal_signout_loading_text": "تسجيل الخروج..."
   },
   "bottom_tab": {
     "label_home": "بيت",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "تعديل الملاحظة",
-    "edit_note_note_title_label": "عنوان",
+    "title_label": "عنوان",
+    "add_text_input_add_title_placeholder": "أدخل عنوان النص",
     "edit_note_note_title_placeholder_text": "أدخل عنوان الملاحظة",
     "edit_note_note_description_label": "ملحوظة",
     "edit_note_note_description_placeholder_text": "أدخل الملاحظة",
-    "edit_note_save_text": "يحفظ",
-    "edit_note_dismiss_text": "رفض"
+    "save_text": "يحفظ",
+    "dismiss_text": "رفض"
   },
   "snackbar": {
     "note_added_text": "تمت إضافة ملاحظة جديدة",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "أكثر"
+  },
+  "general": {
+    "continue_text": "يكمل",
+    "error_text": "خطأ",
+    "success_text": "نجاح"
   }
 }

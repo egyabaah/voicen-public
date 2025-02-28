@@ -11,7 +11,8 @@
     "scan_title": "Dán một liên kết web",
     "scan_subtitle": "Dán liên kết đến bất kỳ trang web nào để nghe nội dung của nó",
     "screen_title": "Thêm vào",
-    "screen_loading_modal_text": "Đang chuẩn bị tài liệu..."
+    "screen_loading_modal_text": "Đang chuẩn bị tài liệu...",
+    "input_text_placeholder": "Nhập, dán hoặc chỉnh sửa văn bản ở đây để nghe"
   },
   "banners": {
     "upgrade_title": "Nâng cấp lên Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Khôi phục mua hàng",
     "log_out": "Đăng xuất",
     "delete_account": "Xóa tài khoản",
-    "auto_start_reading": "Bắt đầu đọc tài liệu tự động"
+    "auto_start_reading": "Bắt đầu đọc tài liệu tự động",
+    "modal_signout_loading_text": "Đang đăng xuất..."
   },
   "bottom_tab": {
     "label_home": "Trang chủ",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Chỉnh sửa Ghi chú",
-    "edit_note_note_title_label": "Tiêu đề",
+    "title_label": "Tiêu đề",
+    "add_text_input_add_title_placeholder": "Nhập tiêu đề văn bản",
     "edit_note_note_title_placeholder_text": "Nhập tiêu đề ghi chú",
     "edit_note_note_description_label": "Ghi chú",
     "edit_note_note_description_placeholder_text": "Nhập ghi chú",
-    "edit_note_save_text": "CỨU",
-    "edit_note_dismiss_text": "MIỄN NHIỆM"
+    "save_text": "CỨU",
+    "dismiss_text": "MIỄN NHIỆM"
   },
   "snackbar": {
     "note_added_text": "Ghi chú mới được thêm vào",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Hơn"
+  },
+  "general": {
+    "continue_text": "Tiếp tục",
+    "error_text": "Lỗi",
+    "success_text": "Thành công"
   }
 }

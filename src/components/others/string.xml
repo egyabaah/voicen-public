@@ -11,6 +11,7 @@
     <string name="add_scan_subtitle">Paste a link to any website to listen to its content</string>
     <string name="add_screen_title">Add</string>
     <string name="add_screen_loading_modal_text">Preparing document...</string>
+    <string name="add_input_text_placeholder">Type, paste or edit text here to listen to</string>
     <string name="banners_upgrade_title">Upgrade to Premium</string>
     <string name="banners_upgrade_subtitle">Enjoy unlimited access to all features</string>
     <string name="banners_new_features_title">New Features</string>
@@ -82,6 +83,7 @@
     <string name="settings_log_out">Log Out</string>
     <string name="settings_delete_account">Delete Account</string>
     <string name="settings_auto_start_reading">Start reading document automatically</string>
+    <string name="settings_modal_signout_loading_text">Signing out...</string>
     <string name="bottom_tab_label_home">Home</string>
     <string name="bottom_tab_label_add">Add</string>
     <string name="bottom_tab_label_library">Library</string>
@@ -92,12 +94,13 @@
     <string name="player_voice_label_text">Voice</string>
     <string name="player_loading_modal_text">Processing document...</string>
     <string name="modal_edit_note_label_text">Edit Note</string>
-    <string name="modal_edit_note_note_title_label">Title</string>
+    <string name="modal_title_label">Title</string>
+    <string name="modal_add_text_input_add_title_placeholder">Enter text title</string>
     <string name="modal_edit_note_note_title_placeholder_text">Enter note title</string>
     <string name="modal_edit_note_note_description_label">Note</string>
     <string name="modal_edit_note_note_description_placeholder_text">Enter note</string>
-    <string name="modal_edit_note_save_text">SAVE</string>
-    <string name="modal_edit_note_dismiss_text">DISMISS</string>
+    <string name="modal_save_text">SAVE</string>
+    <string name="modal_dismiss_text">DISMISS</string>
     <string name="snackbar_note_added_text">New note added</string>
     <string name="snackbar_note_added_action_text">EDIT</string>
     <string name="download_progress_bs_downloading_text">Downloading</string>
@@ -106,5 +109,7 @@
     <string name="download_progress_bs_waiting_download_text">download</string>
     <string name="download_progress_bs_waiting_upload_text">upload</string>
     <string name="listcard_more_text">More</string>
-    
+    <string name="general_continue_text">Continue</string>
+    <string name="general_error_text">Error</string>
+    <string name="general_success_text">Success</string>
 </resources>

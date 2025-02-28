@@ -11,7 +11,8 @@
     "scan_title": "粘贴 Web 链接",
     "scan_subtitle": "粘贴任意网站的链接即可收听其内容",
     "screen_title": "添加",
-    "screen_loading_modal_text": "正在准备文件..."
+    "screen_loading_modal_text": "正在准备文件...",
+    "input_text_placeholder": "在此处输入、粘贴或编辑文本即可收听"
   },
   "banners": {
     "upgrade_title": "升级至高级版",
@@ -102,7 +103,8 @@
     "restore_purchase": "恢复购买",
     "log_out": "登出",
     "delete_account": "删除帐号",
-    "auto_start_reading": "自动开始阅读文档"
+    "auto_start_reading": "自动开始阅读文档",
+    "modal_signout_loading_text": "正在退出..."
   },
   "bottom_tab": {
     "label_home": "家",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "編輯譯註釋",
-    "edit_note_note_title_label": "标题",
+    "title_label": "标题",
+    "add_text_input_add_title_placeholder": "输入文字标题",
     "edit_note_note_title_placeholder_text": "输入笔记标题",
     "edit_note_note_description_label": "笔记",
     "edit_note_note_description_placeholder_text": "输入备注",
-    "edit_note_save_text": "节省",
-    "edit_note_dismiss_text": "解雇"
+    "save_text": "节省",
+    "dismiss_text": "解雇"
   },
   "snackbar": {
     "note_added_text": "已添加新注释",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "更多的"
+  },
+  "general": {
+    "continue_text": "继续",
+    "error_text": "错误",
+    "success_text": "成功"
   }
 }

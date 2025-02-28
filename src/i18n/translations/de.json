@@ -11,7 +11,8 @@
     "scan_title": "Einfügen eines Weblinks",
     "scan_subtitle": "Fügen Sie einen Link zu einer beliebigen Website ein, um deren Inhalt anzuhören",
     "screen_title": "Hinzufügen",
-    "screen_loading_modal_text": "Dokument wird vorbereitet..."
+    "screen_loading_modal_text": "Dokument wird vorbereitet...",
+    "input_text_placeholder": "Geben Sie hier Text ein, fügen Sie ihn ein oder bearbeiten Sie ihn, um ihn anzuhören"
   },
   "banners": {
     "upgrade_title": "Upgrade auf Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Kauf wiederherstellen",
     "log_out": "Ausloggen",
     "delete_account": "Konto löschen",
-    "auto_start_reading": "Dokument automatisch vorlesen lassen"
+    "auto_start_reading": "Dokument automatisch vorlesen lassen",
+    "modal_signout_loading_text": "Abmelden..."
   },
   "bottom_tab": {
     "label_home": "Heim",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Notiz bearbeiten",
-    "edit_note_note_title_label": "Titel",
+    "title_label": "Titel",
+    "add_text_input_add_title_placeholder": "Texttitel eingeben",
     "edit_note_note_title_placeholder_text": "Notiztitel eingeben",
     "edit_note_note_description_label": "Notiz",
     "edit_note_note_description_placeholder_text": "Notiz eingeben",
-    "edit_note_save_text": "SPEICHERN",
-    "edit_note_dismiss_text": "ZURÜCKWEISEN"
+    "save_text": "SPEICHERN",
+    "dismiss_text": "ZURÜCKWEISEN"
   },
   "snackbar": {
     "note_added_text": "Neue Notiz hinzugefügt",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Mehr"
+  },
+  "general": {
+    "continue_text": "Weitermachen",
+    "error_text": "Fehler",
+    "success_text": "Erfolg"
   }
 }

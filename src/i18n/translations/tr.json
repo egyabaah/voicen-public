@@ -11,7 +11,8 @@
     "scan_title": "Bir Web Bağlantısı Yapıştır",
     "scan_subtitle": "İçeriğini dinlemek için herhangi bir web sitesinin bağlantısını yapıştırın",
     "screen_title": "Eklemek",
-    "screen_loading_modal_text": "Belge hazırlanıyor..."
+    "screen_loading_modal_text": "Belge hazırlanıyor...",
+    "input_text_placeholder": "Dinlemek için buraya metin yazın, yapıştırın veya düzenleyin"
   },
   "banners": {
     "upgrade_title": "Premium\\'a yükseltin",
@@ -102,7 +103,8 @@
     "restore_purchase": "Satın Alma İşlemini Geri Yükle",
     "log_out": "Çıkış Yap",
     "delete_account": "Hesabı Sil",
-    "auto_start_reading": "Belgeyi otomatik olarak okumaya başla"
+    "auto_start_reading": "Belgeyi otomatik olarak okumaya başla",
+    "modal_signout_loading_text": "Çıkış yapılıyor..."
   },
   "bottom_tab": {
     "label_home": "Ev",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Notu Düzenle",
-    "edit_note_note_title_label": "Başlık",
+    "title_label": "Başlık",
+    "add_text_input_add_title_placeholder": "Metin başlığını girin",
     "edit_note_note_title_placeholder_text": "Not başlığını girin",
     "edit_note_note_description_label": "Not",
     "edit_note_note_description_placeholder_text": "Not girin",
-    "edit_note_save_text": "KAYDETMEK",
-    "edit_note_dismiss_text": "AZLETMEK"
+    "save_text": "KAYDETMEK",
+    "dismiss_text": "AZLETMEK"
   },
   "snackbar": {
     "note_added_text": "Yeni not eklendi",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Daha"
+  },
+  "general": {
+    "continue_text": "Devam etmek",
+    "error_text": "Hata",
+    "success_text": "Başarı"
   }
 }

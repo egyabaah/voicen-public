@@ -9,9 +9,10 @@
     "list_documents_title": "デバイス上のすべての PDF ファイル",
     "list_documents_subtitle": "デバイス上のすべての PDF ファイルを一覧表示します",
     "scan_title": "Web リンクを貼り付ける",
-    "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けてそのコンテンツを聴く",
+    "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けてそのコンテンツを聴くことができます",
     "screen_title": "追加",
-    "screen_loading_modal_text": "ドキュメントを準備しています..."
+    "screen_loading_modal_text": "ドキュメントを準備しています...",
+    "input_text_placeholder": "聞くにはここにテキストを入力、貼り付け、または編集してください"
   },
   "banners": {
     "upgrade_title": "プレミアムにアップグレード",
@@ -102,7 +103,8 @@
     "restore_purchase": "購入を復元",
     "log_out": "ログアウト",
     "delete_account": "アカウントを削除",
-    "auto_start_reading": "ドキュメントを自動的に読み始める"
+    "auto_start_reading": "ドキュメントを自動的に読み始める",
+    "modal_signout_loading_text": "サインアウトしています..."
   },
   "bottom_tab": {
     "label_home": "家",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "メモを編集",
-    "edit_note_note_title_label": "タイトル",
+    "title_label": "タイトル",
+    "add_text_input_add_title_placeholder": "テキストタイトルを入力",
     "edit_note_note_title_placeholder_text": "メモのタイトルを入力",
     "edit_note_note_description_label": "注記",
     "edit_note_note_description_placeholder_text": "メモを入力",
-    "edit_note_save_text": "保存",
-    "edit_note_dismiss_text": "却下する"
+    "save_text": "保存",
+    "dismiss_text": "却下する"
   },
   "snackbar": {
     "note_added_text": "新しいメモが追加されました",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "もっと"
+  },
+  "general": {
+    "continue_text": "続く",
+    "error_text": "エラー",
+    "success_text": "成功"
   }
 }

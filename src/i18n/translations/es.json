@@ -11,7 +11,8 @@
     "scan_title": "Pegar un enlace web",
     "scan_subtitle": "Pegue un enlace a cualquier sitio web para escuchar su contenido.",
     "screen_title": "Agregar",
-    "screen_loading_modal_text": "Preparando documento..."
+    "screen_loading_modal_text": "Preparando documento...",
+    "input_text_placeholder": "Escribe, pega o edita el texto aquí para escuchar"
   },
   "banners": {
     "upgrade_title": "Actualizar a Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Restaurar compra",
     "log_out": "Finalizar la sesión",
     "delete_account": "Eliminar cuenta",
-    "auto_start_reading": "Comenzar a leer el documento automáticamente"
+    "auto_start_reading": "Comenzar a leer el documento automáticamente",
+    "modal_signout_loading_text": "Cerrando sesión..."
   },
   "bottom_tab": {
     "label_home": "Hogar",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Editar nota",
-    "edit_note_note_title_label": "Título",
+    "title_label": "Título",
+    "add_text_input_add_title_placeholder": "Introduzca el título del texto",
     "edit_note_note_title_placeholder_text": "Introducir título de la nota",
     "edit_note_note_description_label": "Nota",
     "edit_note_note_description_placeholder_text": "Introducir nota",
-    "edit_note_save_text": "AHORRAR",
-    "edit_note_dismiss_text": "DESPEDIR"
+    "save_text": "AHORRAR",
+    "dismiss_text": "DESPEDIR"
   },
   "snackbar": {
     "note_added_text": "Nueva nota añadida",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Más"
+  },
+  "general": {
+    "continue_text": "Continuar",
+    "error_text": "Error",
+    "success_text": "Éxito"
   }
 }

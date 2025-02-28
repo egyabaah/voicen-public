@@ -11,7 +11,8 @@
     "scan_title": "Incolla un collegamento Web",
     "scan_subtitle": "Incolla un collegamento a qualsiasi sito web per ascoltarne il contenuto",
     "screen_title": "Aggiungere",
-    "screen_loading_modal_text": "Preparazione del documento..."
+    "screen_loading_modal_text": "Preparazione del documento...",
+    "input_text_placeholder": "Digita, incolla o modifica il testo qui per ascoltare"
   },
   "banners": {
     "upgrade_title": "Passa a Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Ripristina acquisto",
     "log_out": "Esci",
     "delete_account": "Elimina account",
-    "auto_start_reading": "Avvia la lettura automatica del documento"
+    "auto_start_reading": "Avvia la lettura automatica del documento",
+    "modal_signout_loading_text": "Uscita in corso..."
   },
   "bottom_tab": {
     "label_home": "Casa",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Modifica nota",
-    "edit_note_note_title_label": "Titolo",
+    "title_label": "Titolo",
+    "add_text_input_add_title_placeholder": "Inserisci il titolo del testo",
     "edit_note_note_title_placeholder_text": "Inserisci il titolo della nota",
     "edit_note_note_description_label": "Nota",
     "edit_note_note_description_placeholder_text": "Inserisci nota",
-    "edit_note_save_text": "SALVA",
-    "edit_note_dismiss_text": "CONGEDARE"
+    "save_text": "SALVA",
+    "dismiss_text": "CONGEDARE"
   },
   "snackbar": {
     "note_added_text": "Nuova nota aggiunta",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Di più"
+  },
+  "general": {
+    "continue_text": "Continuare",
+    "error_text": "Errore",
+    "success_text": "Successo"
   }
 }

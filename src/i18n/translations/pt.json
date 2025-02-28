@@ -11,7 +11,8 @@
     "scan_title": "Colar um link da Web",
     "scan_subtitle": "Cole um link para qualquer site para ouvir seu conteúdo",
     "screen_title": "Adicionar",
-    "screen_loading_modal_text": "Preparando documento..."
+    "screen_loading_modal_text": "Preparando documento...",
+    "input_text_placeholder": "Digite, cole ou edite o texto aqui para ouvir"
   },
   "banners": {
     "upgrade_title": "Atualize para Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Restaurar Compra",
     "log_out": "Sair",
     "delete_account": "Excluir conta",
-    "auto_start_reading": "Comece a ler o documento automaticamente"
+    "auto_start_reading": "Comece a ler o documento automaticamente",
+    "modal_signout_loading_text": "Saindo..."
   },
   "bottom_tab": {
     "label_home": "Lar",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Editar Nota",
-    "edit_note_note_title_label": "Título",
+    "title_label": "Título",
+    "add_text_input_add_title_placeholder": "Insira o título do texto",
     "edit_note_note_title_placeholder_text": "Insira o título da nota",
     "edit_note_note_description_label": "Observação",
     "edit_note_note_description_placeholder_text": "Insira a nota",
-    "edit_note_save_text": "SALVAR",
-    "edit_note_dismiss_text": "LIBERAR"
+    "save_text": "SALVAR",
+    "dismiss_text": "LIBERAR"
   },
   "snackbar": {
     "note_added_text": "Nova nota adicionada",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Mais"
+  },
+  "general": {
+    "continue_text": "Continuar",
+    "error_text": "Erro",
+    "success_text": "Sucesso"
   }
 }

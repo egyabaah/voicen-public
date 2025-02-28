@@ -11,7 +11,8 @@
     "scan_title": "วางลิงค์เว็บไซต์",
     "scan_subtitle": "วางลิงก์ไปยังเว็บไซต์ใด ๆ เพื่อฟังเนื้อหา",
     "screen_title": "เพิ่ม",
-    "screen_loading_modal_text": "กำลังเตรียมเอกสาร..."
+    "screen_loading_modal_text": "กำลังเตรียมเอกสาร...",
+    "input_text_placeholder": "พิมพ์ วาง หรือแก้ไขข้อความที่นี่เพื่อฟัง"
   },
   "banners": {
     "upgrade_title": "อัพเกรดเป็นพรีเมี่ยม",
@@ -102,7 +103,8 @@
     "restore_purchase": "คืนค่าการซื้อ",
     "log_out": "ออกจากระบบ",
     "delete_account": "ลบบัญชี",
-    "auto_start_reading": "เริ่มอ่านเอกสารโดยอัตโนมัติ"
+    "auto_start_reading": "เริ่มอ่านเอกสารโดยอัตโนมัติ",
+    "modal_signout_loading_text": "กำลังออกจากระบบ..."
   },
   "bottom_tab": {
     "label_home": "บ้าน",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "แก้ไขหมายเหตุ",
-    "edit_note_note_title_label": "ชื่อ",
+    "title_label": "ชื่อ",
+    "add_text_input_add_title_placeholder": "กรอกหัวเรื่องข้อความ",
     "edit_note_note_title_placeholder_text": "กรอกหัวเรื่องหมายเหตุ",
     "edit_note_note_description_label": "บันทึก",
     "edit_note_note_description_placeholder_text": "ป้อนหมายเหตุ",
-    "edit_note_save_text": "บันทึก",
-    "edit_note_dismiss_text": "อนุญาตให้ออกไป"
+    "save_text": "บันทึก",
+    "dismiss_text": "อนุญาตให้ออกไป"
   },
   "snackbar": {
     "note_added_text": "เพิ่มหมายเหตุใหม่",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "มากกว่า"
+  },
+  "general": {
+    "continue_text": "ดำเนินการต่อ",
+    "error_text": "ข้อผิดพลาด",
+    "success_text": "ความสำเร็จ"
   }
 }

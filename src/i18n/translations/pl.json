@@ -11,7 +11,8 @@
     "scan_title": "Wklej link internetowy",
     "scan_subtitle": "Wklej link do dowolnej witryny internetowej, aby posłuchać jej zawartości",
     "screen_title": "Dodać",
-    "screen_loading_modal_text": "Przygotowywanie dokumentu..."
+    "screen_loading_modal_text": "Przygotowywanie dokumentu...",
+    "input_text_placeholder": "Wpisz, wklej lub edytuj tekst tutaj, aby posłuchać"
   },
   "banners": {
     "upgrade_title": "Uaktualnij do wersji Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Przywróć zakup",
     "log_out": "Wyloguj się",
     "delete_account": "Usuń konto",
-    "auto_start_reading": "Rozpocznij czytanie dokumentu automatycznie"
+    "auto_start_reading": "Rozpocznij czytanie dokumentu automatycznie",
+    "modal_signout_loading_text": "Wylogowywanie..."
   },
   "bottom_tab": {
     "label_home": "Dom",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Edytuj notatkę",
-    "edit_note_note_title_label": "Tytuł",
+    "title_label": "Tytuł",
+    "add_text_input_add_title_placeholder": "Wprowadź tytuł tekstu",
     "edit_note_note_title_placeholder_text": "Wprowadź tytuł notatki",
     "edit_note_note_description_label": "Notatka",
     "edit_note_note_description_placeholder_text": "Wprowadź notatkę",
-    "edit_note_save_text": "RATOWAĆ",
-    "edit_note_dismiss_text": "ODRZUCAĆ"
+    "save_text": "RATOWAĆ",
+    "dismiss_text": "ODRZUCAĆ"
   },
   "snackbar": {
     "note_added_text": "Dodano nową notatkę",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "Więcej"
+  },
+  "general": {
+    "continue_text": "Kontynuować",
+    "error_text": "Błąd",
+    "success_text": "Sukces"
   }
 }

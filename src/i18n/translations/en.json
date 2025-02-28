@@ -11,7 +11,8 @@
     "scan_title": "Paste a Web Link",
     "scan_subtitle": "Paste a link to any website to listen to its content",
     "screen_title": "Add",
-    "screen_loading_modal_text": "Preparing document..."
+    "screen_loading_modal_text": "Preparing document...",
+    "input_text_placeholder": "Type, paste or edit text here to listen to"
   },
   "banners": {
     "upgrade_title": "Upgrade to Premium",
@@ -102,7 +103,8 @@
     "restore_purchase": "Restore Purchase",
     "log_out": "Log Out",
     "delete_account": "Delete Account",
-    "auto_start_reading": "Start reading document automatically"
+    "auto_start_reading": "Start reading document automatically",
+    "modal_signout_loading_text": "Signing out..."
   },
   "bottom_tab": {
     "label_home": "Home",
@@ -121,12 +123,13 @@
   },
   "modal": {
     "edit_note_label_text": "Edit Note",
-    "edit_note_note_title_label": "Title",
+    "title_label": "Title",
+    "add_text_input_add_title_placeholder": "Enter text title",
     "edit_note_note_title_placeholder_text": "Enter note title",
     "edit_note_note_description_label": "Note",
     "edit_note_note_description_placeholder_text": "Enter note",
-    "edit_note_save_text": "SAVE",
-    "edit_note_dismiss_text": "DISMISS"
+    "save_text": "SAVE",
+    "dismiss_text": "DISMISS"
   },
   "snackbar": {
     "note_added_text": "New note added",
@@ -141,5 +144,10 @@
   },
   "listcard": {
     "more_text": "More"
+  },
+  "general": {
+    "continue_text": "Continue",
+    "error_text": "Error",
+    "success_text": "Success"
   }
 }
