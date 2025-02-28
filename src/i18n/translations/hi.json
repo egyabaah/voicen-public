@@ -157,6 +157,8 @@
     "error_text": "गलती",
     "success_text": "सफलता",
     "attention_text": "ध्यान",
-    "warning_text": "चेतावनी"
+    "warning_text": "चेतावनी",
+    "last_modified_text": "अंतिम बार संशोधित",
+    "created_at_text": "बनाया गया"
   }
 }

@@ -157,6 +157,8 @@
     "error_text": "Errore",
     "success_text": "Successo",
     "attention_text": "Attenzione",
-    "warning_text": "Avvertimento"
+    "warning_text": "Avvertimento",
+    "last_modified_text": "Ultima modifica",
+    "created_at_text": "Creato a"
   }
 }

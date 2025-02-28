@@ -114,7 +114,7 @@
   },
   "search": {
     "home_placeholder": "Tìm kiếm...",
-    "library_placeholder": "Tìm kiếm trong Thư viện..."
+    "library_placeholder": "Tìm kiếm trong thư viện..."
   },
   "player": {
     "speed_label_text": "Tốc độ",
@@ -157,6 +157,8 @@
     "error_text": "Lỗi",
     "success_text": "Thành công",
     "attention_text": "Chú ý",
-    "warning_text": "Cảnh báo"
+    "warning_text": "Cảnh báo",
+    "last_modified_text": "Lần sửa đổi cuối cùng",
+    "created_at_text": "Được tạo ra tại"
   }
 }

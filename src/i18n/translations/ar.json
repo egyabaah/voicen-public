@@ -157,6 +157,8 @@
     "error_text": "خطأ",
     "success_text": "نجاح",
     "attention_text": "انتباه",
-    "warning_text": "تحذير"
+    "warning_text": "تحذير",
+    "last_modified_text": "تم التعديل الأخير",
+    "created_at_text": "تم إنشاؤه في"
   }
 }

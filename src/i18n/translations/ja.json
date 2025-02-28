@@ -157,6 +157,8 @@
     "error_text": "エラー",
     "success_text": "成功",
     "attention_text": "注意",
-    "warning_text": "警告"
+    "warning_text": "警告",
+    "last_modified_text": "最終更新日",
+    "created_at_text": "作成日"
   }
 }

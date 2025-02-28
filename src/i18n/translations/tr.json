@@ -157,6 +157,8 @@
     "error_text": "Hata",
     "success_text": "Başarı",
     "attention_text": "Dikkat",
-    "warning_text": "Uyarı"
+    "warning_text": "Uyarı",
+    "last_modified_text": "Son değiştirilme tarihi",
+    "created_at_text": "Oluşturuldu"
   }
 }

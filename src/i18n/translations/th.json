@@ -157,6 +157,8 @@
     "error_text": "ข้อผิดพลาด",
     "success_text": "ความสำเร็จ",
     "attention_text": "ความสนใจ",
-    "warning_text": "คำเตือน"
+    "warning_text": "คำเตือน",
+    "last_modified_text": "ปรับปรุงล่าสุด",
+    "created_at_text": "สร้างขึ้นเมื่อ"
   }
 }

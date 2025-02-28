@@ -157,6 +157,8 @@
     "error_text": "오류",
     "success_text": "성공",
     "attention_text": "주목",
-    "warning_text": "경고"
+    "warning_text": "경고",
+    "last_modified_text": "마지막 수정",
+    "created_at_text": "생성됨"
   }
 }

@@ -119,4 +119,6 @@
     <string name="general_success_text">Success</string>
     <string name="general_attention_text">Attention</string>
     <string name="general_warning_text">Warning</string>
+    <string name="general_last_modified_text">Last modified</string>
+    <string name="general_created_at_text">Created at</string>
 </resources>

@@ -21,7 +21,7 @@
     "new_features_subtitle": "• Mode Gelap \n• Suara Offline",
     "special_offer_title": "Penawaran Khusus",
     "special_offer_subtitle": "Segera hadir...",
-    "more_title": "Akan ada lebih banyak lagi",
+    "more_title": "Masih banyak lagi yang akan datang",
     "more_subtitle": ""
   },
   "library": {
@@ -157,6 +157,8 @@
     "error_text": "Kesalahan",
     "success_text": "Kesuksesan",
     "attention_text": "Perhatian",
-    "warning_text": "Peringatan"
+    "warning_text": "Peringatan",
+    "last_modified_text": "Terakhir diubah",
+    "created_at_text": "Dibuat di"
   }
 }
