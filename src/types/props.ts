@@ -442,8 +442,13 @@ export type ColorSwatchProps = {
 export type TDefaultModalProps = {
     visible: boolean,
     changeVisibility: (value: boolean)=>void,
-    onDismissModal?: ()=>void
+    onDismissModal?: ()=>void,
+    children?: ReactNode
 }
+
+// export type TBaseDialogModalProps = TDefaultModalProps & {
+//     height?: number
+// }
 
 export type TAddNoteModalProps = TDefaultModalProps & {
     note?: Note,
