@@ -234,6 +234,25 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     // setPagesData(initialPages);
     chunkEndOffset.current = batchSize;
   }
+
+  async function fetchPages() {
+    for (let i = 0; i < pageCount || 0; i++) {
+      if (!documentProcessor.isPageSavedInStorage(i)){
+          // documentProcessor.getPageText(i);
+          await documentProcessor.getPageText(i);
+      }
+      // console.log("PAGE: " + i)
+    }
+    
+  }
+
+  async function fetchPagesCaller(){
+    try{
+      await fetchPages();
+    } catch (err){
+      console.error("TVWSFP001: ", err);
+    }
+  }
   useEffect(() => {
     webviewService.setWebViewRef(webviewRef);
         // webviewRef.current?.clearCache(true);
@@ -244,6 +263,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     // documentProcessor.setTotalPageCount(pageCount);
     
     loadFileAsync();
+    fetchPagesCaller();
   }, []);
 
   async function updateContent() {
@@ -280,6 +300,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
         console.error("Error updating content:", error);
     }
 }
+
 
 async function loadNextBatch() {
     if (chunkEndOffset.current < (pageCount || 0) && !isLoadingRef.current) {
