@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
@@ -74,6 +74,7 @@ export default function LoginScreen () : React.JSX.Element {
                 password: password 
             });
 
+            console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }
@@ -110,6 +111,15 @@ export default function LoginScreen () : React.JSX.Element {
             router.push(Routes.FORGOT_PASSWORD)
         }
     }
+
+    async function getSession(){
+        const {data, error} = await supabase.auth.getSession();
+        // console.log("DATA: ", data)
+    }
+
+    useEffect(()=>{
+
+    }, [])
     return (
         <KeyboardAwareScrollView 
             keyboardShouldPersistTaps="handled" 

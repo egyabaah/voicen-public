@@ -48,6 +48,17 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
 
 
+    async function _sync() {
+        try {
+            // console.log("CALLING SYNC................")
+            await syncDB(); // Perform the actual sync
+            await processFileUploads();
+            await ProcessFileDownloads();
+        } catch (error) {
+            throw error;
+        }
+    }
+
     async function sync() {
         // console.log("Syncing...", isSyncingRef.current);
         if (isSyncingRef.current === false) {
@@ -59,12 +70,17 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 }
                 
                 setIsSyncing(true);
-                await syncDB(); // Perform the actual sync
-                await processFileUploads();
-                await ProcessFileDownloads();
+                await _sync();
+                
             } catch (error) {
-                console.error("Error during sync:", error);
-            } finally {
+                try {
+                    // console.log("Attempting sync retry...");
+                    await _sync();
+                } catch (retryError) {
+                    console.error("Sync retry also failed:", retryError);
+                }
+            } 
+            finally {
                 setIsSyncing(false);
                 isSyncingRef.current = false;
             }
@@ -168,8 +184,14 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     }
 
+    async function callSync() {
+        // console.log("Calling Sync..........................................")
+        await sync();
+    }
+
     useEffect(()=>{
-        sync().then(()=>{})
+        // sync().then(()=>{})
+        callSync();
     }, [idsToBeUploaded, idsToBeDownloaded])
 
     useEffect(() => {

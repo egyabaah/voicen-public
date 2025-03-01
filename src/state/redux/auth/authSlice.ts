@@ -8,6 +8,7 @@ import storage from '@/src/data/rnmmkv/storage';
 import { useMMKVObject } from 'react-native-mmkv';
 import { hasUnsyncedChanges } from '@nozbe/watermelondb/sync';
 import { Alert } from 'react-native';
+import { isSyncInProgress } from '@/src/data/wmdb/sync';
 
 // Define the initial state for the auth slice
 // const initialState = {
@@ -48,12 +49,26 @@ export const signOut = createAsyncThunk(
     'auth/signOut', 
     async (_, { rejectWithValue }) => {
         try {
+            // 1. First check all conditions
             const idsToBeUploaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY) ?? '[]');
-            const idsToBeDownloaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY) ?? '[]');
+            // Downloads are not needed here
+            // const idsToBeDownloaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY) ?? '[]');
 
             const dbUnsynced = await hasUnsyncedChanges({ database });
-            const hasDownloads = (idsToBeDownloaded && idsToBeDownloaded.length > 0) || (idsToBeUploaded && idsToBeUploaded.length > 0);
+            // const hasDownloads = (idsToBeDownloaded?.length > 0) || (idsToBeUploaded?.length > 0);
+            const hasDownloads = idsToBeUploaded?.length > 0;
 
+            // 2. Check sync status
+            if (isSyncInProgress()) {
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                if (isSyncInProgress()) {
+                    return rejectWithValue({
+                        message: "Please wait for sync to complete before signing out"
+                    });
+                }
+            }
+
+            // 3. Check pending operations
             if (hasDownloads) {
                 return rejectWithValue({
                     message: "Unable to log you out currently since some local files are yet to be uploaded. Please try again later."
@@ -66,19 +81,26 @@ export const signOut = createAsyncThunk(
                 });
             }
 
-            const { error } = await supabase.auth.signOut();
-            
-            if (error) {
-                // console.log("FORCING SIGNOUT");
-                forceSignOut();
-            }
-            // ✅ Wrap in a writer to avoid the error
+            // 4. Reset database first (while we still have auth)
             await database.write(async () => {
-              await database.unsafeResetDatabase();
+                await database.unsafeResetDatabase();
             });
-            // await database.unsafeResetDatabase();
-            return true; // Successful signout
+
+            // 5. Clear storage
+            storage.clearAll();
+
+            // 6. Finally, sign out from Supabase
+            const { error } = await supabase.auth.signOut();
+            forceSignOut();
+            if (error) {
+                console.error("Supabase signOut error:", error);
+                // Even if Supabase signOut fails, force sign out locally
+            }
+
+            return true;
         } catch (error: any) {
+            // If anything fails, try to restore to a known good state
+            console.error("SignOut error:", error);
             return rejectWithValue({
                 message: error.message || "An unexpected error occurred during sign out"
             });
