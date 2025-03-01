@@ -9,10 +9,13 @@ import { useIsFocused } from "@react-navigation/native";
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import { Margins } from "../ui/styles/styles";
 import { SlideInRight } from "react-native-reanimated";
+import { router } from "expo-router";
+import { Routes } from "@/src/types/Enums";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
+    // console.log(props.color)
 
     function handlePressIn(){
         setIsPressedIn(true);
@@ -21,21 +24,11 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
     function handlePressOut(){
         setIsPressedIn(false);
     }
-
-    const {width, height} = useWindowDimensions()
-    const initialValues = {x: width, y: height}
-
-    const translateXYAnim = useRef(new Animated.ValueXY(initialValues)).current
-
-    function slideIn() {
-        translateXYAnim.setValue(initialValues)
-        Animated.timing(translateXYAnim,{
-            toValue: {x: 0, y: 0},
-            duration: 300 + 100 * props.position,
-            useNativeDriver: true
-        }).start()
-        
+    function handlePress(){
+        router.push(`${Routes.NOTE_VIEWER_PREFIX}${props.noteId}`);
     }
+
+    const {width, height} = useWindowDimensions();
     // useEffect(()=>{
     //     slideIn()
     //     return() => {
@@ -54,12 +47,17 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
             onPressIn={handlePressIn} 
             onPressOut={handlePressOut}
             entering={SlideInRight}
+            onPress={handlePress}
         >
             <View style={styles.listItemView}>
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, styles.titleText]}>{props.title}</Text>
-                    <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.bookTitle}</Text>
+                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.title}</Text>
+                    <Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={2}>{props.note}</Text>
+                </View>
+                <View style={styles.dateTextView}>
+                    <Text style={[GeneralStyles.subtitleText, styles.dateText]}>{props.date}</Text>
+                    
                 </View>
                 
             </View>
@@ -70,7 +68,7 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
 
 const styles = StyleSheet.create({
     listItemPressable: {
-        height: 80,
+        height: 100,
         marginVertical: Margins.m,
         borderRadius: 12,
         justifyContent: "center",
@@ -78,30 +76,39 @@ const styles = StyleSheet.create({
         overflow: "hidden",
     },
     listItemView: {
-        flexDirection: "row",
-        marginVertical: Margins.l,
-        paddingHorizontal: 10,
+        // flexDirection: "row",
+        // marginVertical: Margins.l,
+        paddingHorizontal: 20,
         // paddingLeft: 14,
         width: "100%"
     },
     textView: {
-        alignItems: "center",
+        // alignItems: "center",
         justifyContent: "center",
         width: "100%",
-        flexWrap: "wrap",
-        overflow: "hidden",
-        flex: 1,
-        alignContent: "center",
+        // flexWrap: "wrap",
+        // overflow: "hidden",
+        // flex: 1,
+        // alignContent: "center",
         
     },
     text: {
-        marginBottom: Margins.l
+        marginBottom: Margins.l,
+        color: "black"
     },
     subtitle: {
-        marginTop: Margins.xs,
-        lineHeight: 16
+        // marginTop: Margins.xs,
+        lineHeight: 16,
+        color: Colors.light.titleText
     },
     titleText: {
-        textAlign: "left"
+        // textAlign: "ce"
+        color: Colors.general.black
+    },
+    dateTextView: {
+        marginLeft: "auto"
+    },
+    dateText: {
+        // marginLeft: "auto"
     }
 })

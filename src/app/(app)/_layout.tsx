@@ -38,7 +38,20 @@ export default function AppLayout() {
                                 headerTitle: "", 
                             }} 
                         />
-                        <Stack.Screen name="input-text" />
+                        <Stack.Screen 
+                            name="note/[id]" 
+                            options={{ 
+                                headerShown: true,
+                                headerTitle: "", 
+                            }} 
+                        />
+                        <Stack.Screen 
+                            name="input-text"
+                            options={{ 
+                                headerShown: true,
+                                headerTitle: "", 
+                            }}  
+                        />
                         <Stack.Screen 
                             name="settings" 
                             options={{ 

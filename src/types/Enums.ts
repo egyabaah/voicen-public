@@ -27,6 +27,7 @@ export enum Routes {
     FORGOT_PASSWORD = "/auth/forgot-password",
     DOCUMENT_VIEWER_PREFIX = "/(app)/document/",
     SETTINGS = "/(app)/settings",
-    AUTH = "/auth"
+    AUTH = "/auth",
+    NOTE_VIEWER_PREFIX = "/(app)/note/",
 }
 

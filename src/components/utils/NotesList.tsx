@@ -1,22 +1,65 @@
-import React, { useEffect, useRef, useState } from "react";
+import { NoteFields } from "@/src/data/wmdb/enums/ModelFields";
+import { NoteColumns } from "@/src/data/wmdb/enums/TableColumns";
+import { TableNames } from "@/src/data/wmdb/enums/TableNames";
+import Note from "@/src/data/wmdb/models/Note";
+import useDatabaseTable from "@/src/hooks/useDatabaseTable";
+import { Q } from "@nozbe/watermelondb";
 import { FlashList } from "@shopify/flash-list";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { FontStyles, Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
 import NoteItemCard from "../cards/NoteItemCard";
+import Colors from "../ui/colors";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import { formatDate } from "./displayUtils";
 
-const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
-export default function NotesList() :  React.JSX.Element {    
+// const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
+export default function NotesList() :  React.JSX.Element {
+    const allNotes = useDatabaseTable<Note>(TableNames.NOTES, [
+        Q.where(NoteColumns.CREATED_AT, Q.notEq(null))
+    ]);
+
+    const updateCounter = useRef(0);
+
+
+    const sortedNotes = useMemo(() => {
+        // console.log("Changed")
+        // Hack to force rerender data when a deep object property changes but not the arrangement of list
+        updateCounter.current += 1;
+        return allNotes
+            .filter(note => note.createdAt) // Filter only books that have a lastReadAt value
+            .sort((a, b) => (b[NoteFields.UPDATED_AT] || b[NoteFields.CREATED_AT]).getTime() - (a[NoteFields.UPDATED_AT] ||  a[NoteFields.CREATED_AT]).getTime());
+    }, [allNotes]);  
+
+    const renderNoteItem = useCallback(({ item: note, index }: { 
+        item: Note, 
+        index: number 
+    }) => {
+        // console.log(note.color);
+        return (
+            <NoteItemCard
+                noteId={note.id}  // Pass just the ID
+                title={note.title}  // Pass display data for list performance
+                bookTitle={note.bookTitle}
+                color={note.color || ""}
+                position={index}
+                note={note[NoteFields.CURRENT_TEXT] || note[NoteFields.INITIAL_TEXT]}
+                date={formatDate(note?.[NoteFields.UPDATED_AT] || note[NoteFields.CREATED_AT])}
+            />
+        );
+    }, []);
+
+    // const book = useDatabaseItem<Book>(TableNames.BOOKS, "YAKbaCLgyo66fKpR");
     return(
         
         <View style={styles.mainView}>
             <FlashList
-                data={sampleData}
-                renderItem={({item, index})=> {return <NoteItemCard title="Ananse In The Land of Idiots" bookTitle="Hey, how are you doing" position={index}/>}}
-                estimatedItemSize={80}
+                data={sortedNotes}
+                renderItem={renderNoteItem}
+                estimatedItemSize={100}
                 nestedScrollEnabled
                 indicatorStyle="white"
                 contentContainerStyle={styles.flashlistContentContainer}
+                extraData={updateCounter.current}
             />
         </View>
     )

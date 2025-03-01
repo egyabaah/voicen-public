@@ -221,7 +221,14 @@ export type TNoteItemCardProps = {
     title: string,
     bookTitle?: string,
     color?: ColorValue,
-    position: number
+    position: number,
+    noteId: string,
+    note: string,
+    date: string,
+}
+
+export type TNoteDetailScreen = {
+    noteId: string
 }
 
 export type TTabLabelProps = {
