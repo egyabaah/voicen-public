@@ -1,7 +1,7 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
 
-export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.blue
+export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.blue;
 
 export const DEFAULT_PITCH = 1.0 // Will be 1.0 due to offset of +0.5
 export const DEFAULT_SPEED = 1.0
@@ -61,3 +61,5 @@ export const CURRENT_TRANSFER_ID_STORAGE_KEY = "currentTransferId";
 export const CURRENT_TRANSFER_PROGRESS_STORAGE_KEY = "currentTransferProgress";
 export const SUPABASE_STORAGE_URL = "storage/v1/object";
 export const DOCUMENTS_BUCKET = "documents";
+export const MAX_RETRIES = 5; // Limit retries
+export const RETRY_DELAY_BASE = 2000; // Start with 2s, increase exponentially

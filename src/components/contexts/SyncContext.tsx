@@ -14,7 +14,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useMMKV, useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { useSelector } from "react-redux";
 import { debounceTime, filter, skip } from "rxjs";
-import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants";
+import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, MAX_RETRIES, RETRY_DELAY_BASE } from "../others/constants";
 import storage from "@/src/data/rnmmkv/storage";
 import { TDownloadQueueItem } from "@/src/types/props";
 import { Alert } from "react-native";
@@ -40,6 +40,10 @@ function useSync() {
 function SyncProvider({ children }: { children: React.ReactNode }) {
     const [isSyncing, setIsSyncing] = useState(false);
     const isSyncingRef = useRef(false);
+    const isProcessingUploadRef = useRef(false);
+    const isProcessingDownloadRef = useRef(false);
+    const retryCountRef = useRef(0);
+    const uploadDownloadQueue = useRef<number[]>([]);
     const user = useSelector((state: RootState) => state.auth.user)
     const isUploading = useRef(false);
     const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
@@ -59,9 +63,25 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         }
     }
 
+    async function retrySync() {
+        if (retryCountRef.current >= MAX_RETRIES) {
+            console.error("Max retries reached. Sync failed.");
+            return; // 🔹 Stop retrying after limit is hit
+        }
+    
+        const delay = RETRY_DELAY_BASE * Math.pow(2, retryCountRef.current); // Exponential backoff
+        retryCountRef.current += 1;
+    
+        console.warn(`Retrying sync in ${delay / 1000} seconds... (Attempt ${retryCountRef.current}/${MAX_RETRIES})`);
+        
+        await new Promise(resolve => setTimeout(resolve, delay)); // Delay before retrying
+        await sync(); // 🔹 Await sync to ensure retries happen sequentially
+    }
+
     async function sync() {
         // console.log("Syncing...", isSyncingRef.current);
         if (isSyncingRef.current === false) {
+            uploadDownloadQueue.current = [];
             try {
                 isSyncingRef.current = true;
                 // console.log("Syncing...");
@@ -71,18 +91,16 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 
                 setIsSyncing(true);
                 await _sync();
-                
+                retryCountRef.current = 0;
             } catch (error) {
-                try {
-                    // console.log("Attempting sync retry...");
-                    await _sync();
-                } catch (retryError) {
-                    console.error("Sync retry also failed:", retryError);
-                }
+                console.error("Sync failed:", error);
+                await retrySync();
             } 
             finally {
-                setIsSyncing(false);
+                isProcessingDownloadRef.current = false;
+                isProcessingUploadRef.current = false;
                 isSyncingRef.current = false;
+                setIsSyncing(false);
             }
         }
     }
@@ -119,7 +137,9 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         // console.log("Uploading...");
         // console.log(idsToBeUploaded);
         // console.log("Uploading...");
-        for (const item of [...(idsToBeUploaded || [])]) {
+        const currentUploadIds = [...(idsToBeUploaded || [])];
+        isProcessingUploadRef.current = true;
+        for (const item of currentUploadIds) {
             const fileId = item.id;
             try {
                 const book = await BookService.getBookById(fileId);
@@ -153,7 +173,9 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     async function ProcessFileDownloads() {
         if (!idsToBeDownloaded) return;
 
-        for (const item of [...(idsToBeDownloaded || [])]) {
+        const currentDownloadIds = [...(idsToBeDownloaded || [])];
+        isProcessingDownloadRef.current = true;
+        for (const item of currentDownloadIds) {
             const fileId = item.id;
             try {
                 const book = await BookService.getBookById(fileId);
@@ -191,8 +213,18 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(()=>{
         // sync().then(()=>{})
-        callSync();
+        if (isSyncingRef.current && isProcessingDownloadRef.current && isProcessingUploadRef.current){
+            uploadDownloadQueue.current.push(1);
+        } else {
+            callSync();
+        }
     }, [idsToBeUploaded, idsToBeDownloaded])
+    
+    useEffect(()=>{
+        if (uploadDownloadQueue.current.length > 0 && !isSyncingRef.current){
+            callSync();
+        }
+    }, [isSyncing])
 
     useEffect(() => {
         const subscription = database
@@ -217,11 +249,13 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         const unsubscribe = addEventListener(async (state) => {
             if (state.isInternetReachable) {
                 // console.log("Internet reachable, triggering sync.");
-                try {
-                    await sync();
-                } catch (error) {
-                    console.error("Error syncing on network reachability:", error);
-                }
+                setTimeout(async () =>{
+                    try {
+                        await sync();
+                    } catch (error) {
+                        console.error("Error syncing on network reachability:", error);
+                    }
+                }, 3000);
             }
         });
 
