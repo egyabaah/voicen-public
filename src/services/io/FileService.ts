@@ -170,7 +170,27 @@ const FileService = {
     exists: async (path: string): Promise<boolean> => {
         const results = await RNFS.exists(path);
         return results;
-    }
+    },
+    clearLocalFiles: async() => {
+        try {
+            // Clear documents directory
+            const files = await RNFS.readDir(RNFS.DocumentDirectoryPath);
+            await Promise.all(
+                files.map(file => RNFS.unlink(file.path))
+            );
+    
+            // Clear cache directory
+            const cacheFiles = await RNFS.readDir(RNFS.CachesDirectoryPath);
+            await Promise.all(
+                cacheFiles.map(file => RNFS.unlink(file.path))
+            );
+    
+            console.log('Successfully cleared all local files and cache');
+        } catch (error) {
+            console.error('Error clearing local files:', error);
+            throw error;
+        }
+    },
 };
 
 export default FileService;

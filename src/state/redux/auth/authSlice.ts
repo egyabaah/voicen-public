@@ -9,6 +9,7 @@ import { useMMKVObject } from 'react-native-mmkv';
 import { hasUnsyncedChanges } from '@nozbe/watermelondb/sync';
 import { Alert } from 'react-native';
 import { isSyncInProgress } from '@/src/data/wmdb/sync';
+import FileService from '@/src/services/io/FileService';
 
 // Define the initial state for the auth slice
 // const initialState = {
@@ -86,10 +87,13 @@ export const signOut = createAsyncThunk(
                 await database.unsafeResetDatabase();
             });
 
-            // 5. Clear storage
+            // 5. Delete all local files and cache
+            await FileService.clearLocalFiles();
+
+            // 6. Clear storage
             storage.clearAll();
 
-            // 6. Finally, sign out from Supabase
+            // 7. Finally, sign out from Supabase
             const { error } = await supabase.auth.signOut();
             forceSignOut();
             if (error) {
