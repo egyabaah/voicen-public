@@ -1,7 +1,7 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
 
-export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.blue;
+export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.yellow;
 
 export const DEFAULT_PITCH = 1.0 // Will be 1.0 due to offset of +0.5
 export const DEFAULT_SPEED = 1.0

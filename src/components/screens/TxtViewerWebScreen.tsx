@@ -221,6 +221,8 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessor.setDocumentUrl(uri);
     // console.log("ABOUT TO EMIT EVENT.....................")
     // console.log("ABOUT TO EMIT EVENT.....................", uri)
+    chunkEndOffset.current = 0;
+    chunkStartOffset.current = 0;
     eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
@@ -316,17 +318,19 @@ async function loadNextBatch() {
 
         // Load all pages in the batch
         const batchPages = await Promise.all(
-            Array.from({ length: batchEnd - chunkEndOffset.current }, (_, i) => 
-                documentProcessor.getPageText(chunkEndOffset.current + i).then(() => 
-                    documentProcessor.getPageManager(chunkEndOffset.current + i)
-                )
+            Array.from({ length: batchEnd - chunkEndOffset.current }, (_, i) => {
+              // console.log("LOADING PAGE: ", chunkEndOffset.current + i);
+              return documentProcessor.getPageText(chunkEndOffset.current + i).then(() =>  
+                  documentProcessor.getPageManager(chunkEndOffset.current + i)
+              )
+            }
             )
         );
         // console.log("BATCH PAGES: ", batchPages)
 
         // Filter null values in case any pages failed to load
         const validPages = batchPages.filter(page => page);
-        let pagesHeightIndex = chunkStartOffset.current;
+        // let pagesHeightIndex = chunkStartOffset.current;
 
         if (validPages.length > 0) {
         //     setPagesData(prev => {
