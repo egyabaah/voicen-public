@@ -6,7 +6,7 @@ import Slider from "../slider/Slider";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
-import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY } from "../others/constants";
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, MAX_PITCH, MAX_SPEED, MIN_PITCH, MIN_SPEED } from "../others/constants";
 import { TBaseTrueBottomSheetProps,  TSliderRef } from "../../types/props";
 import SliderAnimatedTextView from "../slider/components/SliderTextView";
 import { pitch_slider_label, pitch_slider_text_view_label, speed_slider_label, speed_slider_text_view_label } from "../others/strings";
@@ -35,16 +35,41 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     const pitchText = useSharedValue(initialPitch.toFixed(2))
 
     function decreaseSpeed(){
-        speedSliderRef.current?.decreaseValue()
+        try {
+            if (parseFloat(speedText.value) > MIN_SPEED){
+                speedSliderRef.current?.decreaseValue();
+
+            }
+        } catch (error) {
+            ;
+        }
     }
     function increaseSpeed(){
-        speedSliderRef.current?.increaseValue()
+        try {
+            if (parseFloat(speedText.value) < MAX_SPEED){
+                speedSliderRef.current?.increaseValue();
+            }
+        } catch (error) {
+            ;
+        }
     }
     function decreasePitch(){
-        pitchSliderRef.current?.decreaseValue()
+        try {
+            if (parseFloat(pitchText.value) > MIN_PITCH){
+                pitchSliderRef.current?.decreaseValue()
+            }
+        } catch (error) {
+            ;
+        }
     }
     function increasePitch(){
-        pitchSliderRef.current?.increaseValue()
+        try {
+            if (parseFloat(pitchText.value) < MAX_PITCH){
+                pitchSliderRef.current?.increaseValue()
+            }
+        } catch (error) {
+            ;
+        }
     }
     function handleRateChange(value: number) {
         setInitialSpeed(value);
@@ -79,7 +104,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         knobSize={10} 
                         step={0.1} 
                         onValueChange={handleRateChange} 
-                        maxValue={3.0}
+                        maxValue={MAX_SPEED}
                         sliderTintColor={Colors.light.activeTabIconBackground}
                         progressTintColor={Colors.light.primaryColor}
                         text={speedText}
@@ -115,7 +140,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         knobSize={10} 
                         step={0.1} 
                         onValueChange={handlePitchChange} 
-                        maxValue={1.5}
+                        maxValue={MAX_PITCH}
                         sliderTintColor={Colors.light.activeTabIconBackground}
                         progressTintColor={Colors.light.primaryColor}
                         text={pitchText}
