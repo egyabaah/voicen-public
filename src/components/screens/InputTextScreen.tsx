@@ -27,6 +27,11 @@ export default function InputTextScreen(): React.JSX.Element {
         setAddTitleModalVisible(value)
     }
 
+
+async function handleTextChange(newText: string) {
+    setText(newText.replace(/￼/g, "\n\n"));
+}
+
     function handleContinuePress() {
         if (!text.trim()) {
             Alert.alert(t("alert.input_text_dialog_error_title"), t("alert.input_text_dialog_error_message"));
@@ -60,6 +65,7 @@ export default function InputTextScreen(): React.JSX.Element {
             Alert.alert(t("general.error_text"), t("alert.add_document_error"));
         }
     }
+    
 
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
@@ -94,7 +100,7 @@ export default function InputTextScreen(): React.JSX.Element {
                     placeholder={t("add.input_text_placeholder")}
                     placeholderTextColor={"gray"}
                     value={text}
-                    onChangeText={setText}
+                    onChangeText={handleTextChange}
                     style={styles.textInput}
                     multiline={true}
                     textAlignVertical="top"
