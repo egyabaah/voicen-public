@@ -193,7 +193,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 onPress={handleAddNoteFABPress}
             />
             <View style={styles.mainView}>
-                <BoxProgressBar />
+                <BoxProgressBar bookId={props.bookId}/>
                 <View style={styles.contentView}>
                     <View style={styles.leftView}>
                         <ReadingSpeedPressable onPress={showSpeedPitchBS} />

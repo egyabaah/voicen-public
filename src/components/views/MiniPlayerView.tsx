@@ -20,25 +20,29 @@ import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
 
+type TPlayerContentProps = {
+    title: string
+    fileType: SupportedMimeTypes
+    isPlaying: boolean
+    onPlayPress: () => Promise<void>
+    onPress: () => void,
+    bookId: string,
+}
+
 // Then, extract the content view into a separate component
 function PlayerContent({ 
     title, 
     fileType, 
     isPlaying, 
     onPlayPress, 
-    onPress 
-}: { 
-    title: string;
-    fileType: SupportedMimeTypes;
-    isPlaying: boolean;
-    onPlayPress: () => Promise<void>;
-    onPress: () => void;
-}) {
+    onPress,
+    bookId 
+}: TPlayerContentProps) {
     const iconName = FileIconNames[fileType];
     
     return (
         <Pressable onPress={onPress} style={styles.miniPlayerPressable}>
-            <BoxProgressBar/>
+            <BoxProgressBar bookId={bookId}/>
             <View style={styles.contentView}>
                 <View style={styles.iconView}>
                     <MemoizedFileIcon 
@@ -170,6 +174,7 @@ export default function MiniPlayerView() : React.JSX.Element {
                         isPlaying={isPlaying}
                         onPlayPress={handlePlayPress}
                         onPress={goToDocument}
+                        bookId={currentBook.id}
                     />
                 </>
             )}
@@ -205,6 +210,7 @@ const styles = StyleSheet.create({
         marginTop: Margins.m,
         borderTopWidth: 0.7,
         borderTopColor: Colors.general.listBottomDivider,
+        padding: 10
 
     },
     contentView: {

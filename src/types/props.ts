@@ -477,3 +477,7 @@ export type TDownloadQueueItem = {
     // isActive?: boolean;
     // progress?: number;
 }
+
+export type TBoxProgressBarProps = {
+    bookId: string;
+}
