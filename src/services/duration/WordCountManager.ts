@@ -76,7 +76,7 @@ export default class WordCountManager {
      * @param pageIndex - The index of the page.
      * @returns {number} The word count or 0 if not available.
      */
-    public getWordCount(pageIndex: number): number {
+    public getPageWordCount(pageIndex: number): number {
         return this.wordCounts[pageIndex] || 0;
     }
 
