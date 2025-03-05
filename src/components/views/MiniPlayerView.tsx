@@ -63,7 +63,8 @@ function PlayerContent({
                             onPress={onPlayPress}
                             rippleDuration={0}
                             materialCommunity={true}
-                            hitSlop={20}
+                            hitSlop={10}
+                            
                         />
                     </View>
                 </View>
@@ -247,7 +248,7 @@ const styles = StyleSheet.create({
     rightView: {
         // position: "absolute",
         // right: 30
-        marginRight: 10
+        // marginRight: 10
     }
     
 })

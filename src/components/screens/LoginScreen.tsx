@@ -74,7 +74,7 @@ export default function LoginScreen () : React.JSX.Element {
                 password: password 
             });
 
-            console.log("SS: ", data.session?.expires_in)
+            // console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }
