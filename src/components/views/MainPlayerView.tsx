@@ -26,8 +26,12 @@ import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
 import AddNoteModal from "../modals/AddNoteModal";
 import LoadingModal from "../modals/LoadingModal";
-import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
+import { DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE, SELECTED_VOICE_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
 import { eventEmitter } from "../utils/EventEmitter";
+import { langToLoc } from "../others/langToLoc";
+import storage from "@/src/data/rnmmkv/storage";
+import { TVoiceObject } from "@/src/types/types";
+import { SupportedLanguages } from "../others/languages";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
@@ -45,6 +49,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     
     async function handlePageCountReady(){
+        const sortedFinalVoicesObj = JSON.parse(storage.getString(TTS_OFFLINE_VOICES_STORAGE_KEY) || "[]");
+        const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
         // console.log("HDPCR: ", props.language)  
         if (!props.language){
             const sentences = await textService.fetchSentenceBatch(0, 0, 10);
@@ -65,6 +71,20 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 if (lang === "und"){
                     lang = "en"
                 }
+                try {
+                    
+
+                    const langLocCode = langToLoc[lang];
+                    if (langLocCode && langLocCode in sortedFinalVoices) {
+                        // console.log("langLocCode exists in sortedFinalVoices!", langLocCode);
+                        lang = langLocCode;
+                    } else {
+                        lang = "en-US"
+
+                    }
+                } catch (error) {
+                    lang = "en-US"
+                }
                 await BookService.updateBook(props.bookId, {
                     [BookFields.LANGUAGE]: lang
                 })
@@ -72,7 +92,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             }
 
             // console.log("LANGUAGE: ", lang);
-        }      
+        } 
+        const book = await BookService.getBookById(props.bookId);
+        const lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
+        const title = SupportedLanguages[lang].language_name; 
+        const cc = SupportedLanguages[lang].country_code;
+        const voiceInfo = sortedFinalVoices[lang][0];
+        storage.delete(SELECTED_VOICE_STORAGE_KEY);
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
         changeLoadingModalVisible(false); 
     }
 
@@ -118,7 +145,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     async function createNote(){
         const currentUtteranceMarker = playbackService.getCurrentUtteranceMarker();
-        const book = await BookService.getBookById(props.bookId)
+        const book = await BookService.getBookById(props.bookId);
         if (currentUtteranceMarker.sentence === "" || !book){
             return null;
         }

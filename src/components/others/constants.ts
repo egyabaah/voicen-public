@@ -71,3 +71,4 @@ export const SUPABASE_STORAGE_URL = "storage/v1/object";
 export const DOCUMENTS_BUCKET = "documents";
 export const MAX_RETRIES = 5; // Limit retries
 export const RETRY_DELAY_BASE = 2000; // Start with 2s, increase exponentially
+export const DEFAULT_VOICE_LANGUAGE = "en-US";
