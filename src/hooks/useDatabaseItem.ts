@@ -1,39 +1,55 @@
 import { Model } from "@nozbe/watermelondb";
 import { useDatabase } from "@nozbe/watermelondb/react";
-import { useObservableState, useSubscription } from "observable-hooks";
-import { useState, useMemo } from "react";
+import { useState, useEffect } from "react";
 import { TableNames } from "../data/wmdb/enums/TableNames";
-import { database } from "../data/wmdb/database";
-import { switchMap, of } from "rxjs";
 
 export const useDatabaseItem = <T extends Model>(
     tableName: TableNames,
     itemId: string
 ): T | null => {
-    const database = useDatabase();  // Ensure context is available
+    const database = useDatabase();
     const [data, setData] = useState<T | null>(null);
-    const a = database.get<T>(tableName).find(itemId);
 
-    const observableQuery = useMemo(() => {
-        if (!itemId){
-            // console.log("NO VALID ID")
-            return of(null);
+    useEffect(() => {
+        if (!itemId) {
+            setData(null);
+            return;
         }
-        return database.get<T>(tableName).findAndObserve(itemId);
-        // return database.get<T>(tableName).findAndObserve(itemId).pipe(switchMap((data) => data.observe()));
+
+        let subscription: any;
+
+        const fetchData = async () => {
+            try {
+                const item = await database.get<T>(tableName).find(itemId);
+                setData(item);
+
+                // Observe changes
+                subscription = database.get<T>(tableName)
+                    .findAndObserve(itemId)
+                    .subscribe((updatedItem) => {
+                        // console.log("Item updated:", updatedItem);
+                        // console.log("Item updated:............................");
+                        
+                        setData(Object.assign(Object.create(Object.getPrototypeOf(updatedItem)), updatedItem));
+                        // updatedItem.
+                    });
+
+            } catch (error) {
+                console.error(`Error fetching ${tableName}#${itemId}:`, error);
+                setData(null);
+            }
+        };
+
+        fetchData();
+
+        // Cleanup subscription
+        return () => {
+            if (subscription) subscription.unsubscribe();
+        };
+
     }, [database, tableName, itemId]);
 
-    
-    // useSubscription(observableQuery, setData);
-    const result = useObservableState(observableQuery, null);
-
-     // Check if the result is null and log an error
-    if (!result) {
-        // console.error(`Record ${tableName}#${itemId} not found`);
-    }
-
-    return result;
-    // return data;
+    return data;
 };
 
 export default useDatabaseItem;
