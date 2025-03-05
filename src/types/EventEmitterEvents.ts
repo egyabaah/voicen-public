@@ -4,4 +4,5 @@ export  enum EventEmitterEvents {
     HIGHLIGHT_TXT_WORD_PREFIX = "highlightTxtWord",
     PAGE_COUNT_READY = "pageCountReady",
     MPF_SCRIPT_LOADED = "scriptLoaded",
+    SPEED_CHANGED = "speedChanged"
 }

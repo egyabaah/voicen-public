@@ -9,7 +9,8 @@ export const MAX_SPEED = 5.0;
 export const MAX_PITCH = 1.5;
 export const MIN_SPEED = 0.0;
 export const MIN_PITCH = 0.5;
-export const DEFAULT_WPM = 200;
+export const DEFAULT_WPM = 180; // Word per minute
+export const DEFAULT_WPS = 3; // Word per second
 
 export const silentTrack = {
     url: require("../../assets/audio/raw.mp3"), // Load media from the network

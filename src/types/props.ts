@@ -480,4 +480,5 @@ export type TDownloadQueueItem = {
 
 export type TBoxProgressBarProps = {
     bookId: string;
+    shouldShowTimer?: boolean
 }

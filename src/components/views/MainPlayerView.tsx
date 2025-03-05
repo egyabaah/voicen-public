@@ -41,6 +41,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const playbackService = ServiceManager.getService("PlaybackService");
     const textService = ServiceManager.getService("TextService");
     const [note, setNote] = useState<Note>();
+    const [ttsPlaying, setTtsPlaying] = useState(false);
 
     
     async function handlePageCountReady(){
@@ -193,7 +194,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 onPress={handleAddNoteFABPress}
             />
             <View style={styles.mainView}>
-                <BoxProgressBar bookId={props.bookId}/>
+                <BoxProgressBar bookId={props.bookId} shouldShowTimer={true}/>
                 <View style={styles.contentView}>
                     <View style={styles.leftView}>
                         <ReadingSpeedPressable onPress={showSpeedPitchBS} />
@@ -209,13 +210,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             onPress={seekPrevious}
                         />
                         <View style={styles.container}>
-                            {isBuffering && (
+                            {/* {isBuffering && (
                                 MemoizedBufferingSpinner
-                            )}
+                            )} */}
 
                             <PressableIcon
                                 pressableStyle={styles.playPressable}
-                                iconName={isPlaying ? "pause-circle" : "play-circle"}
+                                iconName={isPlaying || isBuffering ? "pause-circle" : "play-circle"}
+                                // iconName={true ? "pause-circle" : "play-circle"}
                                 iconColor={Colors.light.primaryColor}
                                 iconSize={60}
                                 onPress={startPlayer}
@@ -268,6 +270,7 @@ const styles = StyleSheet.create({
 
         // marginTop: 200,
         padding: 10,
+        paddingVertical: 5,
         borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
         borderTopWidth: 0.7,
         // elevation: 8
@@ -303,7 +306,8 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
-        marginTop: Margins.l
+        marginTop: Margins.s,
+        // backgroundColor: "red"
     },
     container: {
         justifyContent: 'center',

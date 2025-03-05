@@ -210,7 +210,8 @@ const styles = StyleSheet.create({
         marginTop: Margins.m,
         borderTopWidth: 0.7,
         borderTopColor: Colors.general.listBottomDivider,
-        padding: 10
+        paddingHorizontal: 10,
+        paddingVertical: 2
 
     },
     contentView: {

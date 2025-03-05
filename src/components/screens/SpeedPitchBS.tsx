@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import { PlaybackService } from "@/src/services/playback/PlaybackService";
 import { useMMKV, useMMKVNumber, useMMKVString } from "react-native-mmkv";
 import storage from "@/src/data/rnmmkv/storage";
+import { eventEmitter } from "../utils/EventEmitter";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
     const { t } = useTranslation();
@@ -72,8 +74,12 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         }
     }
     function handleRateChange(value: number) {
-        setInitialSpeed(value);
+        // consolo
+        // setInitialSpeed(value);
+        storage.delete(INITIAL_SPEED_STORAGE_KEY)
+        storage.set(INITIAL_SPEED_STORAGE_KEY, value)
         playbackService.setRate(value);
+        eventEmitter.emit(EventEmitterEvents.SPEED_CHANGED);
     }
     function handlePitchChange(value: number) {
         // console.log("PITCH :", value)
