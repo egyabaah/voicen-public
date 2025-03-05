@@ -5,6 +5,7 @@ import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } from "@/src/types/types";
 import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
 export default abstract class PlaybackEngineBase {
     protected bookId: string;
@@ -134,6 +135,11 @@ export default abstract class PlaybackEngineBase {
     async handleSentenceFinished() {
         this.handleHighlightWord(this.currentUtteranceMarker, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId})
         await this.handleSelectSentence(this.currentUtteranceMarker, false)
+    }
+
+    async handleOnCompleteBook() {
+        await BookService.updateBook(this.bookId, {[BookFields.READ_PROGRESS]: 100})
+        eventEmitter.emit(EventEmitterEvents.BOOK_COMPLETED, this.bookId)
     }
     protected abstract addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail): void;
     abstract play(title?: string, sentences?: TSentenceDetail[]): Promise<void>;

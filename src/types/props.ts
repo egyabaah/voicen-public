@@ -478,7 +478,7 @@ export type TDownloadQueueItem = {
     // progress?: number;
 }
 
-export type TBoxProgressBarProps = {
+export type TProgressBarProps = {
     bookId: string;
     shouldShowTimer?: boolean
 }

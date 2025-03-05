@@ -5,17 +5,25 @@ import { FontStyles, Margins } from "../ui/styles/styles";
 // import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 // import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { useIsFocused } from "@react-navigation/native";
+import { TProgressBarProps } from "@/src/types/props";
+import useDatabaseItem from "@/src/hooks/useDatabaseItem";
+import Book from "@/src/data/wmdb/models/Book";
+import { TableNames } from "@/src/data/wmdb/enums/TableNames";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
-export default function ProgressBar() : React.JSX.Element {
+export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Element {
     // const progressValue = useSharedValue(0)
     const progressValueAnim = useRef(new Animated.Value(0)).current;
     // const progressText = useSharedValue("0%")
     const [progressText, setProgressText] = useState("0%");
+    const currentProgress = useRef(0);
     // const animatedWidth = useAnimatedStyle(()=>({
     //     width: `${progressValue.value}%`
     // }))
 
     const isFocused = useIsFocused()
+
+    const book = useDatabaseItem<Book>(TableNames.BOOKS, bookId)
 
     // function updateProgress1(value: number) {
     //     progressValue.value = 0
@@ -29,7 +37,7 @@ export default function ProgressBar() : React.JSX.Element {
     //     // })
     // }
     function updateProgress(value: number) {
-        progressValueAnim.setValue(0);
+        // progressValueAnim.setValue(0);
         Animated.timing(progressValueAnim, {
             toValue: value,
             duration: 1000,
@@ -50,12 +58,16 @@ export default function ProgressBar() : React.JSX.Element {
 
     useEffect(()=>{
         progressValueAnim.addListener(({value})=> {setProgressText(`${value.toFixed(2)}%`)})
-        updateProgress(90.67)
+        const newValue = book?.[BookFields.READ_PROGRESS] || 0;
+        if (newValue !== currentProgress.current){
+            currentProgress.current = newValue;
+            updateProgress(newValue);
+        }
         // updateProgress1(90.67)
         return ()=>{
             animatedWidth.removeAllListeners()
         }
-    }, [])
+    }, [book])
     return (
         <View style={styles.mainView}>
             <View style={styles.progressBackground}>

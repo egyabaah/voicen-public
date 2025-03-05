@@ -184,6 +184,7 @@ export class TTSEngine extends PlaybackEngineBase {
         const nextUtterance = this.utteranceMarkers.peek();
         if (nextUtterance?.pageIndex === Infinity){
             await this.stop()
+            await super.handleOnCompleteBook();
         }
     }
     async handleTtsError(event: TtsEvent) {

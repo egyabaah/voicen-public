@@ -8,7 +8,7 @@ import ServiceManager from "@/src/services/ServiceManager";
 import WordCountManager from "@/src/services/duration/WordCountManager";
 import { computeReadingDuration, formatTimestamp } from "@/src/services/duration/utils";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
-import { TBoxProgressBarProps } from "@/src/types/props";
+import { TProgressBarProps } from "@/src/types/props";
 import { StyleSheet, View } from "react-native";
 import { useMMKVNumber } from "react-native-mmkv";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
@@ -18,10 +18,11 @@ import { INITIAL_SPEED_STORAGE_KEY } from "../others/constants";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { eventEmitter } from "./EventEmitter";
+import BookService from "@/src/data/wmdb/services/BookService";
 // import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 // import AnimatedTextInput from "../animated/AnimatedTextInput";
 
-export default function BoxProgressBar({ bookId, shouldShowTimer }: TBoxProgressBarProps) : React.JSX.Element {
+export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBarProps) : React.JSX.Element {
     // const progressValueAnim = useRef(new Animated.Value(0)).current;
     const progressValue = useSharedValue(0);
     const currentTimeStampValueAnim = useSharedValue("00:00");
@@ -127,12 +128,24 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TBoxProgress
         // console.log("CURRENT SPEED: ", currentSpeed)
         await getTotalDuration();
     }
+
+    async function updateReadProgress(value: number){
+        await BookService.updateBook(bookId, {[BookFields.READ_PROGRESS]: value})
+    }
+    async function handleBookCompleted(bookId: string) {
+        if (book && bookId === book.id){
+            currentTimeStampValueAnim.value = totalTimeStampValueAnim.value;
+            progressValue.value = 100;
+        }
+    }
     useEffect(()=>{
         eventEmitter.on(EventEmitterEvents.SPEED_CHANGED, callGetTotalDuration);
+        eventEmitter.on(EventEmitterEvents.BOOK_COMPLETED, handleBookCompleted);
         // getTotalDuration();
         // callGetTotalDuration();
         return ()=> {
             eventEmitter.removeAllListeners(EventEmitterEvents.SPEED_CHANGED);
+            eventEmitter.removeListener(EventEmitterEvents.BOOK_COMPLETED, handleBookCompleted);
         }
     }, [currentSpeed])
 
@@ -183,7 +196,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TBoxProgress
     // }, [seconds])
     useEffect(() => {
         if (isRunning) {
-            const interval = setInterval(() => {
+            const interval = setInterval(async () => {
                 if (currentTimestamp.current < totalDuration.current) {
                     currentTimestamp.current += 1;
                 }
@@ -194,6 +207,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TBoxProgress
                 progressValue.value = percentage;
                 const displayTimestamp = formatTimestamp(currentTimestamp.current);
                 currentTimeStampValueAnim.value = displayTimestamp;
+                await updateReadProgress(percentage);
             }, 1000);
     
             return () => clearInterval(interval); // Cleanup on unmount or when `isRunning` changes
