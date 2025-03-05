@@ -71,8 +71,8 @@ export class TTSEngine extends PlaybackEngineBase {
     protected addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
         try{
             // console.log(sentenceDetail)
-            super.enqueueUtteranceMarker(sentenceDetail);
             if(sentenceDetail.sentence){
+                super.enqueueUtteranceMarker(sentenceDetail);
                 let utteranceId = Tts.speak(sentenceDetail.sentence);
             }
             
