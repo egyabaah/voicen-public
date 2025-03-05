@@ -34,6 +34,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     const totalDuration = useRef(0); // In seconds
     const currentTimestamp = useRef(0);
     const currentTotalWordCount = useRef(0);
+    const dbLastUpdatedAt = useRef(0);
     const [currentSpeed, setCurrentSpeed] = useMMKVNumber(INITIAL_SPEED_STORAGE_KEY);
     const [timestamp, setTimestamp] = useState(0);
     const playbackState = usePlaybackState();
@@ -130,7 +131,10 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }
 
     async function updateReadProgress(value: number){
-        await BookService.updateBook(bookId, {[BookFields.READ_PROGRESS]: value})
+        if (Math.abs(dbLastUpdatedAt.current - currentTimestamp.current) > 5 ){
+            await BookService.updateBook(bookId, {[BookFields.READ_PROGRESS]: value})
+            dbLastUpdatedAt.current = currentTimestamp.current;
+        }
     }
     async function handleBookCompleted(bookId: string) {
         if (book && bookId === book.id){
