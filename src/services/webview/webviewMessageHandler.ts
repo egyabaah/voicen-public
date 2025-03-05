@@ -119,11 +119,11 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
 
                         case "pageText":
                             try {
-                                console.log(message.substring(0, action.length+6))
+                                // console.log(message.substring(0, action.length+6))
                                 await documentProcessor.processPage(message.substring(action.length));
                                 break;
                             } catch (error) {
-                                console.log("PT:" + error)
+                                // console.log("PT:" + error)
                                 break;
                             }
                             // webViewService.createPageHighlights()
@@ -165,7 +165,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                         await webViewService.getBatchPages(start, end, "hMEPTLR");
                                     }
                                 }
-                                console.log("Text Layer", pn);
+                                // console.log("Text Layer", pn);
                                 webViewService.createPageHighlights(pn - 1);
                                 break;
                             } catch (error) {
@@ -175,24 +175,24 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                         case "selectedSentence":
                             try {
                                 // let pn = parseInt(message.substring(action.length));
-                                console.log("SentenceSelected", message.substring(action.length));
+                                // console.log("SentenceSelected", message.substring(action.length));
                                 // webViewService.createPageHighlights(pn - 1);
 
                                 const messageParts = message.substring(action.length).split("_");
-                                console.log("Message Parts", messageParts)
+                                // console.log("Message Parts", messageParts)
 
                                 const pageIndex = parseInt(messageParts[0]);
                                 const sentenceIndex = parseInt(messageParts[1]);
                                 if ( !isNaN(pageIndex) && !isNaN(sentenceIndex)) {
-                                    console.log("Page Index", pageIndex)
-                                    console.log("Sentence Index", sentenceIndex)
+                                    // console.log("Page Index", pageIndex)
+                                    // console.log("Sentence Index", sentenceIndex)
                                     eventEmitter.emit(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, {pageIndex: pageIndex, sentenceIndex: sentenceIndex})
                                 }
                                 // webViewService.highlightCurrentSentence({pageIndex, sentenceIndex});
                                 break;
                             } catch (error) {
-                                // console.log("TLR:" + error)
-                                console.log(message);
+                                console.log("TLR:" + error)
+                                // console.log(message);
                                 break;
                             }
                         case "batchMessage":
@@ -204,7 +204,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             // console.log("BATCH ID: ", batchId);
                             // Resolve the request with the batch data
                             requestResponseManager.resolveRequest(batchId, messageData);
-                            console.log("Batch Message", "HERE", message.substring(0, action.length))
+                            // console.log("Batch Message", "HERE", message.substring(0, action.length))
                             break;
 
                         case "fetchData":
@@ -216,7 +216,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             documentProcessor.fetchPdfChunk(start, end).then((chunk) => {
                                 if (chunk) {
                                     // console.log("FETCH DATA CHUNK: ", chunk);
-                                    console.log("FETCH DATA CHUNK: ", fetchBatchId);
+                                    // console.log("FETCH DATA CHUNK: ", fetchBatchId);
                                     // webViewService.injectJavaScript(`MPF.getBatchPagesText('${start}_${end}', '${chunk}')`);
                                     // webViewService.injectJavaScript(`
                                     //     MPF.rangeRequestResponseHandler('${fetchBatchId}',  new Uint8Array([${chunk}]),"resolve")
@@ -226,7 +226,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                     // Reject promise
                                 }
                             })
-                            console.log("FETCH DATA BATCH ID: ", parts);
+                            // console.log("FETCH DATA BATCH ID: ", parts);
                             // console.log("BATCH ID: ", batchId);
                             // Resolve the request with the batch data
                             // requestResponseManager.resolveRequest(batchId, messageData);

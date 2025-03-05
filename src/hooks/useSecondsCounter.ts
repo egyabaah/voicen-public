@@ -8,6 +8,7 @@ const useSecondsCounter = (isRunning: boolean) => {
         if (isRunning && intervalRef.current === null) { 
             intervalRef.current = setInterval(() => {
                 setSeconds((prev) => prev + 1);
+                // refToUpdate.current += 1;
             }, 1000);
         }
 

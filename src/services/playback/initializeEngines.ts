@@ -7,7 +7,9 @@ import storage from "@/src/data/rnmmkv/storage"
 import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
 
 export async function initializePlayers() {
-    setupTrackPlayer().then(()=>{console.log("INITiALiIZED PLAYER......")});
+    setupTrackPlayer().then(()=>{
+        // console.log("INITiALiIZED PLAYER......")
+    });
     Tts.getInitStatus().then(async ()=>{
         if (Platform.OS === "android"){
             await Tts.setDefaultEngine("com.google.android.tts");
@@ -20,7 +22,7 @@ export async function initializePlayers() {
             storage.set(INITIAL_SPEED_STORAGE_KEY, DEFAULT_SPEED);
             storage.set(INITIAL_PITCH_STORAGE_KEY, DEFAULT_PITCH);
             storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, true);
-            console.log("Initialized TTS.......")
+            // console.log("Initialized TTS.......")
             // await Tts.setDucking(true)
             // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         }
