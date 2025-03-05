@@ -183,6 +183,10 @@ function sanitizeHTML(input: string) {
   if (!input){
     return "";
   }
+  if (!input.trim()){
+    return input.replaceAll(" ", "<br><br>")
+  }
+  // console.log(input)
   return input
       .replaceAll("&", "&amp;")  // Must replace & first to avoid double-escaping
       .replaceAll("<", "&lt;")
@@ -285,6 +289,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
                         return `<span class="vcnsen${pageNumber}_${sentenceIndex} vcnsentence"  id="vcnsen${pageNumber}_${sentenceIndex}" onclick="MPF.handleSentenceClick(event)">${sanitizedSentence}</span>`;
                     })
                     .join("");
+                // console.log(sentenceHTML)
 
                 return `<div id="page${pageNumber}" class="page">${sentenceHTML}</div>`;
                 return sentenceHTML;
