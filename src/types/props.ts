@@ -12,6 +12,7 @@ import Library from "../data/wmdb/models/Library";
 import Note from "../data/wmdb/models/Note";
 import { SupportedMimeTypes } from "./mimeTypes";
 import { TIconTypes, TVoiceObject } from "./types";
+import { WebViewMessageEvent } from "react-native-webview";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -371,6 +372,24 @@ export type TBaseDocumentViewerProps = {
     totalPageCount?: number,
     language?: string
 }
+
+export type TWebViewOnScrollNativeEvent = {
+    nativeEvent: {
+        contentOffset: { y: number };
+        contentSize: { height: number };
+        layoutMeasurement: { height: number };
+    };
+};
+
+export type TCustomWebViewProps = {
+    source: { html: string; baseUrl: string };
+    uri: string;
+    script: string;
+    onLoad?: () => void;
+    onScroll?: (event: TWebViewOnScrollNativeEvent) => void;
+    onMessage?: (event: WebViewMessageEvent) => void;
+}
+
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
     pageCount: number
 }
