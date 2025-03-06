@@ -5,6 +5,12 @@ export const supabaseStorage = new MMKV({
     encryptionKey: 'REDACTED_MMKV_KEY' 
 })
 
+/** Secured storage for app sensitive code */
+export const secStorage = new MMKV({ 
+    id: 'secstorage',
+    encryptionKey: 'REDACTED_MMKV_KEY' 
+})
+
 const storage = new MMKV({ 
     id: 'general',
     // encryptionKey: 'REDACTED_MMKV_KEY' 

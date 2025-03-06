@@ -1,19 +1,22 @@
-import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import * as RNFS from '@dr.pogodin/react-native-fs';
+import { secStorage } from "@/src/data/rnmmkv/storage";
+import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { Platform, StyleSheet, View } from "react-native";
+import { useMMKVString } from "react-native-mmkv";
+import { toByteArray } from "react-native-quick-base64";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
-import { PDF_HTML } from "../pdf/viewer/pdf_source/pdf/html/viewer";
+import { PDF_TEXT_STORAGE_KEY } from "../others/constants";
 import Colors from "../ui/colors";
-import MainPlayerView from "../views/MainPlayerView";
-import * as RNFS from '@dr.pogodin/react-native-fs';
-import { toByteArray } from "react-native-quick-base64";
 import { eventEmitter } from "../utils/EventEmitter";
-import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
-import CustomWebView from "../views/DefaultWebview";
 import { pdfViewerScript } from "../utils/webviewScripts";
+import CustomWebView from "../views/DefaultWebview";
+import MainPlayerView from "../views/MainPlayerView";
+// import { encryptHtml } from "../utils/encryption/encryptString";
 
 
 
@@ -29,6 +32,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const fileLength = useRef<number>();
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
+    const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
     
     // const isFocused = useIsFocused();
     const documentProcessor = ServiceManager.getService("DocumentProcessor");
@@ -57,6 +61,8 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         }
     }
     async function fetchInitialBookData() {
+        /** html encryptor */
+        // await encryptHtml()
         const file = await RNFS.stat(uri);
         // // file.then((f)=>{
 
@@ -126,7 +132,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             style={styles.mainView}
         >
             <CustomWebView
-                source={{html: PDF_HTML, baseUrl: baseUrl}}
+                source={{html: pdfHtml! || "", baseUrl: baseUrl}}
                 uri={uri}
                 script={script}
                 ref={webviewRef}

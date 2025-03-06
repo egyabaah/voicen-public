@@ -19,6 +19,7 @@ import "@/src/i18n";
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sentry from '@sentry/react-native';
+import initializeStorage from '../components/utils/initalializeStorage';
 
 
 
@@ -41,6 +42,7 @@ Sentry.init({
   ],
   // enableNativeFramesTracking: true, // Tracks slow and frozen frames in the application
 });
+
 
 function AppContent() : React.JSX.Element {
   const dispatch = useDispatch();
@@ -91,6 +93,7 @@ function RootLayout() {
   useEffect(() => {
     if (loaded) {
       SplashScreen.hideAsync();
+      initializeStorage();
       initializePlayersAsync();
     }
   }, [loaded]);

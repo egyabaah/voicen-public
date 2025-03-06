@@ -1,12 +1,15 @@
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
+import addVoices from "@/src/components/utils/addVoices"
+import { initializeAndDecryptPdf } from "@/src/components/utils/initializeAndDecryptPdf"
+import storage from "@/src/data/rnmmkv/storage"
+import { TTTSVoiceModel } from "@/src/types/types"
+import { Platform } from "react-native"
 import Tts from "react-native-tts"
 import { setupTrackPlayer } from "./trackPlayerPlaybackService"
-import { Platform } from "react-native"
-import { TTTSVoiceModel } from "@/src/types/types"
-import addVoices from "@/src/components/utils/addVoices"
-import storage from "@/src/data/rnmmkv/storage"
-import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
+// import PDF_STRING from "@/src/components/pdf/viewer/pdf_source/pdf/build";
 
 export async function initializePlayers() {
+    await initializeAndDecryptPdf();
     setupTrackPlayer().then(()=>{
         // console.log("INITiALiIZED PLAYER......")
     });
