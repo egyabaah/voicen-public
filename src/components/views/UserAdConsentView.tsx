@@ -3,7 +3,7 @@ import { View } from 'react-native';
 import mobileAds, { AdsConsent, AdsConsentInfo, BannerAd, MaxAdContentRating } from 'react-native-google-mobile-ads';
 import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
 import useIsUserInEU from '../utils/checkIfUserInEU';
-import BannerTestAd from './BannerAdTest';
+import BannerTestAd from './ads/BannerAdTest';
 
 type AdsUserConsentProps = {
     isPremium: boolean;
