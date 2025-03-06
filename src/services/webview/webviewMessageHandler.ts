@@ -69,7 +69,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                 //     // Create a request and get its ID and promise
                                     
                                 //     const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
-                                //     webViewService.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}')`);
+                                //     webViewService.injectJavaScript(`MPF.gbpt('${start}', '${end}')`);
                                 //     // Wait for the promise to resolve or catch errors
                                 //     try {
                                 //         const batchResult = await promise;
@@ -217,7 +217,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                 if (chunk) {
                                     // console.log("FETCH DATA CHUNK: ", chunk);
                                     // console.log("FETCH DATA CHUNK: ", fetchBatchId);
-                                    // webViewService.injectJavaScript(`MPF.getBatchPagesText('${start}_${end}', '${chunk}')`);
+                                    // webViewService.injectJavaScript(`MPF.gbpt('${start}_${end}', '${chunk}')`);
                                     // webViewService.injectJavaScript(`
                                     //     MPF.rangeRequestResponseHandler('${fetchBatchId}',  new Uint8Array([${chunk}]),"resolve")
                                     // `);

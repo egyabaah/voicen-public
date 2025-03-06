@@ -36,6 +36,11 @@ class WebViewService {
         }
     }
 
+    appendHtmlContent(newContent: string) {
+        /** window.addContent */
+        this.injectJavaScript(`window.ac(\`${newContent}\`);`)
+    }
+
     async getBatchPages(start: number, end: number, requester: string = "") {
         console.log("ID: ", start, end)
         const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
@@ -66,8 +71,9 @@ class WebViewService {
     }
 
     injectInitialPdfData(fileLength: number, pdfData: Uint8Array) {
+        /** showPdf */
         const script = `
-            async function showPdf(){
+            async function sp(){
                 try{
                     await MPF.open({
                         initialData: new Uint8Array([${pdfData}]),
@@ -81,7 +87,7 @@ class WebViewService {
                 }
                 return true;
             }
-            showPdf()
+            sp();
         `
         this.webViewRef?.current?.injectJavaScript(script);
     }
@@ -89,6 +95,7 @@ class WebViewService {
     injectRangeRequestResponse(rangeId: string, chunk?: Uint8Array, type = "resolve") {
         if (type === "resolve") {
 
+            /** MPF.rangeRequestResponseHandler */
             this.injectJavaScript(`
                 MPF.rangeRequestResponseHandler('${rangeId}',  new Uint8Array([${chunk}]),"resolve")
             `);
@@ -108,15 +115,18 @@ class WebViewService {
             return;
         }
         const sentenceRects = JSON.stringify(pageManager.getSentenceRects()!);
-        this.injectJavaScript(`MPF.highlightPageSentences('${sentenceRects}', '${pageIndex}')`);
+        /** MPF.highlightPageSentences */
+        this.injectJavaScript(`MPF.hps('${sentenceRects}', '${pageIndex}')`);
     }
 
     enableTextSelection(value: boolean){
-        this.injectJavaScript(`MPF.toggleTextSelection(${value})`)
+        /** MPF.toggleTextSelection */
+        this.injectJavaScript(`MPF.tts(${value})`)
     }
 
     highlightCurrentSentence(marker: TUtteranceMarker) {
-        this.injectJavaScript(`MPF.selectSentence('vcnsen${marker.pageIndex}_${marker.sentenceIndex}')`);
+        /** MPF.selectSentence */
+        this.injectJavaScript(`MPF.ss('vcnsen${marker.pageIndex}_${marker.sentenceIndex}')`);
     }
 
     highlightCurrentWord(wordBoundary: TProgressEvent, utteranceMarker: TUtteranceMarker){
@@ -132,7 +142,8 @@ class WebViewService {
                 wordMarker = {startSpanId: utteranceMarker.sentenceIndex, startSpanOffset: wordBoundary.start, endSpanId: utteranceMarker.sentenceIndex, endSpanOffset: wordBoundary.end};
 
             }
-            this.injectJavaScript(`MPF.highlightWord('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
+            /** MPF.highlightWord */
+            this.injectJavaScript(`MPF.hw('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
             // this.injectJavaScript(`MPF.highlightWordBridge('${JSON.stringify(wordMarker)}', '${pageIndex}')`)
             // console.log("wordMarker: ", wordMarker)
         } catch (e) {
@@ -146,10 +157,12 @@ class WebViewService {
     }
 
     getBatchPageText(start: number, end: number, requester: string) {
-        this.injectJavaScript(`MPF.getBatchPagesText('${start}', '${end}', '${requester}')`);
+        /** MPF.getBatchPagesText */
+        this.injectJavaScript(`MPF.gbpt('${start}', '${end}', '${requester}')`);
     }
 
     goToPage(pageNumber: number){
+        /** MPF.currentPage */
         this.injectJavaScript(`MPF.currentPage = ${pageNumber}`)
     }
 

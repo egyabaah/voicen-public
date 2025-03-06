@@ -131,9 +131,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
         // console.log(newContent);
 
-        webviewRef.current?.injectJavaScript(`
-            window.addContent(\`${newContent}\`);
-        `);
+        webviewService.appendHtmlContent(newContent);
         isLoadingRef.current = false;
         setIsLoading(false);
     } catch (error) {
