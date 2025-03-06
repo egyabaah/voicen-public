@@ -120,19 +120,19 @@ const FileService = {
     },
     loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
         try {
-            console.log("FILE EXISTS: ", fileUri)
+            // console.log("FILE EXISTS: ", fileUri)
             const fileExists = await RNFS.exists(fileUri);
             // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
             // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
             // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
             // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
             // console.log("file: ", file)
-            console.log("FILE EXISTS: ", fileUri)
+            // console.log("FILE EXISTS: ", fileUri)
             // console.log("FILE FOLDER ", folder)
             //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
 
             const length = end - start;
-            console.log("START: ", start);
+            // console.log("START: ", start);
 
             // RNFS
             const chunk = await RNFS.read(

@@ -42,7 +42,7 @@ class WebViewService {
     }
 
     async getBatchPages(start: number, end: number, requester: string = "") {
-        console.log("ID: ", start, end)
+        // console.log("ID: ", start, end)
         const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
         this.getBatchPageText(start, end, requester);
         // Wait for the promise to resolve or catch errors
@@ -56,7 +56,7 @@ class WebViewService {
                 await this.documentProcessor.processPage(text, -2, false);
                 // documentProcessor.saveRawPage(text);
             });
-            console.log(`Batch ${start}-${end} result:`, "DONE");
+            // console.log(`Batch ${start}-${end} result:`, "DONE");
 
             // Process the batch result
             // documentProcessor.processBatch(batchResult);
@@ -97,7 +97,7 @@ class WebViewService {
 
             /** MPF.rangeRequestResponseHandler */
             this.injectJavaScript(`
-                MPF.rangeRequestResponseHandler('${rangeId}',  new Uint8Array([${chunk}]),"resolve")
+                MPF.rrrh('${rangeId}',  new Uint8Array([${chunk}]),"resolve")
             `);
         } else {
             
