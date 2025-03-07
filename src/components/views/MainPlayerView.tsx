@@ -100,6 +100,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         const voiceInfo = sortedFinalVoices[lang][0];
         storage.delete(SELECTED_VOICE_STORAGE_KEY);
         storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
+        await playbackService.setTTSVoice(voiceInfo.id);
         changeLoadingModalVisible(false); 
     }
 

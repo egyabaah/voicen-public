@@ -14,11 +14,12 @@ import { State, usePlaybackState } from "react-native-track-player"
 import PressableIcon from "../buttons/PressableIcon"
 import { useSheet } from "../contexts/DefBottomSheetContext"
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon"
-import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants"
+import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, SELECTED_VOICE_STORAGE_KEY } from "../others/constants"
 import Colors from "../ui/colors"
 import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
+import { TCurrentlySelectedVoiceObject } from "@/src/types/types"
 
 type TPlayerContentProps = {
     title: string
@@ -146,8 +147,23 @@ export default function MiniPlayerView() : React.JSX.Element {
             // console.log("DONE SETTING BOOKID: ..................", playbackService.getBookId());
         }
         if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
-            goToDocument()
+            goToDocument();
+            return;
         }
+        let currentBookVoiceId = playbackService.getTTSVoice();
+        if (!currentBookVoiceId){
+            const storedVoice = storage.getString(SELECTED_VOICE_STORAGE_KEY);
+            // Parse the stored voice from MMKV
+            const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+            currentBookVoiceId = selectedVoice?.id || "";
+        }
+        if (!currentBookVoiceId){
+            goToDocument();
+            return;
+        }
+
+        await playbackService.setTTSVoice(currentBookVoiceId);
+
         // TODO: Handle if file does not exist
         
         // console.log("DONE SETTING BOOKID: ..................");

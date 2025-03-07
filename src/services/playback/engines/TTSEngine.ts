@@ -51,6 +51,9 @@ export class TTSEngine extends PlaybackEngineBase {
         this.voiceId = voiceId;
         await Tts.setDefaultVoice(this.voiceId);
     }
+    getVoice(): string | null {
+        return this.voiceId
+    }
 
     // Get a list of available voices
     async getAvailableVoices(): Promise<any[]> {
