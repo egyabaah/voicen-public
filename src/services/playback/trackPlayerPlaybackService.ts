@@ -50,7 +50,7 @@ export async function setupTrackPlayer(){
     try {
         
         await TrackPlayer.setupPlayer();
-        const nm = await TrackPlayer.getPlaybackState()
+        // const nm = await TrackPlayer.getPlaybackState()
         // console.log(`######################################\n${nm}\n##############################################################`)
         await TrackPlayer.updateOptions({
             android: {
@@ -80,7 +80,10 @@ export async function setupTrackPlayer(){
                 // Capability.SkipToNext, 
                 Capability.Stop, 
             ],
-            color: 0xFF245F96
+            icon: require("../../assets/images/icon.png"),
+            // nextIcon: require('../../assests/images/onb2.png'),
+            color:  0xFFFF00FF // ARGB
+            // color: 0xff245f96
         
             // Icons for the notification on Android (if you don't like the default ones)
             // playIcon: require('./play-icon.png'),
