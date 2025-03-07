@@ -22,11 +22,11 @@ export default function BannerTestAd() {
           ref={bannerRef} 
           unitId={adUnitId} 
           size={BannerAdSize.ANCHORED_ADAPTIVE_BANNER} 
-          requestOptions={{
-            networkExtras: {
-              collapsible: 'bottom',
-            },
-          }}
+          // requestOptions={{
+          //   networkExtras: {
+          //     collapsible: 'bottom',
+          //   },
+          // }}
         />
     </View>
   );
