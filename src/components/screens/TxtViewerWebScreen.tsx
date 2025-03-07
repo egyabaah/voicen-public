@@ -43,6 +43,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
   const isLoadingRef = useRef<boolean>(false);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const mainPlayerRef = useRef<TMainPlayerRef>(null);
+  const pageLoadedRef = useRef(false);
 
   
   const [content, setContent] = useState<string>("Hello world");
@@ -263,9 +264,12 @@ async function loadNextBatch() {
   // }, [])
   const onLoad = async ()=>{
     await updateContent();
+    pageLoadedRef.current = true;
+
   }
 
   const onScroll = async (event: TWebViewOnScrollNativeEvent) => {
+    if (!pageLoadedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
     if (
         contentOffset.y + layoutMeasurement.height >=
