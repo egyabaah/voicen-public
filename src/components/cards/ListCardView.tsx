@@ -11,6 +11,7 @@ import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Divider from "../utils/Divider";
+import { isEqual } from "lodash";
 
 const positionMapper = [3, 2, 1]
 const BATCH_SIZE = 3;
@@ -40,6 +41,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     const cursor = useRef(0)
     // Length of full list
     const fileListLength = props.data.length
+    const prevfileListLength = useRef(0);
     /**
      * Function to add 3 items a time to be current data array displayed by Flashlist
      */
@@ -60,12 +62,14 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             cursor.current = lastIndexToBeAdded;
             let oldDataLength = 0;
             if (shouldReset) {
+                // console.log("Rerender...............................")
                 setData([...newFilesToBeDisplayed]);
             } else {
                 oldDataLength = data.length;
                 setData([...data, ...newFilesToBeDisplayed]);
             }
             currentItemsLength.current = newFilesToBeDisplayed.length + oldDataLength;
+            prevfileListLength.current = fileListLength;
         }
     }
 
@@ -77,8 +81,22 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     useEffect(() => {
         // Automatically add first 3 items to data to be displayed on first render
         // cursor.current = 0;
-        addFiles(true);
+        // addFiles(true);
         // console.log(props.data.length)
+        if (!props.data || props.data.length === 0) return;
+
+        if (prevfileListLength.current === fileListLength) {
+
+            // Convert WatermelonDB Model to a plain array of objects
+            const newData = JSON.stringify(props.data.slice(0, data.length).map((item) => item[props.columnToObserve]));
+            const oldData = JSON.stringify(data.map((item) => item[props.columnToObserve])) 
+            // console.log("LISTCARD data changed", newData === oldData);
+            if (newData === oldData) return;
+            // console.log(newData);
+            // console.log(oldData);
+        }
+        
+        addFiles(true);
     }, [props.data])
 
     return (

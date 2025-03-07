@@ -13,6 +13,7 @@ import Note from "../data/wmdb/models/Note";
 import { SupportedMimeTypes } from "./mimeTypes";
 import { TIconTypes, TVoiceObject } from "./types";
 import { WebViewMessageEvent } from "react-native-webview";
+import { BookFields } from "../data/wmdb/enums/ModelFields";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -103,7 +104,8 @@ export type TVoiceListItemProps = {
 export type TListCardViewProps = {
     // TODO: Must change from any
     data: Book[],
-    title: string
+    title: string,
+    columnToObserve: BookFields
 }
 
 export type TFileListCardProps = {

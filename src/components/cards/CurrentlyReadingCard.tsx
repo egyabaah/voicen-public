@@ -3,6 +3,7 @@ import ListCardView from "./ListCardView";
 import { currently_reading_text } from "../others/strings";
 import { TFileListCardProps } from "@/src/types/props";
 import { useTranslation } from "react-i18next";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
 export default function CurrentlyReadingCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
@@ -11,6 +12,7 @@ export default function CurrentlyReadingCard({data}: TFileListCardProps) : React
         return (<ListCardView
                     title={t("home.currently_reading_text")}
                     data={data}
+                    columnToObserve={BookFields.LAST_READ_AT}
                 />)
     }, [data, t])
     // console.log("Created")
