@@ -1,23 +1,23 @@
 import React, { useEffect, useRef, useState } from "react";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import FileListItem from "../list-items/FileListItem";
-import { FontStyles, Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
-import { TListCardViewProps } from "../../types/props";
-import GeneralStyles from "../ui/styles/generalStyles";
-import { more_text } from "../others/strings";
-import Book from "@/src/data/wmdb/models/Book";
-import Divider from "../utils/Divider";
-import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
-import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { useTranslation } from "react-i18next";
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
+import Book from "@/src/data/wmdb/models/Book";
+import { SupportedMimeTypes } from "@/src/types/mimeTypes";
+import { FlashList, ListRenderItem } from "@shopify/flash-list";
+import { TListCardViewProps } from "../../types/props";
+import FileListItem from "../list-items/FileListItem";
+import Colors from "../ui/colors";
+import GeneralStyles from "../ui/styles/generalStyles";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import Divider from "../utils/Divider";
 
 const positionMapper = [3, 2, 1]
-
+const BATCH_SIZE = 3;
 export default function ListCardView(props: TListCardViewProps): React.JSX.Element {
     const [data, setData] = useState<Book[]>([]);
     const { t } = useTranslation();
+    const currentItemsLength = useRef(3);
     const RenderBookItem: ListRenderItem<Book> = ({ item, index }) => {
         return (
             <FileListItem
@@ -44,23 +44,33 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
      * Function to add 3 items a time to be current data array displayed by Flashlist
      */
     function addFiles(shouldReset = false) {
-        if (shouldReset) cursor.current = 0;
-        let lastIndexToBeAdded = cursor.current + 3 < fileListLength ? cursor.current + 3 : fileListLength
+        let lastIndexToBeAdded = 0;
+        if (shouldReset){
+            cursor.current = 0;
+            lastIndexToBeAdded = Math.min(currentItemsLength.current, fileListLength);
+            // console.log(lastIndexToBeAdded)
+        } else {
+            lastIndexToBeAdded = cursor.current + BATCH_SIZE < fileListLength ? cursor.current + BATCH_SIZE : fileListLength;
+        }
         if (cursor.current < fileListLength) {
 
             // List to hold new items to be added to data to be displayed
             // let newFilesToBeDisplayed : any[] = []
             let newFilesToBeDisplayed = props.data.slice(cursor.current, lastIndexToBeAdded);
             cursor.current = lastIndexToBeAdded;
+            let oldDataLength = 0;
             if (shouldReset) {
-                setData([...newFilesToBeDisplayed])
+                setData([...newFilesToBeDisplayed]);
             } else {
-                setData([...data, ...newFilesToBeDisplayed])
+                oldDataLength = data.length;
+                setData([...data, ...newFilesToBeDisplayed]);
             }
+            currentItemsLength.current = newFilesToBeDisplayed.length + oldDataLength;
         }
     }
 
     function handleMoreTextPress() {
+        // console.log("MORE PRESSED")
         addFiles();
     }
 
