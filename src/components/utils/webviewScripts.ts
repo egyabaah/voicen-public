@@ -8,8 +8,11 @@ export const pdfViewerScript = (uri: string)=>{
 }
 
 export const txtViewerScript =`
-    function _0x4283(e,t){const n=_0x4a7e();return(_0x4283=function(e,t){return n[e-=423]})(e,t)}const _0x4d8edf=_0x4283;function _0x4a7e(){const e=["insertRule","516vhChKO","remove","head","6861654VJcQEB","getElementsByClassName","ReactNativeWebView","718927bFuguT","left","classList","text-selection-style","2329833FlOTXA","log","postMessage","9785lOFWxz","rGPDg","Aessx","FbGDX","querySelectorAll","empty","forEach","transform","createTextNode","parentNode","split","rIKko","QXZQt","appendChild","selection","vcnword-","replaceChild","250CHASxB","LEOri","vcnsen","target","querySelector","XEGRS","createRange","getElementById","height","tts","rotate(","48gamnoB","vcnselectedsen","getSelection","addEventListener","oPwrp","vcnact¬:selectedSentence=","311ahSAVT","innerHTML","span.vcnsen","sheet","rswih","setEnd","vcnword","setStart","657432aRAPrj","2646RIGHze","surroundContents","328853MDkoLA","top",".vcnsentence { pointer-events: none; }","className","add","highlightLayer","click","createElement","selectSentence","MPF",".vcnword","hps","container","handleSentenceClick","QhJSB","firstChild","angle","deg)","parse","span","vJnqX","style"," vcnsentence"];return(_0x4a7e=function(){return e})()}(function(e,t){const n=_0x4283,c=_0x4a7e();for(;;)try{if(455538===parseInt(n(426))/1*(parseInt(n(435))/2)+parseInt(n(471))/3+parseInt(n(461))/4*(-parseInt(n(474))/5)+parseInt(n(434))/6+-parseInt(n(437))/7*(-parseInt(n(502))/8)+parseInt(n(464))/9+parseInt(n(491))/10*(-parseInt(n(467))/11))break;c.push(c.shift())}catch(e){c.push(c.shift())}})(),window[_0x4d8edf(446)]={},MPF[_0x4d8edf(430)]=function replaceSpanWithInnerHTML(e){const t=_0x4d8edf,n=e[t(427)],c=document[t(482)](n),s=e[t(483)];s[t(490)](c,e),s.normalize()},MPF.hw=function highlightWord(e,t,n,c,s){const o=_0x4d8edf;try{if("rIKko"!==o(485)){for(let e of _0x49b327)_0x21d99f.hs(e,_0x5dd723,_0x19c45a,_0x57abd0);_0x16316a++}else{const a=parseInt(e),d=parseInt(t),i=(parseInt(n),parseInt(c)),r=parseInt(s);document[o(478)](o(447))[o(480)]((e=>{MPF[o(430)](e)}));const l=document[o(495)](o(428)+r+"_"+a);if(!l)return;const f=document[o(497)]();f[o(433)](l[o(452)],d),f[o(431)](l[o(452)],i);let x=0,_=document[o(444)](o(456));_.className=o(432),_.id=o(489)+x,f[o(436)](_)}}catch(e){o(457)!=o(457)?(_0xccf9d3=_0xdbaef2.createElement(o(458)),_0x46c958.id=o(470),_0x1f7043[o(463)][o(487)](_0x20d085)):console[o(472)](e)}},MPF[_0x4d8edf(450)]=function handleSentenceClick(e){const t=_0x4d8edf;var n;null===(n=window.ReactNativeWebView)||void 0===n||n.postMessage(t(425)+e[t(494)][t(469)][0][t(484)](t(493))[1]),MPF[t(445)](e[t(494)].classList[0])},MPF.hs=function highlightSentence(e,t,n,c){const s=_0x4d8edf;try{let o=document[s(444)](s(456));o[s(458)][s(468)]=e.left,o[s(458)][s(438)]=e[s(438)],o[s(458)].width=e.width,o[s(458)][s(499)]=e[s(499)],o[s(440)]=s(493)+c+"_"+n+s(459),0!==e[s(453)]&&(o.style[s(481)]=s(501)+e[s(453)]+"deg)"),o[s(423)](s(443),(function(e){const t=s;var n;null===(n=window[t(466)])||void 0===n||n[t(473)]("vcnact¬:selectedSentence="+e.target[t(469)][0][t(484)](t(493))[1]),MPF.ss(e[t(494)].classList[0])})),t[s(487)](o)}catch(e){if(s(492)!==s(475));else{_0x34b3e8[s(498)](s(449)).innerHTML+=_0x2b0bc4}}},MPF.ss=function selectSentence(e){const t=_0x4d8edf;document[t(478)](".vcnselectedsen")[t(480)]((function(e){const n=t;return e.classList[n(462)](n(503))})),document[t(478)]("."+e)[t(480)]((function(e){const n=t;if("QXZQt"===n(486))return e[n(469)].add("vcnselectedsen");_0x5f1926.style[n(481)]=n(501)+_0x881715[n(453)]+n(454)}))},MPF[_0x4d8edf(448)]=function highlightPageSentences(e,t){const n=_0x4d8edf;try{if("ybLGa"===n(424))return;{const c=JSON[n(455)](e),s=parseInt(t);let o=document[n(495)]("[data-page-number='"+(s+1)+"']")[n(465)](n(442))[0],a=0;for(let e of c){if("Aessx"!==n(476))return _0x2f6e02.classList[n(441)](n(503));for(let c of e)if("CSdyA"===n(477)){let e=_0x3b4716.createElement(n(456));e[n(458)][n(468)]=_0x1eecb2.left,e[n(458)][n(438)]=_0x59ea42[n(438)],e.style.width=_0x292c6d.width,e.style[n(499)]=_0x2aedef[n(499)],e[n(440)]=n(493)+_0x30834f+"_"+_0x42505a+" vcnsentence",0!==_0x5e1a89[n(453)]&&(e[n(458)][n(481)]=n(501)+_0x3341b0[n(453)]+n(454)),e[n(423)](n(443),(function(e){const t=n;var c;null===(c=_0x587d41.ReactNativeWebView)||void 0===c||c[t(473)](t(425)+e[t(494)].classList[0][t(484)]("vcnsen")[1]),_0xb98ae9.ss(e[t(494)][t(469)][0])})),_0x4f5e7c[n(487)](e)}else MPF.hs(c,o,a,t);a++}}}catch(e){}},MPF[_0x4d8edf(500)]=function toggleTextSelection(e){e?"QhJSB"!==_0x4d8edf(451)?_0x28e2c5():function _0x134f7b(){const e=_0x4283;if("ozkWz"!==e(496)){let t=document[e(498)](e(470));!t&&(t=document[e(444)](e(458)),t.id=e(470),document[e(463)].appendChild(t));t[e(429)][e(460)](e(439),0)}else{var t;null===(t=_0xb434c2[e(466)])||void 0===t||t[e(473)](e(425)+_0x17a0da[e(494)].classList[0].split(e(493))[1]),_0x222fa1.ss(_0x2b4eef[e(494)][e(469)][0])}}():function _0x1a9282(){const e=_0x4283,t=document.getElementById(e(470));if(t){t[e(429)].deleteRule(0);const n=window[e(504)]?window[e(504)]():document[e(488)];n&&n[e(479)]()}}()},window.ac=function addContent(e){const t=_0x4d8edf;document[t(498)]("container")[t(427)]+=e};
+    const _0x14d0a5=_0x46fd;function _0x1c34(){const e=["getElementsByClassName","vcnword","transform","split","getElementById","1441tHDCvx","1200490EGMRas","forEach","parse","1859844PjHAIK","then","ddCYA","Ptykb","ntMgl","createRange","rswih","rotate(","target","querySelector","selection",".vcnword","vcnact¬:selectedSentence=","text-selection-style","jMfLd","highlightLayer","angle","empty","hps","161400GUiesk","58350hNNByN","width","classList","head","ReactNativeWebView","appendChild","top","VxeXs","log","vcnsen","deg)","GaTfR","left",".vcnselectedsen","vHcAL","container","click","getSelection","createElement","requestAnimationFrame","firstChild","LBoNQ","WCeSt","2983392NyaYvv","zEwAh","vcnselectedsen","height","8rGmUCH","krtvD","style","querySelectorAll","289098zNpYtK","NjjIz","MPF","className","deleteRule","insertRule","2394uyWJlg","replaceChild","add","1328QZjDAH","span","createTextNode"," vcnsentence","yORYT","setStart","innerHTML","qNvzr","6ZSjrfB","dXYAo","normalize","postMessage","sheet","vcnact¬:scriptLoaded=","animationStarted"];return(_0x1c34=function(){return e})()}function _0x46fd(e,t){const n=_0x1c34();return(_0x46fd=function(e,t){return n[e-=137]})(e,t)}(function(e,t){const n=_0x46fd,c=_0x1c34();for(;;)try{if(176243===parseInt(n(219))/1+parseInt(n(187))/2+parseInt(n(141))/3*(parseInt(n(144))/4)+parseInt(n(165))/5*(parseInt(n(152))/6)+parseInt(n(168))/7*(-parseInt(n(215))/8)+parseInt(n(211))/9+-parseInt(n(188))/10*(parseInt(n(164))/11))break;c.push(c.shift())}catch(e){c.push(c.shift())}})(),self[_0x14d0a5(137)]={},MPF[_0x14d0a5(174)]=function replaceSpanWithInnerHTML(e){const t=_0x14d0a5,n=e.innerHTML,c=document[t(146)](n),s=e.parentNode;s[t(142)](c,e),s[t(154)]()},MPF.hw=function highlightWord(e,t,n,c,s){const a=_0x14d0a5;try{if("yORYT"===a(148)){const o=parseInt(e),d=parseInt(t),i=(parseInt(n),parseInt(c)),r=parseInt(s);document[a(218)](a(179))[a(166)]((e=>{const t=a;if(t(199)!=t(199)){for(let e of _0x5bcd99)_0x110a9f.hs(e,_0xeaf786,_0x2be115,_0x17a0b9);_0x1376fd++}else MPF[t(174)](e)}));const l=document.querySelector("span.vcnsen"+r+"_"+o);if(!l){if(a(220)!==a(216))return;_0x1db3a8()}const f=document[a(173)]();f[a(149)](l[a(208)],d),f.setEnd(l[a(208)],i);let x=0,_=document[a(206)](a(145));_[a(138)]=a(160),_.id="vcnword-"+x,f.surroundContents(_)}else{_0x169d64.getElementById(a(203))[a(150)]+=_0x46c35c}}catch(e){console[a(196)](e)}},MPF.handleSentenceClick=function handleSentenceClick(e){const t=_0x14d0a5;var n;null===(n=window[t(192)])||void 0===n||n[t(155)](t(180)+e.target[t(190)][0][t(162)]("vcnsen")[1]),MPF.selectSentence(e.target[t(190)][0])},MPF.hs=function highlightSentence(e,t,n,c){const s=_0x14d0a5;try{if(s(172)===s(153));else{let a=document[s(206)](s(145));if(a.style[s(200)]=e[s(200)],a.style[s(194)]=e[s(194)],a[s(217)][s(189)]=e[s(189)],a[s(217)][s(214)]=e[s(214)],a[s(138)]=s(197)+c+"_"+n+s(147),0!==e[s(184)]){if("WCeSt"!==s(210))return;a[s(217)].transform=s(175)+e[s(184)]+s(198)}a.addEventListener(s(204),(function(e){const t=s;var n;t(182)===t(170)?(_0xadbe57=_0x5a38b4.createElement("style"),_0x27bc72.id=t(181),_0x2033b5[t(191)][t(193)](_0x46abe0)):(null===(n=window[t(192)])||void 0===n||n[t(155)](t(180)+e.target[t(190)][0][t(162)](t(197))[1]),MPF.ss(e[t(176)].classList[0]))})),t[s(193)](a)}}catch(e){}},MPF.ss=function selectSentence(e){const t=_0x14d0a5;document[t(218)](t(201))[t(166)]((function(e){const n=t;if(n(171)==n(171))return e[n(190)].remove(n(213));{const e=_0xd64cb1.innerHTML,t=_0x4d8739[n(146)](e),c=_0x59207b.parentNode;c[n(142)](t,_0x38cef1),c[n(154)]()}})),document.querySelectorAll("."+e)[t(166)]((function(e){const n=t;return e[n(190)][n(143)](n(213))}))},MPF[_0x14d0a5(186)]=function highlightPageSentences(e,t){const n=_0x14d0a5;try{const c=JSON[n(167)](e),s=parseInt(t);let a=document[n(177)]("[data-page-number='"+(s+1)+"']")[n(159)](n(183))[0],o=0;for(let e of c){for(let n of e)MPF.hs(n,a,o,t);o++}}catch(e){n(195)==n(195)||_0x1259aa[n(185)]()}},MPF.tts=function toggleTextSelection(e){const t=_0x14d0a5;if(e)if(t(212)===t(209)){_0x32b98d[t(156)][t(139)](0);const e=_0x28d26f[t(205)]?_0x5c494f.getSelection():_0x3406f7[t(178)];e&&e[t(185)]()}else!function _0x4d30c7(){const e=_0x46fd;{let t=document[e(163)](e(181));!t&&(t=document[e(206)]("style"),t.id=e(181),document[e(191)].appendChild(t)),t[e(156)][e(140)](".vcnsentence { pointer-events: none; }",0)}}();else!function _0x21e64d(){const e=_0x46fd;if("CMZao"!==e(202)){const t=document[e(163)](e(181));if(t){t[e(156)][e(139)](0);const n=window.getSelection?window.getSelection():document[e(178)];n&&n[e(185)]()}}else{let t=_0x43cb9e.createElement(e(145));t[e(217)][e(200)]=_0x26ed30[e(200)],t.style[e(194)]=_0x3ff7b1[e(194)],t[e(217)][e(189)]=_0x494320[e(189)],t.style[e(214)]=_0x2fe663.height,t.className=e(197)+_0x4e30ae+"_"+_0x4f73bc+e(147),0!==_0xa6870f[e(184)]&&(t.style[e(161)]=e(175)+_0x4da8c9.angle+e(198)),t.addEventListener("click",(function(t){const n=e;var c;null===(c=_0xe09968[n(192)])||void 0===c||c.postMessage("vcnact¬:selectedSentence="+t[n(176)][n(190)][0][n(162)](n(197))[1]),_0x5d5b6d.ss(t[n(176)][n(190)][0])})),_0x3df36a[e(193)](t)}}()},MPF.ac=function addContent(e){const t=_0x14d0a5;document[t(163)](t(203))[t(150)]+=e};const animationStarted=new Promise((function(e){window[_0x14d0a5(207)](e)}));animationStarted[_0x14d0a5(169)]((async function(){const e=_0x14d0a5;var t,n;window[e(158)]||(e(151)!=e(151)?(null===(t=_0x30e1ce[e(192)])||void 0===t||t[e(155)]("vcnact¬:selectedSentence="+_0x553172.target[e(190)][0].split(e(197))[1]),_0x2fdbc5.ss(_0x369625[e(176)].classList[0])):(null===(n=window[e(192)])||void 0===n||n[e(155)](e(157)),window.animationStarted=!0))}));
 `
+// export const txtViewerScript =`
+//     function _0x4283(e,t){const n=_0x4a7e();return(_0x4283=function(e,t){return n[e-=423]})(e,t)}const _0x4d8edf=_0x4283;function _0x4a7e(){const e=["insertRule","516vhChKO","remove","head","6861654VJcQEB","getElementsByClassName","ReactNativeWebView","718927bFuguT","left","classList","text-selection-style","2329833FlOTXA","log","postMessage","9785lOFWxz","rGPDg","Aessx","FbGDX","querySelectorAll","empty","forEach","transform","createTextNode","parentNode","split","rIKko","QXZQt","appendChild","selection","vcnword-","replaceChild","250CHASxB","LEOri","vcnsen","target","querySelector","XEGRS","createRange","getElementById","height","tts","rotate(","48gamnoB","vcnselectedsen","getSelection","addEventListener","oPwrp","vcnact¬:selectedSentence=","311ahSAVT","innerHTML","span.vcnsen","sheet","rswih","setEnd","vcnword","setStart","657432aRAPrj","2646RIGHze","surroundContents","328853MDkoLA","top",".vcnsentence { pointer-events: none; }","className","add","highlightLayer","click","createElement","selectSentence","MPF",".vcnword","hps","container","handleSentenceClick","QhJSB","firstChild","angle","deg)","parse","span","vJnqX","style"," vcnsentence"];return(_0x4a7e=function(){return e})()}(function(e,t){const n=_0x4283,c=_0x4a7e();for(;;)try{if(455538===parseInt(n(426))/1*(parseInt(n(435))/2)+parseInt(n(471))/3+parseInt(n(461))/4*(-parseInt(n(474))/5)+parseInt(n(434))/6+-parseInt(n(437))/7*(-parseInt(n(502))/8)+parseInt(n(464))/9+parseInt(n(491))/10*(-parseInt(n(467))/11))break;c.push(c.shift())}catch(e){c.push(c.shift())}})(),window[_0x4d8edf(446)]={},MPF[_0x4d8edf(430)]=function replaceSpanWithInnerHTML(e){const t=_0x4d8edf,n=e[t(427)],c=document[t(482)](n),s=e[t(483)];s[t(490)](c,e),s.normalize()},MPF.hw=function highlightWord(e,t,n,c,s){const o=_0x4d8edf;try{if("rIKko"!==o(485)){for(let e of _0x49b327)_0x21d99f.hs(e,_0x5dd723,_0x19c45a,_0x57abd0);_0x16316a++}else{const a=parseInt(e),d=parseInt(t),i=(parseInt(n),parseInt(c)),r=parseInt(s);document[o(478)](o(447))[o(480)]((e=>{MPF[o(430)](e)}));const l=document[o(495)](o(428)+r+"_"+a);if(!l)return;const f=document[o(497)]();f[o(433)](l[o(452)],d),f[o(431)](l[o(452)],i);let x=0,_=document[o(444)](o(456));_.className=o(432),_.id=o(489)+x,f[o(436)](_)}}catch(e){o(457)!=o(457)?(_0xccf9d3=_0xdbaef2.createElement(o(458)),_0x46c958.id=o(470),_0x1f7043[o(463)][o(487)](_0x20d085)):console[o(472)](e)}},MPF[_0x4d8edf(450)]=function handleSentenceClick(e){const t=_0x4d8edf;var n;null===(n=window.ReactNativeWebView)||void 0===n||n.postMessage(t(425)+e[t(494)][t(469)][0][t(484)](t(493))[1]),MPF[t(445)](e[t(494)].classList[0])},MPF.hs=function highlightSentence(e,t,n,c){const s=_0x4d8edf;try{let o=document[s(444)](s(456));o[s(458)][s(468)]=e.left,o[s(458)][s(438)]=e[s(438)],o[s(458)].width=e.width,o[s(458)][s(499)]=e[s(499)],o[s(440)]=s(493)+c+"_"+n+s(459),0!==e[s(453)]&&(o.style[s(481)]=s(501)+e[s(453)]+"deg)"),o[s(423)](s(443),(function(e){const t=s;var n;null===(n=window[t(466)])||void 0===n||n[t(473)]("vcnact¬:selectedSentence="+e.target[t(469)][0][t(484)](t(493))[1]),MPF.ss(e[t(494)].classList[0])})),t[s(487)](o)}catch(e){if(s(492)!==s(475));else{_0x34b3e8[s(498)](s(449)).innerHTML+=_0x2b0bc4}}},MPF.ss=function selectSentence(e){const t=_0x4d8edf;document[t(478)](".vcnselectedsen")[t(480)]((function(e){const n=t;return e.classList[n(462)](n(503))})),document[t(478)]("."+e)[t(480)]((function(e){const n=t;if("QXZQt"===n(486))return e[n(469)].add("vcnselectedsen");_0x5f1926.style[n(481)]=n(501)+_0x881715[n(453)]+n(454)}))},MPF[_0x4d8edf(448)]=function highlightPageSentences(e,t){const n=_0x4d8edf;try{if("ybLGa"===n(424))return;{const c=JSON[n(455)](e),s=parseInt(t);let o=document[n(495)]("[data-page-number='"+(s+1)+"']")[n(465)](n(442))[0],a=0;for(let e of c){if("Aessx"!==n(476))return _0x2f6e02.classList[n(441)](n(503));for(let c of e)if("CSdyA"===n(477)){let e=_0x3b4716.createElement(n(456));e[n(458)][n(468)]=_0x1eecb2.left,e[n(458)][n(438)]=_0x59ea42[n(438)],e.style.width=_0x292c6d.width,e.style[n(499)]=_0x2aedef[n(499)],e[n(440)]=n(493)+_0x30834f+"_"+_0x42505a+" vcnsentence",0!==_0x5e1a89[n(453)]&&(e[n(458)][n(481)]=n(501)+_0x3341b0[n(453)]+n(454)),e[n(423)](n(443),(function(e){const t=n;var c;null===(c=_0x587d41.ReactNativeWebView)||void 0===c||c[t(473)](t(425)+e[t(494)].classList[0][t(484)]("vcnsen")[1]),_0xb98ae9.ss(e[t(494)][t(469)][0])})),_0x4f5e7c[n(487)](e)}else MPF.hs(c,o,a,t);a++}}}catch(e){}},MPF[_0x4d8edf(500)]=function toggleTextSelection(e){e?"QhJSB"!==_0x4d8edf(451)?_0x28e2c5():function _0x134f7b(){const e=_0x4283;if("ozkWz"!==e(496)){let t=document[e(498)](e(470));!t&&(t=document[e(444)](e(458)),t.id=e(470),document[e(463)].appendChild(t));t[e(429)][e(460)](e(439),0)}else{var t;null===(t=_0xb434c2[e(466)])||void 0===t||t[e(473)](e(425)+_0x17a0da[e(494)].classList[0].split(e(493))[1]),_0x222fa1.ss(_0x2b4eef[e(494)][e(469)][0])}}():function _0x1a9282(){const e=_0x4283,t=document.getElementById(e(470));if(t){t[e(429)].deleteRule(0);const n=window[e(504)]?window[e(504)]():document[e(488)];n&&n[e(479)]()}}()},window.ac=function addContent(e){const t=_0x4d8edf;document[t(498)]("container")[t(427)]+=e};
+// `
 
 
 // export const pdfViewerScript = (uri: string)=>{
@@ -350,160 +353,172 @@ export const txtViewerScript =`
 
 
 // export const txtViewerScript = `
-//   window.MPF = {};
-//   MPF.rswih = function replaceSpanWithInnerHTML(span) {
-//       const innerHTML = span.innerHTML;
-//       const textNode = document.createTextNode(innerHTML);
-//       // span.parentNode.replaceChild(textNode, span);
-//       // return innerHTML;
-//       const parent = span.parentNode;
-//       parent.replaceChild(textNode, span); // Replace span with the text node
-//       // Merge consecutive text nodes in the parent
-//       parent.normalize(); 
-//   }
+//     self.MPF = {};
+//     MPF.rswih = function replaceSpanWithInnerHTML(span) {
+//         const innerHTML = span.innerHTML;
+//         const textNode = document.createTextNode(innerHTML);
+//         // span.parentNode.replaceChild(textNode, span);
+//         // return innerHTML;
+//         const parent = span.parentNode;
+//         parent.replaceChild(textNode, span); // Replace span with the text node
+//         // Merge consecutive text nodes in the parent
+//         parent.normalize(); 
+//     }
 
 
-//   MPF.hw = function highlightWord(ssi, sso, esi, eso, pi) {
-//       try {
-//           // alert("##HERE##")
-//           const startSpanIndex=parseInt(ssi),
-//           startSpanOffset=parseInt(sso),
-//           endSpanIndex=parseInt(esi),
-//           endSpanOffset=parseInt(eso),
-//           pageIndex=parseInt(pi);
-//           let id = 0;
-//           // Remove previous highlights
-//           document.querySelectorAll(".vcnword").forEach(span => {
-//             MPF.rswih(span);
-//           });
-          
-          
-//           const currentSpan = document.querySelector(\`span.vcnsen\${pageIndex}_\${startSpanIndex}\`)
-//           if (!currentSpan){
-//             return;
-//           }
-//           const range = document.createRange();
-//           range.setStart(currentSpan.firstChild, startSpanOffset);
-//           range.setEnd(currentSpan.firstChild, endSpanOffset);
-//           // Of no use currently just, to prevent errors
-//           let i = 0;
-//           // Wrap the selected text in a span
-//           let highlight = document.createElement("span");
-//           highlight.className = "vcnword";
-//           highlight.id = \`vcnword-\${i}\`;
-//           range.surroundContents(highlight);
-//       } catch (_unused2) {
-//           console.log(_unused2);
-//       }
-//   }
+//     MPF.hw = function highlightWord(ssi, sso, esi, eso, pi) {
+//         try {
+//             // alert("##HERE##")
+//             const startSpanIndex=parseInt(ssi),
+//             startSpanOffset=parseInt(sso),
+//             endSpanIndex=parseInt(esi),
+//             endSpanOffset=parseInt(eso),
+//             pageIndex=parseInt(pi);
+//             let id = 0;
+//             // Remove previous highlights
+//             document.querySelectorAll(".vcnword").forEach(span => {
+//                 MPF.rswih(span);
+//             });
+            
+            
+//             const currentSpan = document.querySelector(\`span.vcnsen\${pageIndex}_\${startSpanIndex}\`)
+//             if (!currentSpan){
+//                 return;
+//             }
+//             const range = document.createRange();
+//             range.setStart(currentSpan.firstChild, startSpanOffset);
+//             range.setEnd(currentSpan.firstChild, endSpanOffset);
+//             // Of no use currently just, to prevent errors
+//             let i = 0;
+//             // Wrap the selected text in a span
+//             let highlight = document.createElement("span");
+//             highlight.className = "vcnword";
+//             highlight.id = \`vcnword-\${i}\`;
+//             range.surroundContents(highlight);
+//         } catch (_unused2) {
+//             console.log(_unused2);
+//         }
+//     }
 
-//   MPF.handleSentenceClick = function handleSentenceClick(event) {
-//     // console.log("CLICKED SENTENCE: ", event.target.classList[0].split("vcnsen")[1]);
-//     // Sentence click handler
-//     var _window$ReactNativeWe4;
-//     (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
-//     MPF.selectSentence(event.target.classList[0]);
-//   }
+//     MPF.handleSentenceClick = function handleSentenceClick(event) {
+//         // console.log("CLICKED SENTENCE: ", event.target.classList[0].split("vcnsen")[1]);
+//         // Sentence click handler
+//         var _window$ReactNativeWe4;
+//         (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
+//         MPF.selectSentence(event.target.classList[0]);
+//     }
 
-//   MPF.hs = function highlightSentence(rect, hLayer, sentenceId, pageIndex) {
-//       try {
-//           let span = document.createElement("span");
-//           span.style.left = rect.left;
-//           span.style.top = rect.top;
-//           span.style.width = rect.width;
-//           span.style.height = rect.height;
-//           span.className = \`vcnsen\${pageIndex}_\${sentenceId} vcnsentence\`;
+//     MPF.hs = function highlightSentence(rect, hLayer, sentenceId, pageIndex) {
+//         try {
+//             let span = document.createElement("span");
+//             span.style.left = rect.left;
+//             span.style.top = rect.top;
+//             span.style.width = rect.width;
+//             span.style.height = rect.height;
+//             span.className = \`vcnsen\${pageIndex}_\${sentenceId} vcnsentence\`;
 
-//           if (rect.angle !== 0) {
-//           span.style.transform = \`rotate(\${rect.angle}deg)\`;
-//           }
-//           span.addEventListener("click", function (event) {
-//           // Sentence click handler
-//           var _window$ReactNativeWe4;
-//           (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
-//           MPF.ss(event.target.classList[0]);
-//           });
-//           hLayer.appendChild(span);
-//       } catch (_unused3) {
-//           ;
-//       }
-//   }
-  
-//   MPF.ss = function selectSentence(className) {
-//       let currentSelection = document.querySelectorAll(".vcnselectedsen");
-//       currentSelection.forEach(function (span) {
-//           return span.classList.remove("vcnselectedsen");
-//       });
-//       // console.log("SELECTING SENTENCE: ", className)
-//       let newSpans = document.querySelectorAll(\`.\${className}\`);
-//       newSpans.forEach(function (span) {
-//           return span.classList.add("vcnselectedsen");
-//       });
-//   }
-  
-//   MPF.hps = function highlightPageSentences(sentencesRectList, pageIndex) {
-//       // let pageIndex = 0;
-//       try {
-//           const parsedSentencesRectList = JSON.parse(sentencesRectList);
-//           const pi = parseInt(pageIndex);
-//           // let textLayer = document.querySelector(\`[data-page-number='\${pi + 1}']\`).getElementsByClassName("textLayer")[0];
-//           let highlightLayer = document.querySelector(\`[data-page-number='\${pi + 1}']\`).getElementsByClassName("highlightLayer")[0];
-//           let count = 0;
-//           for (let sentenceRects of parsedSentencesRectList) {
-//               for (let rect of sentenceRects) {
-//                   MPF.hs(rect, highlightLayer, count, pageIndex);
-//               }
-//               count++;
-//           }
-//       } catch (_unused4) {
-//           ;
-//       }
-//   }
+//             if (rect.angle !== 0) {
+//             span.style.transform = \`rotate(\${rect.angle}deg)\`;
+//             }
+//             span.addEventListener("click", function (event) {
+//             // Sentence click handler
+//             var _window$ReactNativeWe4;
+//             (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
+//             MPF.ss(event.target.classList[0]);
+//             });
+//             hLayer.appendChild(span);
+//         } catch (_unused3) {
+//             ;
+//         }
+//     }
+    
+//     MPF.ss = function selectSentence(className) {
+//         let currentSelection = document.querySelectorAll(".vcnselectedsen");
+//         currentSelection.forEach(function (span) {
+//             return span.classList.remove("vcnselectedsen");
+//         });
+//         // console.log("SELECTING SENTENCE: ", className)
+//         let newSpans = document.querySelectorAll(\`.\${className}\`);
+//         newSpans.forEach(function (span) {
+//             return span.classList.add("vcnselectedsen");
+//         });
+//     }
+    
+//     MPF.hps = function highlightPageSentences(sentencesRectList, pageIndex) {
+//         // let pageIndex = 0;
+//         try {
+//             const parsedSentencesRectList = JSON.parse(sentencesRectList);
+//             const pi = parseInt(pageIndex);
+//             // let textLayer = document.querySelector(\`[data-page-number='\${pi + 1}']\`).getElementsByClassName("textLayer")[0];
+//             let highlightLayer = document.querySelector(\`[data-page-number='\${pi + 1}']\`).getElementsByClassName("highlightLayer")[0];
+//             let count = 0;
+//             for (let sentenceRects of parsedSentencesRectList) {
+//                 for (let rect of sentenceRects) {
+//                     MPF.hs(rect, highlightLayer, count, pageIndex);
+//                 }
+//                 count++;
+//             }
+//         } catch (_unused4) {
+//             ;
+//         }
+//     }
 
-//   MPF.tts = function toggleTextSelection(enable){
-//       function addStyle() {
-//           let style = document.getElementById('text-selection-style');
-//           // Create and append the <style> element with an ID
-//           if (!style){
-//           style = document.createElement('style');
-//           style.id = 'text-selection-style';
-//           document.head.appendChild(style);
-//           }
+//     MPF.tts = function toggleTextSelection(enable){
+//         function addStyle() {
+//             let style = document.getElementById('text-selection-style');
+//             // Create and append the <style> element with an ID
+//             if (!style){
+//             style = document.createElement('style');
+//             style.id = 'text-selection-style';
+//             document.head.appendChild(style);
+//             }
 
-//           // Add a CSS rule
-//           const sheet = style.sheet;
-//           sheet.insertRule('.vcnsentence { pointer-events: none; }', 0);
-//       }
+//             // Add a CSS rule
+//             const sheet = style.sheet;
+//             sheet.insertRule('.vcnsentence { pointer-events: none; }', 0);
+//         }
 
-//       function removeStyle() {
-//           // Select the style element by ID
-//           const style = document.getElementById('text-selection-style');
-//           if (style) {
-//               const sheet = style.sheet;
-//               // Remove the rule
-//               sheet.deleteRule(0);
-//               const sel = window.getSelection ? window.getSelection() : document.selection;
-//               if (sel){
-//                   sel.empty();
-//               }
-//           }
-//       }
+//         function removeStyle() {
+//             // Select the style element by ID
+//             const style = document.getElementById('text-selection-style');
+//             if (style) {
+//                 const sheet = style.sheet;
+//                 // Remove the rule
+//                 sheet.deleteRule(0);
+//                 const sel = window.getSelection ? window.getSelection() : document.selection;
+//                 if (sel){
+//                     sel.empty();
+//                 }
+//             }
+//         }
 
-//       // Example usage
-//       // Later in the code
-//       if (enable){
-//           addStyle();
-//       } else{
-//           removeStyle();
-//           // console.log("StyleRemoved")
-//       }
-//   }
-//   window.ac = function addContent(content){
-//     // alert(content);
-//     // console.log(content);
-//     const container = document.getElementById("container");
-//     container.innerHTML += content;
-//   }
+//         // Example usage
+//         // Later in the code
+//         if (enable){
+//             addStyle();
+//         } else{
+//             removeStyle();
+//             // console.log("StyleRemoved")
+//         }
+//     }
+//     MPF.ac = function addContent(content){
+//         // alert(content);
+//         // console.log(content);
+//         const container = document.getElementById("container");
+//         container.innerHTML += content;
+//     }
+//     const animationStarted = new Promise(function (resolve) {
+//         window.requestAnimationFrame(resolve);
+//     });
+    
+//     // // // We need to delay opening until all HTML is loaded.
+//     animationStarted.then(async function () {
+//         if (!window.animationStarted){
+//             var _window$ReactNativeWe5;
+//             (_window$ReactNativeWe5 = window.ReactNativeWebView) === null || _window$ReactNativeWe5 === void 0 || _window$ReactNativeWe5.postMessage("vcnact¬:scriptLoaded=");
+//             window.animationStarted = true;
+//         }
+//     });
 // `
 
 
@@ -1007,7 +1022,7 @@ export const txtViewerScript =`
 //           // console.log("StyleRemoved")
 //       }
 //   }
-//   window.addContent = function addContent(content){
+//   MPF.addContent = function addContent(content){
 //     // alert(content);
 //     // console.log(content);
 //     const container = document.getElementById("container");

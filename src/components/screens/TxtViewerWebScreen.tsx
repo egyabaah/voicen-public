@@ -61,7 +61,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     // console.log("ABOUT TO EMIT EVENT.....................", uri)
     chunkEndOffset.current = 0;
     chunkStartOffset.current = 0;
-    eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
+    // eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
   async function loadInitialData() {
@@ -103,7 +103,11 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     // documentProcessor.setTotalPageCount(pageCount);
     
     loadFileAsync();
+    eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
     fetchPagesCaller();
+    return () =>{
+      eventEmitter.removeListener(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
+    }
   }, []);
 
   async function updateContent() {
@@ -265,7 +269,7 @@ async function loadNextBatch() {
   const onLoad = async ()=>{
     await updateContent();
     pageLoadedRef.current = true;
-
+    eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
   const onScroll = async (event: TWebViewOnScrollNativeEvent) => {
@@ -308,7 +312,7 @@ async function loadNextBatch() {
             uri={uri}
             script={script}
             ref={webviewRef}
-            onLoad={onLoad}
+            // onLoad={onLoad}
             onScroll={onScroll}
         />
       <View style={styles.playerView}>

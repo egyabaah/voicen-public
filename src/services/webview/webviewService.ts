@@ -38,7 +38,7 @@ class WebViewService {
 
     appendHtmlContent(newContent: string) {
         /** window.addContent */
-        this.injectJavaScript(`window.ac(\`${newContent}\`);`)
+        this.injectJavaScript(`MPF.ac(\`${newContent}\`);`)
     }
 
     async getBatchPages(start: number, end: number, requester: string = "") {
