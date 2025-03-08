@@ -32,6 +32,8 @@ import { langToLoc } from "../others/langToLoc";
 import storage from "@/src/data/rnmmkv/storage";
 import { TVoiceObject } from "@/src/types/types";
 import { SupportedLanguages } from "../others/languages";
+import { useAd } from "../contexts/AdContext";
+import delay from "../utils/delay";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
@@ -46,6 +48,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const textService = ServiceManager.getService("TextService");
     const [note, setNote] = useState<Note>();
     const [ttsPlaying, setTtsPlaying] = useState(false);
+    const [adLoaded, setAdLoaded] = useState(false);
+    const { showInterstitialAd } = useAd();
 
     
     async function handlePageCountReady(){
@@ -103,6 +107,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         await playbackService.setTTSVoice(voiceInfo.id);
         changeLoadingModalVisible(false); 
     }
+    async function displayAd() {
+        await delay(500);
+        await showInterstitialAd();
+        setAdLoaded(true);
+    }
 
     function changeNoteModalVisible(value: boolean) {
         // console.log("NOTE MODAL PRESSED")
@@ -125,6 +134,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             eventEmitter.removeAllListeners(EventEmitterEvents.PAGE_COUNT_READY);
         }
     }, [props.bookId])
+
+    useEffect(()=>{
+        displayAd();
+    }, [])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
@@ -273,7 +286,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 onDismissModal={handleNoteModalOnDismiss}
             />
             <LoadingModal
-                visible={loadingModalVisible} 
+                visible={loadingModalVisible && !adLoaded} 
                 changeVisibility={changeLoadingModalVisible}
                 onDismissModal={handleLoadingModalOnDismiss}
                 loadingText={t("player.loading_modal_text")}
