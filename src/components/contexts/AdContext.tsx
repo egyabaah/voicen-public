@@ -95,7 +95,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => setIsRewardedLoaded(true));
         rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) => {
-            console.log("User earned reward:", reward);
+            // console.log("User earned reward:", reward);
         });
         rewarded.addAdEventListener(AdEventType.CLOSED, () => {
             setIsRewardedLoaded(false);
@@ -132,7 +132,8 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                 // Store in mmkv
             }
         } catch (error) {
-            console.error('Error handling ads consent:', error);
+            // console.error('Error handling ads consent:', error);
+            console.error('Ehaac:', error);
         }
     };
 
@@ -149,19 +150,19 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             try {
                 // await delay(delayTime); // Wait before showing
     
-                console.log(`Attempt ${attempt + 1}: Trying to show ad...`);
+                // console.log(`Attempt ${attempt + 1}: Trying to show ad...`);
                 await adUnit.show();
-                console.log("Ad shown successfully!");
+                // console.log("Ad shown successfully!");
                 return; // Exit function if the ad is shown successfully
             } catch (error) {
-                console.warn(`Attempt ${attempt + 1} failed:`, error);
+                // console.warn(`Attempt ${attempt + 1} failed:`, error);
                 attempt++;
     
                 if (attempt < maxRetries) {
                     delayTime *= 3; // Exponential backoff (500ms → 1000ms → 2000ms)
                     await delay(delayTime);
                 } else {
-                    console.error("Max retries reached. Failed to show ad.");
+                    // console.error("Max retries reached. Failed to show ad.");
                 }
             }
         }
@@ -174,7 +175,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             if (isInterstitialLoaded && interstitialAd) {
                 await interstitialAd.show();
             } else {
-                console.log("Interstitial ad not loaded yet.");
+                // console.log("Interstitial ad not loaded yet.");
                 if (interstitialAd){
                     interstitialAd.load()
                     await retryShowAd(interstitialAd);
@@ -195,7 +196,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                     onReward?.();
                 });
             } else {
-                console.log("Rewarded ad not loaded yet.");
+                // console.log("Rewarded ad not loaded yet.");
                 if (rewardedAd) {
                     rewardedAd.load
                     retryShowAd(rewardedAd);
