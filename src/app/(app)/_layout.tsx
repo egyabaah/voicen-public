@@ -1,8 +1,9 @@
+import AdProvider from "@/src/components/contexts/AdContext";
 import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
 import { SyncProvider } from "@/src/components/contexts/SyncContext";
 import Colors from "@/src/components/ui/colors";
 import { FontStyles, Margins } from "@/src/components/ui/styles/styles";
-import AdsUserConsent from "@/src/components/views/UserAdConsentView";
+import DefaultBanner from "@/src/components/views/DefaultBannerView";
 import { database } from "@/src/data/wmdb/database";
 import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
@@ -25,54 +26,56 @@ export default function AppLayout() {
     return (
         <DatabaseProvider database={database}>
             <SheetProvider>
-                <SyncProvider>
-                    <Stack 
-                        initialRouteName="(tabs)"
-                        // screenOptions={{ headerShown: false }}
-                    >
-                        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                        <Stack.Screen 
-                            name="document/[id]" 
-                            options={{ 
-                                headerShown: true,
-                                headerTitle: "", 
-                            }} 
-                        />
-                        <Stack.Screen 
-                            name="note/[id]" 
-                            options={{ 
-                                headerShown: true,
-                                headerTitle: "", 
-                            }} 
-                        />
-                        <Stack.Screen 
-                            name="input-text"
-                            options={{ 
-                                headerShown: true,
-                                headerTitle: "", 
-                            }}  
-                        />
-                        <Stack.Screen 
-                            name="settings" 
-                            options={{ 
-                                headerShown: true, 
-                                headerTitle: "Settings",
-                                headerStyle: {
-                                    // backgroundColor: "red",
+                <AdProvider>
+                    <SyncProvider>
+                        <Stack 
+                            initialRouteName="(tabs)"
+                            // screenOptions={{ headerShown: false }}
+                        >
+                            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                            <Stack.Screen 
+                                name="document/[id]" 
+                                options={{ 
+                                    headerShown: true,
+                                    headerTitle: "", 
+                                }} 
+                            />
+                            <Stack.Screen 
+                                name="note/[id]" 
+                                options={{ 
+                                    headerShown: true,
+                                    headerTitle: "", 
+                                }} 
+                            />
+                            <Stack.Screen 
+                                name="input-text"
+                                options={{ 
+                                    headerShown: true,
+                                    headerTitle: "", 
+                                }}  
+                            />
+                            <Stack.Screen 
+                                name="settings" 
+                                options={{ 
+                                    headerShown: true, 
+                                    headerTitle: "Settings",
+                                    headerStyle: {
+                                        // backgroundColor: "red",
+                                        
+                                    },
+                                    headerTitleStyle: {
+                                        fontSize: 20,
+                                        fontFamily: FontStyles.title.fontName,
+                                        // color: Colors.light.primaryColor,
+                                    },
                                     
-                                },
-                                headerTitleStyle: {
-                                    fontSize: 20,
-                                    fontFamily: FontStyles.title.fontName,
-                                    // color: Colors.light.primaryColor,
-                                },
-                                
-                                // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
-                            }}
-                        />
-                    </Stack>
-                    <AdsUserConsent/>
-                </SyncProvider>
+                                    // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
+                                }}
+                            />
+                        </Stack>
+                        <DefaultBanner/>
+                    </SyncProvider>
+                </AdProvider>
             </SheetProvider>
         </DatabaseProvider>
     );

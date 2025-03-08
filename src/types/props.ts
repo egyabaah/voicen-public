@@ -503,3 +503,7 @@ export type TProgressBarProps = {
     bookId: string;
     shouldShowTimer?: boolean
 }
+
+export type TAdProviderProps = {
+    children: ReactNode; // Accepts React child components
+}
