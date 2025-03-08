@@ -48,7 +48,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const textService = ServiceManager.getService("TextService");
     const [note, setNote] = useState<Note>();
     const [ttsPlaying, setTtsPlaying] = useState(false);
-    const [adLoaded, setAdLoaded] = useState(false);
+    const [shouldShowLoadingModal, setShouldShowloadingModal] = useState(true);
     const { showInterstitialAd } = useAd();
 
     
@@ -110,7 +110,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     async function displayAd() {
         await delay(500);
         await showInterstitialAd();
-        setAdLoaded(true);
+        await delay(500);
+        // console.log("FUNCTION DONE");
+        setShouldShowloadingModal(false);
     }
 
     function changeNoteModalVisible(value: boolean) {
@@ -136,7 +138,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }, [props.bookId])
 
     useEffect(()=>{
-        displayAd();
+        const loadAd = async () => {
+            await displayAd();
+        };
+        
+        loadAd(); // Call the function
     }, [])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
@@ -286,7 +292,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 onDismissModal={handleNoteModalOnDismiss}
             />
             <LoadingModal
-                visible={loadingModalVisible && !adLoaded} 
+                visible={loadingModalVisible || shouldShowLoadingModal} 
                 changeVisibility={changeLoadingModalVisible}
                 onDismissModal={handleLoadingModalOnDismiss}
                 loadingText={t("player.loading_modal_text")}

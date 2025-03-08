@@ -1,4 +1,4 @@
-import React, { useEffect, useState, createContext, useContext } from 'react';
+import React, { useEffect, useState, useRef, createContext, useContext } from 'react';
 import { View } from 'react-native';
 import mobileAds, { AdsConsent, AdsConsentInfo, InterstitialAd, AdEventType, TestIds, RewardedAd, RewardedAdEventType } from 'react-native-google-mobile-ads';
 import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
@@ -34,6 +34,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const [mobileAdsReady, setMobileAdsReady] = useState(false);
     const [isMobileAdsStartCalled, setMobileAdsStartCalled] = useState<boolean>(false);
     const [permission, requestPermission] = useTrackingPermissions();
+    const isInterstitialAdShowing = useRef(false);
     const isEUUser = useIsUserInEU();
     const isPremium = false;
 
@@ -82,7 +83,12 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         interstitial.addAdEventListener(AdEventType.LOADED, () => setIsInterstitialLoaded(true));
         interstitial.addAdEventListener(AdEventType.CLOSED, () => {
             setIsInterstitialLoaded(false);
+            isInterstitialAdShowing.current = false;
             interstitial.load(); // Reload for next use
+        });
+        interstitial.addAdEventListener(AdEventType.OPENED, () => {
+            isInterstitialAdShowing.current = true;
+            // console.log("AD OPENED")
         });
 
         interstitial.load();
@@ -148,10 +154,11 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     
         while (attempt < maxRetries) {
             try {
-                // await delay(delayTime); // Wait before showing
+                await delay(delayTime); // Wait before showing
     
                 // console.log(`Attempt ${attempt + 1}: Trying to show ad...`);
                 await adUnit.show();
+                // isInterstitialAdShowing.current = true;
                 // console.log("Ad shown successfully!");
                 return; // Exit function if the ad is shown successfully
             } catch (error) {
@@ -160,7 +167,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     
                 if (attempt < maxRetries) {
                     delayTime *= 3; // Exponential backoff (500ms → 1000ms → 2000ms)
-                    await delay(delayTime);
+                    // await delay(delayTime);
                 } else {
                     // console.error("Max retries reached. Failed to show ad.");
                 }
@@ -169,21 +176,30 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     };
 
     // Function to show interstitial ad
-    const showInterstitialAd = async () => {
-        try {
+    const showInterstitialAd = async (): Promise<void> => {
+        return new Promise(async (resolve, reject) => {
+            try {
 
-            if (isInterstitialLoaded && interstitialAd) {
-                await interstitialAd.show();
-            } else {
-                // console.log("Interstitial ad not loaded yet.");
-                if (interstitialAd){
-                    interstitialAd.load()
-                    await retryShowAd(interstitialAd);
+                if (isInterstitialLoaded && interstitialAd) {
+                    await interstitialAd.show();
+                    // isInterstitialAdShowing.current = true;
+                } else {
+                    // console.log("Interstitial ad not loaded yet.");
+                    if (interstitialAd){
+                        interstitialAd.load()
+                        await retryShowAd(interstitialAd);
+                    }
                 }
-            }
-        } catch (rrror) {
+            } catch (error) {
 
-        }
+            }
+            // console.log(isInterstitialAdShowing.current);
+            do {
+                await delay(1000);
+            } while (isInterstitialAdShowing.current);
+            // console.log(isInterstitialAdShowing.current);
+            resolve();
+        });
     };
 
     // Function to show rewarded ad (with optional callback when reward is given)
