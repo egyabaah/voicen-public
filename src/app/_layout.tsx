@@ -16,10 +16,11 @@ import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
 import { Routes } from '../types/Enums';
 import "@/src/i18n";
-import { View } from 'react-native';
+import { Linking, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sentry from '@sentry/react-native';
 import initializeStorage from '../components/utils/initalializeStorage';
+import deepLinkHandler from '../components/utils/deepLinkHandler';
 
 
 
@@ -97,6 +98,19 @@ function RootLayout() {
       initializePlayersAsync();
     }
   }, [loaded]);
+
+  useEffect(() => {
+
+    // This event will be fired when the app is already open and the notification is clicked
+    const subscription = Linking.addEventListener('url', deepLinkHandler);
+
+    // When you launch the closed app from the notification or any other link
+    Linking.getInitialURL().then((url) => {deepLinkHandler({url})});
+
+    return () => {
+      subscription.remove();
+    };
+  }, []);
   
   if (!loaded) {
     return null;
@@ -116,3 +130,5 @@ function RootLayout() {
 
 // Wrap the Root Layout route component with `Sentry.wrap` to capture gesture info and profiling data.
 export default Sentry.wrap(RootLayout);
+
+

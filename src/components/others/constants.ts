@@ -1,5 +1,6 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
+import { AddTrack } from "react-native-track-player";
 
 export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.yellow;
 
@@ -12,7 +13,7 @@ export const MIN_PITCH = 0.5;
 export const DEFAULT_WPM = 180; // Word per minute
 export const DEFAULT_WPS = 3; // Word per second
 
-export const silentTrack = {
+export const silentTrack: AddTrack = {
     url: require("../../assets/audio/raw.mp3"), // Load media from the network
     title: 'Voicen',
     artist: 'Voicen App',
@@ -20,7 +21,8 @@ export const silentTrack = {
     // genre: 'Progressive House, Electro House',
     // date: '2014-05-20T07:00:00+00:00', // RFC 3339
     // artwork: 'http://example.com/cover.png', // Load artwork from the network
-    duration: 40002, // Duration in seconds,
+    artwork: require("../../assets/images/icon.png"), // Load artwork from the network
+    // duration: 40002, // Duration in seconds,
     
     
 };
