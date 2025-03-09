@@ -1,0 +1,22 @@
+diff --git a/node_modules/expo-custom-assets/build/index.js b/node_modules/expo-custom-assets/build/index.js
+index ef81e25..af2c72e 100644
+--- a/node_modules/expo-custom-assets/build/index.js
++++ b/node_modules/expo-custom-assets/build/index.js
+@@ -51,7 +51,7 @@ function withCustomAssetsAndroid(config, props) {
+                 for (const assetFile of assetFiles) {
+                     const srcAssetPath = path.join(assetSourcePath, assetFile);
+                     const destAssetPath = path.join(rawDir, assetFile);
+-                    (0, fs_extra_1.copyFileSync)(srcAssetPath, destAssetPath);
++                    (0, fs_extra_1.copySync)(srcAssetPath, destAssetPath);
+                 }
+             }
+             return config;
+@@ -74,7 +74,7 @@ function withCustomAssetsIos(config, props) {
+             for (const assetFile of assetFiles) {
+                 const assetPath = path.join(assetSourceDir, assetFile);
+                 const destAssetPath = path.join(assetsDir, assetFile);
+-                (0, fs_extra_1.copyFileSync)(assetPath, destAssetPath);
++                (0, fs_extra_1.copySync)(assetPath, destAssetPath);
+                 config_plugins_1.IOSConfig.XcodeUtils.addResourceFileToGroup({
+                     filepath: destAssetPath,
+                     groupName,
