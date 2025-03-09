@@ -44,7 +44,8 @@ export default function TabLayout() {
             tabBarIcon: ({focused}) => {
                 return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
             },
-            header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
+            // header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
+            header: (props)=>{return <MainHeader {...props} title='Voicen'/>},
             headerStyle: {
                 // height: 56,
             },
@@ -70,6 +71,7 @@ export default function TabLayout() {
           name="library"
           options={{
             title: 'Library',
+            href: null,
             tabBarIcon: ({focused}) => {
               return <TabBarIcon focused={focused} activeName={"bookshelf"} inactiveName={"bookshelf"}/>
             },

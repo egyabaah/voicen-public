@@ -59,13 +59,13 @@ export default function MainHeaderRight(
                 />
                 <RippleEffectView isPressedIn={isAccountIconPressedIn} />
             </Pressable> */}
-            <PressableIcon 
+            {/* <PressableIcon 
                 iconName="crown-circle" 
                 iconColor={Colors.light.primaryColor} 
                 iconSize={30} 
                 materialCommunity={true}
                 pressableStyle={styles.iconPressable}
-            />
+            /> */}
             <PressableIcon 
                 iconName="account-circle-outline" 
                 iconColor={Colors.light.primaryColor} 

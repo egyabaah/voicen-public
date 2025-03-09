@@ -125,10 +125,10 @@ export default function SettingScreen() : React.JSX.Element {
                 <SettingsGroupView 
                     title={t("settings.group.preferences_title")}
                 >
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.daily_tts_usage")}
                         iconName="volume-high"
-                    />
+                    /> */}
                     <SettingListItem 
                         name={t("settings.language")} 
                         dropDownLabel={SupportedAppLanguages[selectedLanguage || "en"]}
@@ -145,44 +145,44 @@ export default function SettingScreen() : React.JSX.Element {
                         iconName="share-variant-outline"
                         onPress={handleShare}
                     />
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.privacy_policy")}
                         iconName="eye-outline"
-                    />
+                    /> */}
                     <SettingListItem 
                         name={t("settings.rate")}
                         iconName="star-outline"
                         onPress={handleRate}
                     />
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.contact_us")}
                         iconName="email-outline"
-                    />
+                    /> */}
                 </SettingsGroupView>
                 <SettingsGroupView 
                     title={t("settings.group.account_title")}
                 >
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.restore_purchase")}
                         iconName="restore"
-                    />
+                    /> */}
                     <SettingListItem 
                         name={t("settings.log_out")}
                         iconName="logout-variant"
                         color={Colors.light.danger}
                         onPress={handleSignOut}
                     />
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.delete_account")}
                         iconName="trash-can-outline"
                         color={Colors.light.danger}
-                    />
+                    /> */}
                 </SettingsGroupView>
                 <SettingsGroupView 
                     title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
-                        name={"0.0.000.1(0.01)"}
+                        name={"19(0.1.0)"}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>

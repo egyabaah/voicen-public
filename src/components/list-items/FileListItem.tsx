@@ -134,7 +134,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                     {showProgressBar ? <ProgressBar bookId={props.bookId}/> : null}
                 </View>
 
-                <PressableIcon
+                {/* <PressableIcon
                     pressableStyle={styles.morePressable}
                     iconName="dots-vertical"
                     iconColor={Colors.general.black}
@@ -143,7 +143,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                     hitSlop={10}
                     onPress={handleEllipsisPress}
                     rippleDuration={1}
-                />
+                /> */}
                 {/* <Pressable style={styles.morePressable}>
                     <TouchableHighlight 
                         onPress={()=>{}}
