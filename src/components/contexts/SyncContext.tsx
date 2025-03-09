@@ -8,7 +8,7 @@ import uploadFileToSupabase from "@/src/services/io/FileUploadService";
 import { supabase } from "@/src/services/supabase/supabase";
 import { RootState } from "@/src/state/redux/store";
 import { MimeTypes } from "@/src/types/mimeTypes";
-import { addEventListener } from "@react-native-community/netinfo";
+import { addEventListener, useNetInfo } from "@react-native-community/netinfo";
 import { RealtimeChannel } from "@supabase/supabase-js";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useMMKV, useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
@@ -50,6 +50,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
     const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
     const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
+    const isConnected = useNetInfo().isConnected;
 
 
     async function _sync() {
@@ -218,7 +219,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         } else {
             callSync();
         }
-    }, [idsToBeUploaded, idsToBeDownloaded])
+    }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
     
     useEffect(()=>{
         if (uploadDownloadQueue.current.length > 0 && !isSyncingRef.current){
