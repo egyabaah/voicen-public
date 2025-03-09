@@ -2,6 +2,7 @@ import Aes from 'react-native-aes-crypto';
 import { generateKey } from './keyGenerator';
 import { Platform } from 'react-native';
 import { PDF_HTML } from "../../pdf/viewer/pdf_source/pdf/html/viewer";
+import { btoa } from 'react-native-quick-base64';
 
 
 const encryptData = async (text: string, key: string, customIV?: string) => {
@@ -18,7 +19,7 @@ export async function encryptHtml() {
     
     const isIOS = Platform.OS === 'ios';
     const key = await generateKey('jOANE,Zjae983#*A$QP(@QHJEWAKQ@€KEN73NZHJKE921HG*(&%|"sdkla€', 'AJU€I{}"./!#ZNJO', 5000, 256, 'sha256');
-    const {cipher, iv} = await encryptData(PDF_HTML, key, !isIOS ? "d85f3a62c197b4e8a25c0d9f78e4b3c1" : "f3a27c9b4d85e1f6c9b58e23ad7c01b2");
+    const {cipher, iv} = await encryptData(PDF_HTML, key, isIOS ? "d85f3a62c197b4e8a25c0d9f78e4b3c1" : "f3a27c9b4d85e1f6c9b58e23ad7c01b2");
     const offset = 628;
     const array = Array.from(key + iv, s => s.codePointAt(0)! + offset);
     console.log(key.length)
