@@ -1,7 +1,7 @@
 import { Platform } from "react-native";
 
 const isIos = Platform.OS === "ios";
-const PDF_SRC_FOLDER = !isIos ? './external/assets.bundle' : 'file:///android_asset/assets.bundle';
+const PDF_SRC_FOLDER = isIos ? '${FileSystem.bundleDirectory}Assets/assets.bundle' : 'file:///android_res/assets.bundle';
 
 const PDF_DEFAULT_URL = "";
 
