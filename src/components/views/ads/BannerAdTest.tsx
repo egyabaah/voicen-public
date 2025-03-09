@@ -16,7 +16,7 @@ export default function BannerTestAd() {
   })
 
   return (
-    <View style={{width: "100%", height: 50}}>
+    // <View style={{width: "100%"}}>
 
         <BannerAd 
           ref={bannerRef} 
@@ -28,6 +28,6 @@ export default function BannerTestAd() {
           //   },
           // }}
         />
-    </View>
+    // </View>
   );
 }
