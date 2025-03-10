@@ -60,6 +60,10 @@ export default function AddScreen() : React.JSX.Element{
         }
       };
 
+      const handleDocumentPress = async () => {
+        await handlePickFile();
+      };
+
       useEffect(()=>{
         if (filePath) {
           let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;
@@ -82,7 +86,7 @@ export default function AddScreen() : React.JSX.Element{
                     subtitle={t("add.document_subtitle")} 
                     iconName="file-pdf-box" 
                     position={2}
-                    onPress={handlePickFile}
+                    onPress={handleDocumentPress}
                 />
                 {/* <SingleItemCard 
                     title={t("add.link_title")} 
