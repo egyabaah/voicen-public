@@ -26,7 +26,7 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({ source, onMess
             mediaPlaybackRequiresUserAction={false}
             allowUniversalAccessFromFileURLs={true}
             allowingReadAccessToURL={uri}
-            webviewDebuggingEnabled={true}
+            // webviewDebuggingEnabled={false}
             onError={(error) => { console.log(error.nativeEvent) }}
             onMessage={onMessage ?? defaultOnMessage}
             injectedJavaScript={script}

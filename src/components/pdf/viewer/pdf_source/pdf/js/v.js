@@ -1,7 +1,10 @@
 import { Platform } from "react-native";
+import * as FileSystem from 'expo-file-system';
+
 
 const isIos = Platform.OS === "ios";
-const PDF_SRC_FOLDER = isIos ? '${FileSystem.bundleDirectory}Assets/assets.bundle' : 'file:///android_res/raw/assets.bundle';
+
+const PDF_SRC_FOLDER = isIos ?`${FileSystem.bundleDirectory}Assets/assets.bundle` : 'file:///android_res/raw/assets.bundle';
 
 const PDF_DEFAULT_URL = "";
 

@@ -130,7 +130,7 @@ function RootLayout() {
     <Provider store={store}>
       <ShareIntentProvider
         options={{
-          debug: true,
+          debug: false,
           resetOnBackground: true,
           // onResetShareIntent: () =>
           //   // used when app going in background and when the reset button is pressed
