@@ -4,7 +4,7 @@ import { recently_added_text } from "../others/strings";
 import { TFileListCardProps } from "@/src/types/props";
 import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
-import { SlideInUp } from "react-native-reanimated";
+import { SlideInDown } from "react-native-reanimated";
 
 export default function RecentlyAddedCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
@@ -14,7 +14,7 @@ export default function RecentlyAddedCard({data}: TFileListCardProps) : React.JS
             title={t("home.recently_added_text")}
             data={data}
             columnToObserve={BookFields.CREATED_AT}
-            entering={SlideInUp.duration(600)}
+            entering={SlideInDown.duration(600)}
             />
         )
     }, [data, t])
