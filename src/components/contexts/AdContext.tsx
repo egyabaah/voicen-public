@@ -8,6 +8,7 @@ import delay from '../utils/delay';
 import { MobileAd } from 'react-native-google-mobile-ads/lib/typescript/ads/MobileAd';
 import BannerTestAd from '../views/ads/BannerAdTest';
 import { TAdProviderProps } from '@/src/types/props';
+import { useNetInfo } from '@react-native-community/netinfo';
 
 // Define ad unit IDs
 const INTERSTITIAL_AD_UNIT = __DEV__ ? TestIds.INTERSTITIAL : AdmobIds.INTERSTITIAL;
@@ -44,6 +45,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
     const [rewardedAd, setRewardedAd] = useState<RewardedAd | null>(null);
     const [isRewardedLoaded, setIsRewardedLoaded] = useState(false);
+    const isConnected = useNetInfo().isConnected;
 
 
     // Helper Functions
@@ -108,7 +110,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             rewarded.load(); // Reload for next use
         });
 
-        rewarded.load();
+        // rewarded.load();
         setRewardedAd(rewarded);
         // setAdLoaded(true);
     };
@@ -146,6 +148,15 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     useEffect(() => {
         handleConsent();
     }, [isMobileAdsStartCalled, isPremium, isEUUser, permission]);
+
+    useEffect(()=>{
+        if (!mobileAdsReady){
+            handleConsent();
+        } else if (!isInterstitialLoaded){
+            interstitialAd?.load();
+        }
+    }, [isConnected])
+
 
 
     const retryShowAd = async (adUnit: MobileAd, maxRetries: number = 3): Promise<void> => {
