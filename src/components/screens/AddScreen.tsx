@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import FileService from "@/src/services/io/FileService";
 import { Routes } from "@/src/types/Enums";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
 import { Alert, ScrollView, StyleSheet, View } from "react-native";
 import SingleItemCard from "../cards/SingleItemCard";
@@ -12,13 +12,16 @@ import { createDefaultBook } from "../utils/bookUtils";
 
 
 export default function AddScreen() : React.JSX.Element{
+  const { filePath } = useLocalSearchParams(); // Get filePath param
+
+  // console.log("File Path:", filePath); // Debugging
   const { t } = useTranslation();
   const [loadingModalVisible, setLoadingModalVisible] = useState(false);
   const { enqueueFileUpload } = useSync();
-    const handlePickFile = async () => {
+    const handlePickFile = async (path?: string) => {
         try {
           setLoadingModalVisible(true);
-          const result = await FileService.pickAndMoveDocument();
+          const result = await FileService.pickAndMoveDocument(path);
           if (result) {
             // console.log('File successfully picked and moved:', result);
             // console.log(result.path)
@@ -56,6 +59,13 @@ export default function AddScreen() : React.JSX.Element{
           Alert.alert('Error', 'Failed to delete the document.');
         }
       };
+
+      useEffect(()=>{
+        if (filePath) {
+          let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;
+          handlePickFile(finalFilePath);
+        }
+      }, [filePath])
     return (
         // <SafeAreaView style={styles.safeAreaView}>
         <View style={styles.mainView}>

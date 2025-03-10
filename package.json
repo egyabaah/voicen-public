@@ -70,6 +70,7 @@
     "react-native-get-random-values": "^1.11.0",
     "react-native-google-mobile-ads": "~14.7.2",
     "react-native-keyboard-controller": "^1.15.2",
+    "react-native-mime-types": "^2.5.0",
     "react-native-mmkv": "2.12.2",
     "react-native-progress": "^5.0.1",
     "react-native-quick-base64": "^2.1.2",

@@ -7,30 +7,53 @@ import { Platform } from 'react-native';
 import { B64_ENCODING, TXT_CHUNK_SIZE, TXT_ENCODING } from '@/src/components/others/constants';
 import { loadFileChunk } from '@/src/components/utils/txtUtils';
 import { toByteArray } from 'react-native-quick-base64';
+import * as MimeType from 'react-native-mime-types';
 
 
 
 
-
+type TCustomResult = { uri: string, name: string, mimeType?: string};
 
 const supportedMimeTypes = Object.values(SupportedMimeTypes) as string[];
 
 const FileService = {
-    pickAndMoveDocument: async (): Promise<TFileResult | null> => {
+    pickAndMoveDocument: async (filePath?: string): Promise<TFileResult | null> => {
         try {
-            const result = await DocumentPicker.getDocumentAsync({
-                type: supportedMimeTypes,
-                copyToCacheDirectory: false,
-                multiple: false,
-            });
+            let result: TCustomResult;
+            if (filePath) {
+
+                // const fileInfo = await FileSystem.getInfoAsync(filePath);
+                const fileInfo = await RNFS.stat(filePath);
+                // console.log(rs)
+                // console.log("File info", fileInfo)
+
+    
+                if (!fileInfo) {
+                console.log("File does not exist");
+                return null;
+                }
+                const { originalFilepath } = fileInfo; 
+
+                const name = originalFilepath.split('/').pop() || "Untitled"; // Extracts filename
+                const mimeType = MimeType.lookup(originalFilepath || '') || 'application/octet-stream'; // Guess MIME type
+
+                result = { uri: filePath, name, mimeType };
+            } else {
+                const pickerResult = await DocumentPicker.getDocumentAsync({
+                    type: supportedMimeTypes,
+                    copyToCacheDirectory: false,
+                    multiple: false,
+                });
+                if (pickerResult.canceled || !pickerResult.assets?.length) {
+                    console.log('User canceled or no file selected');
+                    return null;
+                }
+                result = {...pickerResult.assets[0]}
+            }
             // TODO: Check if mimeType is in acceptable list 
 
-            if (result.canceled || !result.assets?.length) {
-                console.log('User canceled or no file selected');
-                return null;
-            }
 
-            const { uri, name, mimeType, lastModified } = result.assets[0];
+            const { uri, name, mimeType } = result;
 
             if (!mimeType || !supportedMimeTypes.includes(mimeType)) {
                 throw new Error(`FSPM02: Unsupported file type: ${mimeType}`);
