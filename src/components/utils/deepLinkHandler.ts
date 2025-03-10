@@ -9,5 +9,5 @@ export default async function deepLinkHandler(data: {url: string | null}) {
     } else if (data.url.startsWith("http")){
       return;
     }
-    router.replace({pathname: Routes.ADD, params: {filePath: data.url}});
+    router.push({pathname: Routes.ADD, params: {filePath: data.url}});
 }

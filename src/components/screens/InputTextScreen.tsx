@@ -8,12 +8,14 @@ import { useTranslation } from "react-i18next";
 import AddTextInputDialog from "../modals/AddTextInputDialog";
 import FileService from "@/src/services/io/FileService";
 import { Routes } from "@/src/types/Enums";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { createDefaultBook } from "../utils/bookUtils";
 import { useSync } from "../contexts/SyncContext";
 import LoadingModal from "../modals/LoadingModal";
 
 export default function InputTextScreen(): React.JSX.Element {
+    const { initialText } = useLocalSearchParams(); // Get filePath param
+
     const { t } = useTranslation();
     const { height } = useWindowDimensions();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
@@ -89,6 +91,13 @@ async function handleTextChange(newText: string) {
             keyboardDidHideListener.remove();
         };
     }, []);
+
+    useEffect(()=>{
+        if (initialText) {
+            let finalInitialText = Array.isArray(initialText) ? initialText[0] : initialText;
+            handleTextChange(finalInitialText);
+        }
+    }, [initialText])
     return (
         <KeyboardAwareScrollView
             style={styles.mainView}

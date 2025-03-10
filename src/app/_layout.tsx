@@ -21,6 +21,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Sentry from '@sentry/react-native';
 import initializeStorage from '../components/utils/initalializeStorage';
 import deepLinkHandler from '../components/utils/deepLinkHandler';
+import { ShareIntentProvider, useShareIntentContext } from "expo-share-intent";
+import shareIntentHandler from '../components/utils/shareIntentHandler';
 
 
 
@@ -47,7 +49,8 @@ Sentry.init({
 
 function AppContent() : React.JSX.Element {
   const dispatch = useDispatch();
-  const userSession = useSelector((state: RootState) => state.auth.session)
+  const userSession = useSelector((state: RootState) => state.auth.session);
+  const { hasShareIntent, shareIntent } = useShareIntentContext();
   useEffect(() => {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
@@ -68,6 +71,13 @@ function AppContent() : React.JSX.Element {
       };
       
   }, []);
+  useEffect(() => {
+    if (hasShareIntent){
+      // console.log("SHARE INTENT: ", shareIntent);
+      shareIntentHandler(shareIntent);
+    }
+    
+  }, [hasShareIntent])
   const insets = useSafeAreaInsets();
 
   return (
@@ -118,12 +128,24 @@ function RootLayout() {
 
   return (
     <Provider store={store}>
-      <KeyboardProvider>
-        <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-          <SystemBars style="auto" />
-          <AppContent/>
-        </ThemeProvider>
-      </KeyboardProvider>
+      <ShareIntentProvider
+        options={{
+          debug: true,
+          resetOnBackground: true,
+          // onResetShareIntent: () =>
+          //   // used when app going in background and when the reset button is pressed
+          //   router.replace({
+          //     pathname: "/",
+          //   }),
+        }}
+      >
+        <KeyboardProvider>
+          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+            <SystemBars style="auto" />
+            <AppContent/>
+          </ThemeProvider>
+        </KeyboardProvider>
+      </ShareIntentProvider>
     </Provider>
   );
 }
