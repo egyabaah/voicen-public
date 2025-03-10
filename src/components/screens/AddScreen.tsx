@@ -84,12 +84,12 @@ export default function AddScreen() : React.JSX.Element{
                     position={2}
                     onPress={handlePickFile}
                 />
-                <SingleItemCard 
+                {/* <SingleItemCard 
                     title={t("add.link_title")} 
                     subtitle={t("add.link_subtitle")} 
                     iconName="link-variant" 
                     position={3}
-                />
+                /> */}
                 {/* Convert to camera */}
                 {/* <AddOptionItemCard title={add_link_title} subtitle={add_link_subtitle} iconName="camera" position={3}/> */}
                 {/* TODO: Add a text view describing requires permission */}
