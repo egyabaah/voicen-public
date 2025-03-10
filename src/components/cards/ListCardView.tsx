@@ -12,6 +12,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Divider from "../utils/Divider";
 import { isEqual } from "lodash";
+import Animated, { SlideInDown } from "react-native-reanimated";
 
 const positionMapper = [3, 2, 1]
 const BATCH_SIZE = 3;
@@ -29,9 +30,9 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                 dateAdded={item[BookFields.CREATED_AT]}
                 uri={item[BookFields.LOCAL_PATH]}
                 remoteUrl={item[BookFields.REMOTE_URL]}
-                isLastItem={index === data.length - 1}
-                position={positionMapper[cursor.current - index]}
-                isFirstItem={index === 0}
+                // isLastItem={index === data.length - 1}
+                position={index}
+                // isFirstItem={index === 0}
                 bookId={item.id}
             />
         )
@@ -100,7 +101,10 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     }, [props.data])
 
     return (
-        <View>
+        <Animated.View
+            entering={props.entering}
+            exiting={props.exiting}
+        >
             <View style={styles.titleView}>
                 <Text style={styles.title}>{props.title}</Text>
             </View>
@@ -117,7 +121,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                 </Pressable>)
                 }
             </View>
-        </View>
+        </Animated.View>
     )
 }
 
@@ -133,7 +137,8 @@ const styles = StyleSheet.create({
         backgroundColor: "white",
         overflow: "hidden",
         elevation: 3,
-        shadowColor: "#000000"
+        shadowColor: "#000000",
+        minHeight: 85
         // height: 290.5
 
     },

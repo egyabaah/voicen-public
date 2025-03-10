@@ -5,7 +5,7 @@ import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add 
 import { Session, User } from "@supabase/supabase-js";
 import { ReactNode } from "react";
 import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native";
-import { SharedValue } from "react-native-reanimated";
+import { EntryExitAnimationFunction, BaseAnimationBuilder, SharedValue } from "react-native-reanimated";
 import { TNotesColorObject } from "../components/ui/colors";
 import Book from "../data/wmdb/models/Book";
 import Library from "../data/wmdb/models/Library";
@@ -14,6 +14,7 @@ import { SupportedMimeTypes } from "./mimeTypes";
 import { TIconTypes, TVoiceObject } from "./types";
 import { WebViewMessageEvent } from "react-native-webview";
 import { BookFields } from "../data/wmdb/enums/ModelFields";
+import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/Keyframe";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -105,7 +106,9 @@ export type TListCardViewProps = {
     // TODO: Must change from any
     data: Book[],
     title: string,
-    columnToObserve: BookFields
+    columnToObserve: BookFields,
+    entering?: BaseAnimationBuilder | typeof BaseAnimationBuilder | EntryExitAnimationFunction | ReanimatedKeyframe;
+    exiting?: BaseAnimationBuilder | typeof BaseAnimationBuilder | EntryExitAnimationFunction | ReanimatedKeyframe;
 }
 
 export type TFileListCardProps = {

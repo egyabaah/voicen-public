@@ -117,7 +117,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
             onPressOut={handlePressOut}
             onPress={handlePress}
             // entering={props.position > 2 ? SlideInRight: undefined}
-            entering={SlideInRight}
+            entering={props.position > 2 ? SlideInRight : undefined}
         >
             {/* {props.isFirstItem ? null : <Divider/>} */}
             <RippleEffectView isPressedIn={isPressedIn} />
