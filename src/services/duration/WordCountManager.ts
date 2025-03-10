@@ -1,6 +1,6 @@
+import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import BookService from "@/src/data/wmdb/services/BookService";
 import storage from "../../data/rnmmkv/storage";
-import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 
 
 type WordCounts = Record<number, number>;
@@ -11,12 +11,22 @@ export default class WordCountManager {
     private static readonly STORAGE_KEY = 'wordCounts';
     private bookId: string = "";
     private totalPageCount: number = 0;
+    private updateTimeout: NodeJS.Timeout | null = null;
+    private debounceAlreadyCalled = false;
 
     private constructor() {
         this.wordCounts = this.loadWordCounts(); // Initialize word counts
     }
 
-    setBookId(bookId: string){
+
+    async loadWordCount(){
+        this.wordCounts = this.loadWordCounts();
+    }
+    async setBookId(bookId: string){
+        if(this.updateTimeout) {
+            await this.updateBookWordCount();
+            clearTimeout(this.updateTimeout);
+        }
         this.bookId = bookId;
         this.wordCounts = this.loadWordCounts(); 
     }
@@ -67,7 +77,26 @@ export default class WordCountManager {
         this.wordCounts[pageIndex] = wordCount;
         // console.log(this.wordCounts);
         await this.saveWordCounts(); // Persist the changes
+        if (!this.debounceAlreadyCalled) {
+            this.debounceAlreadyCalled = true;
+            this.scheduleUpdate();
+        }
+    }
+    private scheduleUpdate() {
+        if (this.updateTimeout) clearTimeout(this.updateTimeout);
+        
+        // console.log("ABOUT TO WAIT")
+        this.updateTimeout = setTimeout(async () => {
+            await this.updateBookWordCount();
+            this.updateTimeout = null;
+        }, 1000); // 1s delay
+    }
+
+    private async updateBookWordCount() {
+        // this.debouncedUpdateBook.cancel();
         const totalPageCount = this.getTotalWordCount();
+        this.debounceAlreadyCalled = false;
+        // console.log("UPDATE BOOK WORD COUNT");
         await BookService.updateBook(this.bookId, { [BookFields.WORD_COUNT]: totalPageCount });
     }
 

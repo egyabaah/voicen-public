@@ -84,9 +84,9 @@ export default class DocumentProcessor {
         PdfPageManager.ascentCache = new Map<string, number>()
     }
 
-    setBookId(bookId: string) {
+    async setBookId(bookId: string) {
         this.bookId = bookId;
-        this.wordCountManager.setBookId(bookId);
+        await this.wordCountManager.setBookId(bookId);
     }
     getBookId() : string {
         return this.bookId;
@@ -183,7 +183,7 @@ export default class DocumentProcessor {
     
             const rawText = text.split("=vxmt$%!§§pageNumber")[1];
     
-            // console.log(rawText.length);
+            // console.log(rawText);
             
             // console.log(decompressedString)
             const pageManager = new PdfPageManager(pageIndex);
