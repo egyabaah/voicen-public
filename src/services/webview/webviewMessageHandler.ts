@@ -133,13 +133,14 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                     const pagesCount = documentProcessor.totalPageCount;
                                     let i = 1;
 
-                                    for (i; i < Math.min(pagesCount+1, 21); i++) {
+                                    for (i; i < Math.min(pagesCount+1, 11); i++) {
                                         if (!documentProcessor.isPageSavedInStorage(i)){
                                             // documentProcessor.getPageText(i);
                                             await webViewService.getBatchPages(i, i, "hMEPTLR")
                                         }
                                         // console.log("PAGE: " + i)
                                     }
+                                    // console.log("PAGE COUNT READY")
                                     eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
 
                                     for (i; i < pagesCount+1; i++){
@@ -161,6 +162,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                         // Create a request and get its ID and promise
                                         
                                         await webViewService.getBatchPages(start, end, "hMEPTLR");
+                                        // await delay(2000)
                                     }
                                 }
                                 // console.log("Text Layer", pn);
