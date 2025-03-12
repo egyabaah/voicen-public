@@ -78,6 +78,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
                         inputMode={props.inputMode}
                         enterKeyHint={props.enterKeyHint}
                         onSubmitEditing={props.onSubmitEditing}
+                        nativeID={props.nativeID}
                         // secureTextEntry={true} // for passwords
                         // enterKeyHint="enter    done     next    search    send"
                     />

@@ -139,6 +139,7 @@ export default function LoginScreen () : React.JSX.Element {
                 enterKeyHint="next"
                 onSubmitEditing={()=>moveFocusTo(AuthFieldNames.PASSWORD)}
                 textInputRef={emailTextInputRef}
+                nativeID="login_email"
             />
             <PasswordTextInput
                 mainLabel={t("auth.password_label")}
@@ -148,6 +149,7 @@ export default function LoginScreen () : React.JSX.Element {
                 enterKeyHint="done"
                 // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
                 textInputRef={passwordTextInputRef}
+                nativeID="login_password"
             />
             <TextButton 
                 labelText={t("auth.forgot_password_text")} 

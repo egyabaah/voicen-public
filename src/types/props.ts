@@ -298,6 +298,7 @@ export type TFormTextInputProps = {
     enterKeyHint?: "enter" | "done" | "next" | "search" | "send",
     onSubmitEditing?: (()=>void),
     textInputRef : React.RefObject<TextInput>,
+    nativeID?: string
 }
 
 export type TButtonProps = {

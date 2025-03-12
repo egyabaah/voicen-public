@@ -91,7 +91,7 @@ export default function PasswordTextInput(props: TFormTextInputProps): React.JSX
                         inputMode={props.inputMode}
                         enterKeyHint={props.enterKeyHint}
                         onSubmitEditing={props.onSubmitEditing}
-                        
+                        nativeID={props.nativeID}
                         // autoComplete= {"current-password", "new-password", "username", "username-new"//Android only}
                         // enterKeyHint="enter    done     next    search    send"
                         // enterKeyHint="enter    done     next    search    send"
