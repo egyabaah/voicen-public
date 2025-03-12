@@ -32,12 +32,16 @@ export default function AppLayout() {
                             initialRouteName="(tabs)"
                             // screenOptions={{ headerShown: false }}
                         >
-                            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                            <Stack.Screen 
+                                name="(tabs)" 
+                                options={{ headerShown: false }} 
+                            />
                             <Stack.Screen 
                                 name="document/[id]" 
                                 options={{ 
                                     headerShown: true,
                                     headerTitle: "", 
+                                    headerBackTitle: "Back"
                                 }} 
                             />
                             <Stack.Screen 
@@ -45,6 +49,7 @@ export default function AppLayout() {
                                 options={{ 
                                     headerShown: true,
                                     headerTitle: "", 
+                                    headerBackTitle: "Back" 
                                 }} 
                             />
                             <Stack.Screen 
@@ -52,13 +57,15 @@ export default function AppLayout() {
                                 options={{ 
                                     headerShown: true,
                                     headerTitle: "", 
+                                    headerBackTitle: "Back" 
                                 }}  
                             />
                             <Stack.Screen 
                                 name="settings" 
                                 options={{ 
                                     headerShown: true, 
-                                    headerTitle: "Settings",
+                                    headerTitle: "Settings", 
+                                    headerBackTitle: "Back",
                                     headerStyle: {
                                         // backgroundColor: "red",
                                         
