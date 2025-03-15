@@ -66,10 +66,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 lang = "en";
             } else {
                 // console.log(sentences.length)
-                sentence = sentences.reduce((acc, current)=>{
-                    acc += " " + current.sentence;
-                    return acc;
-                }, "");
+                // sentence = sentences.reduce((acc, current)=>{
+                //     acc += " " + current.sentence;
+                //     return acc;
+                // }, "");
+                sentence = sentences.map(s => s.sentence).join(" ");
                 // console.log(sentence);
                 lang = await IdentifyLanguages.identify(sentence);
                 if (lang === "und"){
@@ -97,15 +98,47 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
             // console.log("LANGUAGE: ", lang);
         } 
-        const book = await BookService.getBookById(props.bookId);
-        const lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
-        const title = SupportedLanguages[lang].language_name; 
-        const cc = SupportedLanguages[lang].country_code;
-        const voiceInfo = sortedFinalVoices[lang][0];
-        storage.delete(SELECTED_VOICE_STORAGE_KEY);
-        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
-        await playbackService.setTTSVoice(voiceInfo.id);
-        changeLoadingModalVisible(false); 
+        try {
+            const book = await BookService.getBookById(props.bookId);
+            let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
+            let title = SupportedLanguages[lang]?.language_name;
+    
+            if (!title) {
+                lang = DEFAULT_VOICE_LANGUAGE;
+                title = SupportedLanguages[lang].language_name;
+            }
+    
+            const cc = SupportedLanguages[lang].country_code;
+            const voiceInfo = sortedFinalVoices[lang]?.[0];
+    
+            if (voiceInfo) {
+                storage.delete(SELECTED_VOICE_STORAGE_KEY);
+                storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
+                    ...voiceInfo, language: title, cc 
+                }));
+    
+                await playbackService.setTTSVoice(voiceInfo.id);
+            } else {
+                console.warn(`No voice found for language: ${lang}`);
+            }
+        } catch (error) {
+            console.error("Error handling book and voice selection:", error);
+        } finally {
+            changeLoadingModalVisible(false);
+        }
+        // const book = await BookService.getBookById(props.bookId);
+        // let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
+        // let title = SupportedLanguages[lang].language_name;
+        // if (!title){
+        //     lang = DEFAULT_VOICE_LANGUAGE;
+        //     title = SupportedLanguages[lang].language_name;
+        // } 
+        // const cc = SupportedLanguages[lang].country_code;
+        // const voiceInfo = sortedFinalVoices[lang][0];
+        // storage.delete(SELECTED_VOICE_STORAGE_KEY);
+        // storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
+        // await playbackService.setTTSVoice(voiceInfo.id);
+        // changeLoadingModalVisible(false); 
     }
     async function displayAd() {
         await delay(500);
