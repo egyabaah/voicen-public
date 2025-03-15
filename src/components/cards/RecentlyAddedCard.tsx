@@ -14,7 +14,7 @@ export default function RecentlyAddedCard({data}: TFileListCardProps) : React.JS
             title={t("home.recently_added_text")}
             data={data}
             columnToObserve={BookFields.CREATED_AT}
-            entering={SlideInDown.duration(600)}
+            entering={SlideInDown.duration(1000)}
             />
         )
     }, [data, t])

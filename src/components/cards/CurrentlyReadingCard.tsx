@@ -14,7 +14,7 @@ export default function CurrentlyReadingCard({data}: TFileListCardProps) : React
                     title={t("home.currently_reading_text")}
                     data={data}
                     columnToObserve={BookFields.LAST_READ_AT}
-                    entering={SlideInUp.duration(600)}
+                    entering={SlideInUp.duration(1000)}
                 />)
     }, [data, t])
     // console.log("Created")
