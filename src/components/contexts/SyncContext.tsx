@@ -187,6 +187,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     setCurrentTransferProgress(0);
                     if (!book.remoteUrl) {
                         Alert.alert("Error", `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`);
+                        removeFileFromDownloadQueue(fileId);
                         continue;
                     }
                     const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id, onProgress);
@@ -197,7 +198,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 }
 
             } catch (error) {
-                console.error('Upload exception:', error);
+                console.error('Download exception:', error);
                 // Re-queue failed uploads
             } finally {
                 storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
