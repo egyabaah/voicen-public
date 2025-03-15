@@ -1,19 +1,34 @@
+import { getOfflineSession } from "@/src/services/supabase/supabase";
+import { setAuthState } from "@/src/state/redux/auth/authSlice";
 import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
+import { Session } from "@supabase/supabase-js";
 import { router, Stack } from "expo-router";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 export default function UnAuthenticatedLayout() {
+    const dispatch = useDispatch();
     const session = useSelector((state: RootState) => state.auth.session);
+    // const [session, setSession] = useState<Session | null>(null);
     const insets = useSafeAreaInsets();
     useEffect(()=>{
         if (session) {
             router.replace(Routes.HOME)
         }
     }, [session])
+    async function getSession() {
+        const localSession = await getOfflineSession();
+        if (localSession) {
+            // setSession(localSession);
+            dispatch(setAuthState({ user: localSession.user, session: localSession }));
+        }
+    }
+    useEffect(()=>{
+        getSession();
+    }, [])
     return (
     <View style={{ flex: 1, paddingTop: insets.top, }}>
         <Stack

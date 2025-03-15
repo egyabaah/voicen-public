@@ -23,6 +23,7 @@ import initializeStorage from '../components/utils/initalializeStorage';
 import deepLinkHandler from '../components/utils/deepLinkHandler';
 import { ShareIntentProvider, useShareIntentContext } from "expo-share-intent";
 import shareIntentHandler from '../components/utils/shareIntentHandler';
+import { useNetInfo } from '@react-native-community/netinfo';
 
 
 
@@ -51,18 +52,19 @@ function AppContent() : React.JSX.Element {
   const dispatch = useDispatch();
   const userSession = useSelector((state: RootState) => state.auth.session);
   const { hasShareIntent, shareIntent } = useShareIntentContext();
+  const isConnected = useNetInfo().isConnected;
   useEffect(() => {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
         dispatch(setAuthState({ user: session ? session.user : null, session}));
         // console.log("EVENT: ", event, session);
-        if (session) {
-          router.replace(Routes.HOME)
-          // setLoggedIn(true);
-        } else if (!session) {
-          router.replace(Routes.AUTH);
-          // setLoggedIn(false);
-        }
+        // if (session) {
+        //   router.replace(Routes.HOME)
+        //   // setLoggedIn(true);
+        // } else if (!session) {
+        //   router.replace(Routes.AUTH);
+        //   // setLoggedIn(false);
+        // }
       });
 
       return () => {
@@ -78,6 +80,20 @@ function AppContent() : React.JSX.Element {
     }
     
   }, [hasShareIntent])
+
+  async function refreshSession(){
+    if (userSession) {
+      await supabase.auth.setSession(userSession);
+    }
+  }
+  useEffect(()=>{
+    if (isConnected) {
+      refreshSession();
+      // setIsSessionRestored(true);
+      // unsubscribe(); // Stop listening once restored
+  }
+
+  }, [])
   const insets = useSafeAreaInsets();
 
   return (

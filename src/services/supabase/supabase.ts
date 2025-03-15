@@ -43,13 +43,23 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 })
 
 async function restoreOfflineSession() {
-    const sessionData = mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
+    const sessionData = await mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
     if (sessionData) {
-        console.log("SEDATA: ", sessionData)
+        // console.log("SEDATA: ", sessionData)
         const session: Session = JSON.parse(sessionData)
         const response = await supabase.auth.setSession(session)
-        console.log("Response: ", response)
+        // console.log("Response: ", response)
     }
+}
+
+export async function getOfflineSession() {
+    const sessionData = await mmkvStorageConfig.getItem("sb-your-project-ref-auth-token");
+    if (sessionData) {
+        const session: Session = JSON.parse(sessionData);
+
+        return session;
+    }
+    return null;
 }
 
 // Tells Supabase Auth to continuously refresh the session automatically
