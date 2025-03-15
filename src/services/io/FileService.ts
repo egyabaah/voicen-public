@@ -32,10 +32,12 @@ const FileService = {
                 console.log("File does not exist");
                 return null;
                 }
-                const { originalFilepath } = fileInfo; 
+                // NB: originalFilePath is not available on ios
+                let realFilePath = Platform.OS === "android" ? fileInfo.originalFilepath : fileInfo.path;
+                // const { originalFilepath } = fileInfo; 
 
-                const name = originalFilepath.split('/').pop() || "Untitled"; // Extracts filename
-                const mimeType = MimeType.lookup(originalFilepath || '') || 'application/octet-stream'; // Guess MIME type
+                const name = realFilePath.split('/').pop() || "Untitled"; // Extracts filename
+                const mimeType = MimeType.lookup(realFilePath || '') || 'application/octet-stream'; // Guess MIME type
 
                 result = { uri: filePath, name, mimeType };
             } else {
