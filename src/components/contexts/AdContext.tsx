@@ -203,13 +203,14 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                 }
             } catch (error) {
 
+            } finally {
+                // console.log(isInterstitialAdShowing.current);
+                do {
+                    await delay(1000);
+                } while (isInterstitialAdShowing.current);
+                // console.log(isInterstitialAdShowing.current);
+                resolve();
             }
-            // console.log(isInterstitialAdShowing.current);
-            do {
-                await delay(1000);
-            } while (isInterstitialAdShowing.current);
-            // console.log(isInterstitialAdShowing.current);
-            resolve();
         });
     };
 
