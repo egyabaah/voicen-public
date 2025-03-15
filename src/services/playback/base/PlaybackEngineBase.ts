@@ -24,6 +24,10 @@ export default abstract class PlaybackEngineBase {
     getCurrentUtteranceMarker() {
         return this.currentUtteranceMarker;
     }
+
+    highlightLastReadSentence() {
+        this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
+    }
     async setBookId(bookId: string) {
         this.bookId = bookId;
         const book = await BookService.getBookById(bookId);

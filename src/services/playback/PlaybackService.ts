@@ -110,6 +110,9 @@ export class PlaybackService {
   async setPitch(pitch: number): Promise<void> {
     await this.engine.setPitch(pitch);
   }
+  highlightLastReadSentence() {
+    this.engine.highlightLastReadSentence();
+  }
 
   // async updateBookProgress(pageIndex: number, sentenceIndex: number){
   //   await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });

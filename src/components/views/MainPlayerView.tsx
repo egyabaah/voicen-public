@@ -124,6 +124,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         } catch (error) {
             console.error("Error handling book and voice selection:", error);
         } finally {
+            playbackService.highlightLastReadSentence();
             changeLoadingModalVisible(false);
         }
         // const book = await BookService.getBookById(props.bookId);
