@@ -182,7 +182,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
-                        name={"19(0.1.0)"}
+                        name={"33(0.1.1)"}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>
