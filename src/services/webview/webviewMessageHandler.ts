@@ -46,6 +46,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
 
                         case "currentPage": {
                             const currentPage = message.substring(action.length);
+                            webViewService.setPageNumber(parseInt(currentPage));
                             // setCurrentPageNumber(currentPage);
                             break;
                         }

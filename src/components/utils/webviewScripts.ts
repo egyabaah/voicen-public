@@ -270,7 +270,11 @@ export const txtViewerScript =`
 //                             return span.classList.remove("vcnselectedsen");
 //                         });
 //                         let newSpans = document.querySelectorAll(\`.\${className}\`);
-//                         newSpans.forEach(function (span) {
+//                         newSpans.forEach(function (span, index) {
+//                             if(index === 0) {
+//                                 // Scroll first span into view
+//                                 span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                             }
 //                             return span.classList.add("vcnselectedsen");
 //                         });
 //                     }
@@ -291,6 +295,12 @@ export const txtViewerScript =`
 //                             }
 //                         } catch (_unused4) {
 //                             ;
+//                         }
+//                     }
+                    
+//                     MPF.scp = function setCurrentPage(pageNumber) {
+//                         if (pageNumber > 0) {
+//                             MPF.pdfViewer.currentPageNumber = pageNumber;
 //                         }
 //                     }
     
@@ -439,7 +449,11 @@ export const txtViewerScript =`
 //         });
 //         // console.log("SELECTING SENTENCE: ", className)
 //         let newSpans = document.querySelectorAll(\`.\${className}\`);
-//         newSpans.forEach(function (span) {
+//         newSpans.forEach(function (span, index) {
+//             if(index === 0) {
+//                 // Scroll first span into view
+//                 span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//             }
 //             return span.classList.add("vcnselectedsen");
 //         });
 //     }
@@ -461,6 +475,10 @@ export const txtViewerScript =`
 //         } catch (_unused4) {
 //             ;
 //         }
+//     }
+
+//     MPF.scp = function setCurrentPage(pageNumber) {
+//         return;
 //     }
 
 //     MPF.tts = function toggleTextSelection(enable){

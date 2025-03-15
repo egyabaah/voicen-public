@@ -13,6 +13,7 @@ class WebViewService {
     private static instance: WebViewService | null = null;
     private webViewRef: React.RefObject<WebView | null> | null = null;
     private documentProcessor: DocumentProcessor;
+    private currentPage: number = 0;
 
     private constructor(webViewRef: React.RefObject<WebView | null> | null) {
         this.webViewRef = webViewRef;
@@ -28,6 +29,11 @@ class WebViewService {
 
     public setWebViewRef(webviewRef: React.RefObject<WebView>){
         this.webViewRef = webviewRef;
+        this.currentPage = 0;
+    }
+
+    public setPageNumber(pageNumber: number) {
+        this.currentPage = pageNumber;
     }
 
     public loadUrl(url: string): void {
@@ -125,6 +131,10 @@ class WebViewService {
     }
 
     highlightCurrentSentence(marker: TUtteranceMarker) {
+        const pageNumber = marker.pageIndex+1;
+        if (this.currentPage !== pageNumber) {
+            this.goToPage(pageNumber);
+        }
         /** MPF.selectSentence */
         this.injectJavaScript(`MPF.ss('vcnsen${marker.pageIndex}_${marker.sentenceIndex}')`);
     }
@@ -162,8 +172,11 @@ class WebViewService {
     }
 
     goToPage(pageNumber: number){
+        // console.log(pageNumber)
         /** MPF.currentPage */
-        this.injectJavaScript(`MPF.currentPage = ${pageNumber}`)
+        /** MPF.setCurrentPage */
+        this.injectJavaScript(`MPF.scp(${pageNumber})`)
+        this.currentPage = pageNumber;
     }
 
     searchForText(text: string){
