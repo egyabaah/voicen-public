@@ -18,6 +18,9 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
             visible={visible}
             // visible={false}
             onRequestClose={dismissModal}
+            // default(fullscreen) prevents covered screens from running any code in the background
+            presentationStyle="overFullScreen"
+            animationType="fade"
         >
             <View style={[styles.mainView]}>
                 {!disableClosePressable && (<View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
