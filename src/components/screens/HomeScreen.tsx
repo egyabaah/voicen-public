@@ -57,7 +57,7 @@ export default function HomeScreen(): React.JSX.Element {
         >
             {allBooks?.length > 0 ?
                 <>
-                    <ParallaxBanner />
+                    {/* <ParallaxBanner /> */}
                     <CurrentlyReadingCard
                         data={currentlyReadingBooks}
                     />
