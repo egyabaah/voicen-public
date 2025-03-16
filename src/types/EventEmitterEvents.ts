@@ -5,5 +5,6 @@ export  enum EventEmitterEvents {
     PAGE_COUNT_READY = "pageCountReady",
     MPF_SCRIPT_LOADED = "scriptLoaded",
     SPEED_CHANGED = "speedChanged",
-    BOOK_COMPLETED = "bookCompleted"
+    BOOK_COMPLETED = "bookCompleted",
+    GO_TO_PAGE = "goToPage"
 }

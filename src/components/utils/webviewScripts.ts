@@ -1,3 +1,4 @@
+import { MAX_PAGES } from "../others/constants"
 
 /** Production code */
 export const pdfViewerScript = (uri: string)=>{
@@ -364,6 +365,10 @@ export const txtViewerScript =`
 
 // export const txtViewerScript = `
 //     self.MPF = {};
+//     // currentlyDisplayedPages
+//     self.cdp = 0;
+//     // MAX_PAGES_TO_DISPLAY
+//     self.mp = ${MAX_PAGES};
 //     MPF.rswih = function replaceSpanWithInnerHTML(span) {
 //         const innerHTML = span.innerHTML;
 //         const textNode = document.createTextNode(innerHTML);
@@ -481,6 +486,16 @@ export const txtViewerScript =`
 //         return;
 //     }
 
+//     MPF.sptv = function scrollToPage(pageIndex) {
+//         const pageElement = document.getElementById(\`page\${pageIndex}\`);
+//         // alert(pageElement)
+//         if (pageElement) {
+//             pageElement.scrollIntoView({ behavior: "smooth", block: "start" });
+//         } else {
+//             // console.error(\`Page \${pageIndex} not found\`);
+//         }
+//     }
+
 //     MPF.tts = function toggleTextSelection(enable){
 //         function addStyle() {
 //             let style = document.getElementById('text-selection-style');
@@ -519,11 +534,42 @@ export const txtViewerScript =`
 //             // console.log("StyleRemoved")
 //         }
 //     }
-//     MPF.ac = function addContent(content){
+//     MPF.rhc = function resetReader(){
+//         const container = document.getElementById("container");
+//         container.innerHTML = "";
+//         self.cdp = 0;
+//     }
+//     MPF.ac = function addContent(content, insertAbove = false){
 //         // alert(content);
 //         // console.log(content);
 //         const container = document.getElementById("container");
-//         container.innerHTML += content;
+//         if (insertAbove){
+//             // Logic to restore previous scroll position before insertion
+//             const previousScroll = document.body.scrollTop;
+//             const previousHeight = document.body.scrollHeight;
+
+//             container.insertAdjacentHTML("afterbegin", content);
+
+//             // Logic to restore previous scroll position before insertion
+//             const newHeight = document.body.scrollHeight;
+//             const scrollPositionBeforInsertion = previousScroll + container.scrollHeight - previousHeight;
+//             requestAnimationFrame(() => {
+//                 document.body.scrollTop = scrollPositionBeforInsertion;
+//                 // alert(document.body.scrollTop)
+//             });
+            
+//             if (self.cdp >= mp && container.lastChild) {
+//                 container.removeChild(container.lastChild); // Remove last child
+//                 self.cdp--;
+//             }
+//         } else {
+//             container.insertAdjacentHTML("beforeend", content);
+//             if (self.cdp >= mp && container.firstChild) {
+//                 container.removeChild(container.firstChild); // Remove first child
+//                 self.cdp--;
+//             }
+//         }
+//         self.cdp += 1;
 //     }
 //     const animationStarted = new Promise(function (resolve) {
 //         window.requestAnimationFrame(resolve);

@@ -5,6 +5,8 @@ import DocumentProcessor from '../processors/document/DocumentProcessor';
 import PdfPageManager from '../processors/document/helpers/PdfPageManager';
 import { TWordMarker } from '../processors/document/helpers/types';
 import { requestResponseManager } from "./RequestResponseManager";
+import { eventEmitter } from '@/src/components/utils/EventEmitter';
+import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
 
 const batchEndText = "vcnact¬:p§§Text§§End§=";
 
@@ -42,9 +44,14 @@ class WebViewService {
         }
     }
 
-    appendHtmlContent(newContent: string) {
+    appendHtmlContent(newContent: string, insertAbove: boolean = false) {
         /** window.addContent */
-        this.injectJavaScript(`MPF.ac(\`${newContent}\`);`)
+        this.injectJavaScript(`MPF.ac(\`${newContent}\`, ${insertAbove});`)
+    }
+
+    resetHtmlContent() {
+        /** window.resetContent */
+        this.injectJavaScript(`MPF.rhc();`)
     }
 
     async getBatchPages(start: number, end: number, requester: string = "") {
@@ -175,8 +182,14 @@ class WebViewService {
         // console.log(pageNumber)
         /** MPF.currentPage */
         /** MPF.setCurrentPage */
-        this.injectJavaScript(`MPF.scp(${pageNumber})`)
+        this.injectJavaScript(`MPF.scp(${pageNumber})`);
+        // For txt viewer
+        eventEmitter.emit(EventEmitterEvents.GO_TO_PAGE, pageNumber);
         this.currentPage = pageNumber;
+    }
+    scrollPageIntoView(pageIndex: number){
+        /** MPF.scrollPageIntoView */
+        this.injectJavaScript(`MPF.sptv(${pageIndex})`);
     }
 
     searchForText(text: string){

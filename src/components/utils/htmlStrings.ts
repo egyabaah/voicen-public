@@ -7,9 +7,13 @@ export const txtViewerHtml = `
                 /* Apply to the parent container or the <span> elements */
                 .container {
                     width: 100%;
+                    height: 100vh;
+                    overflow: auto;
+                    position: absolute
                 }
                 .container>div {
-                  display: inline;
+                  // display: inline;
+                  display: block;
                 }
 
                 .vcnsentence1 {

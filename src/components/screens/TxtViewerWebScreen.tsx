@@ -4,15 +4,17 @@ import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { TDocumentViewerProps, TMainPlayerRef, TWebViewOnScrollNativeEvent } from "@/src/types/props";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { Platform, StyleSheet, View } from "react-native";
+import { ActivityIndicator, Platform, StyleSheet, View } from "react-native";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
-import { BATCH_SIZE, INITIAL_BATCH_SIZE } from "../others/constants";
+import { BATCH_SIZE, INITIAL_BATCH_SIZE, MAX_PAGES } from "../others/constants";
 import Colors from "../ui/colors";
 import { eventEmitter } from "../utils/EventEmitter";
 import { txtViewerHtml } from "../utils/htmlStrings";
 import { txtViewerScript } from "../utils/webviewScripts";
 import CustomWebView from "../views/DefaultWebview";
 import MainPlayerView from "../views/MainPlayerView";
+import PageManager from "@/src/services/processors/document/commons/PageManager";
+import { debounce } from "lodash";
 
 
 function sanitizeHTML(input: string) {
@@ -20,7 +22,7 @@ function sanitizeHTML(input: string) {
     return "";
   }
   if (!input.trim()){
-    return input.replaceAll(" ", "<br><br>")
+    return input.replaceAll(" ", "<br>")
   }
   // console.log(input)
   return input
@@ -36,7 +38,9 @@ function sanitizeHTML(input: string) {
 }
 
 export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentViewerProps): React.JSX.Element {
+  /** Data exclusive of current value */
   const chunkEndOffset = useRef(0);
+  /** Data inclusive of current value */
   const chunkStartOffset = useRef(0);
   const webviewRef = useRef<WebView>(null);
   const currentlyDisplayedPagesCount = useRef<number>(0);
@@ -44,10 +48,9 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const mainPlayerRef = useRef<TMainPlayerRef>(null);
   const pageLoadedRef = useRef(false);
+  const [showTopIndicator, setShowTopIndicator] = useState(false);
+  const [showBottomIndicator, setShowBottomIndicator] = useState(false);
 
-  
-  const [content, setContent] = useState<string>("Hello world");
-  
   const documentProcessor = ServiceManager.getService("DocumentProcessor");
   const webviewService = ServiceManager.getService("WebViewService");
 
@@ -104,15 +107,18 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     
     loadFileAsync();
     eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
+    eventEmitter.on(EventEmitterEvents.GO_TO_PAGE, onGoToPage);
     fetchPagesCaller();
     return () =>{
       eventEmitter.removeListener(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
+      eventEmitter.removeListener(EventEmitterEvents.GO_TO_PAGE, onGoToPage);
+
     }
   }, []);
 
-  async function updateContent() {
+  async function updateContent(pages: PageManager[], insertAbove = false) {
     try {
-        const pages = await loadNextBatch();
+        // const pages = await loadNextBatch();
 
         const newContent = pages
             .filter(page => page !== null) // Ignore null/undefined pages
@@ -136,12 +142,131 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
         // console.log(newContent);
 
-        webviewService.appendHtmlContent(newContent);
+        webviewService.appendHtmlContent(newContent, insertAbove);
         isLoadingRef.current = false;
         setIsLoading(false);
     } catch (error) {
         console.error("Error updating content:", error);
     }
+}
+
+async function onGoToPage(pageNumber: number) {
+  // console.log(pageNumber);
+  const pageIndex = pageNumber - 1;
+  await goToPage(pageIndex);
+}
+async function goToPage(pageIndex: number) {
+  try {
+    if (pageIndex >= pageCount || pageIndex < 0) return;
+    // console.log("PAGE INDEX: ", pageIndex)
+    // console.log(pageIndex < chunkStartOffset.current, pageIndex >= chunkEndOffset.current)
+    if (pageIndex < chunkStartOffset.current || pageIndex >= chunkEndOffset.current){
+      // console.log("PAGE NOT LOADED: ", pageIndex)
+      if (pageIndex < chunkStartOffset.current){
+        if (chunkStartOffset.current - 5 > pageIndex) {
+          // Load pages around index
+          await loadPagesAroundIndex(pageIndex);
+        }
+        else {
+          while (chunkStartOffset.current > pageIndex){
+            // console.log("LOOPING FORWARD:", chunkStartOffset.current, pageIndex)
+            await loadPreviousPage();
+          }
+        }
+      } else {
+        if (chunkEndOffset.current + 5 <= pageIndex) {
+          // Load pages around index
+          await loadPagesAroundIndex(pageIndex);
+        }
+        else {
+          while (chunkEndOffset.current <= pageIndex){
+            // console.log("LOOPING FORWARD:", chunkEndOffset.current, pageIndex)
+            await loadNextPage();
+          }
+        }
+      }
+    } 
+    webviewService.scrollPageIntoView(pageIndex);
+    // else {
+    //   console.log("PAGE NOT LOADED: ", pageIndex)
+    //   // Navigate to the desired page since it is already in webview
+
+    // }
+    
+  } catch (err) {
+
+  }
+}
+
+async function loadPagesAroundIndex(pageIndex: number) {
+  webviewService.resetHtmlContent();
+  currentlyDisplayedPagesCount.current = 0;
+  const startIndex = Math.max(pageIndex - 2, 0);
+  const endIndex = Math.min(pageIndex + 2, pageCount - 1);
+  chunkStartOffset.current = startIndex;
+  chunkEndOffset.current = startIndex;
+  for (let i = startIndex; i <= endIndex; i++) {
+    await loadNextPage();
+  }
+  // console.log("LOADING PAGES AROUND INDEX: ", startIndex, endIndex, "CHUNK START: ", chunkStartOffset.current, "CHUNK END: ", chunkEndOffset.current)
+}
+
+
+async function loadPage(pageIndex: number) {
+  try {
+      const text = await documentProcessor.getPageText(pageIndex);
+      const manager = documentProcessor.getPageManager(pageIndex);
+      return manager;
+  } catch (error) {
+      console.error(`Error loading page ${pageIndex}:`, error);
+      return null;
+  }
+}
+
+async function loadNextPage(){
+  if (chunkEndOffset.current < (pageCount || 0) && !isLoadingRef.current) {
+      isLoadingRef.current = true;
+      setIsLoading(true);
+      // setShowBottomIndicator(true);
+
+      const page = await loadPage(chunkEndOffset.current);
+      if (page) {
+          chunkEndOffset.current += 1; // Move to next page
+          const result = [page];
+          await updateContent(result);
+          if (currentlyDisplayedPagesCount.current >= MAX_PAGES){
+            chunkStartOffset.current += 1;
+            currentlyDisplayedPagesCount.current -= 1;
+          }
+          currentlyDisplayedPagesCount.current += 1;
+          isLoadingRef.current = false;
+          setIsLoading(false);
+          return result; // Keep return format consistent
+      }
+  }
+  return [];
+}
+async function loadPreviousPage() {
+  if (chunkStartOffset.current > 0 && !isLoadingRef.current) {
+      isLoadingRef.current = true;
+      setIsLoading(true);
+
+      const page = await loadPage(chunkStartOffset.current - 1);
+      if (page) {
+          chunkStartOffset.current -= 1; // Move to the previous page
+          const result = [page];
+          await updateContent(result, true);
+          if (currentlyDisplayedPagesCount.current >= MAX_PAGES){
+            chunkEndOffset.current -= 1;
+            currentlyDisplayedPagesCount.current -= 1;
+          }
+          currentlyDisplayedPagesCount.current += 1;
+          isLoadingRef.current = false;
+          setIsLoading(false);
+          return result; // Keep return format consistent
+      }
+  }
+  return [];
 }
 
 
@@ -161,11 +286,8 @@ async function loadNextBatch() {
         const batchPages = await Promise.all(
             Array.from({ length: batchEnd - chunkEndOffset.current }, (_, i) => {
               // console.log("LOADING PAGE: ", chunkEndOffset.current + i);
-              return documentProcessor.getPageText(chunkEndOffset.current + i).then(() =>  
-                  documentProcessor.getPageManager(chunkEndOffset.current + i)
-              )
-            }
-            )
+              return loadPage(chunkEndOffset.current + i);
+            })
         );
         // console.log("BATCH PAGES: ", batchPages)
 
@@ -174,30 +296,10 @@ async function loadNextBatch() {
         // let pagesHeightIndex = chunkStartOffset.current;
 
         if (validPages.length > 0) {
-        //     setPagesData(prev => {
-        //         const updatedPages = [...prev];
-
-        //         // Insert new pages in the correct positions
-        //         validPages.forEach((page, i) => {
-        //             const index = chunkEndOffset.current + i;
-        //             updatedPages[index] = page;
-
-        //             // Update counters if new pages exceed current max
-        //             if (currentlyDisplayedPagesCount.current >= MAX_PAGES) {
-        //                 currentlyDisplayedPagesCount.current--;
-        //             }
-        //             currentlyDisplayedPagesCount.current++;
-        //         });
-
-                // Update offset for the next batch
-                chunkEndOffset.current = batchEnd;
-
-        //         // setIsLoading(false);
-        //         // console.log("UPDATED PAGES: ", updatedPages)
-            //     return updatedPages;
-            // });
+          // Update offset for the next batch
+          chunkEndOffset.current = batchEnd;
+          return validPages;
         }
-        return validPages;
     }
     return [];
 }
@@ -216,11 +318,10 @@ async function loadNextBatch() {
         
         // Load all pages in the batch in reverse order
         const batchPages = await Promise.all(
-            Array.from({ length: chunkStartOffset.current - batchStart }, (_, i) => 
-                documentProcessor.getPageText(batchStart + i).then(() => 
-                    documentProcessor.getPageManager(batchStart + i)
-                )
-            )
+            Array.from({ length: chunkStartOffset.current - batchStart }, (_, i) => {
+              return loadPage(batchStart + i);
+              
+            })
         );
 
         // Filter out any null pages (failed to load)
@@ -230,29 +331,10 @@ async function loadNextBatch() {
         // console.log("validPages: ", batchPages)
 
         if (validPages.length > 0) {
-            // setPagesData(prev => {
-            //     const updatedPages = [...prev];
-
-            //     // Insert new pages at the start position
-            //     validPages.forEach((page, i) => {
-            //         const index = batchStart + i;
-            //         updatedPages[index] = page;
-
-            //         // Remove pages from the end if we're over `MAX_PAGES`
-            //         if (currentlyDisplayedPagesCount.current >= MAX_PAGES) {
-            //             currentlyDisplayedPagesCount.current--;
-            //         }
-            //         currentlyDisplayedPagesCount.current++;
-            //     });
-
-                // Update start offset for the next batch
-                chunkStartOffset.current = batchStart;
-                
-
-            //     return updatedPages;
-            // });
-            return validPages;
-          }
+          // Update start offset for the next batch
+          chunkStartOffset.current = batchStart;
+          return validPages;
+        }
           return [];
     }
   }
@@ -267,32 +349,43 @@ async function loadNextBatch() {
   //   await updateContent();
   // }, [])
   const onLoad = async ()=>{
-    await updateContent();
+    // await updateContent();
+    await loadNextPage();
     pageLoadedRef.current = true;
     eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
-  const onScroll = async (event: TWebViewOnScrollNativeEvent) => {
+  const debouncedOnScroll = debounce(async (event: TWebViewOnScrollNativeEvent) => {
     if (!pageLoadedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    if (
-        contentOffset.y + layoutMeasurement.height >=
-        contentSize.height - 50
-    ) {
-        // loadNextBatch();
-        await updateContent();
+    
+    if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 50) {
+      setShowBottomIndicator(true);
+      await loadNextPage();
+      setTimeout(() => setShowBottomIndicator(false), 400);
+    } else if (contentOffset.y <= 50) {
+      setShowTopIndicator(true);
+      await loadPreviousPage();
+      setTimeout(() => setShowTopIndicator(false), 400);
+
     }
-  }
-  // const onScroll = useCallback(async (event: TWebViewOnScrollNativeEvent) => {
+}, 200); // Adjust debounce delay as needed
+
+const onScroll = (event: TWebViewOnScrollNativeEvent) => {
+    debouncedOnScroll({ ...event});
+};
+
+  // const onScroll = async (event: TWebViewOnScrollNativeEvent) => {
+  //   if (!pageLoadedRef.current) return;
   //   const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-  //   if (
-  //       contentOffset.y + layoutMeasurement.height >=
-  //       contentSize.height - 50
-  //   ) {
-  //       // loadNextBatch();
-  //       await updateContent();
+  //   if ( contentOffset.y + layoutMeasurement.height >= contentSize.height - 50 ) {
+  //       await loadNextPage();
+  //       // await updateContent();
+  //   } else if (contentOffset.y <= 50) {
+  //     await loadPreviousPage();
+  //     // await updateContent();
   //   }
-  // }, [])
+  // }
 
   // Wrapping onMessage in useCallback
   const onMessage = useCallback((event: WebViewMessageEvent) => {
@@ -307,6 +400,7 @@ async function loadNextBatch() {
 
   return (
     <View style={styles.mainView}>
+      {showTopIndicator && <ActivityIndicator size="large" color={Colors.light.primaryColor}/>}
       <CustomWebView
             source={{html: txtViewerHtml, baseUrl: baseUrl}}
             uri={uri}
@@ -315,6 +409,7 @@ async function loadNextBatch() {
             // onLoad={onLoad}
             onScroll={onScroll}
         />
+      {showBottomIndicator && <ActivityIndicator size="large" color={Colors.light.primaryColor}/>}
       <View style={styles.playerView}>
         {/* {isLoading && (<ActivityIndicator size="large" color={Colors.light.primaryColor}/>)} */}
         <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>
