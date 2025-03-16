@@ -96,9 +96,19 @@ export default function DocumentViewer() {
   return (
     <>
       {isPdf ? (
-        <PDFViewer bookId={bookId} uri={book.localPath!} totalPageCount={book[BookFields.TOTAL_PAGES] || undefined} language={book[BookFields.LANGUAGE] || undefined}/>
+        <PDFViewer 
+          bookId={bookId} 
+          uri={book.localPath!} 
+          totalPageCount={book[BookFields.TOTAL_PAGES] || undefined} 
+          language={book[BookFields.LANGUAGE] || undefined}
+        />
       ) : (
-        <TextViewer bookId={bookId} uri={book.localPath!} totalPageCount={book[BookFields.TOTAL_PAGES] || undefined} language={book[BookFields.LANGUAGE] || undefined}/>
+        <TextViewer 
+          bookId={bookId} 
+          uri={book.localPath!} 
+          totalPageCount={book[BookFields.TOTAL_PAGES] || undefined} 
+          language={book[BookFields.LANGUAGE] || undefined}
+        />
       )}
     </>
   );
