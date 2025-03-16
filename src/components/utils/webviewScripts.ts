@@ -297,6 +297,9 @@ export const txtViewerScript =`
 //                         }
 //                     }
                     
+                    
+
+                    
 //                     MPF.scp = function setCurrentPage(pageNumber) {
 //                         if (pageNumber > 0) {
 //                             MPF.pdfViewer.currentPageNumber = pageNumber;
@@ -341,6 +344,27 @@ export const txtViewerScript =`
 //                             // console.log("StyleRemoved")
 //                         }
 //                     }
+
+//                     // getRenderedPages
+//                     function grp() {
+//                         const renderedPages = Array.from(document.querySelectorAll('.textLayer'))
+//                         .map(layer => parseInt(layer.parentElement.getAttribute("data-page-number")) - 1)
+//                         .filter(page => !isNaN(page));
+//                         // alert("Here:")
+                        
+//                         return [...new Set(renderedPages)]; // Remove duplicates
+                        
+//                     }
+
+//                     // onTextLayerRendered
+//                     function otlr(event) {
+//                         const renderedPages = grp();
+//                         // alert(renderedPages)
+//                         var _window$ReactNativeWe4;
+//                         (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:renderedPages=" + JSON.stringify(renderedPages));
+//                     }
+
+//                     MPF.eventBus.on('textlayerrendered', otlr);
                 
 //                     MPF.open({
 //                         url: '${uri}'

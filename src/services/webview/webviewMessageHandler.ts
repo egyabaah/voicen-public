@@ -173,6 +173,10 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                 console.log("TLR:" + error)
                                 break;
                             }
+                        case "renderedPages":
+                            const messageParts1 : number[] = JSON.parse(message.substring(action.length))
+                            // console.log("MP: ", messageParts1[2]);
+                            break;
                         case "selectedSentence":
                             try {
                                 // let pn = parseInt(message.substring(action.length));
