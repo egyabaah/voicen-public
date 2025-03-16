@@ -236,7 +236,7 @@ export class TextService {
         
         // Move to the next sentence/page
         if (this.isAtLastSentenceOfCurrentPage() && this.lastAddedSentencePageIndex < this.documentProcessor.totalPageCount - 1) {
-            console.log("SHOULD MOVE TO NEXT")
+            // console.log("SHOULD MOVE TO NEXT")
             // Move to the next page and process if it's not processed
             try {
                 await this.moveToNextPage();
@@ -248,13 +248,18 @@ export class TextService {
             // Process the page if it's not processed
             if (!this.isPageProcessed(this.lastAddedSentencePageIndex)) {
                 await this.processPage(this.lastAddedSentencePageIndex);
-                return null;
+                // return null;
             }
+            // console.log(this.lastAddedPageSentences)
     
             // Skip if the page has no sentences after processing
             if (this.lastAddedPageSentences.length === 0) {
-                const nextSentence = await this.getNextSentence();
-                return nextSentence;
+                // console.log("NO SENTENCES AVAILABLE")
+                do {
+                    await this.moveToNextPage();
+                } while (this.lastAddedPageSentences.length === 0 && !this.isAtLastSentenceOfLastPage());
+                // const nextSentence = await this.getNextSentence();
+                // return nextSentence;
                 // if (nextSentence) {
                 // }
             }
