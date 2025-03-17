@@ -669,8 +669,12 @@ export default class PdfPageManager extends PageManager {
                 heightInPixels = this.calculateHeight(tm, fontName);
                 // Check x
                 if (angle !== 0){
-                    const fontAscentHeight = PdfPageManager.ascentCache.get(fontName) || 0 * tm[3];
+                    const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
+                    
+                    // const fontAscentHeight = PdfPageManager.ascentCache.get(fontName) || 0.77 * tm[3];
+                    const fontAscentHeight = fontAscent * tm[3];
                     x = x + fontAscentHeight * Math.sin(angle);
+                    // console.log(angle);
                 }
         
                 // Convert values to percentages
@@ -681,7 +685,11 @@ export default class PdfPageManager extends PageManager {
         
                 // 
                 // const rect = { left: x, top: y, width, height };
-                sentenceRects.push({ left, top, width, height, angle });
+                // Store the value of pi.
+                let pi = Math.PI;
+                // Multiply radians by 180 divided by pi to convert to degrees.
+                let degree = angle * (180/pi);
+                sentenceRects.push({ left, top, width, height, angle: degree });
                 // highlightSentence(rect, highlightLayer, false, id);
             }
             // console.log(sentenceRects)
@@ -806,7 +814,7 @@ export default class PdfPageManager extends PageManager {
     }
     
     private calculateHeight(tm: number[], fontName: string) {
-        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0;
+        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
         return tm[3] + fontAscent;
     }
     
