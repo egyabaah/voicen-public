@@ -44,8 +44,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const playbackState = usePlaybackState();
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
-    const playbackService = ServiceManager.getService("PlaybackService");
-    const textService = ServiceManager.getService("TextService");
+    const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
+    const textServiceRef = useRef(ServiceManager.getService("TextService"));
     const [note, setNote] = useState<Note>();
     const [ttsPlaying, setTtsPlaying] = useState(false);
     const [shouldShowLoadingModal, setShouldShowloadingModal] = useState(true);
@@ -57,7 +57,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
         // console.log("HDPCR: ", props.language)  
         if (!props.language){
-            const sentences = await textService.fetchSentenceBatch(0, 0, 10);
+            const sentences = await textServiceRef.current.fetchSentenceBatch(0, 0, 10);
             let sentence: string;
             let lang: string;
             // console.log("SENTENCES: ", sentences)
@@ -117,14 +117,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                     ...voiceInfo, language: title, cc 
                 }));
     
-                await playbackService.setTTSVoice(voiceInfo.id);
+                await playbackServiceRef.current.setTTSVoice(voiceInfo.id);
             } else {
                 console.warn(`No voice found for language: ${lang}`);
             }
         } catch (error) {
             console.error("Error handling book and voice selection:", error);
         } finally {
-            playbackService.highlightLastReadSentence();
+            playbackServiceRef.current.highlightLastReadSentence();
             changeLoadingModalVisible(false);
         }
         // const book = await BookService.getBookById(props.bookId);
@@ -138,7 +138,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         // const voiceInfo = sortedFinalVoices[lang][0];
         // storage.delete(SELECTED_VOICE_STORAGE_KEY);
         // storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
-        // await playbackService.setTTSVoice(voiceInfo.id);
+        // await playbackServiceRef.current.setTTSVoice(voiceInfo.id);
         // changeLoadingModalVisible(false); 
     }
     async function displayAd() {
@@ -158,13 +158,13 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     async function setPlaybackBookId() {
-        await playbackService.setBookId(props.bookId);
+        await playbackServiceRef.current.setBookId(props.bookId);
     }
 
     useEffect(() => {
         eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady)
         // console.log(playbackService)
-        // playbackService.setBookId(props.bookId)
+        // playbackServiceRef.current.setBookId(props.bookId)
         setPlaybackBookId();
         return  ()=>{
             eventEmitter.removeAllListeners(EventEmitterEvents.PAGE_COUNT_READY);
@@ -198,7 +198,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     async function createNote(){
-        const currentUtteranceMarker = playbackService.getCurrentUtteranceMarker();
+        const currentUtteranceMarker = playbackServiceRef.current.getCurrentUtteranceMarker();
         const book = await BookService.getBookById(props.bookId);
         if (currentUtteranceMarker.sentence === "" || !book){
             return null;
@@ -217,7 +217,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     async function handleAddNoteFABPress() {
-        // console.log(playbackService.getCurrentUtteranceMarker())
+        // console.log(playbackServiceRef.current.getCurrentUtteranceMarker())
         const note = await createNote();
         if (!note){
             // TODO: Dispay no sentence current read toast error;
@@ -253,18 +253,18 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     async function startPlayer() {
         if (isBuffering || isPlaying) {
-            await playbackService.pause();
+            await playbackServiceRef.current.pause();
             return;
         }
 
-        await playbackService.play();
+        await playbackServiceRef.current.play();
 
     }
     async function seekForward() {
-        await playbackService.seekForward();
+        await playbackServiceRef.current.seekForward();
     }
     async function seekPrevious() {
-        await playbackService.seekPrevious();
+        await playbackServiceRef.current.seekPrevious();
     }
     const MemoizedBufferingSpinner = useMemo(() => {
         return (<BufferingSpinner />)

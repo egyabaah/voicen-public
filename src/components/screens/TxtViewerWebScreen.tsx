@@ -52,15 +52,18 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
   const [showTopIndicator, setShowTopIndicator] = useState(false);
   const [showBottomIndicator, setShowBottomIndicator] = useState(false);
 
-  const documentProcessor = ServiceManager.getService("DocumentProcessor");
-  const webviewService = ServiceManager.getService("WebViewService");
+  const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
+  const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
 
   async function loadFileAsync(){
-    documentProcessor.setTotalPageCount(pageCount);
-    documentProcessor.setWebViewService(webviewService);
-    documentProcessor.setBookId(bookId);
-    documentProcessor.setFileType(SupportedMimeTypes.TXT);
-    documentProcessor.setDocumentUrl(uri);
+    // const documentProcessor = documentProcessorRef.current;
+    // const webviewService = webviewServiceRef.current;
+
+    documentProcessorRef.current.setWebViewService(webviewServiceRef.current);
+    documentProcessorRef.current.setTotalPageCount(pageCount);
+    documentProcessorRef.current.setBookId(bookId);
+    documentProcessorRef.current.setFileType(SupportedMimeTypes.TXT);
+    documentProcessorRef.current.setDocumentUrl(uri);
     // console.log("ABOUT TO EMIT EVENT.....................")
     // console.log("ABOUT TO EMIT EVENT.....................", uri)
     currentlyDisplayedPagesCount.current = 0;
@@ -73,7 +76,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     const batchSize = Math.min(INITIAL_BATCH_SIZE, pageCount);
     const initialPages = await Promise.all(
       Array.from({ length: batchSize }, (_, i) => 
-        documentProcessor.getPageText(i).then(() => documentProcessor.getPageManager(i))
+        documentProcessorRef.current.getPageText(i).then(() => documentProcessorRef.current.getPageManager(i))
       )
     );
     // setPagesData(initialPages);
@@ -82,9 +85,9 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
   async function fetchPages() {
     for (let i = 0; i < pageCount || 0; i++) {
-      if (!documentProcessor.isPageSavedInStorage(i)){
-          // documentProcessor.getPageText(i);
-          await documentProcessor.getPageText(i);
+      if (!documentProcessorRef.current.isPageSavedInStorage(i)){
+          // documentProcessorRef.currentgetPageText(i);
+          await documentProcessorRef.current.getPageText(i);
       }
       // console.log("PAGE: " + i)
     }
@@ -99,13 +102,13 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     }
   }
   useEffect(() => {
-    webviewService.setWebViewRef(webviewRef);
+    webviewServiceRef.current.setWebViewRef(webviewRef);
         // webviewRef.current?.clearCache(true);
         // fetchBookData().then(()=>{});
         // fetchInitialBookData().then(()=>{});
     webviewRef.current?.clearCache?.(true);
     webviewRef.current?.reload();
-    // documentProcessor.setTotalPageCount(pageCount);
+    // documentProcessorRef.currentsetTotalPageCount(pageCount);
     
     loadFileAsync();
     eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
@@ -144,10 +147,10 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
         // console.log(newContent);
 
-        webviewService.appendHtmlContent(newContent, insertAbove);
+        webviewServiceRef.current.appendHtmlContent(newContent, insertAbove);
         isLoadingRef.current = false;
         const renderedPages = generateRange(chunkStartOffset.current, chunkEndOffset.current);
-        documentProcessor.setRenderedPages(renderedPages);
+        documentProcessorRef.current.setRenderedPages(renderedPages);
         // console.log("TXT VIEWER: ", chunkStartOffset.current, chunkEndOffset.current, pageCount);
         // console.log(renderedPages);
         // console.log(currentlyDisplayedPagesCount.current);
@@ -193,7 +196,7 @@ async function goToPage(pageIndex: number) {
         }
       }
     } 
-    webviewService.scrollPageIntoView(pageIndex);
+    webviewServiceRef.current.scrollPageIntoView(pageIndex);
     // else {
     //   console.log("PAGE NOT LOADED: ", pageIndex)
     //   // Navigate to the desired page since it is already in webview
@@ -206,7 +209,7 @@ async function goToPage(pageIndex: number) {
 }
 
 async function loadPagesAroundIndex(pageIndex: number) {
-  webviewService.resetHtmlContent();
+  webviewServiceRef.current.resetHtmlContent();
   currentlyDisplayedPagesCount.current = 0;
   const startIndex = Math.max(pageIndex - 2, 0);
   const endIndex = Math.min(pageIndex + 2, pageCount - 1);
@@ -221,8 +224,8 @@ async function loadPagesAroundIndex(pageIndex: number) {
 
 async function loadPage(pageIndex: number) {
   try {
-      const text = await documentProcessor.getPageText(pageIndex);
-      const manager = documentProcessor.getPageManager(pageIndex);
+      const text = await documentProcessorRef.current.getPageText(pageIndex);
+      const manager = documentProcessorRef.current.getPageManager(pageIndex);
       return manager;
   } catch (error) {
       console.error(`Error loading page ${pageIndex}:`, error);
@@ -398,8 +401,8 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
   // Wrapping onMessage in useCallback
   const onMessage = useCallback((event: WebViewMessageEvent) => {
     // console.log("NEW MESSAGE")
-    handleMessageEvent(event, documentProcessor, webviewService)
-  }, [documentProcessor, webviewService]);
+    handleMessageEvent(event, documentProcessorRef.current, webviewServiceRef.current)
+  }, []);
   
   
   const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';

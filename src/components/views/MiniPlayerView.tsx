@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react"
+import React, { useEffect, useRef, useState } from "react"
 import storage from "@/src/data/rnmmkv/storage"
 import { TableNames } from "@/src/data/wmdb/enums/TableNames"
 import Book from "@/src/data/wmdb/models/Book"
@@ -104,15 +104,14 @@ export default function MiniPlayerView() : React.JSX.Element {
     const playbackState = usePlaybackState();
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
-    const playbackService = ServiceManager.getService("PlaybackService");
-    const documentProcessor = ServiceManager.getService("DocumentProcessor");
-    const webviewService = ServiceManager.getService("WebViewService");
-    documentProcessor.setWebViewService(webviewService);
+    const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
+    const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
+    const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
     // if (currentBook){
         
-    //     documentProcessor.setBookId(currentBookId!);
-    //     documentProcessor.setFileType(currentBook!.fileType as SupportedMimeTypes);
-    //     documentProcessor.setDocumentUrl(currentBook?.localPath || "");
+    //     documentProcessorRef.current.setBookId(currentBookId!);
+    //     documentProcessorRef.current.setFileType(currentBook!.fileType as SupportedMimeTypes);
+    //     documentProcessorRef.current.setDocumentUrl(currentBook?.localPath || "");
     // }
     const [bookId, setBookId] = useState<string>(""); 
 
@@ -121,11 +120,15 @@ export default function MiniPlayerView() : React.JSX.Element {
     }
 
     useEffect(() => {
+        documentProcessorRef.current.setWebViewService(webviewServiceRef.current);
+    }, [])
+
+    useEffect(() => {
         if (currentBook && currentBook.id !== bookId){
-            documentProcessor.setBookId(currentBook.id);
-            documentProcessor.setTotalPageCount(currentBook.totalPages!);
-            documentProcessor.setFileType(currentBook.fileType as SupportedMimeTypes);
-            documentProcessor.setDocumentUrl(currentBook.localPath || "");
+            documentProcessorRef.current.setBookId(currentBook.id);
+            documentProcessorRef.current.setTotalPageCount(currentBook.totalPages!);
+            documentProcessorRef.current.setFileType(currentBook.fileType as SupportedMimeTypes);
+            documentProcessorRef.current.setDocumentUrl(currentBook.localPath || "");
             setBookId(currentBook.id);
 
         }
@@ -134,23 +137,23 @@ export default function MiniPlayerView() : React.JSX.Element {
     
     async function handlePlayPress(){
         if (isBuffering || isPlaying){
-            await playbackService.pause();
+            await playbackServiceRef.current.pause();
             return;
         }
         if(!currentBook?.id){
             return;
         }
         // console.log("CURRENT BOOK ID: ", currentBook?.id)
-        if (!playbackService.getBookId()){
+        if (!playbackServiceRef.current.getBookId()){
             // console.log("SETTING BOOKID: ..................");
-            await playbackService.setBookId(currentBook?.id);
-            // console.log("DONE SETTING BOOKID: ..................", playbackService.getBookId());
+            await playbackServiceRef.current.setBookId(currentBook?.id);
+            // console.log("DONE SETTING BOOKID: ..................", playbackServiceRef.current.getBookId());
         }
         if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
             goToDocument();
             return;
         }
-        let currentBookVoiceId = playbackService.getTTSVoice();
+        let currentBookVoiceId = playbackServiceRef.current.getTTSVoice();
         if (!currentBookVoiceId){
             const storedVoice = storage.getString(SELECTED_VOICE_STORAGE_KEY);
             // Parse the stored voice from MMKV
@@ -162,13 +165,13 @@ export default function MiniPlayerView() : React.JSX.Element {
             return;
         }
 
-        await playbackService.setTTSVoice(currentBookVoiceId);
+        await playbackServiceRef.current.setTTSVoice(currentBookVoiceId);
 
         // TODO: Handle if file does not exist
         
         // console.log("DONE SETTING BOOKID: ..................");
         // console.log("STARTING PLAYER")
-        await playbackService.play();
+        await playbackServiceRef.current.play();
         
     }
 

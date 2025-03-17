@@ -16,6 +16,7 @@ import { eventEmitter } from "../utils/EventEmitter";
 import { pdfViewerScript } from "../utils/webviewScripts";
 import CustomWebView from "../views/DefaultWebview";
 import MainPlayerView from "../views/MainPlayerView";
+import { router } from "expo-router";
 // import { encryptHtml } from "../utils/encryption/encryptString";
 
 
@@ -33,16 +34,29 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
     const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
+    const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
+    const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
     
     // const isFocused = useIsFocused();
-    const documentProcessor = ServiceManager.getService("DocumentProcessor");
-    const webviewService = ServiceManager.getService("WebViewService");
-    documentProcessor.setWebViewService(webviewService);
-    documentProcessor.setBookId(bookId);
-    documentProcessor.setFileType(SupportedMimeTypes.PDF);
-    documentProcessor.setDocumentUrl(uri);
+    // const documentProcessor = ServiceManager.getService("DocumentProcessor");
+    // const webviewService = ServiceManager.getService("WebViewService");
+    // documentProcessor.setWebViewService(webviewService);
+    // documentProcessor.setBookId(bookId);
+    // documentProcessor.setFileType(SupportedMimeTypes.PDF);
+    // documentProcessor.setDocumentUrl(uri);
     // console.log("SETTING BOOK");
     // console.log("SETTING WEBVIEW KEY");
+
+    useEffect(() => {
+        const documentProcessor = documentProcessorRef.current;
+        const webviewService = webviewServiceRef.current;
+    
+        documentProcessor.setWebViewService(webviewService);
+        documentProcessor.setBookId(bookId);
+        documentProcessor.setFileType(SupportedMimeTypes.PDF);
+        documentProcessor.setDocumentUrl(uri);
+        documentProcessorRef.current.setTotalPageCount(pageCount);
+    }, [bookId, uri]);
 
     async function fetchBookData() {
         const file = await RNFS.stat(uri);
@@ -64,6 +78,9 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         /** html encryptor */
         // await encryptHtml()
         const file = await RNFS.stat(uri);
+        if (!file) {
+            router.back();
+        }
         // // file.then((f)=>{
 
         //     console.log("FILE: ", file)
@@ -72,7 +89,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             // Fetch the book data using the bookId (from your BookService)
             // const b64 = await RNFS.readFile(uri, "base64");
             fileLength.current = file.size;
-            const byteArray = await documentProcessor.fetchPdfChunk(0, 4000);
+            const byteArray = await documentProcessorRef.current.fetchPdfChunk(0, 4000);
             pdfData.current = byteArray;
             setDataLoaded(true);
             // console.log("DATA", b64);
@@ -88,20 +105,19 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         if (dataLoaded && scriptLoaded) {
             // console.log("DATA", pdfData.current);
             
-            webviewService.injectInitialPdfData(fileLength.current!, pdfData.current!);
+            webviewServiceRef.current.injectInitialPdfData(fileLength.current!, pdfData.current!);
 
         }
     }, [scriptLoaded, dataLoaded])
 
     // fetchBookData().then((d)=>{});
     useEffect(()=>{
-        webviewService.setWebViewRef(webviewRef);
+        webviewServiceRef.current.setWebViewRef(webviewRef);
         // webviewRef.current?.clearCache(true);
         // fetchBookData().then(()=>{});
         fetchInitialBookData().then(()=>{});
         webviewRef.current?.clearCache?.(true);
         webviewRef.current?.reload();
-        documentProcessor.setTotalPageCount(pageCount);
         eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, handleScriptLoaded)
         return () =>{
         }
@@ -121,8 +137,8 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     // Wrapping onMessage in useCallback
     const onMessage = useCallback((event: WebViewMessageEvent) => {
         // console.log("NEW MESSAGE")
-        handleMessageEvent(event, documentProcessor, webviewService)
-    }, [documentProcessor, webviewService]);
+        handleMessageEvent(event, documentProcessorRef.current, webviewServiceRef.current)
+    }, [documentProcessorRef.current, webviewServiceRef.current]);
 
     const script = pdfViewerScript(uri);
 
