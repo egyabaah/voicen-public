@@ -50,6 +50,9 @@ export default class DocumentProcessor {
     // Active pages being displayed
     private renderedPages: Set<number> = new Set();
 
+    // Flag to indicate if the initial rendering is done
+    isInitialRenderingDone: boolean = false;
+
 
     private wordCountManager : WordCountManager;
 
@@ -92,10 +95,15 @@ export default class DocumentProcessor {
         PdfPageManager.ascentCache = new Map<string, number>()
         this.renderedPages = new Set();
         this.activePages = new Set();
+        this.isInitialRenderingDone = false;
     }
 
     async setBookId(bookId: string) {
         this.bookId = bookId;
+        PdfPageManager.bookId = bookId;
+        const savedAscentCache = this.storageService.getAscentCache(PdfPageManager.bookId);
+        // console.log("savedAscentCache", savedAscentCache);
+        if (savedAscentCache !== null) PdfPageManager.ascentCache = savedAscentCache;
         await this.wordCountManager.setBookId(bookId);
     }
     getBookId() : string {

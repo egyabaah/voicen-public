@@ -1,3 +1,4 @@
+import StorageService from "@/src/services/storage/StorageService";
 import PageManager from "../commons/PageManager";
 import { PrefixType } from "./Enums";
 import TextUtils from "./TextUtils";
@@ -22,6 +23,8 @@ export default class PdfPageManager extends PageManager {
     public sentenceRects: TPageSentencesRect;
     /** Instance of TextProcessor */
     public static ascentCache = new Map<string, number>();
+    public static bookId: string = "";
+    public static storageService = StorageService.getInstance();
 
     constructor(
         pageIndex: number,
@@ -161,6 +164,7 @@ export default class PdfPageManager extends PageManager {
                 PdfPageManager.ascentCache.set(fontAscentArr[i], parseFloat(fontAscentArr[i + 1]))
                 // console.log(PdfPageManager.ascentCache)
             }
+            PdfPageManager.storageService.saveAscentCache(PdfPageManager.bookId, PdfPageManager.ascentCache)
         }
 
         let pageDimension: TPageDimension = { x: pageRect[0], y: pageRect[1], width: pageRect[2], height: pageRect[3] };
@@ -791,7 +795,9 @@ export default class PdfPageManager extends PageManager {
     }
     
     private calculateY(tm: number[], fontName: string, angle: number) {
-        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0;
+        const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
+        // console.log(PdfPageManager.ascentCache)
+        // console.log(fontName);
         const fontAscentHeight = fontAscent * tm[3];
         if (angle){
             return tm[1] - fontAscentHeight * Math.cos(angle);

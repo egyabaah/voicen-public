@@ -1,5 +1,6 @@
 import lzStringCompressor from "../utils/LZString";
 import storage from "../../data/rnmmkv/storage";
+import { ASCENT_CACHE_STORAGE_KEY_PREFIX } from "@/src/components/others/constants";
 
 export default class StorageService {
     // Stored pages keys
@@ -27,6 +28,31 @@ export default class StorageService {
         const compressedBuffer = this.compressText(pageText);
         storage.set(key, compressedBuffer);
         // this.savedKeys.push(key);
+    }
+
+    public saveAscentCache(bookId: string, ascentCache: Map<string, number>){
+        const ascentCacheString = JSON.stringify(Array.from(ascentCache.entries())); // Convert map to array of [key, value] pairs
+        storage.set(`${ASCENT_CACHE_STORAGE_KEY_PREFIX}${bookId}`, ascentCacheString);
+    }
+
+    public getAscentCache(bookId: string) {
+        const key = `${ASCENT_CACHE_STORAGE_KEY_PREFIX}${bookId}`;
+        if (!this.keyExists(key)) {
+            return null;
+        }
+        
+        const ascentCacheString = storage.getString(key);
+        if (!ascentCacheString) {
+            return null;
+        }
+    
+        try {
+            const ascentCache = new Map<string, number>(JSON.parse(ascentCacheString) || []);
+            return ascentCache;
+        } catch (error) {
+            console.error("Failed to parse ascent cache:", error);
+            return null;
+        }
     }
 
     public getPage(bookId: string, pageIndex: number): string | null {

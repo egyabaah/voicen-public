@@ -73,6 +73,7 @@ export const IS_STORAGE_INITIALIZED_STORAGE_KEY = "iSI";
 export const PDF_KEY_STORAGE_KEY = "pdfKey";
 export const PDF_TEXT_STORAGE_KEY = "pdfText";
 export const HAS_PDF_TEXT_STORAGE_KEY = "hPT";
+export const ASCENT_CACHE_STORAGE_KEY_PREFIX = "ascentCache_";
 export const SUPABASE_STORAGE_URL = "storage/v1/object";
 export const DOCUMENTS_BUCKET = "documents";
 export const MAX_RETRIES = 5; // Limit retries

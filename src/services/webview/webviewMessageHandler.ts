@@ -130,40 +130,43 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                         case "pageTextLayerRendered":
                             try {
                                 let pn = parseInt(message.substring(action.length));
-                                if (pn === 1){
-                                    const pagesCount = documentProcessor.totalPageCount;
-                                    let i = 1;
-
-                                    for (i; i < Math.min(pagesCount+1, 11); i++) {
-                                        if (!documentProcessor.isPageSavedInStorage(i)){
-                                            // documentProcessor.getPageText(i);
-                                            await webViewService.getBatchPages(i, i, "hMEPTLR")
+                                if (!documentProcessor.isInitialRenderingDone){
+                                    if (pn === 1){
+                                        const pagesCount = documentProcessor.totalPageCount;
+                                        let i = 1;
+    
+                                        for (i; i < Math.min(pagesCount+1, 11); i++) {
+                                            if (!documentProcessor.isPageSavedInStorage(i)){
+                                                // documentProcessor.getPageText(i);
+                                                await webViewService.getBatchPages(i, i, "hMEPTLR")
+                                            }
+                                            // console.log("PAGE: " + i)
                                         }
-                                        // console.log("PAGE: " + i)
-                                    }
-                                    // console.log("PAGE COUNT READY")
-                                    eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
-
-                                    for (i; i < pagesCount+1; i++){
-                                        if (!documentProcessor.isPageSavedInStorage(i)){
-                                            // documentProcessor.getPageText(i);
-                                            // await getBatchPagesText(i, i)
-                                            i--;
-                                            break;
+                                        // console.log("PAGE COUNT READY")
+                                        eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+                                        documentProcessor.isInitialRenderingDone = true;
+    
+                                        for (i; i < pagesCount+1; i++){
+                                            if (!documentProcessor.isPageSavedInStorage(i)){
+                                                // documentProcessor.getPageText(i);
+                                                // await getBatchPagesText(i, i)
+                                                i--;
+                                                break;
+                                            }
                                         }
-                                    }
-                                    let batchSize = 20;
-                                    // const batchSize = 20; // Define the size of each batch
-                                    // const batches = [];
-
-                                    // Create batches
-                                    for (i; i < pagesCount+1; i += batchSize) {
-                                        const start = i; // PDFJS is 1 indexed
-                                        const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
-                                        // Create a request and get its ID and promise
-                                        
-                                        await webViewService.getBatchPages(start, end, "hMEPTLR");
-                                        // await delay(2000)
+                                        let batchSize = 20;
+                                        // const batchSize = 20; // Define the size of each batch
+                                        // const batches = [];
+    
+                                        // Create batches
+                                        for (i; i < pagesCount+1; i += batchSize) {
+                                            const start = i; // PDFJS is 1 indexed
+                                            const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
+                                            // Create a request and get its ID and promise
+                                            
+                                            await webViewService.getBatchPages(start, end, "hMEPTLR");
+                                            // await delay(2000)
+                                        }
                                     }
                                 }
                                 // console.log("Text Layer", pn);
