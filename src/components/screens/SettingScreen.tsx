@@ -1,4 +1,4 @@
-import { Alert, Linking, Platform, StyleSheet, Text, View } from "react-native";
+import { Alert, Platform, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Colors from "../ui/colors";
 import SettingListItem from "../list-items/SettingListItem";
@@ -20,6 +20,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "@/src/state/redux/auth/authSlice";
 import { AppDispatch, RootState } from "@/src/state/redux/store";
 import LoadingModal from "../modals/LoadingModal";
+import * as Linking from 'expo-linking';
+
 
 export default function SettingScreen() : React.JSX.Element {
     const { t } = useTranslation();
@@ -30,35 +32,43 @@ export default function SettingScreen() : React.JSX.Element {
 
     const appLanguageBSRef = useRef<TrueSheet>(null);
     const dispatch = useDispatch<AppDispatch>();
+
+    const loadLink = async (url: string) =>{
+        // const canOpenUrl = await Linking.canOpenURL(url)
+        // if (canOpenUrl){
+            await Linking.openURL(url)
+        // }
+    }
+
     const url = 'https://apps.apple.com/us/app/ug-partner/id6448349079';
     const title = 'Past Questions App';
     const message = 'Hello friend, kindly access all your UG past questions and also calculate your FGPA from this newly updated app.\n\nIOS:\nhttps://apps.apple.com/us/app/ug-partner/id6448349079\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.uggradespartner\n';
     // const icon = 'data:<data_type>/<file_extension>;base64,<base64_data>';
     const shareOptions : ShareOptions = Platform.select({
-      ios: {
-        activityItemSources: [
-        {
-            // For sharing text.
-            placeholderItem: { type: 'text', content: message },
-            item: {
-              default: { type: 'text', content: message },
-              message: null, // Specify no text to share via Messages app.
+        ios: {
+            activityItemSources: [
+            {
+                // For sharing text.
+                placeholderItem: { type: 'text', content: message },
+                item: {
+                default: { type: 'text', content: message },
+                message: null, // Specify no text to share via Messages app.
+                },
+                subject:{
+                default: title
+                },
+                linkMetadata: {
+                // For showing app icon on share preview.
+                title: message,
+                },
             },
-            subject:{
-              default: title
-            },
-            linkMetadata: {
-              // For showing app icon on share preview.
-              title: message,
-            },
+            ],
         },
-        ],
-      },
-      default: {
-        title,
-        subject: title,
-        message: `${message} ${url}`,
-      },
+        default: {
+            title,
+            subject: title,
+            message: `${message} ${url}`,
+        },
     });
 
     async function handleShare(){
@@ -91,6 +101,8 @@ export default function SettingScreen() : React.JSX.Element {
             console.log(error)
         }
     }
+
+    // https://www.termsfeed.com/live/67b669bf-a595-408e-9a40-075366e39b5d
     
     async function handleLanguage() {
         appLanguageBSRef.current?.present();
@@ -112,6 +124,42 @@ export default function SettingScreen() : React.JSX.Element {
             setLoading(false);
         }
     };
+
+    async function deleteAccount() {
+
+    }
+
+    async function handlePrivacyPolicy() {
+        await loadLink("https://www.termsfeed.com/live/67b669bf-a595-408e-9a40-075366e39b5d");
+
+    }
+    async function handleContactUs() {
+        await loadLink("mailto:voicen2025@gmail.com")
+    }
+
+    async function handleDeleteAccount() {
+        Alert.alert("WARNING", "Are you sure you want to delete your account?\nNB: This action is irreversible", 
+            [
+                {
+                    text: "Cancel",
+                    isPreferred: true,
+                    onPress: deleteAccount,
+                    style: 'default',
+                },
+                {
+                    text: t("settings.delete_account"),
+                    isPreferred: false,
+                    onPress: deleteAccount,
+                    style: 'destructive'
+                }
+            ],
+            {
+                cancelable: true
+            }
+        )
+    } 
+
+    
     return (
         // <SafeAreaView style={styles.scrollView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
@@ -119,7 +167,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={userEmail} 
                     iconName="account-circle" 
                     position={0}
-                    subtitle={t("settings.upgrade_to_premium_text")}
+                    // subtitle={t("settings.upgrade_to_premium_text")}
                     noImageBackground={true}  
                 />
                 <SettingsGroupView 
@@ -140,24 +188,26 @@ export default function SettingScreen() : React.JSX.Element {
                 <SettingsGroupView 
                     title={t("settings.group.about_title")} 
                 >
-                    <SettingListItem 
+                    {/* <SettingListItem 
                         name={t("settings.share")}
                         iconName="share-variant-outline"
                         onPress={handleShare}
-                    />
-                    {/* <SettingListItem 
-                        name={t("settings.privacy_policy")}
-                        iconName="eye-outline"
                     /> */}
                     <SettingListItem 
+                        name={t("settings.privacy_policy")}
+                        iconName="eye-outline"
+                        onPress={handlePrivacyPolicy}
+                    />
+                    {/* <SettingListItem 
                         name={t("settings.rate")}
                         iconName="star-outline"
                         onPress={handleRate}
-                    />
-                    {/* <SettingListItem 
+                    /> */}
+                    <SettingListItem 
                         name={t("settings.contact_us")}
                         iconName="email-outline"
-                    /> */}
+                        onPress={handleContactUs}
+                    />
                 </SettingsGroupView>
                 <SettingsGroupView 
                     title={t("settings.group.account_title")}
@@ -172,11 +222,12 @@ export default function SettingScreen() : React.JSX.Element {
                         color={Colors.light.danger}
                         onPress={handleSignOut}
                     />
-                    {/* <SettingListItem 
+                    <SettingListItem 
                         name={t("settings.delete_account")}
                         iconName="trash-can-outline"
                         color={Colors.light.danger}
-                    /> */}
+                        onPress={handleDeleteAccount}
+                    />
                 </SettingsGroupView>
                 <SettingsGroupView 
                     title={t("settings.group.build_title")}
