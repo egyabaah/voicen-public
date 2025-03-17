@@ -15,6 +15,7 @@ import CustomWebView from "../views/DefaultWebview";
 import MainPlayerView from "../views/MainPlayerView";
 import PageManager from "@/src/services/processors/document/commons/PageManager";
 import { debounce } from "lodash";
+import { generateRange } from "../utils/rangeGenerator";
 
 
 function sanitizeHTML(input: string) {
@@ -62,6 +63,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessor.setDocumentUrl(uri);
     // console.log("ABOUT TO EMIT EVENT.....................")
     // console.log("ABOUT TO EMIT EVENT.....................", uri)
+    currentlyDisplayedPagesCount.current = 0;
     chunkEndOffset.current = 0;
     chunkStartOffset.current = 0;
     // eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
@@ -144,6 +146,11 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
         webviewService.appendHtmlContent(newContent, insertAbove);
         isLoadingRef.current = false;
+        const renderedPages = generateRange(chunkStartOffset.current, chunkEndOffset.current);
+        documentProcessor.setRenderedPages(renderedPages);
+        // console.log("TXT VIEWER: ", chunkStartOffset.current, chunkEndOffset.current, pageCount);
+        // console.log(renderedPages);
+        // console.log(currentlyDisplayedPagesCount.current);
         setIsLoading(false);
     } catch (error) {
         console.error("Error updating content:", error);
@@ -230,6 +237,7 @@ async function loadNextPage(){
       // setShowBottomIndicator(true);
 
       const page = await loadPage(chunkEndOffset.current);
+      // console.log("PAGE:", page);
       if (page) {
           chunkEndOffset.current += 1; // Move to next page
           const result = [page];

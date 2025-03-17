@@ -10,6 +10,7 @@ import WordCountManager from "../../duration/WordCountManager";
 import BookService from "@/src/data/wmdb/services/BookService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import FileService from "../../io/FileService";
+import { MAX_PAGES } from "@/src/components/others/constants";
 
 // const BOOK_ID = "ES512AB23C"
 
@@ -42,6 +43,13 @@ export default class DocumentProcessor {
 
     // Fill with font ascent values
     public static ascentCache = new Map<string, number>();
+
+    // Active page(s) being read
+    private activePages: Set<number> = new Set();
+    
+    // Active pages being displayed
+    private renderedPages: Set<number> = new Set();
+
 
     private wordCountManager : WordCountManager;
 
@@ -82,6 +90,8 @@ export default class DocumentProcessor {
         // this.bookId = "";
         // Reset ascentCache
         PdfPageManager.ascentCache = new Map<string, number>()
+        this.renderedPages = new Set();
+        this.activePages = new Set();
     }
 
     async setBookId(bookId: string) {
@@ -130,7 +140,7 @@ export default class DocumentProcessor {
         // In such cases we only update book table if the book's total_pages column 
         // is not already set else we return;
         if (this.totalPageCount < 0 && shouldUpdateDb) {
-            console.log("TOTAL PAGES", totalPageCount, shouldUpdateDb);
+            // console.log("TOTAL PAGES", totalPageCount, shouldUpdateDb);
             // throw new Error('pagesCount is required to initialize DocumentProcessor');
             BookService.updateBook(this.bookId, { [BookFields.TOTAL_PAGES]: totalPageCount });
         }
@@ -139,9 +149,34 @@ export default class DocumentProcessor {
         }
         this.init(totalPageCount);
     }
+    setRenderedPages(renderedPages: number[]){
+        const newRenderedPages = new Set(renderedPages);
+        // const destroyedPages = this.renderedPages.difference(newRenderedPages);
+        this.renderedPages = newRenderedPages;
+    }
 
     reset(totalPageCount?: number){
         this.init(totalPageCount)
+    }
+
+
+    private ensurePageLimitUsingFIFO() {
+        if (this.pagesData.size < MAX_PAGES + 5) return;
+
+        for (const pageIndex of this.pagesData.keys()) {
+            if (!this.activePages.has(pageIndex) && !this.renderedPages.has(pageIndex)) {
+                this.pagesData.delete(pageIndex);
+                break; // Remove only one page
+            }
+        }
+    }
+
+    public markPageActive(pageIndex: number) {
+        this.activePages.add(pageIndex);
+    }
+
+    public markPageInactive(pageIndex: number) {
+        this.activePages.delete(pageIndex);
     }
 
     saveRawPage(text: string){
@@ -197,6 +232,8 @@ export default class DocumentProcessor {
             
             // console.log(pageManager.getSentences()!)
     
+            // console.log(this.pagesData.size);
+            this.ensurePageLimitUsingFIFO();
             this.pagesData.set(pageIndex, pageManager);
             
             this.processedPageNumbers.push(pageIndex);
@@ -227,6 +264,8 @@ export default class DocumentProcessor {
             pageManager.processText(text);
             await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
 
+            // console.log(this.pagesData.size);
+            this.ensurePageLimitUsingFIFO();
             this.pagesData.set(pageIndex, pageManager);
             
             this.processedPageNumbers.push(pageIndex);

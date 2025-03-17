@@ -174,7 +174,8 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                 break;
                             }
                         case "renderedPages":
-                            const messageParts1 : number[] = JSON.parse(message.substring(action.length))
+                            const renderedPages : number[] = JSON.parse(message.substring(action.length));
+                            documentProcessor.setRenderedPages(renderedPages);
                             // console.log("MP: ", messageParts1[2]);
                             break;
                         case "selectedSentence":
