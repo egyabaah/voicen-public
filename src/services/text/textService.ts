@@ -2,7 +2,7 @@ import { TSentenceDetail as TSentenceDetail, TUtteranceMarker } from "../../type
 import DocumentProcessor from "../processors/document/DocumentProcessor";
 import ServiceManager from "../ServiceManager";
 
-const SENTENCE_BATCH_SIZE = 5;
+const SENTENCE_BATCH_SIZE = 20;
 export class TextService {
     private static instance : TextService | null = null;
     private currentPage = 0;
