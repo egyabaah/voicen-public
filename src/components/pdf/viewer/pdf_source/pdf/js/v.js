@@ -3,7 +3,7 @@ import * as FileSystem from 'expo-file-system';
 
 
 // export const isIos = Platform.OS === "ios";
-export const isIos = false;
+// export const isIos = true;
 
 const PDF_SRC_FOLDER = isIos ?`${FileSystem.bundleDirectory}Assets/assets.bundle` : 'file:///android_res/raw/assets.bundle';
 
