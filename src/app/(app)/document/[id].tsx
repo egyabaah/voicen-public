@@ -47,6 +47,7 @@ export default function DocumentViewer() {
     }
     const bookExistsLocally = await checkIfFileExistsLocally(fetchedBook[BookFields.LOCAL_PATH]);
     if (!bookExistsLocally) {
+      await BookService.updateBook(bookId, { [BookFields.LOCAL_PATH]: null });
       enqueueFileDownload(fetchedBook[BookFields.ID])
       Alert.alert("ATTENTION", "Sorry, file not downloaded yet. Please try again later.");
       navigateBack();
