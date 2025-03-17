@@ -52,12 +52,10 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const startGoogleMobileAdsSDK = async (): Promise<void> => {
         if (isMobileAdsStartCalled || isPremium) return;
 
+        
         setMobileAdsStartCalled(true);
 
-        // Request transparency tracking
-        if (permission?.status === PermissionStatus.UNDETERMINED) {
-            await requestPermission();
-        }
+        
         await mobileAds().setRequestConfiguration({
             // // Update all future requests suitable for parental guidance
             // maxAdContentRating: MaxAdContentRating.PG,
@@ -67,7 +65,9 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         
             // Indicates that you want the ad request to be handled in a
             // manner suitable for users under the age of consent.
-            tagForUnderAgeOfConsent: permission?.status === PermissionStatus.GRANTED || false,
+            tagForUnderAgeOfConsent: false,
+
+            // requ
         
             // An array of test device IDs to allow.
             // testDeviceIdentifiers: ['EMULATOR'],
@@ -75,11 +75,39 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         })
 
         await mobileAds().initialize();
+        // const {
+        //     storeAndAccessInformationOnDevice,
+        //     selectBasicAds,
+        //     createAPersonalisedAdsProfile,
+        //     selectPersonalisedAds,
+        //     measureAdPerformance,
+        //     applyMarketResearchToGenerateAudienceInsights,
+        //     developAndImproveProducts,
+        // } = await AdsConsent.getUserChoices();
+        const {status} = await requestPermission();
+        
+        // // Check if all required permissions for personalized ads are granted
+        // const isPersonalizedAdsAllowed = 
+        // storeAndAccessInformationOnDevice &&
+        // selectBasicAds &&
+        // createAPersonalisedAdsProfile &&
+        // selectPersonalisedAds &&
+        // measureAdPerformance &&
+        // applyMarketResearchToGenerateAudienceInsights &&
+        // developAndImproveProducts &&
+        // status === PermissionStatus.GRANTED ;
+
+        const isPersonalizedAdsAllowed = status === PermissionStatus.GRANTED ;
+        
+        // AdMob requires `requestNonPersonalizedAdsOnly`, so we negate `isPersonalizedAdsAllowed`
+        const requestNonPersonalizedAdsOnly = !isPersonalizedAdsAllowed;
+
         setMobileAdsReady(true);
+
 
         // Initialize Interstitial Ad
         const interstitial = InterstitialAd.createForAdRequest(INTERSTITIAL_AD_UNIT, {
-            // requestNonPersonalizedAdsOnly: true,
+            requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
         });
 
         interstitial.addAdEventListener(AdEventType.LOADED, () => setIsInterstitialLoaded(true));
@@ -98,7 +126,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
         // Initialize Rewarded Ad
         const rewarded = RewardedAd.createForAdRequest(REWARDED_AD_UNIT, {
-            requestNonPersonalizedAdsOnly: true,
+            requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
         });
 
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => setIsRewardedLoaded(true));
@@ -121,15 +149,25 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             return;
         }
 
-        // if (!AdsConsent.lo) {
-        //     startGoogleMobileAdsSDK();
-        //     return;
-        // }
+        // Request transparency tracking
+        // if (permission?.status === PermissionStatus.UNDETERMINED) {
+        //     const {status} = await requestPermission();
+        //     if (status === PermissionStatus.GRANTED){
 
+        //     }
+        // }
         try {
             await AdsConsent.requestInfoUpdate();
 
             const adsConsentInfo: AdsConsentInfo = await AdsConsent.loadAndShowConsentFormIfRequired();
+
+            // Request transparency tracking
+            // if (permission?.status === PermissionStatus.UNDETERMINED) {
+            const {status} = await requestPermission();
+                // if (status === PermissionStatus.GRANTED){
+
+                // }
+            // }
 
             if (adsConsentInfo.canRequestAds) {
                 await startGoogleMobileAdsSDK();
@@ -143,6 +181,12 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             // console.error('Error handling ads consent:', error);
             console.error('Ehaac:', error);
         }
+
+        // if (!AdsConsent.lo) {
+        //     startGoogleMobileAdsSDK();
+        //     return;
+        // }
+
     };
 
     useEffect(() => {
@@ -197,7 +241,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                 } else {
                     // console.log("Interstitial ad not loaded yet.");
                     if (interstitialAd){
-                        interstitialAd.load()
+                        interstitialAd.load();
                         await retryShowAd(interstitialAd);
                     }
                 }
