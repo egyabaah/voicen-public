@@ -21,6 +21,8 @@ import { signOut } from "@/src/state/redux/auth/authSlice";
 import { AppDispatch, RootState } from "@/src/state/redux/store";
 import LoadingModal from "../modals/LoadingModal";
 import * as Linking from 'expo-linking';
+import { supabase } from "@/src/services/supabase/supabase";
+import { FunctionsHttpError } from "@supabase/supabase-js";
 
 
 export default function SettingScreen() : React.JSX.Element {
@@ -29,6 +31,7 @@ export default function SettingScreen() : React.JSX.Element {
     const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
     const [loading, setLoading] = useState(false);
     const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Loading..."
+    const [loadingModalText, setLoadingModalText] = useState(t("settings.modal_signout_loading_text"));
 
     const appLanguageBSRef = useRef<TrueSheet>(null);
     const dispatch = useDispatch<AppDispatch>();
@@ -108,10 +111,11 @@ export default function SettingScreen() : React.JSX.Element {
         appLanguageBSRef.current?.present();
     }
 
-    const handleSignOut = async () => {
+    const dispatchSignOut = async (skipSync: boolean = false) => {
         try {
+            setLoadingModalText(t("settings.modal_signout_loading_text"));
             setLoading(true);
-            await dispatch(signOut()).unwrap();
+            await dispatch(signOut(skipSync)).unwrap();
             // Handle successful signout if needed
         } catch (error: any) {
             // Handle any errors
@@ -124,9 +128,45 @@ export default function SettingScreen() : React.JSX.Element {
             setLoading(false);
         }
     };
+    const handleSignOut = async () => {
+        await dispatchSignOut();
+    };
 
     async function deleteAccount() {
+        try {
+            setLoadingModalText("Deleting Account...");
+            setLoading(true);
+            const { data: user, error: userError } = await supabase.auth.getUser();
+            if (userError || !user?.user) {
+                console.error('Unauthorized');
+                throw new Error("DASEFE01: " + userError?.message || "Unauthorized")
+            }
+    
+            const { error } = await supabase.functions.invoke('delete-user-account', {
+                method: 'DELETE',
+                body: { user_id: user.user.id },
+            });
+            if (error && error instanceof FunctionsHttpError){
+                const errorMessage = await error.context.json();
+                throw new Error("DASEFE02: " + errorMessage)
+                // console.warn(errorMessage)
+            }
+            if (error) {
+                // console.error(error);
+                throw new Error("DASEFE03: " + error)
 
+            }
+            await dispatchSignOut(true);
+            
+        } catch (error) {
+            console.log("Error thrown")
+            Alert.alert('Error', 'Failed to delete the account. Please try again later.');
+        } finally {
+            setLoading(false);
+        }
+        
+
+        
     }
 
     async function handlePrivacyPolicy() {
@@ -143,7 +183,7 @@ export default function SettingScreen() : React.JSX.Element {
                 {
                     text: "Cancel",
                     isPreferred: true,
-                    onPress: deleteAccount,
+                    // onPress: deleteAccount,
                     style: 'default',
                 },
                 {
@@ -233,7 +273,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
-                        name={"33(0.1.1)"}
+                        name={"34(0.1.1)"}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>
@@ -243,7 +283,7 @@ export default function SettingScreen() : React.JSX.Element {
                 <LoadingModal 
                     visible={loading} 
                     changeVisibility={()=>{}}
-                    loadingText={t("settings.modal_signout_loading_text")}
+                    loadingText={loadingModalText}
                     disableClosePressable={true}
                 />
             </ScrollView>

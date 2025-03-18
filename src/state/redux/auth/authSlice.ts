@@ -48,7 +48,7 @@ export const signUp = createAsyncThunk('auth/signUp', async (credentials: { emai
 // Async thunk for signing out
 export const signOut = createAsyncThunk(
     'auth/signOut', 
-    async (_, { rejectWithValue }) => {
+    async (skipSync: boolean = false, { rejectWithValue }) => {
         try {
             // 1. First check all conditions
             const idsToBeUploaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY) ?? '[]');
@@ -57,29 +57,33 @@ export const signOut = createAsyncThunk(
 
             const dbUnsynced = await hasUnsyncedChanges({ database });
             // const hasDownloads = (idsToBeDownloaded?.length > 0) || (idsToBeUploaded?.length > 0);
-            const hasDownloads = idsToBeUploaded?.length > 0;
+            const hasUploads = idsToBeUploaded?.length > 0;
+            console.log("SKIP SYNC: ", skipSync)
+            console.log(idsToBeUploaded)
 
-            // 2. Check sync status
-            if (isSyncInProgress()) {
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                if (isSyncInProgress()) {
-                    return rejectWithValue({
-                        message: "Please wait for sync to complete before signing out"
-                    });
-                }
-            }
-
-            // 3. Check pending operations
-            if (hasDownloads) {
-                return rejectWithValue({
-                    message: "Unable to log you out currently since some local files are yet to be uploaded. Please try again later."
-                });
-            }
-
-            if (dbUnsynced) {
-                return rejectWithValue({
-                    message: "Unable to log you out currently since some of your local changes are yet to be synced to the cloud. Please try again later."
-                });
+            if (!skipSync) {
+              // 2. Check sync status
+              if (isSyncInProgress()) {
+                  await new Promise(resolve => setTimeout(resolve, 1000));
+                  if (isSyncInProgress()) {
+                      return rejectWithValue({
+                          message: "Please wait for sync to complete before signing out"
+                      });
+                  }
+              }
+  
+              // 3. Check pending operations
+              if (hasUploads) {
+                  return rejectWithValue({
+                      message: "Unable to log you out currently since some local files are yet to be uploaded. Please try again later."
+                  });
+              }
+  
+              if (dbUnsynced) {
+                  return rejectWithValue({
+                      message: "Unable to log you out currently since some of your local changes are yet to be synced to the cloud. Please try again later."
+                  });
+              }
             }
 
             // 4. Reset database first (while we still have auth)
