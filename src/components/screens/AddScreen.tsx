@@ -19,7 +19,7 @@ export default function AddScreen() : React.JSX.Element{
   const [loadingModalVisible, setLoadingModalVisible] = useState(false);
   const { enqueueFileUpload } = useSync();
   function onFilePicked(){
-    // setLoadingModalVisible(true);
+    setLoadingModalVisible(true);
   }
     const handlePickFile = async (path?: string) => {
         try {
