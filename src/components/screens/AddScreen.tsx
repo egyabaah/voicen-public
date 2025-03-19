@@ -3,7 +3,7 @@ import FileService from "@/src/services/io/FileService";
 import { Routes } from "@/src/types/Enums";
 import { router, useLocalSearchParams } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Alert, ScrollView, StyleSheet, View } from "react-native";
+import { Alert, Platform, ScrollView, StyleSheet, View } from "react-native";
 import SingleItemCard from "../cards/SingleItemCard";
 import { useSync } from "../contexts/SyncContext";
 import LoadingModal from "../modals/LoadingModal";
@@ -18,10 +18,15 @@ export default function AddScreen() : React.JSX.Element{
   const { t } = useTranslation();
   const [loadingModalVisible, setLoadingModalVisible] = useState(false);
   const { enqueueFileUpload } = useSync();
+  function onFilePicked(){
+    // setLoadingModalVisible(true);
+  }
     const handlePickFile = async (path?: string) => {
         try {
-          setLoadingModalVisible(true);
-          const result = await FileService.pickAndMoveDocument(path);
+          if (Platform.OS === "android"){
+            setLoadingModalVisible(true);
+          }
+          const result = await FileService.pickAndMoveDocument(path, onFilePicked);
           if (result) {
             // console.log('File successfully picked and moved:', result);
             // console.log(result.path)

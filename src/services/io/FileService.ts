@@ -17,7 +17,7 @@ type TCustomResult = { uri: string, name: string, mimeType?: string};
 const supportedMimeTypes = Object.values(SupportedMimeTypes) as string[];
 
 const FileService = {
-    pickAndMoveDocument: async (filePath?: string): Promise<TFileResult | null> => {
+    pickAndMoveDocument: async (filePath?: string, onFilePicked?: ()=>void): Promise<TFileResult | null> => {
         try {
             let result: TCustomResult;
             if (filePath) {
@@ -52,6 +52,7 @@ const FileService = {
                 }
                 result = {...pickerResult.assets[0]}
             }
+            onFilePicked?.();
             // TODO: Check if mimeType is in acceptable list 
 
 
