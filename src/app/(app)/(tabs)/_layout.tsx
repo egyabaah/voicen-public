@@ -1,22 +1,20 @@
-import React, { useRef } from 'react';
 import { Tabs } from 'expo-router';
+import React from 'react';
 
 // import { ExpoTabBarIcon } from '@/src/components/navigation/TabBarIcon';
 // import { Colors } from '@/src/constants/Colors';
-import { useColorScheme } from '@/src/hooks/useColorScheme';
-import Colors from '@/src/components/ui/colors';
-import TabBarIcon from '@/src/components/navigation/components/TabBarIcon';
-import { StyleSheet, View } from 'react-native';
-import MainHeader from '@/src/components/headers/MainHeader';
-import TabBarLabel from '@/src/components/navigation/components/TabBarLabel';
-import { add_screen_title, library_screen_title, notes_screen_title } from '@/src/components/others/strings';
-import { useTranslation } from 'react-i18next';
-import MiniPlayerView from '@/src/components/views/MiniPlayerView';
-import FileMenuBottomSheetView from '@/src/components/screens/FileMenuBS';
-import { TrueSheet } from '@lodev09/react-native-true-sheet';
 import { useSheet } from '@/src/components/contexts/DefBottomSheetContext';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import MainHeader from '@/src/components/headers/MainHeader';
+import TabBarIcon from '@/src/components/navigation/components/TabBarIcon';
+import TabBarLabel from '@/src/components/navigation/components/TabBarLabel';
 import DownloadBottomSheetView from '@/src/components/screens/DownloadBS';
+import FileMenuBottomSheetView from '@/src/components/screens/FileMenuBS';
+import Colors from '@/src/components/ui/colors';
+import MiniPlayerView from '@/src/components/views/MiniPlayerView';
+import { useColorScheme } from '@/src/hooks/useColorScheme';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -34,7 +32,8 @@ export default function TabLayout() {
           tabBarLabelStyle: styles.tabBarLabel,
           tabBarStyle: styles.tabBar,
           tabBarHideOnKeyboard: true,
-          tabBarItemStyle: {height: 56}
+          tabBarItemStyle: {height: 56},
+          tabBarLabelPosition: "below-icon"
           // headerShown: false,
         }}>
         <Tabs.Screen
