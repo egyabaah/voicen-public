@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, createContext, useContext } from 'react';
 import { View } from 'react-native';
 import mobileAds, { AdsConsent, AdsConsentInfo, InterstitialAd, AdEventType, TestIds, RewardedAd, RewardedAdEventType } from 'react-native-google-mobile-ads';
-import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
+// import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
 import useIsUserInEU from '../utils/checkIfUserInEU';
 import { AdmobIds } from '../others/admobIds';
 import delay from '../utils/delay';
@@ -34,7 +34,7 @@ const disableTrackingAndClearData = async (): Promise<void> => {
 const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const [mobileAdsReady, setMobileAdsReady] = useState(false);
     const [isMobileAdsStartCalled, setMobileAdsStartCalled] = useState<boolean>(false);
-    const [permission, requestPermission] = useTrackingPermissions();
+    // const [permission, requestPermission] = useTrackingPermissions();
     const isInterstitialAdShowing = useRef(false);
     const isEUUser = useIsUserInEU();
     const isPremium = false;
@@ -84,7 +84,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         //     applyMarketResearchToGenerateAudienceInsights,
         //     developAndImproveProducts,
         // } = await AdsConsent.getUserChoices();
-        const {status} = await requestPermission();
+        // const {status} = await requestPermission();
         
         // // Check if all required permissions for personalized ads are granted
         // const isPersonalizedAdsAllowed = 
@@ -97,17 +97,17 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         // developAndImproveProducts &&
         // status === PermissionStatus.GRANTED ;
 
-        const isPersonalizedAdsAllowed = status === PermissionStatus.GRANTED ;
+        // const isPersonalizedAdsAllowed = status === PermissionStatus.GRANTED ;
         
         // AdMob requires `requestNonPersonalizedAdsOnly`, so we negate `isPersonalizedAdsAllowed`
-        const requestNonPersonalizedAdsOnly = !isPersonalizedAdsAllowed;
+        // const requestNonPersonalizedAdsOnly = !isPersonalizedAdsAllowed;
 
         setMobileAdsReady(true);
 
 
         // Initialize Interstitial Ad
         const interstitial = InterstitialAd.createForAdRequest(INTERSTITIAL_AD_UNIT, {
-            requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
+            // requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
         });
 
         interstitial.addAdEventListener(AdEventType.LOADED, () => setIsInterstitialLoaded(true));
@@ -126,7 +126,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
         // Initialize Rewarded Ad
         const rewarded = RewardedAd.createForAdRequest(REWARDED_AD_UNIT, {
-            requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
+            // requestNonPersonalizedAdsOnly: requestNonPersonalizedAdsOnly,
         });
 
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => setIsRewardedLoaded(true));
@@ -163,7 +163,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
             // Request transparency tracking
             // if (permission?.status === PermissionStatus.UNDETERMINED) {
-            const {status} = await requestPermission();
+            // const {status} = await requestPermission();
                 // if (status === PermissionStatus.GRANTED){
 
                 // }
@@ -191,7 +191,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
     useEffect(() => {
         handleConsent();
-    }, [isMobileAdsStartCalled, isPremium, isEUUser, permission]);
+    }, [isMobileAdsStartCalled, isPremium, isEUUser]);
 
     useEffect(()=>{
         if (!mobileAdsReady){
