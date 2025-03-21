@@ -43,9 +43,9 @@ export default function SettingScreen() : React.JSX.Element {
         // }
     }
 
-    const url = 'https://apps.apple.com/us/app/ug-partner/id6448349079';
-    const title = 'Past Questions App';
-    const message = 'Hello friend, kindly access all your UG past questions and also calculate your FGPA from this newly updated app.\n\nIOS:\nhttps://apps.apple.com/us/app/ug-partner/id6448349079\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.uggradespartner\n';
+    const url = Platform.OS === "ios" ? 'https://apps.apple.com/us/app/voicen/id6743101399' : 'https://play.google.com/store/apps/details?id=com.manny.voicen';
+    const title = 'Read More In Less Time';
+    const message = '🎧 Read more in less time with Voicen! Listen to PDFs, text, and more on the go. Try it now!\n\niOS:\nhttps://apps.apple.com/us/app/voicen/id6743101399\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.manny.voicen\n';
     // const icon = 'data:<data_type>/<file_extension>;base64,<base64_data>';
     const shareOptions : ShareOptions = Platform.select({
         ios: {
@@ -86,8 +86,8 @@ export default function SettingScreen() : React.JSX.Element {
 
     async function handleRate(){
         try {
-            const androidPackageName = 'com.uggradespartner';
-            const itunesItemId = 982107779;
+            const androidPackageName = 'com.manny.voicen';
+            const itunesItemId = 6743101399;
 
             const url = Platform.select({
                 android: `market://details?id=${androidPackageName}&showAllReviews=true`,
@@ -228,21 +228,21 @@ export default function SettingScreen() : React.JSX.Element {
                 <SettingsGroupView 
                     title={t("settings.group.about_title")} 
                 >
-                    {/* <SettingListItem 
+                    <SettingListItem 
                         name={t("settings.share")}
                         iconName="share-variant-outline"
                         onPress={handleShare}
-                    /> */}
+                    />
                     <SettingListItem 
                         name={t("settings.privacy_policy")}
                         iconName="eye-outline"
                         onPress={handlePrivacyPolicy}
                     />
-                    {/* <SettingListItem 
+                    <SettingListItem 
                         name={t("settings.rate")}
                         iconName="star-outline"
                         onPress={handleRate}
-                    /> */}
+                    />
                     <SettingListItem 
                         name={t("settings.contact_us")}
                         iconName="email-outline"
@@ -273,7 +273,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
-                        name={"34(0.1.1)"}
+                        name={"36(0.2.0)"}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>
