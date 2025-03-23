@@ -14,9 +14,10 @@ import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useS
 import { Margins } from "../ui/styles/styles";
 import BufferingSpinner from "../utils/BufferingSpinner";
 import { useMMKVObject } from "react-native-mmkv";
-import { TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
+import { ALL_VOICES_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
 import storage from "@/src/data/rnmmkv/storage";
 import { TVoiceObject } from "@/src/types/types";
+import { VoiceFilters } from "@/src/types/Enums";
 
 
 
@@ -24,9 +25,60 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     
     // Is sheetPresented
     const [isSheetPresented, setIsSheetPresented] = useState(false);
+
+    const [filter, setFilter] = useState<VoiceFilters>(VoiceFilters.PREMIUM);
     
-    const [sortedFinalVoicesObj] = useMMKVObject(TTS_OFFLINE_VOICES_STORAGE_KEY, storage);
-    const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || []
+    const [sortedFinalVoicesObj] = useMMKVObject(ALL_VOICES_STORAGE_KEY, storage);
+    const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
+
+    // const languagesData = useMemo(() => {return Object.keys(sortedFinalVoices)}, [sortedFinalVoices]);
+
+    const filteredSortedFinalVoices = useMemo(() => {
+        switch (filter) {
+            case VoiceFilters.ALL:
+                return sortedFinalVoices;
+            case VoiceFilters.PREMIUM:
+                return Object.fromEntries(
+                    Object.entries(sortedFinalVoices).map(([language, voices]) => [
+                        language,
+                        voices.filter(voice => voice.premium) // Filter for premium voices
+                    ]).filter(([_, voices]) => voices.length > 0) // Remove languages with no premium voices
+                );
+            case VoiceFilters.FREE:
+                return Object.fromEntries(
+                    Object.entries(sortedFinalVoices).map(([language, voices]) => [
+                        language,
+                        voices.filter(voice => !voice.premium) // Filter for free voices
+                    ]).filter(([_, voices]) => voices.length > 0) // Remove languages with no free voices
+                );
+            case VoiceFilters.OFFLINE:
+                return Object.fromEntries(
+                    Object.entries(sortedFinalVoices).map(([language, voices]) => [
+                        language,
+                        voices.filter(voice => voice.offline) // Filter for free voices
+                    ]).filter(([_, voices]) => voices.length > 0) // Remove languages with no free voices
+                );
+            default:
+                return sortedFinalVoices;
+        }
+    }, [sortedFinalVoices, filter]);
+    const languagesData = useMemo(() => {return Object.keys(filteredSortedFinalVoices)}, [filteredSortedFinalVoices, filter]);
+
+    
+    // const filteredLanguagesData = useMemo(() => {
+    //     // switch (filter) {
+    //     //     case VoiceFilters.ALL:
+    //     //         return languagesData;
+    //     //     case VoiceFilters.PREMIUM:
+    //     //         return languagesData.filter(language => filteredSortedFinalVoices[language]?.length > 0);
+    //     //     case VoiceFilters.FREE:
+    //     //         return languagesData.filter(language => filteredSortedFinalVoices[language]?.length > 0);
+    //     //     default:
+    //     //         return languagesData;
+    //     // }
+    //         return languagesData;
+    // }, [languagesData, filter, filteredSortedFinalVoices])
+
     
     
 
@@ -37,6 +89,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setIsSheetPresented(false);
     }
     
+    const handleFilterChange = (filter: VoiceFilters) => {
+        setFilter(filter);
+    }
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
@@ -55,21 +110,23 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         height,
         };
     });
-    const languagesData = useMemo(() => {return Object.keys(sortedFinalVoices)}, [sortedFinalVoices]);
     const TopComponents = useMemo(() => {
         return(
             <>
                 <Animated.View style={[disappearingViewStyle, styles.topMenuView]}>
-                    <BSTopMenu />
+                    <BSTopMenu
+                        activeFilter={filter}
+                        onFilterPress={handleFilterChange}
+                    />
                 </Animated.View>
                 <BSCurrentlySelectedVoice/>
             </>
         );
-    }, [])
+    }, [filter])
     const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
         return (
             <LanguageCardView 
-                data={sortedFinalVoices[item]} 
+                data={filteredSortedFinalVoices[item]} 
                 title={SupportedLanguages[item].language_name} 
                 cc={SupportedLanguages[item].country_code} 
             />

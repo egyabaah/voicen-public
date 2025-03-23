@@ -1,5 +1,5 @@
-import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
+import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import { State, usePlaybackState } from "react-native-track-player";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
@@ -14,26 +14,26 @@ import { Margins } from "../ui/styles/styles";
 import BoxProgressBar from "../utils/BoxProgressBar";
 import BufferingSpinner from "../utils/BufferingSpinner";
 // import Tts from "react-native-tts";
+import storage from "@/src/data/rnmmkv/storage";
 import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
 import Note from "@/src/data/wmdb/models/Note";
 import BookService from "@/src/data/wmdb/services/BookService";
 import NoteService from "@/src/data/wmdb/services/NoteService";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { TVoiceObject } from "@/src/types/types";
 import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
 import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
+import { useAd } from "../contexts/AdContext";
 import AddNoteModal from "../modals/AddNoteModal";
 import LoadingModal from "../modals/LoadingModal";
-import { DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE, SELECTED_VOICE_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
-import { eventEmitter } from "../utils/EventEmitter";
+import { ALL_VOICES_STORAGE_KEY, DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE, SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { langToLoc } from "../others/langToLoc";
-import storage from "@/src/data/rnmmkv/storage";
-import { TVoiceObject } from "@/src/types/types";
 import { SupportedLanguages } from "../others/languages";
-import { useAd } from "../contexts/AdContext";
 import delay from "../utils/delay";
+import { eventEmitter } from "../utils/EventEmitter";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
@@ -53,7 +53,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     
     async function handlePageCountReady(){
-        const sortedFinalVoicesObj = JSON.parse(storage.getString(TTS_OFFLINE_VOICES_STORAGE_KEY) || "[]");
+        const sortedFinalVoicesObj = JSON.parse(storage.getString(ALL_VOICES_STORAGE_KEY) || "[]");
         const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
         // console.log("HDPCR: ", props.language)  
         if (!props.language){

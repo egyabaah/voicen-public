@@ -2,18 +2,37 @@ import React from "react";
 import { StyleSheet, View } from "react-native";
 import BottomSheetButton from "../buttons/BottomSheetButton";
 import Colors from "../ui/colors";
+import { VoiceFilters } from "@/src/types/Enums";
+import { TBSTopMenuProps } from "@/src/types/props";
 
-export default function BSTopMenu(): React.JSX.Element {
+export default function BSTopMenu({activeFilter, onFilterPress}: TBSTopMenuProps): React.JSX.Element {
     return (
         <View style={[styles.topButtons]}>
             <BottomSheetButton
                 labelText="All"
-                onPress={() => { }}
+                onPress={() => {onFilterPress(VoiceFilters.ALL)}}
                 borderColor={Colors.general.listBottomDivider}
                 width={70}
-                isActive={true}
+                isActive={activeFilter === VoiceFilters.ALL}
             />
             <BottomSheetButton
+                labelText="Premium"
+                onPress={() => {onFilterPress(VoiceFilters.PREMIUM)}}
+                borderColor={Colors.general.listBottomDivider}
+                width={100}
+                marginLeft={10}
+                isActive={activeFilter === VoiceFilters.PREMIUM}
+            />
+            <BottomSheetButton
+                labelText="Offline"
+                onPress={() => {onFilterPress(VoiceFilters.OFFLINE)}}
+                borderColor={Colors.general.listBottomDivider}
+                width={100}
+                marginLeft={10}
+                isActive={activeFilter === VoiceFilters.OFFLINE}
+            />
+            
+            {/* <BottomSheetButton
                 labelText="Languages"
                 onPress={() => { }}
                 // borderColor={"white"}
@@ -23,7 +42,7 @@ export default function BSTopMenu(): React.JSX.Element {
                 iconSize={16}
                 marginLeft={20}
                 iconColor={Colors.general.listBottomDivider}
-            />
+            /> */}
         </View>
     )
 }

@@ -1,4 +1,4 @@
-import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "@/src/components/others/constants"
+import { ALL_VOICES_STORAGE_KEY, DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "@/src/components/others/constants"
 import addVoices from "@/src/components/utils/addVoices"
 import { initializeAndDecryptPdf } from "@/src/components/utils/initializeAndDecryptPdf"
 import storage from "@/src/data/rnmmkv/storage"
@@ -17,7 +17,13 @@ export async function initializePlayers() {
         if (Platform.OS === "android"){
             await Tts.setDefaultEngine("com.google.android.tts");
         }
-        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(TTS_OFFLINE_VOICES_STORAGE_KEY)) {
+        // New version of voices available
+        if (!storage.contains(ALL_VOICES_STORAGE_KEY) || storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION){
+            storage.delete(IS_TTS_INITIALIZED_STORAGE_KEY);
+            storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+            storage.delete(ALL_VOICES_STORAGE_KEY)
+        }
+        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
             Tts.voices().then((voices: TTTSVoiceModel[])=>{
                 
                 addVoices(voices);

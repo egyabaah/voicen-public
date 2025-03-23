@@ -90,6 +90,12 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                     </View> :
                     <></>
                 }
+                {!props.isSelected && props.voiceInfo.premium  && (
+                    <View style={styles.checkBoxView}>
+                        <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
+                    </View>) 
+                }
+
             </View>
             {props.isLastItem ? null : <Divider/>}
         </AnimatedPressable>

@@ -2,7 +2,8 @@ import React from "react";
 import { TLanguageObject, TTTSVoiceModel, TVoiceObject } from "../../types/types";
 import { SupportedLanguages, SupportedVoices } from "../others/languages";
 import storage from "@/src/data/rnmmkv/storage";
-import { TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
+import { ALL_VOICES_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "../others/constants";
+import { premiumVoices } from "../others/premiumVoices";
 
 const languageMap: Record<string, string> = {"ar-001": "ar", "bg-BG": "bg-BG", "ca-ES": "ca-ES", "cs-CZ": "cs-CZ", "da-DK": "da-DK", "de-DE": "de-DE", "el-GR": "el-GR", "en-AU": "en-AU", "en-GB": "en-GB", "en-IE": "en-IE", "en-IN": "en-IN", "en-US": "en-US", "en-ZA": "en-ZA", "es-ES": "es-ES", "es-MX": "es-MX", "fi-FI": "fi-FI", "fr-CA": "fr-CA", "fr-FR": "fr-FR", "he-IL": "he-IL", "hi-IN": "hi-IN", "hr-HR": "hr-HR", "hu-HU": "hu-HU", "id-ID": "id-ID", "it-IT": "it-IT", "ja-JP": "ja-JP", "ko-KR": "ko-KR", "ms-MY": "ms-MY", "nb-NO": "nb-NO", "nl-BE": "nl-BE", "nl-NL": "nl-NL", "pl-PL": "pl-PL", "pt-BR": "pt-BR", "pt-PT": "pt-PT", "ro-RO": "ro-RO", "ru-RU": "ru-RU", "sk-SK": "sk-SK", "sv-SE": "sv-SE", "th-TH": "th-TH", "tr-TR": "tr-TR", "uk-UA": "uk-UA", "vi-VN": "vi-VN", "zh-CN": "zh-CN", "zh-HK": "zh-HK", "zh-TW": "zh-TW", "ar-SA": "ar", "no-NO": "nb-NO"}
 // Check using Array.some method
@@ -41,7 +42,29 @@ export const sortedFinalVoices : Record<string, TVoiceObject[]> = {};
 
 export const notInstalledVoices : string[] = [];
 export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
-    const finalVoices : Record<string, TVoiceObject[]> = {}
+    const finalVoices : Record<string, TVoiceObject[]> = {};
+    // Handle premium voices
+    for (const voiceName in premiumVoices) {
+        const voice = premiumVoices[voiceName];
+        // Add the voice to each supported language
+        // Simplified voiceInfo without supported languages array
+        // const compactVoice: TVoiceObject = {...voice, supportedLanguages: undefined} 
+        const { supportedLanguages, ...compactVoice } = voice;
+        // console.log(compactVoice)
+        if (voice.supportedLanguages) {
+            for (const lang of voice.supportedLanguages) {
+                if (!finalVoices[lang]) {
+                    finalVoices[lang] = [];
+                }
+                if (voice.local && voice.local === lang) {
+                    finalVoices[lang].unshift(compactVoice);
+                    continue;
+                } else {
+                    finalVoices[lang].push(compactVoice);
+                }
+            }
+        }
+    }
     for (let voice of deviceVoices) {
         try {
             voice.language = languageMap[voice.language];
@@ -73,7 +96,13 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     })
     // console.log(notInstalledVoices)
 
+    // console.log(sortedFinalVoices);
+
     // TODO: Add result to mmkv after deleting old key
-    storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
-    storage.set(TTS_OFFLINE_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
+    // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+    // storage.set(TTS_OFFLINE_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
+    storage.delete(ALL_VOICES_STORAGE_KEY);
+    storage.delete(VOICES_VERSION_STORAGE_KEY)
+    storage.set(ALL_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
+    storage.set(VOICES_VERSION_STORAGE_KEY, VOICES_VERSION)
 }

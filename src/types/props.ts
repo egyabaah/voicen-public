@@ -15,6 +15,7 @@ import { TIconTypes, TVoiceObject } from "./types";
 import { WebViewMessageEvent } from "react-native-webview";
 import { BookFields } from "../data/wmdb/enums/ModelFields";
 import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/Keyframe";
+import { VoiceFilters } from "./Enums";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -128,6 +129,11 @@ export type TLanguageCardViewProps = {
     isExpanded?: false,
     /** Country iso code */
     cc?: string,
+}
+
+export type TBSTopMenuProps = {
+    activeFilter: VoiceFilters,
+    onFilterPress: (filter: VoiceFilters)=>void
 }
 
 export type TFileListItemCard = {
@@ -339,7 +345,9 @@ export type TBottomSheetButtonProps = {
     iconColor?: ColorValue,
     iconSize?: number,
     iconStyle?: StyleProp<ViewStyle>,
-    materialCommunity?: boolean
+    materialCommunity?: boolean,
+    rippleDuration?: number,
+    rippleColor?: ColorValue,
 
 }
 

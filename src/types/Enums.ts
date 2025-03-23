@@ -31,3 +31,9 @@ export enum Routes {
     NOTE_VIEWER_PREFIX = "/(app)/note/",
 }
 
+export enum VoiceFilters {
+    ALL = "all",
+    OFFLINE = "offline",
+    PREMIUM = "premium",
+    FREE = "free"
+}
