@@ -1,143 +1,363 @@
 {
-    "ur-PK": {
-        "language_name": "Urdu",
-        "country_code": "PK",
-        "language_local_name": "اُردُو"
+    "af-ZA": {
+        "language_name": "Afrikaans",
+        "country_code": "ZA",
+        "language_local_name": "Afrikaans"
     },
-    "en-GB": {
-        "language_name": "English",
-        "country_code": "GB",
-        "language_local_name": "English"
+    "sq-AL": {
+        "language_name": "Albanian",
+        "country_code": "AL",
+        "language_local_name": "Shqip"
     },
-    "ru-RU": {
-        "language_name": "Russian",
-        "country_code": "RU",
-        "language_local_name": "Русский"
+    "am-ET": {
+        "language_name": "Amharic",
+        "country_code": "ET",
+        "language_local_name": "አማርኛ"
     },
-    "uk-UA": {
-        "language_name": "Ukrainian",
-        "country_code": "UA",
-        "language_local_name": "Українська"
+    "ar-EG": {
+        "language_name": "Arabic",
+        "country_code": "EG",
+        "language_local_name": "العربية"
     },
-    "pl-PL": {
-        "language_name": "Polish",
-        "country_code": "PL",
-        "language_local_name": "Polski"
+    "ar-SA": {
+        "language_name": "Arabic",
+        "country_code": "SA",
+        "language_local_name": "العربية"
     },
-    "sv-SE": {
-        "language_name": "Swedish",
-        "country_code": "SE",
-        "language_local_name": "Svenska"
+    "hy-AM": {
+        "language_name": "Armenian",
+        "country_code": "AM",
+        "language_local_name": "Հայերեն"
     },
-    "en-US": {
-        "language_name": "English",
-        "country_code": "US",
-        "language_local_name": "English"
+    "az-AZ": {
+        "language_name": "Azerbaijani",
+        "country_code": "AZ",
+        "language_local_name": "Azərbaycan"
     },
-    "fr-CA": {
-        "language_name": "French",
-        "country_code": "CA",
-        "language_local_name": "Français"
-    },
-    "nl-NL": {
-        "language_name": "Dutch",
-        "country_code": "NL",
-        "language_local_name": "Nederlands"
-    },
-    "da-DK": {
-        "language_name": "Danish",
-        "country_code": "DK",
-        "language_local_name": "Dansk"
-    },
-    "en-AU": {
-        "language_name": "English",
-        "country_code": "AU",
-        "language_local_name": "English"
-    },
-    "zh-TW": {
-        "language_name": "Chinese (Traditional)",
-        "country_code": "TW",
-        "language_local_name": "繁體中文"
+    "eu-ES": {
+        "language_name": "Basque",
+        "country_code": "ES",
+        "language_local_name": "Euskara"
     },
     "bn-IN": {
         "language_name": "Bengali",
         "country_code": "IN",
         "language_local_name": "বাংলা"
     },
-    "ml-IN": {
-        "language_name": "Malayalam",
-        "country_code": "IN",
-        "language_local_name": "മലയാളം"
+    "bs-BA": {
+        "language_name": "Bosnian",
+        "country_code": "BA",
+        "language_local_name": "Bosanski"
     },
-    "tr-TR": {
-        "language_name": "Turkish",
-        "country_code": "TR",
-        "language_local_name": "Türkçe"
+    "bg-BG": {
+        "language_name": "Bulgarian",
+        "country_code": "BG",
+        "language_local_name": "български"
+    },
+    "my-MM": {
+        "language_name": "Burmese",
+        "country_code": "MM",
+        "language_local_name": "မြန်မာစာ"
+    },
+    "ca-ES": {
+        "language_name": "Catalan",
+        "country_code": "ES",
+        "language_local_name": "Català"
+    },
+    "zh-HK": {
+        "language_name": "Cantonese",
+        "country_code": "HK",
+        "language_local_name": "粤语"
     },
     "zh-CN": {
         "language_name": "Chinese (Simplified)",
         "country_code": "CN",
         "language_local_name": "简体中文"
     },
-    "ar": {
-        "language_name": "Arabic",
-        "country_code": "SA",
-        "language_local_name": "العربية"
+    "zh-TW": {
+        "language_name": "Chinese (Traditional)",
+        "country_code": "TW",
+        "language_local_name": "繁體中文"
     },
-    "vi-VN": {
-        "language_name": "Vietnamese",
-        "country_code": "VN",
-        "language_local_name": "Tiếng Việt"
+    "hr-HR": {
+        "language_name": "Croatian",
+        "country_code": "HR",
+        "language_local_name": "Hrvatski"
     },
-    "en-NG": {
+    "cs-CZ": {
+        "language_name": "Czech",
+        "country_code": "CZ",
+        "language_local_name": "Čeština"
+    },
+    "da-DK": {
+        "language_name": "Danish",
+        "country_code": "DK",
+        "language_local_name": "Dansk"
+    },
+    "nl-BE": {
+        "language_name": "Dutch",
+        "country_code": "BE",
+        "language_local_name": "Nederlands (België)"
+    },
+    "nl-NL": {
+        "language_name": "Dutch",
+        "country_code": "NL",
+        "language_local_name": "Nederlands"
+    },
+    "en-AU": {
         "language_name": "English",
-        "country_code": "NG",
+        "country_code": "AU",
         "language_local_name": "English"
     },
-    "ms-MY": {
-        "language_name": "Malay",
-        "country_code": "MY",
-        "language_local_name": "Melayu"
+    "en-CA": {
+        "language_name": "English",
+        "country_code": "CA",
+        "language_local_name": "English"
     },
-    "jv-ID": {
-        "language_name": "Javanese",
-        "country_code": "ID",
-        "language_local_name": "ꦧꦱꦗꦮ"
+    "en-HK": {
+        "language_name": "English",
+        "country_code": "HK",
+        "language_local_name": "English"
     },
-    "el-GR": {
-        "language_name": "Greek",
-        "country_code": "GR",
-        "language_local_name": "Ελληνικά"
+    "en-IN": {
+        "language_name": "English",
+        "country_code": "IN",
+        "language_local_name": "English"
+    },
+    "en-IE": {
+        "language_name": "English",
+        "country_code": "IE",
+        "language_local_name": "English"
+    },
+    "en-GB": {
+        "language_name": "English",
+        "country_code": "GB",
+        "language_local_name": "English"
+    },
+    "en-US": {
+        "language_name": "English",
+        "country_code": "US",
+        "language_local_name": "English"
+    },
+    "et-EE": {
+        "language_name": "Estonian",
+        "country_code": "EE",
+        "language_local_name": "Eesti"
     },
     "fil-PH": {
         "language_name": "Filipino",
         "country_code": "PH",
         "language_local_name": "Filipino"
     },
-    "ta-IN": {
-        "language_name": "Tamil",
-        "country_code": "IN",
-        "language_local_name": "தமிழ்"
-    },
-    "es-US": {
-        "language_name": "Spanish",
-        "country_code": "US",
-        "language_local_name": "Español"
-    },
     "fi-FI": {
         "language_name": "Finnish",
         "country_code": "FI",
         "language_local_name": "Suomi"
+    },
+    "fr-BE": {
+        "language_name": "French",
+        "country_code": "BE",
+        "language_local_name": "Français"
+    },
+    "fr-CA": {
+        "language_name": "French",
+        "country_code": "CA",
+        "language_local_name": "Français"
+    },
+    "fr-FR": {
+        "language_name": "French",
+        "country_code": "FR",
+        "language_local_name": "Français"
+    },
+    "fr-CH": {
+        "language_name": "French",
+        "country_code": "CH",
+        "language_local_name": "Français"
+    },
+    "gl-ES": {
+        "language_name": "Galician",
+        "country_code": "ES",
+        "language_local_name": "Galego"
+    },
+    "ka-GE": {
+        "language_name": "Georgian",
+        "country_code": "GE",
+        "language_local_name": "ქართული"
+    },
+    "de-AT": {
+        "language_name": "German",
+        "country_code": "AT",
+        "language_local_name": "Deutsch"
+    },
+    "de-DE": {
+        "language_name": "German",
+        "country_code": "DE",
+        "language_local_name": "Deutsch"
+    },
+    "de-CH": {
+        "language_name": "German",
+        "country_code": "CH",
+        "language_local_name": "Deutsch"
+    },
+    "el-GR": {
+        "language_name": "Greek",
+        "country_code": "GR",
+        "language_local_name": "Ελληνικά"
+    },
+    "he-IL": {
+        "language_name": "Hebrew",
+        "country_code": "IL",
+        "language_local_name": "עברית"
+    },
+    "hi-IN": {
+        "language_name": "Hindi",
+        "country_code": "IN",
+        "language_local_name": "हिन्दी"
     },
     "hu-HU": {
         "language_name": "Hungarian",
         "country_code": "HU",
         "language_local_name": "Magyar"
     },
-    "fr-FR": {
-        "language_name": "French",
-        "country_code": "FR",
-        "language_local_name": "Français"
+    "is-IS": {
+        "language_name": "Icelandic",
+        "country_code": "IS",
+        "language_local_name": "Íslenska"
+    },
+    "id-ID": {
+        "language_name": "Indonesian",
+        "country_code": "ID",
+        "language_local_name": "Bahasa Indonesia"
+    },
+    "ga-IE": {
+        "language_name": "Irish",
+        "country_code": "IE",
+        "language_local_name": "Gaeilge"
+    },
+    "it-IT": {
+        "language_name": "Italian",
+        "country_code": "IT",
+        "language_local_name": "Italiano"
+    },
+    "ja-JP": {
+        "language_name": "Japanese",
+        "country_code": "JP",
+        "language_local_name": "日本語"
+    },
+    "jv-ID": {
+        "language_name": "Javanese",
+        "country_code": "ID",
+        "language_local_name": "ꦧꦱꦗꦮ"
+    },
+    "kn-IN": {
+        "language_name": "Kannada",
+        "country_code": "IN",
+        "language_local_name": "ಕನ್ನಡ"
+    },
+    "kk-KZ": {
+        "language_name": "Kazakh",
+        "country_code": "KZ",
+        "language_local_name": "Қазақ тілі"
+    },
+    "km-KH": {
+        "language_name": "Khmer",
+        "country_code": "KH",
+        "language_local_name": "ខ្មែរ"
+    },
+    "ko-KR": {
+        "language_name": "Korean",
+        "country_code": "KR",
+        "language_local_name": "한국어"
+    },
+    "lo-LA": {
+        "language_name": "Lao",
+        "country_code": "LA",
+        "language_local_name": "ພາສາລາວ"
+    },
+    "lv-LV": {
+        "language_name": "Latvian",
+        "country_code": "LV",
+        "language_local_name": "Latviešu"
+    },
+    "lt-LT": {
+        "language_name": "Lithuanian",
+        "country_code": "LT",
+        "language_local_name": "Lietuvių"
+    },
+    "mk-MK": {
+        "language_name": "Macedonian",
+        "country_code": "MK",
+        "language_local_name": "Македонски"
+    },
+    "ms-MY": {
+        "language_name": "Malay",
+        "country_code": "MY",
+        "language_local_name": "Melayu"
+    },
+    "ml-IN": {
+        "language_name": "Malayalam",
+        "country_code": "IN",
+        "language_local_name": "മലയാളം"
+    },
+    "mt-MT": {
+        "language_name": "Maltese",
+        "country_code": "MT",
+        "language_local_name": "Malti"
+    },
+    "mn-MN": {
+        "language_name": "Mongolian",
+        "country_code": "MN",
+        "language_local_name": "Монгол"
+    },
+    "ne-NP": {
+        "language_name": "Nepali",
+        "country_code": "NP",
+        "language_local_name": "नेपाली"
+    },
+    "nb-NO": {
+        "language_name": "Norwegian Bokmål",
+        "country_code": "NO",
+        "language_local_name": "Bokmål"
+    },
+    "ps-AF": {
+        "language_name": "Pashto",
+        "country_code": "AF",
+        "language_local_name": "پښتو"
+    },
+    "fa-IR": {
+        "language_name": "Persian",
+        "country_code": "IR",
+        "language_local_name": "فارسی"
+    },
+    "pl-PL": {
+        "language_name": "Polish",
+        "country_code": "PL",
+        "language_local_name": "Polski"
+    },
+    "pt-BR": {
+        "language_name": "Portuguese",
+        "country_code": "BR",
+        "language_local_name": "Português"
+    },
+    "pt-PT": {
+        "language_name": "Portuguese",
+        "country_code": "PT",
+        "language_local_name": "Português"
+    },
+    "ro-RO": {
+        "language_name": "Romanian",
+        "country_code": "RO",
+        "language_local_name": "Română"
+    },
+    "ru-RU": {
+        "language_name": "Russian",
+        "country_code": "RU",
+        "language_local_name": "Русский"
+    },
+    "sr-RS": {
+        "language_name": "Serbian",
+        "country_code": "RS",
+        "language_local_name": "Српски"
     },
     "si-LK": {
         "language_name": "Sinhalese",
@@ -149,105 +369,90 @@
         "country_code": "SK",
         "language_local_name": "Slovenčina"
     },
-    "th-TH": {
-        "language_name": "Thai",
-        "country_code": "TH",
-        "language_local_name": "ไทย"
+    "sl-SI": {
+        "language_name": "Slovenian",
+        "country_code": "SI",
+        "language_local_name": "Slovenščina"
     },
-    "km-KH": {
-        "language_name": "Khmer",
-        "country_code": "KH",
-        "language_local_name": "ខ្មែរ"
+    "so-SO": {
+        "language_name": "Somali",
+        "country_code": "SO",
+        "language_local_name": "Soomaali"
     },
-    "cs-CZ": {
-        "language_name": "Czech",
-        "country_code": "CZ",
-        "language_local_name": "Čeština"
-    },
-    "et-EE": {
-        "language_name": "Estonian",
-        "country_code": "EE",
-        "language_local_name": "Eesti"
-    },
-    "kn-IN": {
-        "language_name": "Kannada",
-        "country_code": "IN",
-        "language_local_name": "ಕನ್ನಡ"
+    "es-MX": {
+        "language_name": "Spanish",
+        "country_code": "MX",
+        "language_local_name": "Español"
     },
     "es-ES": {
         "language_name": "Spanish",
         "country_code": "ES",
         "language_local_name": "Español"
     },
-    "te-IN": {
-        "language_name": "Telugu",
-        "country_code": "IN",
-        "language_local_name": "తెలుగు"
-    },
-    "en-IN": {
-        "language_name": "English",
-        "country_code": "IN",
-        "language_local_name": "English"
-    },
-    "hi-IN": {
-        "language_name": "Hindi",
-        "country_code": "IN",
-        "language_local_name": "हिन्दी"
-    },
-    "nb-NO": {
-        "language_name": "Norwegian Bokmål",
-        "country_code": "NO",
-        "language_local_name": "Bokmål"
-    },
-    "id-ID": {
-        "language_name": "Indonesian",
-        "country_code": "ID",
-        "language_local_name": "Bahasa Indonesia"
-    },
-    "ko-KR": {
-        "language_name": "Korean",
-        "country_code": "KR",
-        "language_local_name": "한국어"
-    },
-    "de-DE": {
-        "language_name": "German",
-        "country_code": "DE",
-        "language_local_name": "Deutsch"
-    },
-    "pt-PT": {
-        "language_name": "Portuguese",
-        "country_code": "PT",
-        "language_local_name": "Português"
-    },
-    "gu-IN": {
-        "language_name": "Gujarati",
-        "country_code": "IN",
-        "language_local_name": "ગુજરાતી"
-    },
-    "it-IT": {
-        "language_name": "Italian",
-        "country_code": "IT",
-        "language_local_name": "Italiano"
-    },
-    "zh-HK": {
-        "language_name": "Cantonese",
-        "country_code": "HK",
-        "language_local_name": "粤语"
-    },
     "su-ID": {
         "language_name": "Sundanese",
         "country_code": "ID",
         "language_local_name": "Basa Sunda"
     },
-    "ja-JP": {
-        "language_name": "Japanese",
-        "country_code": "JP",
-        "language_local_name": "日本語"
+    "sw-KE": {
+        "language_name": "Swahili",
+        "country_code": "KE",
+        "language_local_name": "Kiswahili"
     },
-    "pt-BR": {
-        "language_name": "Portuguese",
-        "country_code": "BR",
-        "language_local_name": "Português"
+    "sv-SE": {
+        "language_name": "Swedish",
+        "country_code": "SE",
+        "language_local_name": "Svenska"
+    },
+    "ta-IN": {
+        "language_name": "Tamil",
+        "country_code": "IN",
+        "language_local_name": "தமிழ்"
+    },
+    "te-IN": {
+        "language_name": "Telugu",
+        "country_code": "IN",
+        "language_local_name": "తెలుగు"
+    },
+    "th-TH": {
+        "language_name": "Thai",
+        "country_code": "TH",
+        "language_local_name": "ไทย"
+    },
+    "tr-TR": {
+        "language_name": "Turkish",
+        "country_code": "TR",
+        "language_local_name": "Türkçe"
+    },
+    "uk-UA": {
+        "language_name": "Ukrainian",
+        "country_code": "UA",
+        "language_local_name": "Українська"
+    },
+    "ur-PK": {
+        "language_name": "Urdu",
+        "country_code": "PK",
+        "language_local_name": "اُردُو"
+    },
+    "uz-UZ": {
+        "language_name": "Uzbek",
+        "country_code": "UZ",
+        "language_local_name": "Oʻzbek"
+    },
+    "vi-VN": {
+        "language_name": "Vietnamese",
+        "country_code": "VN",
+        "language_local_name": "Tiếng Việt"
+    },
+    "cy-GB": {
+        "language_name": "Welsh",
+        "country_code": "GB",
+        "language_local_name": "Cymraeg"
+    },
+    "zu-ZA": {
+        "language_name": "Zulu",
+        "country_code": "ZA",
+        "language_local_name": "isiZulu"
     },
     "bn-BD": {
         "language_name": "Bengali",
@@ -259,54 +464,9 @@
         "country_code": "IN",
         "language_local_name": "मराठी"
     },
-    "ro-RO": {
-        "language_name": "Romanian",
-        "country_code": "RO",
-        "language_local_name": "Română"
-    },
-    "ne-NP": {
-        "language_name": "Nepali",
-        "country_code": "NP",
-        "language_local_name": "नेपाली"
-    },
-    "bg-BG": {
-        "language_name": "Bulgarian",
-        "country_code": "BG",
-        "language_local_name": "български"
-    },
-    "ca-ES": {
-        "language_name": "Catalan",
-        "country_code": "ES",
-        "language_local_name": "Català"
-    },
-    "en-IE": {
-        "language_name": "English",
-        "country_code": "IE",
-        "language_local_name": "English"
-    },
-    "en-ZA": {
-        "language_name": "English",
-        "country_code": "ZA",
-        "language_local_name": "English"
-    },
-    "es-MX": {
-        "language_name": "Spanish",
-        "country_code": "MX",
-        "language_local_name": "Español"
-    },
-    "he-IL": {
-        "language_name": "Hebrew",
-        "country_code": "IL",
-        "language_local_name": "עברית"
-    },
-    "hr-HR": {
-        "language_name": "Croatian",
-        "country_code": "HR",
-        "language_local_name": "Hrvatski"
-    },
-    "nl-BE": {
-        "language_name": "Dutch",
-        "country_code": "BE",
-        "language_local_name": "Nederlands (België)"
+    "gu-IN": {
+        "language_name": "Gujarati",
+        "country_code": "IN",
+        "language_local_name": "ગુજરાતી"
     }
 }
