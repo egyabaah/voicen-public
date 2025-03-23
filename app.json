@@ -86,6 +86,12 @@
       "@react-native-firebase/crashlytics",
       "@react-native-firebase/messaging",
       [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.518268801419-pfaul4afgspefto95tg8e6s6cvrakqbt"
+        }
+      ],
+      [
         "expo-tracking-transparency",
         {
           "userTrackingPermission": "This identifier will be used to deliver personalized ads to you."
