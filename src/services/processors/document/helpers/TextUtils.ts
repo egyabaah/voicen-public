@@ -39,6 +39,11 @@ const TextUtils = {
         // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation
         // and upper case
         text = text.replace(/([?!\.]) +(['"\(\u00bf\u00A1\p{Initial_Punctuation}]+[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        // Add breaks for Chinese punctuation (。, ？, ！, ；) followed by non-quote characters
+        text = text.replace(/([。？！। ؟ ])([^”’」』\)\]\}])/gu, '$1\n$2');
+
+        // Add breaks when punctuation is inside quotes or brackets
+        text = text.replace(/([。？！। ؟ ][”’」』\)\]\}]) +/gu, '$1\n'); 
         
 
 
@@ -49,7 +54,7 @@ const TextUtils = {
 
         const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
         const acronymRegexp = /(\.)[\p{Uppercase_Letter}\p{Other_Letter}\-]+$/u
-        const ellipsisRegexp = /\.\.+/u;
+        const ellipsisRegexp = /\.\.\.+/u;
 
 
 
@@ -110,9 +115,10 @@ const TextUtils = {
         resultText = resultText.replaceAll(placeholder, ' ');
         // console.log(resultText.split('\n'))
 
-        const wordCount = resultText.split(/ +/gu).length;
+        // const wordCount = resultText.split(/ +/gu).length;
+        const wordCount = this.countWords(resultText);
 
-        const sentences = resultText.split('\n');
+        const sentences = this.filterSentences(resultText.split('\n'));
 
         return {sentences, wordCount}
     },
@@ -191,6 +197,37 @@ const TextUtils = {
     },
     isLetter(char: string): boolean {
         return char.toLowerCase() !== char.toUpperCase();
+    },
+    isOnlyPunctuation(str: string): boolean {
+        return /^[\p{P}\p{S}\s]+$/u.test(str); // Matches only punctuation, symbols, and whitespace
+    },
+    filterSentences(sentences: string[]): string[] {
+        return sentences.filter(sentence => sentence.trim() && !this.isOnlyPunctuation(sentence.trim()));
+    },
+    countWords(text: string) : number {
+        let wordCount = 0;
+    
+        // 1️⃣ Match words in space-separated languages (English, Hindi, etc.)
+        // const spaceSeparatedWords = text.match(/[\p{L}\p{N}_]+/gu);
+        // if (spaceSeparatedWords) {
+        //     wordCount += spaceSeparatedWords.length;
+        // }
+    
+        // // 2️⃣ Match characters in Chinese, Japanese, and Thai (which don't use spaces)
+        // const cjkWords = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu);
+        // if (cjkWords) {
+        //     wordCount += cjkWords.length; // Count each character as a separate word (quick hack)
+        // }
+
+        // 1️⃣ Single regex to match both space-separated words & non-space languages
+        const matches = text.match(/[\p{L}\p{N}_]+|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu);
+        
+        // 2️⃣ Count valid matches
+        if (matches) {
+            wordCount = matches.length;
+        }
+    
+        return wordCount;
     }
 };
 
