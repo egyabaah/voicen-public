@@ -9,18 +9,38 @@ import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
 import { DatabaseProvider } from "@nozbe/watermelondb/react";
 import { Redirect, Stack } from "expo-router";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { StyleSheet } from "react-native";
+import { Platform, StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
+import Purchases, { LOG_LEVEL } from 'react-native-purchases';
+import { REVENUECAT_APPLE_API_KEY, REVENUECAT_GOOGLE_API_KEY } from "@/src/components/others/constants";
+import { presentPaywall, presentPaywallIfNeeded } from "@/src/components/purchases/presentPayWall";
 
 export default function AppLayout() {
     const session = useSelector((state: RootState) => state.auth.session)
     const { t } = useTranslation();
+    useEffect(()=>{
+        if (session) {
+            const userId = session.user.id;
+            // Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
+            Purchases.setLogLevel(LOG_LEVEL.DEBUG);
+
+            if (Platform.OS === 'ios') {
+                Purchases.configure({apiKey: REVENUECAT_APPLE_API_KEY, appUserID: userId});
+            } else if (Platform.OS === 'android') {
+                Purchases.configure({apiKey: REVENUECAT_GOOGLE_API_KEY, appUserID: userId});
+            }
+
+        }
+    }, [session])
+
     if (!session) {
         // On web, static rendering will stop here as the user is not authenticated
         // in the headless Node process that the pages are rendered in.
         return <Redirect href={Routes.AUTH} />;
     }
+
 
     // This layout can be deferred because it's not the root layout.
     return (
