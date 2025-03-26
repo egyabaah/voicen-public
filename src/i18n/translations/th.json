@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "เข้าสู่ระบบ",
     "sign_up_label": "ลงทะเบียน",
+    "skip_login_label": "ข้ามการเข้าสู่ระบบ",
     "reset_password_label": "รีเซ็ตรหัสผ่าน",
     "already_have_account_text": "มีบัญชีอยู่แล้วใช่ไหม?",
     "email_label": "อีเมล",

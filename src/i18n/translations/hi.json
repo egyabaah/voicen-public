@@ -1,7 +1,7 @@
 {
   "add": {
     "text_title": "मूलपाठ",
-    "text_subtitle": "सुनने के लिए टेक्स्ट टाइप या पेस्ट करें",
+    "text_subtitle": "सुनने के लिए टेक्स्ट टाइप करें या पेस्ट करें",
     "link_title": "वेब लिंक चिपकाएँ",
     "link_subtitle": "किसी भी वेबसाइट की सामग्री सुनें",
     "document_title": "दस्तावेज़ जोड़ें",
@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "लॉग इन करें",
     "sign_up_label": "पंजीकरण करवाना",
+    "skip_login_label": "लॉगिन छोड़ दें",
     "reset_password_label": "पासवर्ड रीसेट",
     "already_have_account_text": "क्या आपके पास पहले से एक खाता मौजूद है?",
     "email_label": "ईमेल",
@@ -68,7 +69,7 @@
     "password_required": "पासवर्ड आवश्यक है",
     "password_length_error": "पासवर्ड कम से कम 8 वर्णों का होना चाहिए",
     "validation_error_title_text": "सत्यापन त्रुटि",
-    "verification_required_error_title_text": "सत्यापन आवश्यक है",
+    "verification_required_error_title_text": "सत्यापन आवश्यक",
     "verification_required_error_message_text": "कृपया ईमेल सत्यापन के लिए अपना इनबॉक्स जांचें!"
   },
   "sliders": {
@@ -97,7 +98,7 @@
     "terms_of_service": "सेवा की शर्तें",
     "privacy_policy": "गोपनीयता नीति",
     "language": "भाषा",
-    "share": "शेयर करें",
+    "share": "आवाज़ साझा करें",
     "rate": "रेटिंग आवाज़",
     "contact_us": "हमसे संपर्क करें",
     "restore_purchase": "पुनःस्थापन क्रय",

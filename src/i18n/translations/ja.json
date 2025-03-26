@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "ログイン",
     "sign_up_label": "登録する",
+    "skip_login_label": "ログインをスキップ",
     "reset_password_label": "パスワードをリセット",
     "already_have_account_text": "すでにアカウントをお持ちですか?",
     "email_label": "メール",

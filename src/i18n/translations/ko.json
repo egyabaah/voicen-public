@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "로그인",
     "sign_up_label": "등록하다",
+    "skip_login_label": "로그인 건너뛰기",
     "reset_password_label": "비밀번호 재설정",
     "already_have_account_text": "이미 계정이 있으신가요?",
     "email_label": "이메일",

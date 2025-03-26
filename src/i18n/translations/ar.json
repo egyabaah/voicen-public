@@ -9,17 +9,17 @@
     "list_documents_title": "جميع ملفات PDF الموجودة على جهازك",
     "list_documents_subtitle": "قم بإدراج جميع ملفات PDF الموجودة على جهازك",
     "scan_title": "لصق رابط الويب",
-    "scan_subtitle": "قم بلصق رابط لأي موقع للاستماع إلى محتواه",
+    "scan_subtitle": "ألصق رابطًا لأي موقع ويب للاستماع إلى محتواه",
     "screen_title": "يضيف",
     "screen_loading_modal_text": "تحضير الوثيقة...",
     "input_text_placeholder": "اكتب أو الصق أو حرر النص هنا للاستماع إليه"
   },
   "banners": {
     "upgrade_title": "الترقية إلى الإصدار المميز",
-    "upgrade_subtitle": "استمتع بإمكانية الوصول غير المحدود إلى جميع الميزات",
+    "upgrade_subtitle": "استمتع بوصول غير محدود إلى جميع الميزات",
     "new_features_title": "الميزات الجديدة",
-    "new_features_subtitle": "• الوضع الداكن \n• الأصوات غير المتصلة بالإنترنت",
-    "special_offer_title": "العروض الخاصة",
+    "new_features_subtitle": "• الوضع المظلم \n• الأصوات غير المتصلة بالإنترنت",
+    "special_offer_title": "عروض خاصة",
     "special_offer_subtitle": "قريباً...",
     "more_title": "المزيد قادم",
     "more_subtitle": ""
@@ -42,11 +42,12 @@
   },
   "onboarding": {
     "welcome_label": "مرحباً بكم في Voicen",
-    "subtitle_label": "اكتشف كيف يعطي Voicen صوتًا لنصك. غيّر طريقة تجربتك للمستندات من خلال الاستماع أثناء التنقل. سجل الآن وأضف الحيوية إلى نصك!"
+    "subtitle_label": "اكتشف كيف يعطي Voicen صوتًا لنصك. غيّر تجربة الاستماع إلى المستندات من خلال الاستماع أثناء التنقل. سجّل الآن وأضفِ الحيوية إلى نصك!"
   },
   "auth": {
     "login_label": "تسجيل الدخول",
     "sign_up_label": "يسجل",
+    "skip_login_label": "تخطي تسجيل الدخول",
     "reset_password_label": "إعادة تعيين كلمة المرور",
     "already_have_account_text": "هل لديك حساب بالفعل؟",
     "email_label": "بريد إلكتروني",
@@ -56,7 +57,7 @@
     "signup_intro_title": "إنشاء حساب",
     "signup_intro_subtitle": "قم بإنشاء حساب الآن لإعطاء صوت لنصك",
     "login_intro_title": "مرحبًا بعودتك!",
-    "login_intro_subtitle": "قم بتسجيل الدخول للوصول إلى حسابك ومتابعة من حيث توقفت.",
+    "login_intro_subtitle": "قم بتسجيل الدخول للوصول إلى حسابك ومتابعة ما توقفت عنده.",
     "reset_password_intro_title": "إعادة تعيين كلمة المرور",
     "reset_password_intro_subtitle": "الرجاء إدخال البريد الإلكتروني الذي قمت بإنشاء حسابك به.",
     "forgot_password_intro_title": "هل نسيت كلمة السر؟",
@@ -78,9 +79,9 @@
     "pitch_text_view_label": "يقذف:"
   },
   "home": {
-    "no_item_text": "لم تتم إضافة أي مستند بعد. انقر فوق زر الإضافة لإضافة مستند.",
-    "recently_added_text": "تمت الإضافة مؤخرًا",
-    "currently_reading_text": "قراءه حاليا"
+    "no_item_text": "لم تتم إضافة أي مستند بعد. انقر فوق زر إضافة لإضافة مستند.",
+    "recently_added_text": "تمت إضافتها مؤخرًا",
+    "currently_reading_text": "قراءتي حاليا"
   },
   "settings": {
     "upgrade_to_premium_text": "الترقية إلى الإصدار المميز",
@@ -98,7 +99,7 @@
     "privacy_policy": "سياسة الخصوصية",
     "language": "لغة",
     "share": "شارك فويسين",
-    "rate": "قيم فويسين",
+    "rate": "معدل الصوت",
     "contact_us": "اتصل بنا",
     "restore_purchase": "استعادة الشراء",
     "log_out": "تسجيل الخروج",
@@ -147,9 +148,9 @@
   },
   "alert": {
     "add_text_input_dialog_error_title": "حقل مطلوب",
-    "add_text_input_dialog_error_message": "الرجاء إدخال عنوان للمواصلة.",
+    "add_text_input_dialog_error_message": "الرجاء إدخال عنوان للمتابعة.",
     "input_text_dialog_error_title": "المدخلات المطلوبة",
-    "input_text_dialog_error_message": "يرجى إدخال بعض النص قبل الاستمرار.",
+    "input_text_dialog_error_message": "الرجاء إدخال بعض النص قبل الاستمرار.",
     "add_document_error": "فشل في إضافة المستند المحدد. من فضلك حاول مرة أخرى."
   },
   "general": {
@@ -158,7 +159,7 @@
     "success_text": "نجاح",
     "attention_text": "انتباه",
     "warning_text": "تحذير",
-    "last_modified_text": "تم التعديل الأخير",
+    "last_modified_text": "آخر تعديل",
     "created_at_text": "تم إنشاؤه في"
   }
 }

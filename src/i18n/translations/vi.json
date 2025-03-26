@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "Đăng nhập",
     "sign_up_label": "Đăng ký",
+    "skip_login_label": "Bỏ qua Đăng nhập",
     "reset_password_label": "Đặt lại mật khẩu",
     "already_have_account_text": "Bạn đã có tài khoản?",
     "email_label": "E-mail",
@@ -91,7 +92,7 @@
       "account_title": "TÀI KHOẢN",
       "build_title": "XÂY DỰNG"
     },
-    "daily_tts_usage": "Sử dụng TTS hàng ngày",
+    "daily_tts_usage": "Sử dụng TTS hằng ngày",
     "dark_mode": "Chế độ tối",
     "version": "Phiên bản",
     "terms_of_service": "Điều khoản dịch vụ",
@@ -114,7 +115,7 @@
   },
   "search": {
     "home_placeholder": "Tìm kiếm...",
-    "library_placeholder": "Tìm kiếm trong thư viện..."
+    "library_placeholder": "Tìm kiếm trong Thư viện..."
   },
   "player": {
     "speed_label_text": "Tốc độ",

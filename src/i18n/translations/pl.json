@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "Login",
     "sign_up_label": "Rejestr",
+    "skip_login_label": "Pomiń logowanie",
     "reset_password_label": "Zresetuj hasło",
     "already_have_account_text": "Masz już konto?",
     "email_label": "E-mail",

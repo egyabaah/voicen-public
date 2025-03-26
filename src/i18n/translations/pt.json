@@ -16,7 +16,7 @@
   },
   "banners": {
     "upgrade_title": "Atualize para Premium",
-    "upgrade_subtitle": "Aproveite o acesso ilimitado a todos os recursos",
+    "upgrade_subtitle": "Aproveite acesso ilimitado a todos os recursos",
     "new_features_title": "Novos recursos",
     "new_features_subtitle": "• Modo escuro \n• Vozes offline",
     "special_offer_title": "Ofertas especiais",
@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "Conecte-se",
     "sign_up_label": "Registrar",
+    "skip_login_label": "Pular Login",
     "reset_password_label": "Redefinir senha",
     "already_have_account_text": "Já tem uma conta?",
     "email_label": "E-mail",

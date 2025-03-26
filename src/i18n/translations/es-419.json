@@ -5,9 +5,9 @@
     "link_title": "Pegar un enlace web",
     "link_subtitle": "Escuche el contenido de cualquier sitio web",
     "document_title": "Agregar un documento",
-    "document_subtitle": "Añade un archivo PDF o TXT desde tu dispositivo",
+    "document_subtitle": "Agregue un archivo PDF o TXT desde su dispositivo",
     "list_documents_title": "Todos los archivos PDF en su dispositivo",
-    "list_documents_subtitle": "Listar todos los archivos PDF en su dispositivo",
+    "list_documents_subtitle": "Lista todos los archivos PDF en tu dispositivo",
     "scan_title": "Pegar un enlace web",
     "scan_subtitle": "Pegue un enlace a cualquier sitio web para escuchar su contenido.",
     "screen_title": "Agregar",
@@ -16,7 +16,7 @@
   },
   "banners": {
     "upgrade_title": "Actualizar a Premium",
-    "upgrade_subtitle": "Disfrute de acceso ilimitado a todas las funciones.",
+    "upgrade_subtitle": "Disfrute de acceso ilimitado a todas las funciones",
     "new_features_title": "Nuevas funciones",
     "new_features_subtitle": "• Modo oscuro \n• Voces sin conexión",
     "special_offer_title": "Ofertas especiales",
@@ -42,11 +42,12 @@
   },
   "onboarding": {
     "welcome_label": "Bienvenido a Voicen",
-    "subtitle_label": "Descubre cómo Voicen da voz a tu texto. Transforme la forma en que escucha sus documentos mientras está en movimiento. ¡Regístrese ahora y dé vida a sus textos!"
+    "subtitle_label": "Descubre cómo Voicen da voz a tu texto. Transforma tu experiencia con los documentos escuchándolos dondequiera que estés. ¡Regístrate ahora y dale vida a tus textos!"
   },
   "auth": {
     "login_label": "Acceso",
     "sign_up_label": "Registro",
+    "skip_login_label": "Saltar inicio de sesión",
     "reset_password_label": "Restablecer contraseña",
     "already_have_account_text": "¿Ya tienes una cuenta?",
     "email_label": "Correo electrónico",
@@ -56,7 +57,7 @@
     "signup_intro_title": "Crear una cuenta",
     "signup_intro_subtitle": "Crea una cuenta ahora para darle voz a tu texto",
     "login_intro_title": "¡Bienvenido de nuevo!",
-    "login_intro_subtitle": "Inicia sesión para acceder a tu cuenta y continuar donde lo dejaste.",
+    "login_intro_subtitle": "Inicie sesión para acceder a su cuenta y continuar donde lo dejó.",
     "reset_password_intro_title": "Restablecer contraseña",
     "reset_password_intro_subtitle": "Por favor ingrese el correo electrónico con el que creó su cuenta.",
     "forgot_password_intro_title": "¿Has olvidado tu contraseña?",
@@ -125,7 +126,7 @@
     "edit_note_label_text": "Editar nota",
     "title_label": "Título",
     "add_text_input_add_title_placeholder": "Introduzca el título del texto",
-    "edit_note_note_title_placeholder_text": "Introducir título de la nota",
+    "edit_note_note_title_placeholder_text": "Introduzca el título de la nota",
     "edit_note_note_description_label": "Nota",
     "edit_note_note_description_placeholder_text": "Introducir nota",
     "save_text": "AHORRAR",
@@ -149,8 +150,8 @@
     "add_text_input_dialog_error_title": "Campo obligatorio",
     "add_text_input_dialog_error_message": "Introduzca un título para continuar.",
     "input_text_dialog_error_title": "Entrada requerida",
-    "input_text_dialog_error_message": "Por favor, introduzca algún texto antes de continuar.",
-    "add_document_error": "No se pudo agregar el documento seleccionado. Por favor, inténtalo de nuevo."
+    "input_text_dialog_error_message": "Ingrese algún texto antes de continuar.",
+    "add_document_error": "No se pudo agregar el documento seleccionado. Por favor, inténtelo de nuevo."
   },
   "general": {
     "continue_text": "Continuar",

@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "Giriş yapmak",
     "sign_up_label": "Kayıt olmak",
+    "skip_login_label": "Girişi atla",
     "reset_password_label": "Şifreyi sıfırla",
     "already_have_account_text": "Zaten bir hesabınız var mı?",
     "email_label": "E-posta",

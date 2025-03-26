@@ -16,8 +16,8 @@
   },
   "banners": {
     "upgrade_title": "Upgrade auf Premium",
-    "upgrade_subtitle": "Genießen Sie uneingeschränkten Zugriff auf alle Funktionen",
-    "new_features_title": "Neue Features",
+    "upgrade_subtitle": "Genießen Sie unbegrenzten Zugriff auf alle Funktionen",
+    "new_features_title": "Neue Funktionen",
     "new_features_subtitle": "• Dunkler Modus \n• Offline-Stimmen",
     "special_offer_title": "Sonderangebote",
     "special_offer_subtitle": "Demnächst verfügbar...",
@@ -42,11 +42,12 @@
   },
   "onboarding": {
     "welcome_label": "Willkommen bei Voicen",
-    "subtitle_label": "Entdecken Sie, wie Voicen Ihrem Text eine Stimme verleiht. Verändern Sie Ihr Dokumentenerlebnis, indem Sie unterwegs zuhören. Melden Sie sich jetzt an und erwecken Sie Ihren Text zum Leben!"
+    "subtitle_label": "Entdecken Sie, wie Voicen Ihrem Text eine Stimme verleiht. Erleben Sie Dokumente ganz neu, indem Sie sie unterwegs anhören. Melden Sie sich jetzt an und erwecken Sie Ihren Text zum Leben!"
   },
   "auth": {
     "login_label": "Login",
     "sign_up_label": "Registrieren",
+    "skip_login_label": "Anmeldung überspringen",
     "reset_password_label": "Passwort zurücksetzen",
     "already_have_account_text": "Hast du schon ein Konto?",
     "email_label": "E-Mail",
@@ -61,11 +62,11 @@
     "reset_password_intro_subtitle": "Bitte geben Sie die E-Mail-Adresse ein, mit der Sie Ihr Konto erstellt haben.",
     "forgot_password_intro_title": "Passwort vergessen?",
     "forgot_password_intro_subtitle": "Geben Sie Ihre E-Mail-Adresse ein und wir senden Ihnen einen Link zum Zurücksetzen Ihres Passworts.",
-    "sign_up_error_title": "Fehler bei der Anmeldung",
+    "sign_up_error_title": "Anmeldefehler",
     "login_error_title": "Anmeldefehler",
     "unexpected_error_text": "Ein unerwarteter Fehler ist aufgetreten",
     "email_required": "E-Mail ist erforderlich",
-    "password_required": "Passwort erforderlich ist",
+    "password_required": "Passwort erforderlich",
     "password_length_error": "Das Passwort muss mindestens 8 Zeichen lang sein",
     "validation_error_title_text": "Validierungsfehler",
     "verification_required_error_title_text": "Überprüfung erforderlich",
@@ -80,7 +81,7 @@
   "home": {
     "no_item_text": "Noch kein Dokument hinzugefügt. Klicken Sie auf die Schaltfläche „Hinzufügen“, um ein Dokument hinzuzufügen.",
     "recently_added_text": "Kürzlich hinzugefügt",
-    "currently_reading_text": "Derzeitiger Lesevorgang"
+    "currently_reading_text": "Derzeit lesen"
   },
   "settings": {
     "upgrade_to_premium_text": "Upgrade auf Premium",
@@ -97,13 +98,13 @@
     "terms_of_service": "Servicebedingungen",
     "privacy_policy": "Datenschutzrichtlinie",
     "language": "Sprache",
-    "share": "Teilen Voicen",
+    "share": "Voicen teilen",
     "rate": "Bewerten Sie Voicen",
     "contact_us": "Kontaktieren Sie uns",
     "restore_purchase": "Kauf wiederherstellen",
-    "log_out": "Ausloggen",
+    "log_out": "Abmelden",
     "delete_account": "Konto löschen",
-    "auto_start_reading": "Dokument automatisch vorlesen lassen",
+    "auto_start_reading": "Dokument automatisch lesen",
     "modal_signout_loading_text": "Abmelden..."
   },
   "bottom_tab": {

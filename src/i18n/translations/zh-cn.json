@@ -47,6 +47,7 @@
   "auth": {
     "login_label": "登录",
     "sign_up_label": "登记",
+    "skip_login_label": "跳过登录",
     "reset_password_label": "重置密码",
     "already_have_account_text": "已有账户？",
     "email_label": "电子邮件",
@@ -78,7 +79,7 @@
     "pitch_text_view_label": "沥青："
   },
   "home": {
-    "no_item_text": "尚未添加任何文档。单击添加按钮来添加文档。",
+    "no_item_text": "尚未添加任何文档。单击添加按钮添加文档。",
     "recently_added_text": "最近添加",
     "currently_reading_text": "目前正在阅读"
   },
