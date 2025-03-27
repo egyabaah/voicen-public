@@ -1,3 +1,4 @@
+import React from "react";
 import AdProvider from "@/src/components/contexts/AdContext";
 import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
 import { SyncProvider } from "@/src/components/contexts/SyncContext";
@@ -8,37 +9,25 @@ import { database } from "@/src/data/wmdb/database";
 import { RootState } from "@/src/state/redux/store";
 import { Routes } from "@/src/types/Enums";
 import { DatabaseProvider } from "@nozbe/watermelondb/react";
-import { Redirect, Stack } from "expo-router";
-import { useEffect } from "react";
+import { Redirect, router, Stack } from "expo-router";
 import { useTranslation } from "react-i18next";
-import { Platform, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
-import Purchases, { LOG_LEVEL } from 'react-native-purchases';
-import { REVENUECAT_APPLE_API_KEY, REVENUECAT_GOOGLE_API_KEY } from "@/src/components/others/constants";
-import { presentPaywall, presentPaywallIfNeeded } from "@/src/components/purchases/presentPayWall";
+import { HeaderBackButton } from "@react-navigation/elements";
 
 export default function AppLayout() {
     const session = useSelector((state: RootState) => state.auth.session)
     const { t } = useTranslation();
-    useEffect(()=>{
-        if (session) {
-            const userId = session.user.id;
-            // Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
-            Purchases.setLogLevel(LOG_LEVEL.DEBUG);
-
-            if (Platform.OS === 'ios') {
-                Purchases.configure({apiKey: REVENUECAT_APPLE_API_KEY, appUserID: userId});
-            } else if (Platform.OS === 'android') {
-                Purchases.configure({apiKey: REVENUECAT_GOOGLE_API_KEY, appUserID: userId});
-            }
-
-        }
-    }, [session])
 
     if (!session) {
         // On web, static rendering will stop here as the user is not authenticated
         // in the headless Node process that the pages are rendered in.
         return <Redirect href={Routes.AUTH} />;
+    }
+
+
+    const NavigateToHomeBackButton = () => {
+        return <HeaderBackButton onPress={()=>router.replace(Routes.HOME)}/>
     }
 
 
@@ -61,7 +50,8 @@ export default function AppLayout() {
                                 options={{ 
                                     headerShown: true,
                                     headerTitle: "", 
-                                    headerBackTitle: "Back"
+                                    headerBackTitle: "Back",
+                                    headerLeft: NavigateToHomeBackButton
                                 }} 
                             />
                             <Stack.Screen 

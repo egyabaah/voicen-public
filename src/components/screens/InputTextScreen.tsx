@@ -53,7 +53,7 @@ async function handleTextChange(newText: string) {
                 enqueueFileUpload(book.id);
                 // console.log('Document added to library:', book);
                 // Makes back button redirect to home
-                await router.replace(Routes.HOME);
+                // await router.replace(Routes.HOME);
                 router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
                 setLoadingModalVisible(false);
                 return;

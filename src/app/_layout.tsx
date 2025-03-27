@@ -1,6 +1,6 @@
 import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
-import { Redirect, router, Slot, Stack } from 'expo-router';
+import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect,  } from 'react';
 import 'react-native-reanimated';
@@ -14,7 +14,6 @@ import { supabase } from '@/src/services/supabase/supabase';
 import { setAuthState } from '@/src/state/redux/auth/authSlice';
 import { AuthChangeEvent, Session } from '@supabase/supabase-js';
 import initializePlayersAsync from '../services/playback/initializeEngines';
-import { Routes } from '../types/Enums';
 import "@/src/i18n";
 import { Linking, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -37,8 +36,8 @@ SplashScreen.preventAutoHideAsync();
 
 Sentry.init({
   dsn: 'REDACTED_SENTRY_DSN',
-  debug: true, // If `true`, Sentry will try to print out useful debugging information if something goes wrong with sending the event. Set it to `false` in production
-  tracesSampleRate: 1.0, // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing. Adjusting this value in production.
+  debug: __DEV__, // If `true`, Sentry will try to print out useful debugging information if something goes wrong with sending the event. Set it to `false` in production
+  tracesSampleRate: __DEV__ ? 1.0 : 0.2, // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing. Adjusting this value in production.
   // profilesSampleRate: 1.0,
   integrations: [
     // Pass integration
@@ -51,7 +50,7 @@ Sentry.init({
 function AppContent() : React.JSX.Element {
   const dispatch = useDispatch();
   const userSession = useSelector((state: RootState) => state.auth.session);
-  const { hasShareIntent, shareIntent } = useShareIntentContext();
+  const { hasShareIntent, shareIntent, resetShareIntent } = useShareIntentContext();
   const isConnected = useNetInfo().isConnected;
   useEffect(() => {
       
@@ -77,6 +76,8 @@ function AppContent() : React.JSX.Element {
     if (hasShareIntent){
       // console.log("SHARE INTENT: ", shareIntent);
       shareIntentHandler(shareIntent);
+      resetShareIntent();
+      
     }
     
   }, [hasShareIntent])
