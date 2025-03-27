@@ -30,7 +30,7 @@ export default function SettingScreen() : React.JSX.Element {
     const MMKV = useMMKV({id: "general"});
     const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
     const [loading, setLoading] = useState(false);
-    const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Loading..."
+    const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Anonymous" || "Loading..."
     const [loadingModalText, setLoadingModalText] = useState(t("settings.modal_signout_loading_text"));
 
     const appLanguageBSRef = useRef<TrueSheet>(null);

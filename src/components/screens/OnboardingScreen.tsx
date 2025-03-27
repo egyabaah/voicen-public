@@ -1,22 +1,23 @@
-import React from "react";
-import { ScrollView, StyleSheet, Text, View } from "react-native";
-import { FontStyles, Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
-import { login_label, onboarding_subtitle_label, onboarding_welcome_label, sign_up_label } from "../others/strings";
-import GeneralStyles from "../ui/styles/generalStyles";
-import PrimaryButton from "../buttons/PrimaryButton";
-import SecondaryButton from "../buttons/SecondaryButton";
-import { TOnboardingProps } from "../../types/props";
-import { router } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { Routes } from "@/src/types/Enums";
 import { Image } from 'expo-image';
+import { router } from "expo-router";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
-
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
+import PrimaryButton from "../buttons/PrimaryButton";
+import SecondaryButton from "../buttons/SecondaryButton";
+import Colors from "../ui/colors";
+import GeneralStyles from "../ui/styles/generalStyles";
+import { FontStyles, Margins } from "../ui/styles/styles";
+import { supabase } from "@/src/services/supabase/supabase";
+import { getDeviceId } from "../utils/getDeviceId";
 
 export default function OnboardingScreen(): React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();
     const { t } = useTranslation();
+    const [isLoading, setIsLoading] = useState(false);
+
     function navigateToLoginScreen(){
         // navigation.navigate("Login")
         router.push(Routes.SIGNIN)
@@ -25,6 +26,36 @@ export default function OnboardingScreen(): React.JSX.Element {
         // navigation.navigate("Login")
         router.push(Routes.SIGNUP)
     }
+    async function handleAnonymousLogin(){
+        try {
+
+            setIsLoading(true);
+            const did = await getDeviceId();
+
+            const { data, error } = await supabase.auth.signInAnonymously({
+                options: {
+                    data: {
+                        did: did
+                    }
+                }
+            });
+
+            // console.log("SS: ", data.session?.expires_in)
+            if (error) {
+                throw error;
+            }
+
+            // Success case - handled by auth state listener
+        } catch (error: any) {
+            Alert.alert(
+                t("auth.login_error_title"),
+                error.message || t("auth.unexpected_error_text")
+            );
+            console.error('SignIn Error:', error);
+        } finally {
+            setIsLoading(false);
+        }
+    } 
     return (
         <ScrollView 
             style={[
@@ -47,11 +78,27 @@ export default function OnboardingScreen(): React.JSX.Element {
                     labelText={t("auth.login_label")} 
                     onPress={navigateToLoginScreen}
                     pressableStyle={styles.zeroMarginsButtons}
+                    disabled={isLoading}
                 />
                 <SecondaryButton 
                     labelText={t("auth.sign_up_label")} 
                     onPress={navigateToSignupScreen}
                     pressableStyle={styles.zeroMarginsButtons}
+                    disabled={isLoading}
+                />
+            </View>
+            <View style={[styles.ctaButtonsView, {marginTop: 0, flexDirection: "column"}]}>
+                <Text style={[GeneralStyles.titleText, {marginVertical: Margins.l}]}>OR</Text>
+                {isLoading && (
+                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                )}
+                <SecondaryButton 
+                    // labelText={"Continue as Guest"} 
+                    labelText={t("auth.skip_login_label")} 
+                    onPress={handleAnonymousLogin}
+                    pressableStyle={styles.zeroMarginsButtons}
+                    width={"80%"}
+                    disabled={isLoading}
                 />
             </View>
         </ScrollView>

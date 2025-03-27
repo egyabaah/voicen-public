@@ -14,6 +14,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import delay from "../utils/delay";
+import { getDeviceId } from "../utils/getDeviceId";
 
 export default function SignUpScreen () : React.JSX.Element {
     const { t } = useTranslation();
@@ -55,10 +56,17 @@ export default function SignUpScreen () : React.JSX.Element {
             setIsLoading(true);
             moveFocusTo("lose"); // Blur all inputs
             // await delay(20000)
+            const did = await getDeviceId();
+
 
             const { data, error } = await supabase.auth.signUp({
                 email: email.trim(),
                 password: password,
+                options:{
+                    data: {
+                        did: did
+                    }
+                }
             });
 
             if (error) {

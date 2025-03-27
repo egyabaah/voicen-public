@@ -44,7 +44,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const isProcessingDownloadRef = useRef(false);
     const retryCountRef = useRef(0);
     const uploadDownloadQueue = useRef<number[]>([]);
-    const user = useSelector((state: RootState) => state.auth.user)
+    const user = useSelector((state: RootState) => state.auth.session?.user);
     const isUploading = useRef(false);
     const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
     const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
@@ -84,6 +84,13 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         if (isSyncingRef.current === false) {
             uploadDownloadQueue.current = [];
             try {
+                // Do not sync anonymous user's files
+                if (user && user.is_anonymous){
+                    // console.log("NOT SYNCING")
+                    setIdsToBeDownloaded([]);
+                    setIdsToBeUploaded([]);
+                    return;
+                }
                 isSyncingRef.current = true;
                 // console.log("Syncing...");
                 if (!user?.id){
