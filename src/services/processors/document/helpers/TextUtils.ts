@@ -39,17 +39,19 @@ const TextUtils = {
         // Add breaks for sentences that end with some sort of punctuation are followed by a sentence starter punctuation
         // and upper case
         text = text.replace(/([?!\.]) +(['"\(\u00bf\u00A1\p{Initial_Punctuation}]+[\s]*[\p{Uppercase_Letter}\p{Other_Letter}])/gu, '$1\n$2');
+        
         // Add breaks for Chinese punctuation (。, ？, ！, ；) followed by non-quote characters
-        text = text.replace(/([。？！। ؟ ])([^”’」』\)\]\}])/gu, '$1\n$2');
+        text = text.replace(/([。？！।؟]+)([^”’」』\)\]\}])/gu, '$1\n$2');
 
-        // Add breaks when punctuation is inside quotes or brackets
-        text = text.replace(/([。？！। ؟ ][”’」』\)\]\}]) +/gu, '$1\n'); 
+        // // Add breaks when punctuation is inside quotes or brackets
+        // text = text.replace(/([。？！। ؟ ][”’」』\)\]\}]) +/gu, '$1\n$2'); 
         
 
 
 
         // Special punctuation cases are covered. Check all remaining periods
         const words = text.split(/ +/gu);
+        // console.log(text);
         let resultText = '';
 
         const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
@@ -119,6 +121,7 @@ const TextUtils = {
         const wordCount = this.countWords(resultText);
 
         const sentences = this.filterSentences(resultText.split('\n'));
+        // console.log("SENTENCES: ", sentences)
 
         return {sentences, wordCount}
     },
