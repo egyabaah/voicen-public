@@ -38,7 +38,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{
         // console.log(voiceInfo)
         storage.delete(SELECTED_VOICE_STORAGE_KEY);
-        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: props.cc}));
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: voiceInfo.local || props.cc}));
         const playbackService = PlaybackService.getInstance();
         if (voiceInfo.offline) {
             await playbackService.stop();
@@ -47,7 +47,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
             await playbackService.play();
         }
         // setStoredVoice(JSON.stringify(voiceInfo));
-    }, [])
+    }, [props.cc, props.title, props])
     
     const RenderVoiceList : ListRenderItem<TVoiceObject> = ({item, index}) =>{
         return <VoiceListItem

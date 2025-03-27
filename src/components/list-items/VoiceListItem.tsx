@@ -81,7 +81,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                 </View>
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
+                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
                 </View>
 
                 {props.isSelected ?

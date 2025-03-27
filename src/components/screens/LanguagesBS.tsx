@@ -62,7 +62,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                 return sortedFinalVoices;
         }
     }, [sortedFinalVoices, filter]);
-    const languagesData = useMemo(() => {return Object.keys(filteredSortedFinalVoices)}, [filteredSortedFinalVoices, filter]);
+    const languagesData = useMemo(() => {
+        return Object.keys(filteredSortedFinalVoices);
+    }, [filteredSortedFinalVoices, filter]);
 
     
     // const filteredLanguagesData = useMemo(() => {
