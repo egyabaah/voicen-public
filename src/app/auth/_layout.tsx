@@ -15,12 +15,14 @@ export default function UnAuthenticatedLayout() {
     // const [session, setSession] = useState<Session | null>(null);
     const insets = useSafeAreaInsets();
     useEffect(()=>{
+        // console.log("SESSION: ", session);
         if (session) {
             router.replace(Routes.HOME)
         }
     }, [session])
     async function getSession() {
         const localSession = await getOfflineSession();
+        // console.log("LOCAL SESSION: ", localSession);
         if (localSession) {
             // setSession(localSession);
             dispatch(setAuthState({ user: localSession.user, session: localSession }));

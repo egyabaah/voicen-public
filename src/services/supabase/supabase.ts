@@ -9,7 +9,7 @@ const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 const mmkvStorageConfig = {
     setItem: async (key: string, data: string | number | boolean | Uint8Array) => {
         // console.log("settingsITEM: ", key); 
-        supabaseStorage.delete(key);
+        // supabaseStorage.delete(key);
         supabaseStorage.set(key, `${data}`)
     },
     getItem: async (key: string) : Promise<string | null> => {
@@ -53,7 +53,10 @@ async function restoreOfflineSession() {
 }
 
 export async function getOfflineSession() {
+    // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString);
+    // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString("sb-your-project-ref-auth-token"));
     const sessionData = await mmkvStorageConfig.getItem("sb-your-project-ref-auth-token");
+    // console.log("SESSION DATA: ", sessionData);
     if (sessionData) {
         const session: Session = JSON.parse(sessionData);
 
@@ -71,7 +74,9 @@ AppState.addEventListener('change', async (state) => {
     if (state === 'active') {
         // await restoreOfflineSession()
         await supabase.auth.startAutoRefresh();
-    } else {
-        await supabase.auth.stopAutoRefresh();
     }
+    // Not needed for my app due to background play
+    //  else {
+    //     await supabase.auth.stopAutoRefresh();
+    // }
 })
