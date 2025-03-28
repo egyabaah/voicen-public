@@ -27,8 +27,10 @@ export default function UnAuthenticatedLayout() {
         }
     }
     useEffect(()=>{
-        getSession();
-    }, [])
+        if (!session) {
+            getSession();
+        }
+    }, [session])
     return (
     <View style={{ flex: 1, paddingTop: insets.top, }}>
         <Stack
