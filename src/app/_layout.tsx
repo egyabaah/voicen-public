@@ -89,9 +89,7 @@ function AppContent() : React.JSX.Element {
   }
   useEffect(()=>{
     if (isConnected) {
-      refreshSession();
-      // setIsSessionRestored(true);
-      // unsubscribe(); // Stop listening once restored
+      // refreshSession();
   }
 
   }, [])

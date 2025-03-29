@@ -58,8 +58,8 @@ export const signOut = createAsyncThunk(
             const dbUnsynced = await hasUnsyncedChanges({ database });
             // const hasDownloads = (idsToBeDownloaded?.length > 0) || (idsToBeUploaded?.length > 0);
             const hasUploads = idsToBeUploaded?.length > 0;
-            console.log("SKIP SYNC: ", skipSync)
-            console.log(idsToBeUploaded)
+            // console.log("SKIP SYNC: ", skipSync);
+            // console.log(idsToBeUploaded)
 
             if (!skipSync) {
               // 2. Check sync status
@@ -99,12 +99,12 @@ export const signOut = createAsyncThunk(
 
             // 7. Finally, sign out from Supabase
             const { error } = await supabase.auth.signOut();
-            forceSignOut();
             if (error) {
                 console.error("Supabase signOut error:", error);
                 // Even if Supabase signOut fails, force sign out locally
             }
-
+            await forceSignOut();
+            
             return true;
         } catch (error: any) {
             // If anything fails, try to restore to a known good state

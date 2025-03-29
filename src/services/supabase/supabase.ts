@@ -1,39 +1,61 @@
 import { AppState } from 'react-native'
 import 'react-native-url-polyfill/auto'
 import { createClient, SupportedStorage, Session } from '@supabase/supabase-js'
-import storage, {supabaseStorage} from '../../data/rnmmkv/storage';
+import {supabaseStorage} from '../../data/rnmmkv/storage';
+import { SUPABASE_AUTH_TOKEN_STORAGE_KEY } from '@/src/components/others/constants';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
-const mmkvStorageConfig = {
-    setItem: async (key: string, data: string | number | boolean | Uint8Array) => {
-        // console.log("settingsITEM: ", key); 
+export const supabaseMMKVStorageConfig = {
+    setItem: async (key: string, data: string) => {
+        // console.log("settingsITEM: ", key, JSON.stringify(data)); 
         // supabaseStorage.delete(key);
-        supabaseStorage.set(key, `${data}`)
+        // supabaseStorage.set(key, JSON.stringify(data))
+        supabaseStorage.set(key, data)
+        // console.log("JUST: ", supabaseStorage.getString(key))
+        // setting a value
+        // await database.localStorage.set(key, JSON.stringify(data))
+        return new Promise((resolve, reject)=>{
+            resolve()
+        })
     },
     getItem: async (key: string) : Promise<string | null> => {
-        // console.log(`gettingITEM: key: ${key} \n\n Value: ${supabaseStorage.getString(key)}`); 
-        return supabaseStorage.getString(key) ?? null
+        // console.log(`gettingITEM: key: ${key} ${supabaseStorage.contains(key)}\n\n Value: ${supabaseStorage.getString(key)}`); 
+        // return supabaseStorage.getString(key) ?? null
+        // const result: string | void = await database.localStorage.get(key);
+        const result: string | undefined = supabaseStorage.getString(key);
+        // result !== void ? result : null;
+        // return result  ? result : null;
+        return new Promise((resolve, reject)=>{
+            resolve(result ?? null)
+        })
     },
     removeItem: async (key: string) => {
         // console.log("removingITEM: ", key); 
-        supabaseStorage.delete(key)
+        // console.log("removingITEM: ", supabaseStorage.getAllKeys()); 
+        // supabaseStorage.delete(key)
+        supabaseStorage.set(key, "")
+        // await database.localStorage.remove(key);
+        return new Promise((resolve, reject)=>{
+            resolve()
+        })
+
     },
 } satisfies SupportedStorage;
 
-export function forceSignOut() {
-    supabaseStorage.clearAll();
+export async function forceSignOut() {
+    await supabaseMMKVStorageConfig.removeItem(SUPABASE_AUTH_TOKEN_STORAGE_KEY)
     
 }
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     auth: {
         // storage: AsyncStorage,
-        storage: mmkvStorageConfig,
+        storage: supabaseMMKVStorageConfig,
         autoRefreshToken: true,
         persistSession: true,
-        detectSessionInUrl: false,
+        // detectSessionInUrl: false,
     },
     realtime: {
         params: {
@@ -42,23 +64,25 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
     }
 })
 
-async function restoreOfflineSession() {
-    const sessionData = await mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
-    if (sessionData) {
-        // console.log("SEDATA: ", sessionData)
-        const session: Session = JSON.parse(sessionData)
-        const response = await supabase.auth.setSession(session)
-        // console.log("Response: ", response)
-    }
-}
+
+// async function restoreOfflineSession() {
+//     const sessionData = await mmkvStorageConfig.getItem(`sb-your-project-ref-auth-token`)
+//     if (sessionData) {
+//         // console.log("SEDATA: ", sessionData)
+//         const session: Session = JSON.parse(sessionData)
+//         const response = await supabase.auth.setSession(session)
+//         // console.log("Response: ", response)
+//     }
+// }
 
 export async function getOfflineSession() {
     // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString);
     // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString("sb-your-project-ref-auth-token"));
-    const sessionData = await mmkvStorageConfig.getItem("sb-your-project-ref-auth-token");
+    const sessionData = await supabaseMMKVStorageConfig.getItem(SUPABASE_AUTH_TOKEN_STORAGE_KEY);
     // console.log("SESSION DATA: ", sessionData);
     if (sessionData) {
         const session: Session = JSON.parse(sessionData);
+        
 
         return session;
     }
@@ -76,7 +100,7 @@ AppState.addEventListener('change', async (state) => {
         await supabase.auth.startAutoRefresh();
     }
     // Not needed for my app due to background play
-    //  else {
-    //     await supabase.auth.stopAutoRefresh();
-    // }
+    else {
+        // await supabase.auth.stopAutoRefresh();
+    }
 })
