@@ -35,7 +35,8 @@ type TGeneralColorObject = {
     black: ColorValue,
     bottomTabHeaderBorderBottom: ColorValue,
     rippleColor: ColorValue,
-    gray: ColorValue
+    gray: ColorValue,
+    gold: ColorValue
 }
 
 type TColorModeObject = {
@@ -128,7 +129,8 @@ const Colors : TColorModeObject = {
         // rippleColor: "#3786cf1E",
         rippleColor: "#599ad740",
         // rippleColor: "#00FF001E",
-        gray: "gray"
+        gray: "gray",
+        gold: "#EFBF04"
     }
 };
 

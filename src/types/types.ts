@@ -94,7 +94,15 @@ export type TFileResult = {
     mimeType?: string;
 }
 
-export type TIconTypes = "FA6" | "MaterialCommunityIcons" | "MaterialIcons"
+export type TIconTypes = "FA6" | "MaterialCommunityIcons" | "MaterialIcons";
+
+export type TSubscriptionResult = {
+    st: string;
+    i_s: boolean;
+}
+export type TCoinsObj = {
+    totalCoins: number;
+}
 
 // export type CustomPlayBackState = {
 //     state: "playing" | "paused" | "buffering"

@@ -8,7 +8,6 @@ import SettingsGroupView from "../views/SettingsGroupView";
 import SingleItemCard from "../cards/SingleItemCard";
 import { ScrollView } from "react-native-gesture-handler";
 import Share, { ShareOptions } from 'react-native-share';
-import { settings_contact_us, settings_daily_tts_usage, settings_delete_account, settings_group_about_title, settings_group_account_title, settings_group_build_title, settings_group_preferences_title, settings_language, settings_log_out, settings_privacy_policy, settings_rate, settings_restore_purchase, settings_share, settings_upgrade_to_premium } from "../others/strings";
 import { useTranslation } from "react-i18next";
 import { useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
@@ -23,6 +22,8 @@ import LoadingModal from "../modals/LoadingModal";
 import * as Linking from 'expo-linking';
 import { supabase } from "@/src/services/supabase/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
+import Purchases from "react-native-purchases";
+import { deletePremiumStatus } from "../utils/deletePremiumStatus";
 
 
 export default function SettingScreen() : React.JSX.Element {
@@ -156,6 +157,7 @@ export default function SettingScreen() : React.JSX.Element {
                 throw new Error("DASEFE03: " + error)
 
             }
+            deletePremiumStatus();
             await dispatchSignOut(true);
             
         } catch (error) {
@@ -183,7 +185,6 @@ export default function SettingScreen() : React.JSX.Element {
                 {
                     text: "Cancel",
                     isPreferred: true,
-                    // onPress: deleteAccount,
                     style: 'default',
                 },
                 {
@@ -198,6 +199,26 @@ export default function SettingScreen() : React.JSX.Element {
             }
         )
     } 
+
+    async function handleRestorePurchase() {
+        setLoadingModalText("Restoring Purchases...");
+        setLoading(true);
+        try{
+            // console.log("Here")
+            const restore = await Purchases.restorePurchases();
+            if (restore.activeSubscriptions.length < 1) {
+                // console.log("No active subscriptions found.");
+                Alert.alert("", "No active subscriptions found.");
+            } else {
+                Alert.alert("", "Purchases restored successfully.");
+            }
+        } catch (error) {
+            console.log("ERR: ", error);
+            Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
+        } finally {
+            setLoading(false);
+        }
+    }
 
     
     return (
@@ -252,10 +273,11 @@ export default function SettingScreen() : React.JSX.Element {
                 <SettingsGroupView 
                     title={t("settings.group.account_title")}
                 >
-                    {/* <SettingListItem 
+                    <SettingListItem 
                         name={t("settings.restore_purchase")}
                         iconName="restore"
-                    /> */}
+                        onPress={handleRestorePurchase}
+                    />
                     <SettingListItem 
                         name={t("settings.log_out")}
                         iconName="logout-variant"

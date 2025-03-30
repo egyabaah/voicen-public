@@ -1,14 +1,13 @@
 import React, { useEffect, useState, useRef, createContext, useContext } from 'react';
-import { View } from 'react-native';
 import mobileAds, { AdsConsent, AdsConsentInfo, InterstitialAd, AdEventType, TestIds, RewardedAd, RewardedAdEventType } from 'react-native-google-mobile-ads';
 // import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
 import useIsUserInEU from '../utils/checkIfUserInEU';
 import { AdmobIds } from '../others/admobIds';
 import delay from '../utils/delay';
 import { MobileAd } from 'react-native-google-mobile-ads/lib/typescript/ads/MobileAd';
-import BannerTestAd from '../views/ads/BannerAdTest';
 import { TAdProviderProps } from '@/src/types/props';
 import { useNetInfo } from '@react-native-community/netinfo';
+import { useUser } from './UserContext';
 
 // Define ad unit IDs
 const INTERSTITIAL_AD_UNIT = __DEV__ ? TestIds.INTERSTITIAL : AdmobIds.INTERSTITIAL;
@@ -25,11 +24,7 @@ const AdContext = createContext({
 
 export const useAd = () => useContext(AdContext);
 
-const disableTrackingAndClearData = async (): Promise<void> => {
-//     // Disable ad-related logic and clear data if user is premium
-//     await mobileAds().disableSDK();
-//     console.log('Ads and tracking disabled for premium user.');
-};
+
 
 const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const [mobileAdsReady, setMobileAdsReady] = useState(false);
@@ -37,7 +32,12 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     // const [permission, requestPermission] = useTrackingPermissions();
     const isInterstitialAdShowing = useRef(false);
     const isEUUser = useIsUserInEU();
-    const isPremium = false;
+    const { isPremium: premium, isNew, isStandard: isStandard } = useUser();
+    // const isPremium = !shouldShowAds;
+    // const isPremium = false;
+
+    // console.log(isPremium)
+
 
     // Ad states
     const [interstitialAd, setInterstitialAd] = useState<InterstitialAd | null>(null);
@@ -47,10 +47,16 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const [isRewardedLoaded, setIsRewardedLoaded] = useState(false);
     const isConnected = useNetInfo().isConnected;
 
+    const disableTrackingAndClearData = async (): Promise<void> => {
+        //     // Disable ad-related logic and clear data if user is premium
+        //     await mobileAds().disableSDK();
+        //     console.log('Ads and tracking disabled for premium user.');
+        setMobileAdsReady(false);
+    };
 
     // Helper Functions
     const startGoogleMobileAdsSDK = async (): Promise<void> => {
-        if (isMobileAdsStartCalled || isPremium) return;
+        if (isMobileAdsStartCalled || !isStandard) return;
 
         
         setMobileAdsStartCalled(true);
@@ -144,7 +150,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     };
 
     const handleConsent = async (): Promise<void> => {
-        if (isPremium) {
+        if (!isStandard) {
             await disableTrackingAndClearData();
             return;
         }
@@ -179,7 +185,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             }
         } catch (error) {
             // console.error('Error handling ads consent:', error);
-            console.error('Ehaac:', error);
+            console.error('Ehalac:', error);
         }
 
         // if (!AdsConsent.lo) {
@@ -190,11 +196,17 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     };
 
     useEffect(() => {
-        handleConsent();
-    }, [isMobileAdsStartCalled, isPremium, isEUUser]);
+        if (isStandard) {
+            // console.log("IT'S NOT PREMIUM");
+            handleConsent();
+        } else {
+            disableTrackingAndClearData()
+        }
+    }, [isMobileAdsStartCalled, isStandard, isEUUser]);
 
     useEffect(()=>{
-        if (!mobileAdsReady){
+        if (!mobileAdsReady && isStandard ){
+            // console.log("IT'S NOT PREMIUM");
             handleConsent();
         } else if (!isInterstitialLoaded){
             interstitialAd?.load();

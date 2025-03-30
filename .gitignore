@@ -91,3 +91,4 @@ web-build/
 expo-env.d.ts
 # @end expo-cli
 .env
+src/assets/country_flags/svg_strings.json

@@ -10,17 +10,27 @@ import { TVoiceListItemProps } from "../../types/props";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { SlideInRight, useSharedValue } from "react-native-reanimated";
 import { useIsFocused } from "@react-navigation/native";
+import { useUser } from "../contexts/UserContext";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
 export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.Element {
+    const { isPremium, isStandard, presentPaywall, totalCoins } = useUser();
     const [isPressedIn, setIsPressedIn] = useState(false);
     const {width} = useWindowDimensions()
     const transformValue = useSharedValue(width)
 
     const translateXAnim = useRef(new Animated.Value(width)).current;
 
-    function handlePress(){
+    async function handlePress(){
+        if (isStandard && totalCoins < 100) {
+            await presentPaywall();
+            // Check premium status again if for example user subscribed
+            if (isStandard && totalCoins < 100){
+                // Present an ad viewing option;
+                return;
+            }
+        }
         // setIsPressedIn(true);
         // pText
         props.onPress?.({...props.voiceInfo, name: props.voiceInfo.name ?? props.name})
@@ -84,13 +94,14 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                     <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
                 </View>
 
-                {props.isSelected ?
-                    <View style={styles.checkBoxView}>
+                {props.isSelected &&
+                    (<View style={styles.checkBoxView}>
                         <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
-                    </View> :
-                    <></>
+                    </View> )
+                    // :
+                    // <></>
                 }
-                {!props.isSelected && props.voiceInfo.premium  && (
+                {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
                     <View style={styles.checkBoxView}>
                         <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
                     </View>) 

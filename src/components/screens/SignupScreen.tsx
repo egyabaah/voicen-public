@@ -15,6 +15,9 @@ import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import delay from "../utils/delay";
 import { getDeviceId } from "../utils/getDeviceId";
+import { secStorage } from "@/src/data/rnmmkv/storage";
+import { TSubscriptionResult } from "@/src/types/types";
+import { SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY } from "../others/constants";
 
 export default function SignUpScreen () : React.JSX.Element {
     const { t } = useTranslation();
@@ -86,6 +89,8 @@ export default function SignUpScreen () : React.JSX.Element {
                 );
             }
             // Success case is handled by auth state change listener
+            const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
+            secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
         } catch (error: any) {
             console.log(error.code)
             Alert.alert(

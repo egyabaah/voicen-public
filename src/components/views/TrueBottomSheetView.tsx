@@ -92,8 +92,10 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                     width:"100%",
                                 }}
                             >
-                                
-                                {children}
+                                <View>
+
+                                    {children}
+                                </View>
                             </ScrollView>   
                         </>
                     : 

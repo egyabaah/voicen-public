@@ -14,6 +14,8 @@ import { useTranslation } from "react-i18next";
 import { StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { HeaderBackButton } from "@react-navigation/elements";
+import { UserProvider } from "@/src/components/contexts/UserContext";
+// import { UserProvider } from "@/src/components/contexts/UserContext";
 
 export default function AppLayout() {
     const session = useSelector((state: RootState) => state.auth.session)
@@ -34,66 +36,68 @@ export default function AppLayout() {
     // This layout can be deferred because it's not the root layout.
     return (
         <DatabaseProvider database={database}>
-            <SheetProvider>
-                <AdProvider>
-                    <SyncProvider>
-                        <Stack 
-                            initialRouteName="(tabs)"
-                            // screenOptions={{ headerShown: false }}
-                        >
-                            <Stack.Screen 
-                                name="(tabs)" 
-                                options={{ headerShown: false }} 
-                            />
-                            <Stack.Screen 
-                                name="document/[id]" 
-                                options={{ 
-                                    headerShown: true,
-                                    headerTitle: "", 
-                                    headerBackTitle: "Back",
-                                    headerLeft: NavigateToHomeBackButton
-                                }} 
-                            />
-                            <Stack.Screen 
-                                name="note/[id]" 
-                                options={{ 
-                                    headerShown: true,
-                                    headerTitle: "", 
-                                    headerBackTitle: "Back" 
-                                }} 
-                            />
-                            <Stack.Screen 
-                                name="input-text"
-                                options={{ 
-                                    headerShown: true,
-                                    headerTitle: "", 
-                                    headerBackTitle: "Back" 
-                                }}  
-                            />
-                            <Stack.Screen 
-                                name="settings" 
-                                options={{ 
-                                    headerShown: true, 
-                                    headerTitle: "Settings", 
-                                    headerBackTitle: "Back",
-                                    headerStyle: {
-                                        // backgroundColor: "red",
+            <UserProvider>
+                <SheetProvider>
+                    <AdProvider>
+                        <SyncProvider>
+                            <Stack 
+                                initialRouteName="(tabs)"
+                                // screenOptions={{ headerShown: false }}
+                            >
+                                <Stack.Screen 
+                                    name="(tabs)" 
+                                    options={{ headerShown: false }} 
+                                />
+                                <Stack.Screen 
+                                    name="document/[id]" 
+                                    options={{ 
+                                        headerShown: true,
+                                        headerTitle: "", 
+                                        headerBackTitle: "Back",
+                                        headerLeft: NavigateToHomeBackButton
+                                    }} 
+                                />
+                                <Stack.Screen 
+                                    name="note/[id]" 
+                                    options={{ 
+                                        headerShown: true,
+                                        headerTitle: "", 
+                                        headerBackTitle: "Back" 
+                                    }} 
+                                />
+                                <Stack.Screen 
+                                    name="input-text"
+                                    options={{ 
+                                        headerShown: true,
+                                        headerTitle: "", 
+                                        headerBackTitle: "Back" 
+                                    }}  
+                                />
+                                <Stack.Screen 
+                                    name="settings" 
+                                    options={{ 
+                                        headerShown: true, 
+                                        headerTitle: "Settings", 
+                                        headerBackTitle: "Back",
+                                        headerStyle: {
+                                            // backgroundColor: "red",
+                                            
+                                        },
+                                        headerTitleStyle: {
+                                            fontSize: 20,
+                                            fontFamily: FontStyles.title.fontName,
+                                            // color: Colors.light.primaryColor,
+                                        },
                                         
-                                    },
-                                    headerTitleStyle: {
-                                        fontSize: 20,
-                                        fontFamily: FontStyles.title.fontName,
-                                        // color: Colors.light.primaryColor,
-                                    },
-                                    
-                                    // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
-                                }}
-                            />
-                        </Stack>
-                        <DefaultBanner/>
-                    </SyncProvider>
-                </AdProvider>
-            </SheetProvider>
+                                        // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
+                                    }}
+                                />
+                            </Stack>
+                            <DefaultBanner/>
+                        </SyncProvider>
+                    </AdProvider>
+                </SheetProvider>
+            </UserProvider>
         </DatabaseProvider>
     );
 }

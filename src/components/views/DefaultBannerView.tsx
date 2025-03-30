@@ -5,13 +5,22 @@ import BannerTestAd from './ads/BannerAdTest';
 
 
 const DefaultBanner: React.FC = () => {
-    const { mobileAdsReady } = useAd()
+    const { mobileAdsReady } = useAd();
 
-    if (!mobileAdsReady){
+    // console.log("MOBILE ADS READY: ", mobileAdsReady)
 
-        return <View />;
-    }
-    return <BannerTestAd/>
+    // if (!mobileAdsReady){
+
+    //     return <View />;
+    // }
+    // return <BannerTestAd/>
+    return (
+        <>
+            {
+                mobileAdsReady ? <BannerTestAd/> : <View/>
+            }
+        </>
+    )
 };
 
 export default DefaultBanner;
