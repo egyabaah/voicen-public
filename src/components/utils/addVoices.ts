@@ -79,7 +79,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
                 if (!finalVoices[langCode]) {
                     finalVoices[langCode] = [];
                 }
-                finalVoices[voice.language].push(voiceDetails)
+                finalVoices[langCode].push(voiceDetails)
                 if (voice.notInstalled === true) {
                     notInstalledVoices.push(voice.id)
                 }
