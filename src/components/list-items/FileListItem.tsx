@@ -25,13 +25,9 @@ import { useTranslation } from "react-i18next";
 
 export default function FileListItem(props : TFileListItemProps): React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
-    const {width} = useWindowDimensions()
-    const transformValue = useSharedValue(width)
     const [showProgressBar, setShowProgressBar] = useState(false);
     const { fileMenuSheetRef } = useSheet();
     const { t } = useTranslation();
-
-    const translateXAnim = useRef(new Animated.Value(width)).current;
 
     function handlePressIn(){
         setIsPressedIn(true);
@@ -67,19 +63,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         delayDisplayProgressBar()
         
     }
-    // const
-    const animatedStyle = useAnimatedStyle(()=>{
-        return {
-            transform: [{translateX: transformValue.value}]
-        }
-    })
-
-    function swipeInCallback(isFinished: boolean){
-        if(isFinished){
-            // runOnJS(displayProgressBar)();
-            displayProgressBar()
-        }
-    }
     async function delayDisplayProgressBar(){
         await delay(500);
         displayProgressBar();
@@ -88,18 +71,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     function displayProgressBar(){
         setShowProgressBar(true)
         // console.log("here")
-    }
-
-    function bringViewToScreen(){
-        transformValue.value = width
-        transformValue.value = withTiming(0,{
-            duration: 300
-        }, ((isFinished)=>{
-            if(isFinished){
-                runOnJS(displayProgressBar)();
-            }
-        }))
-        
     }
     
 

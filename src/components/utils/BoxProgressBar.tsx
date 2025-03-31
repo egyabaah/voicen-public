@@ -43,9 +43,11 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     const isRunning = isPlaying || isBuffering;
     // const seconds = useSecondsCounter(isRunning);
 
-
-    const documentProcessor = ServiceManager.getService("DocumentProcessor");
-    const wordCountManager = WordCountManager.getInstance();
+    
+    const wordCountManagerRef = useRef(WordCountManager.getInstance());
+    const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
+    // const documentProcessor = ServiceManager.getService("DocumentProcessor");
+    // const wordCountManager = WordCountManager.getInstance();
     // const animatedWidth = progressValueAnim.interpolate({
     //     inputRange: [0, 100],
     //     outputRange: ["0%", "100%"]
@@ -105,21 +107,21 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }
 
     async function computeReadTime(lastReadPage: number, lastReadSentence: number) {
-        const readWordsCount = wordCountManager.getCumulativeCount(lastReadPage);
+        const readWordsCount = wordCountManagerRef.current.getCumulativeCount(lastReadPage);
         const readWordsInSeconds = computeReadingDuration(readWordsCount);
         const currentPageOffset = await computeSentenceDuration(lastReadPage, lastReadSentence);
         return readWordsInSeconds + currentPageOffset;
     }
     
     async function computeSentenceDuration(lastReadPage: number, lastReadSentence: number) {
-        let pageManager = documentProcessor.getPageManager(lastReadPage);
+        let pageManager = documentProcessorRef.current.getPageManager(lastReadPage);
         if (!pageManager) {
-            await documentProcessor.getPageText(lastReadPage);
+            await documentProcessorRef.current.getPageText(lastReadPage);
         }
-        pageManager = documentProcessor.getPageManager(lastReadPage);
+        pageManager = documentProcessorRef.current.getPageManager(lastReadPage);
         if (pageManager) {
             const sentences = pageManager.getSentences();
-            const wordsInPage = wordCountManager.getPageWordCount(lastReadPage);
+            const wordsInPage = wordCountManagerRef.current.getPageWordCount(lastReadPage);
             return computeReadingDuration((lastReadSentence / sentences.length) * wordsInPage);
         }
         return 0;
@@ -219,7 +221,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }, [isRunning]);
 
     return (
-        <View style={[styles.mainContainer, { height: shouldShowTimer ? 23 : 3}]}>
+        <Animated.View style={[styles.mainContainer, { height: shouldShowTimer ? 23 : 3}]}>
             <View style={styles.progressBackground}>
                 <Animated.View style={[styles.progressView, animatedProgressStyle]}></Animated.View>
             </View>
@@ -242,7 +244,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                     
                 />
             </View>)}
-        </View>
+        </Animated.View>
     )
 }
 

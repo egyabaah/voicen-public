@@ -20,8 +20,8 @@ interface AnimatedTextProps extends Omit<TextInputProps, "value" | "style"> {
 
 const ReAnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 
-const AnimatedTextInput = (props: AnimatedTextProps) => {
-  const { style, text, ...rest } = props;
+const AnimatedTextInput = ({ style, text, ...rest }: AnimatedTextProps) => {
+  // const { style, text, ...rest } = props;
   // useEffect(()=>{
   //   console.log("TEXT: ", text.value)
   // }, [text.value])
@@ -36,13 +36,14 @@ const AnimatedTextInput = (props: AnimatedTextProps) => {
   const animatedProps = useAnimatedProps(() => {
     return {
       text: text.value, // Use text.value as animated prop
+      value: text.value
     } as any;
-  });
+  }, [text]);
   return (
     <ReAnimatedTextInput
       underlineColorAndroid="transparent"
       editable={false}
-      value={text.value}
+      // value={text.value}
       style={[style || undefined]}
       {...rest}
       animatedProps={animatedProps}

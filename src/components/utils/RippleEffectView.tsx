@@ -10,7 +10,6 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
     // const [rippleViewWidth] = useState(new Animated.Value(0))
     // const [rippleViewBorderRadius] = useState(new Animated.Value(1))
     const rippleViewWidth = useSharedValue(0);
-    const rippleViewBorderRadius = useSharedValue(1);
     // const 
 
 
@@ -44,7 +43,7 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
     const rippleViewAnimatedStyle = useAnimatedStyle(()=>({
         width: `${interpolate(rippleViewWidth.value, [0,1], [0, 100])}%`,
         borderRadius: interpolate(rippleViewWidth.value, [0, 1], [90, 0]),
-    }))
+    }), [rippleViewWidth])
     // const handlePressIn = () => {
     //     Animated.parallel([
     //         Animated.spring(rippleViewWidth, {
@@ -73,7 +72,6 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
 
     }, [props.isPressedIn])
 
-    const interpolateWidth = interpolate(rippleViewWidth.value, [0,1], [0, 100]);
     
     return (
         <Animated.View style={[

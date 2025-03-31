@@ -26,17 +26,17 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
     const {width, height} = useWindowDimensions()
     const initialValues = {x: width, y: height}
 
-    const translateXYAnim = useRef(new Animated.ValueXY(initialValues)).current
+    // const translateXYAnim = useRef(new Animated.ValueXY(initialValues)).current
 
-    function slideIn() {
-        translateXYAnim.setValue(initialValues)
-        Animated.timing(translateXYAnim,{
-            toValue: {x: 0, y: 0},
-            duration: 300 + 100 * props.position,
-            useNativeDriver: true
-        }).start()
+    // function slideIn() {
+    //     translateXYAnim.setValue(initialValues)
+    //     Animated.timing(translateXYAnim,{
+    //         toValue: {x: 0, y: 0},
+    //         duration: 300 + 100 * props.position,
+    //         useNativeDriver: true
+    //     }).start()
         
-    }
+    // }
     // const isFocused = useIsFocused()
     // useEffect(()=>{
     //     slideIn()
