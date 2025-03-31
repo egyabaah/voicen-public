@@ -14,10 +14,12 @@
     },
     "install": {
       "exclude": [
-        "react-native@~0.74.0",
-        "react-native-reanimated@~3.10.0",
-        "react-native-gesture-handler@~2.16.1",
-        "react-native-screens@~3.31.1"
+        "react-native@~0.76.6",
+        "react-native-reanimated@~3.16.1",
+        "react-native-gesture-handler@~2.20.0",
+        "react-native-screens@~4.4.0",
+        "react-native-safe-area-context@~4.12.0",
+        "react-native-webview@~13.12.5"
       ]
     },
     "ios": {
@@ -100,7 +102,7 @@
       [
         "@morrowdigital/watermelondb-expo-plugin",
         {
-          "disableJsi": true
+          "disableJsi": false
         }
       ],
       [
@@ -114,11 +116,11 @@
                 "**/libc++_shared.so"
               ]
             },
-            "newArchEnabled": false,
+            "newArchEnabled": true,
             "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; } \n-dontwarn android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener\n-dontwarn android.media.LoudnessCodecController"
           },
           "ios": {
-            "newArchEnabled": false,
+            "newArchEnabled": true,
             "useFrameworks": "static",
             "deploymentTarget": "15.5"
           }
