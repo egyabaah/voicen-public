@@ -53,6 +53,7 @@ const styles = StyleSheet.create({
         alignItems: "center",
         paddingHorizontal: 20,
         height: 60,
+        backgroundColor: Colors.general.white
 
     },
 })

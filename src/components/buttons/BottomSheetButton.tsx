@@ -1,11 +1,12 @@
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import Colors from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import RippleEffectView from "../utils/RippleEffectView";
 import { TBottomSheetButtonProps} from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import MaterialIcon from "../icons/DefMaterialIcon";
+import { Pressable } from "react-native-gesture-handler";
 
 export default function BottomSheetButton(props: TBottomSheetButtonProps) : React.JSX.Element {
     const [isPressedIn, setIsPressedIn] = useState(false);
@@ -16,9 +17,7 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
         setIsPressedIn(false);
     }
     return (
-        <Pressable 
-            onPressIn={handlePressIn}  
-            onPressOut={handlePressOut}
+        <View
             style={[
                 styles.mainView,
                 {
@@ -32,34 +31,43 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
 
                 }
             ]}
-            onPress={props.onPress}
         >
-            
-            {props.rippleDuration === 0 ? null :
-                <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
-            }
-            <View style={[
-                styles.textView, 
-            ]}>
-                <Text style={[
-                    styles.buttonText,
-                    {
-                        color: props.isActive? Colors.general.white : Colors.light.subtitleText
-                    }
-                    // {color: isPressedIn ? Colors.general.white : Colors.general.black }
 
-                    ]}>{props.labelText}</Text>
-                    {props.iconName?
-                        (
-                            props.materialCommunity ? 
-                            <MaterialCommunityIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
-                            :
-                            <MaterialIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
-                        )
-                        : null
-                    }
-            </View>
-        </Pressable>
+            <Pressable 
+                onPressIn={handlePressIn}  
+                onPressOut={handlePressOut}
+                style={[
+                    styles.pressableView
+                ]}
+                onPress={props.onPress}
+            >
+                
+                {props.rippleDuration === 0 ? null :
+                    <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
+                }
+                <View style={[
+                    styles.textView, 
+                ]}>
+                    <Text style={[
+                        styles.buttonText,
+                        {
+                            color: props.isActive? Colors.general.white : Colors.light.subtitleText
+                        }
+                        // {color: isPressedIn ? Colors.general.white : Colors.general.black }
+
+                        ]}>{props.labelText}</Text>
+                        {props.iconName?
+                            (
+                                props.materialCommunity ? 
+                                <MaterialCommunityIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
+                                :
+                                <MaterialIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
+                            )
+                            : null
+                        }
+                </View>
+            </Pressable>
+        </View>
     )
 }
 
@@ -69,13 +77,18 @@ const styles = StyleSheet.create({
         height: 40,
         borderRadius: 20,
         // backgroundColor: Colors.light.primaryColor,
-        justifyContent: "center",
         marginVertical: Margins.xl,
         // borderColor: Colors.light.primaryColor,
         borderWidth: 1,
         backgroundColor: Colors.general.white,
         // elevation: 1,
         overflow: "hidden",
+        alignItems: "center",
+    },
+    pressableView: {
+        width: "100%",
+        height: "100%",
+        justifyContent: "center",
         alignItems: "center",
     },
     buttonText: {

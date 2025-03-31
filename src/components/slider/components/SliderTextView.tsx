@@ -22,6 +22,7 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
                     pressableStyle={styles.pressableIcon}
                     onPress={props.onMinusButtonPress}
                     rippleColor={Colors.general.white}
+                    shouldUseRNGestureHandler={true}
                     
                     // materialCommunity={true}
                 />
@@ -39,6 +40,7 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
                     pressableStyle={styles.pressableIcon}
                     onPress={props.onAddButtonPress}
                     rippleColor={Colors.general.white}
+                    shouldUseRNGestureHandler={true}
                 />
             </View>
         </View>

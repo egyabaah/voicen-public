@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Colors from "../ui/colors";
-import { View, Text, StyleSheet, useWindowDimensions, Animated } from "react-native";
+import { View, Text, StyleSheet, useWindowDimensions } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
@@ -8,19 +8,16 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import Divider from "../utils/Divider";
 import { TVoiceListItemProps } from "../../types/props";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { SlideInRight, useSharedValue } from "react-native-reanimated";
+import Animated, { SlideInRight, useSharedValue } from "react-native-reanimated";
 import { useIsFocused } from "@react-navigation/native";
 import { useUser } from "../contexts/UserContext";
+import { Pressable } from "react-native-gesture-handler";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
 export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.Element {
     const { isPremium, isStandard, presentPaywall, totalCoins } = useUser();
     const [isPressedIn, setIsPressedIn] = useState(false);
-    const {width} = useWindowDimensions()
-    const transformValue = useSharedValue(width)
-
-    const translateXAnim = useRef(new Animated.Value(width)).current;
 
     async function handlePress(){
         if (isStandard && totalCoins < 100) {
@@ -42,15 +39,6 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     function handlePressOut(){
         setIsPressedIn(false);
     }
-
-    function swipeIn() {
-        // console.log(props.position)
-        Animated.timing(translateXAnim, {
-            toValue: 0,
-            duration: 200 + Math.min(6, props.position) * 50,
-            useNativeDriver: true,
-        }).start(({finished})=>{})
-    }
     // const
     // const animatedStyle = useAnimatedStyle(()=>{
     //     return {
@@ -65,51 +53,57 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
         // swipeIn();
     }, [])
     return (
-        <AnimatedPressable style={[
+        <Animated.View
+        entering={SlideInRight}
+        style={[
             styles.listItemPressable,  
             {
                 // transform: [{translateX: translateXAnim}]
             }
         ]} 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut}
-            entering={SlideInRight}
-            onPress={handlePress}
         >
-            <RippleEffectView isPressedIn={isPressedIn} />
 
-            <View style={styles.listItemView}>
-                <View style={[
-                        styles.imageView,
-                        {
-                            borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
-                            borderWidth: 2
-                        }
-                    ]}
-                >
-                    {props.SvgFlag}
+            <Pressable 
+                style={styles.listItemPressable}
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut}
+                onPress={handlePress}
+            >
+                <RippleEffectView isPressedIn={isPressedIn} />
+
+                <View style={styles.listItemView}>
+                    <View style={[
+                            styles.imageView,
+                            {
+                                borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
+                                borderWidth: 2
+                            }
+                        ]}
+                    >
+                        {props.SvgFlag}
+                    </View>
+                    <View style={styles.textView}>
+                        <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
+                        <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
+                    </View>
+
+                    {props.isSelected &&
+                        (<View style={styles.checkBoxView}>
+                            <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
+                        </View> )
+                        // :
+                        // <></>
+                    }
+                    {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
+                        <View style={styles.checkBoxView}>
+                            <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
+                        </View>) 
+                    }
+
                 </View>
-                <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
-                </View>
-
-                {props.isSelected &&
-                    (<View style={styles.checkBoxView}>
-                        <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
-                    </View> )
-                    // :
-                    // <></>
-                }
-                {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
-                    <View style={styles.checkBoxView}>
-                        <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
-                    </View>) 
-                }
-
-            </View>
-            {props.isLastItem ? null : <Divider/>}
-        </AnimatedPressable>
+                {props.isLastItem ? null : <Divider/>}
+            </Pressable>
+        </Animated.View>
     )
 }
 

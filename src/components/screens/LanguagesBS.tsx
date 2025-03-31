@@ -144,6 +144,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             backgroundColor={"white"}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
+            style={{overflow: "hidden"}}
         >
                 <Animated.ScrollView
                     onScroll={handleScroll}
@@ -164,7 +165,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                             <></>
                             // <BufferingSpinner/>
                             :
-                            <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
+                            <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
                         }
                     </View>
                 </Animated.ScrollView>

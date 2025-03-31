@@ -16,6 +16,7 @@ import { WebViewMessageEvent } from "react-native-webview";
 import { BookFields } from "../data/wmdb/enums/ModelFields";
 import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/Keyframe";
 import { VoiceFilters } from "./Enums";
+import { PressableEvent } from "react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -225,8 +226,9 @@ export type TPressableIconProps = {
     hitSlop?: number | Insets | null | undefined
     rippleColor?: ColorValue,
     label?: string,
-    onPress?: ((event: GestureResponderEvent) => void),
-    rippleDuration?: number
+    onPress?: ((event: GestureResponderEvent | PressableEvent) => void),
+    rippleDuration?: number,
+    shouldUseRNGestureHandler?: boolean
 }
 
 export type TNoteItemCardProps = {
@@ -327,7 +329,7 @@ export type TButtonProps = {
 export type TBottomSheetButtonProps = {
     labelText: string,
     width?: DimensionValue,
-    onPress: ((event: GestureResponderEvent) => void),
+    onPress: ((event: GestureResponderEvent | PressableEvent) => void),
     roundedCorners?: boolean,
     marginTop?: DimensionValue,
     marginBottom?: DimensionValue,

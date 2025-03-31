@@ -7,6 +7,7 @@ import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import RippleEffectView from "../utils/RippleEffectView";
+import { Pressable } from "react-native-gesture-handler";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -27,7 +28,7 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
     }
     
     return (
-        <AnimatedPressable 
+        <Pressable 
             style={[styles.listItemPressable,  
                 // {transform: [{translateX: translateXAnim}]}
                 // {marginHorizontal: 5, borderRadius: props.borderCorners? 12 : 0}
@@ -52,7 +53,7 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
                 </View>
 
             </View>
-        </AnimatedPressable>
+        </Pressable>
     )
 }
 

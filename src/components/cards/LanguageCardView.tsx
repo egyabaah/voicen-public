@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FlashList, ListRenderItem } from "@shopify/flash-list";
-import { Pressable, StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View } from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";
 import { TLanguageCardViewProps } from "../../types/props";
@@ -12,6 +12,7 @@ import storage from "@/src/data/rnmmkv/storage";
 import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { useMMKVString } from "react-native-mmkv";
 import { PlaybackService } from "@/src/services/playback/PlaybackService";
+import { Pressable } from "react-native-gesture-handler";
 
 
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
@@ -85,40 +86,45 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     }, []);
     return (
 
-        <Pressable style={[
-            styles.mainView,
-            {
-                minHeight: isExpanded ? Math.min(6, props.data.length) * 50 : 50
-            }
-        ]}
-            onPress={toggleExpand}
+        <View
+            style={styles.mainView}
         >
-            <View style={[
-                styles.titleView,
+
+            <Pressable style={[
+                // styles.mainView,
                 {
-                    flex: isExpanded ? undefined : 1,
-                    paddingTop: isExpanded ? 10 : 0,
+                    minHeight: isExpanded ? Math.min(6, props.data.length) * 50 : 50
                 }
-            ]}>
-                <Text style={[styles.title, { maxWidth: "80%" }]} numberOfLines={1}>{`${props.title} - ${props.cc!}`}</Text>
+            ]}
+                onPress={toggleExpand}
+            >
                 <View style={[
-                    styles.imageView,
+                    styles.titleView,
                     {
-                        borderWidth: 1
+                        flex: isExpanded ? undefined : 1,
+                        paddingTop: isExpanded ? 10 : 0,
                     }
-                ]}
-                >
-                    {MemoizedSquareSvg}
+                ]}>
+                    <Text style={[styles.title, { maxWidth: "80%" }]} numberOfLines={1}>{`${props.title} - ${props.cc!}`}</Text>
+                    <View style={[
+                        styles.imageView,
+                        {
+                            borderWidth: 1
+                        }
+                    ]}
+                    >
+                        {MemoizedSquareSvg}
+                    </View>
+                    <MaterialIcon
+                        name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
+                        iconColor={Colors.light.subtitleText}
+                        size={25}
+                        style={[styles.icon]}
+                    />
                 </View>
-                <MaterialIcon
-                    name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
-                    iconColor={Colors.light.subtitleText}
-                    size={25}
-                    style={[styles.icon]}
-                />
-            </View>
-            {isExpanded ? MemoizedVoicesList : null}
-        </Pressable>
+                {isExpanded ? MemoizedVoicesList : null}
+            </Pressable>
+        </View>
     )
 }
 
