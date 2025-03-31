@@ -1,4 +1,4 @@
-import TrackPlayer from 'react-native-track-player';
+import TrackPlayer from '@weights-ai/react-native-track-player';
 import { IPlaybackEngine, PlaybackStatus } from '../interface/IPlaybackEngine';
 import { silentTrack } from '../../../components/others/constants';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';

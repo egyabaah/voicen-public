@@ -1,4 +1,4 @@
-import TrackPlayer, { AppKilledPlaybackBehavior, Capability, Event } from "react-native-track-player";
+import TrackPlayer, { AppKilledPlaybackBehavior, Capability, Event } from "@weights-ai/react-native-track-player";
 import { PlaybackService } from "./PlaybackService";
 
 export const TrackPlayerPlaybackService = async function (){

@@ -1,7 +1,7 @@
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import React, { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { State, usePlaybackState } from "react-native-track-player";
+import { State, usePlaybackState } from "@weights-ai/react-native-track-player";
 import { TMainPlayerProps, TMainPlayerRef } from "../../types/props";
 import AddNoteFAB from "../buttons/AddNoteFAB";
 import CurrentVoicePressable from "../buttons/CurrentVoicePressable";

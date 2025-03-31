@@ -4,7 +4,7 @@ import '@expo/metro-runtime';
 
 import { App } from 'expo-router/build/qualified-entry';
 import { renderRootComponent } from 'expo-router/build/renderRootComponent';
-import TrackPlayer from 'react-native-track-player';
+import TrackPlayer from '@weights-ai/react-native-track-player';
 import {TrackPlayerPlaybackService} from './src/services/playback/trackPlayerPlaybackService';
 
 
