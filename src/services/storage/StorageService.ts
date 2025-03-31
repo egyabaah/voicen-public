@@ -26,6 +26,8 @@ export default class StorageService {
             return;
         } 
         const compressedBuffer = this.compressText(pageText);
+        // const arrayBuffer: ArrayBuffer = compressedBuffer.buffer.slice(0);
+        console.log(compressedBuffer, typeof compressedBuffer)
         storage.set(key, compressedBuffer);
         // this.savedKeys.push(key);
     }
@@ -80,14 +82,17 @@ export default class StorageService {
         // return this.savedKeys.includes(key)
     }
 
-    private compressText(text: string) : Uint8Array {
+    // private compressText(text: string) : Uint8Array {
+    private compressText(text: string) : ArrayBuffer {
         // let compressedData = lzStringCompressor.compressToUint8Array(text);
-        return lzStringCompressor.compressToUint8Array(text);
+        // return lzStringCompressor.compressToUint8Array(text);
+        return lzStringCompressor.compressToArrayBuffer(text);
     }
 
-    private decompressText(buffer: Uint8Array) : string {
+    // private decompressText(buffer: Uint8Array) : string {
+    private decompressText(buffer: ArrayBuffer) : string {
         // const decompressedData = lzStringCompressor.decompressFromUint8Array(buffer);
-        return lzStringCompressor.decompressFromUint8Array(buffer) || "";
+        return lzStringCompressor.decompressFromArrayBuffer(buffer) || "";
     }
 
 

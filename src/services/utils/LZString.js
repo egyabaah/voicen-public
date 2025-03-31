@@ -73,6 +73,37 @@ class LZString {
         }
     }
 
+    compressToArrayBuffer(uncompressed) {
+        const compressed = this.compress(uncompressed);
+        const buffer = new ArrayBuffer(compressed.length * 2);
+        const view = new DataView(buffer);
+    
+        for (let i = 0; i < compressed.length; i++) {
+            const current_value = compressed.charCodeAt(i);
+            view.setUint16(i * 2, current_value, false); // Store as big-endian
+        }
+    
+        return buffer;
+    }
+
+    decompressFromArrayBuffer(compressedBuffer) {
+        if (!compressedBuffer) {
+            return this.decompress(null);
+        }
+    
+        const view = new DataView(compressedBuffer);
+        const buf = [];
+    
+        for (let i = 0; i < compressedBuffer.byteLength; i += 2) {
+            buf.push(view.getUint16(i, false)); // Read as big-endian
+        }
+    
+        const result = buf.map((c) => String.fromCharCode(c)).join('');
+        return this.decompress(result);
+    }
+    
+    
+
     compressToEncodedURIComponent(input) {
         if (input == null) return "";
         return this._compress(input, 6, (a) => this.keyStrUriSafe.charAt(a));
