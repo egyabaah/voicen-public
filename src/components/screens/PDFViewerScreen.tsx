@@ -153,7 +153,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
                 script={script}
                 ref={webviewRef}
             />
-            <View style={{marginTop: 100}}>
+            <View style={{marginTop: 110}}>
                 <MainPlayerView 
                     ref={mainPlayerRef} 
                     setModalVisible={handleModalVisible} 

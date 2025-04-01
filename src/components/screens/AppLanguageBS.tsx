@@ -1,7 +1,7 @@
 import { SupportedAppLanguages } from "@/src/i18n/languages";
 import { FlashList, ListRenderItem as LI1 } from "@shopify/flash-list";
 import React, { useMemo, useState } from "react";
-import { ActivityIndicator, ListRenderItem, StyleSheet, View, Text } from "react-native";
+import { ActivityIndicator, ListRenderItem, StyleSheet, View, Text, ScrollView } from "react-native";
 import { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { TBaseTrueBottomSheetProps } from "../../types/props";
 import AppLanguageListItem from "../list-items/AppLanguageListItem";
@@ -85,7 +85,9 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
             onPresent={handlePresent}
             onDismiss={handleDismiss}
         >
-            <View style={styles.languagesView}>
+            <ScrollView 
+                style={styles.languagesView}
+            >
                     {/* <FlashList 
                         estimatedItemSize={50}
                         data={isSheetPresented ? languagesData : []}
@@ -102,7 +104,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
                         contentContainerStyle={{paddingBottom: 250, backgroundColor: "white"}}
                         // onBlankArea={}
                     />
-            </View>
+            </ScrollView>
         </TrueBottomSheetView>
     )
 }

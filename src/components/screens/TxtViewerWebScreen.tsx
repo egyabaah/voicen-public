@@ -449,6 +449,6 @@ const styles = StyleSheet.create({
     // flex: 1
   },
   playerView: {
-    marginTop: 100
+    marginTop: 110
   }
 })

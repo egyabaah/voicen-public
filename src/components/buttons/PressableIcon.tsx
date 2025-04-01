@@ -42,10 +42,8 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
                     onPressIn={handlePressIn} 
                     onPressOut={handlePressOut} 
                     style={[styles.defaultPressable, props.pressableStyle]}
-                    onPress={()=>{
-                        console.log("THEM ")
-                        props.onPress
-                    }}
+                    onPress={props.onPress}
+                    
                     hitSlop={props.hitSlop}
                 >
                     {props.rippleDuration === 0 ? null :

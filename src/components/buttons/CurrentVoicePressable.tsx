@@ -44,20 +44,20 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         overflow: "hidden",
         padding: 0,
-        justifyContent: "flex-start",
+        justifyContent: "flex-end",
         alignItems: "center"
     },
     mainView: {
-        height: 40,
-        width: 40,
+        height: 35,
+        width: 35,
         borderRadius: 40,
         overflow: "hidden",
         borderColor: Colors.light.primaryColor,
-        borderWidth: 2,
-        marginTop: 1
+        borderWidth: 3,
+        // marginTop: 1
         // padding: 0
     },
     labelText: {
-        marginTop: -3
+        marginTop: -3,
     }
 })

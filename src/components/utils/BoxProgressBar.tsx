@@ -256,7 +256,7 @@ const styles = StyleSheet.create({
         // borderRadius: 12,
         overflow: "hidden",
         marginTop: 0,
-        // marginBottom: "auto",
+        marginBottom: 0,
         // flex:1
         // marginRight: 10,
         // alignSelf: "center"
@@ -275,7 +275,8 @@ const styles = StyleSheet.create({
         height: 3,
     },
     timerContainer: {
-        flexDirection: "row"
+        flexDirection: "row",
+        marginTop: 2
     },
     textInput: {
         fontSize: 15,

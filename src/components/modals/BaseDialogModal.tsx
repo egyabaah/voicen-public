@@ -1,5 +1,5 @@
 import { TDefaultModalProps } from "@/src/types/props";
-import { Modal, Pressable, StyleSheet, useWindowDimensions } from "react-native";
+import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Colors from "../ui/colors";
@@ -15,29 +15,31 @@ export default function BaseDialogModal({visible, changeVisibility, children}: T
     }
     const insets = useSafeAreaInsets();
     return (
-        <Modal
-            visible={visible}
-            animationType="slide"
-            transparent={true}
-            onRequestClose={dismissModal}
-        >
-            <Pressable
-                onPress={dismissModal}
+        <View style={{display: "contents"}}>
+            <Modal
+                visible={visible}
+                animationType="slide"
+                transparent={true}
+                onRequestClose={dismissModal}
             >
-
-                <KeyboardAwareScrollView
-                    style={[styles.container, {height: height, paddingTop: insets.top, paddingBottom: insets.bottom}]}
-                    contentContainerStyle={{justifyContent: "center", marginVertical: "auto"}}
-                    
+                <Pressable
+                    onPress={dismissModal}
                 >
-                    {children}
-                    {/* <View style={styles.container}> */}
-                        
-                    {/* </View> */}
-                </KeyboardAwareScrollView>
-            </Pressable>
 
-        </Modal>
+                    <KeyboardAwareScrollView
+                        style={[styles.container, {height: height, paddingTop: insets.top, paddingBottom: insets.bottom}]}
+                        contentContainerStyle={{justifyContent: "center", marginVertical: "auto"}}
+                        
+                    >
+                        {children}
+                        {/* <View style={styles.container}> */}
+                            
+                        {/* </View> */}
+                    </KeyboardAwareScrollView>
+                </Pressable>
+
+            </Modal>
+        </View>
     )
 }
 

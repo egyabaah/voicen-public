@@ -150,7 +150,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     function changeNoteModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED")
+        console.log("NOTE MODAL PRESSED", value);
         setNoteModalVisible(value)
     }
     function changeLoadingModalVisible(value: boolean) {
@@ -178,6 +178,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         
         loadAd(); // Call the function
     }, [])
+
+    useEffect(()=>{
+        console.log("Note: ", noteModalVisible)
+    }, [noteModalVisible])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
@@ -231,7 +235,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             action: {
                 text: t("snackbar.note_added_action_text"),
                 textColor: Colors.light.primaryColor as string,
-                onPress: () => { changeNoteModalVisible(true) },
+                onPress: () => { 
+                    console.log("sNACKBAR PRESSED................")
+                    changeNoteModalVisible(true) 
+                },
             },
         });
     }
@@ -277,12 +284,13 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             <View style={styles.mainView}>
                 <BoxProgressBar bookId={props.bookId} shouldShowTimer={true}/>
                 <View style={styles.contentView}>
-                    <View style={styles.leftView}>
+                    {/* <View style={styles.leftView}>
                         <ReadingSpeedPressable onPress={showSpeedPitchBS} />
-                    </View>
+                    </View> */}
 
                     <View style={styles.centerView}>
 
+                        <ReadingSpeedPressable onPress={showSpeedPitchBS} />
 
                         <PressableIcon
                             iconName="replay-5"
@@ -290,13 +298,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             iconColor={Colors.light.primaryColor}
                             onPress={seekPrevious}
                         />
-                        <View style={styles.container}>
+                        {/* <View style={styles.container}> */}
+                        <View>
                             {/* {isBuffering && (
                                 MemoizedBufferingSpinner
                             )} */}
 
                             <PressableIcon
-                                pressableStyle={styles.playPressable}
+                                // pressableStyle={styles.playPressable}
                                 iconName={isPlaying || isBuffering ? "pause-circle" : "play-circle"}
                                 // iconName={true ? "pause-circle" : "play-circle"}
                                 iconColor={Colors.light.primaryColor}
@@ -310,17 +319,19 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             iconColor={Colors.light.primaryColor}
                             onPress={seekForward}
                         />
+                        <CurrentVoicePressable onPress={showLanguageBS} />
 
                     </View>
-                    <View style={styles.rightView}>
+                    {/* <View style={styles.rightView}>
                         <CurrentVoicePressable onPress={showLanguageBS} />
-                    </View>
+                    </View> */}
                 </View>
             </View>
             <SpeedPitchBS sheetRef={speedPitchSheetRef} />
             <LanguagesBottomSheetView sheetRef={languageSheetRef} />
             <AddNoteModal
                 visible={noteModalVisible}
+                // visible={true}
                 changeVisibility={changeNoteModalVisible}
                 note={note}
                 onDismissModal={handleNoteModalOnDismiss}
@@ -340,14 +351,14 @@ const styles = StyleSheet.create({
         width: "100%",
         position: "absolute",
         bottom: 0,
-        marginTop: 100,
+        marginTop: 110,
         // backgroundColor: "green"
     },
     mainView: {
         width: "100%",
-        height: 100,
+        height: 110,
         backgroundColor: Colors.general.white,
-        // backgroundColor: "transparent",
+        // backgroundColor: "green",
 
         // marginTop: 200,
         padding: 10,
@@ -362,8 +373,14 @@ const styles = StyleSheet.create({
     },
     centerView: {
         flexDirection: "row",
-        alignItems: "center",
-        marginHorizontal: "auto",
+        // alignItems: "center",
+        // marginHorizontal: "auto",
+        justifyContent: "space-between",
+        alignContent: "space-evenly",
+        // alignItems: "flex-end"
+        // gap: 10,
+        // flexWrap: "wrap",
+        flex: 1
     },
     rotateLeft: {
         transform: [{ rotate: "270deg" }]
@@ -384,16 +401,18 @@ const styles = StyleSheet.create({
     contentView: {
         width: "100%",
         flexDirection: "row",
-        flex: 1,
-        justifyContent: "center",
         alignItems: "center",
-        marginTop: Margins.s,
-        // backgroundColor: "red"
+        justifyContent: "flex-end",
+        marginTop: Margins.m,
+        // marginVertical: "auto",
+        // backgroundColor: "red",
+        marginBottom: "auto",
+        height: 50
     },
     container: {
-        justifyContent: 'center',
-        alignItems: 'center',
-        position: 'relative',
+        // justifyContent: 'center',
+        // alignItems: 'center',
+        // position: 'relative',
     },
     spinner: {
         position: 'absolute',

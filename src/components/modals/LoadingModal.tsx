@@ -14,30 +14,34 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
 
     const insets = useSafeAreaInsets()
     return(
-        <Modal
-            visible={visible}
-            // visible={false}
-            onRequestClose={dismissModal}
-            // default(fullscreen) prevents covered screens from running any code in the background
-            presentationStyle="overFullScreen"
-            animationType="fade"
-        >
-            <View style={[styles.mainView]}>
-                {!disableClosePressable && (<View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
-                    <PressableIcon 
-                        iconName={"close"} 
-                        iconSize={30} 
-                        iconColor={"black"} 
-                        onPress={dismissModal}
-                        hitSlop={20}
-                    />
-                </View>)}
-                <View style={styles.loadingContainer}>
-                    <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
-                    <Text style={styles.loadingText}>{loadingText}</Text>
+        <View style={{display: "contents"}}>
+
+            <Modal
+                visible={visible}
+                // visible={false}
+                onRequestClose={dismissModal}
+                // default(fullscreen) prevents covered screens from running any code in the background
+                presentationStyle="overFullScreen"
+                animationType="fade"
+                transparent={true}
+            >
+                <View style={[styles.mainView]}>
+                    {!disableClosePressable && (<View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
+                        <PressableIcon 
+                            iconName={"close"} 
+                            iconSize={30} 
+                            iconColor={"black"} 
+                            onPress={dismissModal}
+                            hitSlop={20}
+                        />
+                    </View>)}
+                    <View style={styles.loadingContainer}>
+                        <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
+                        <Text style={styles.loadingText}>{loadingText}</Text>
+                    </View>
                 </View>
-            </View>
-        </Modal>
+            </Modal>
+        </View>
     )
 }
 

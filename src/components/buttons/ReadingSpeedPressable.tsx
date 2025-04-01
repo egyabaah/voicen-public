@@ -5,6 +5,8 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_speed_label_text } from "../others/strings";
 import { TMainPlayerCustomPressableProps } from "../../types/props";
 import { useTranslation } from "react-i18next";
+import MaterialIcon from "../icons/DefMaterialIcon";
+import Colors from "../ui/colors";
 
 export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
     const { t } = useTranslation();
@@ -18,7 +20,8 @@ export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableP
     }
     return (
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
-            <Text style={[GeneralStyles.subtitleText, styles.speedText]}>1x</Text>
+            {/* <Text style={[GeneralStyles.subtitleText, styles.speedText]}>1x</Text> */}
+            <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
             <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{t("player.speed_label_text")}</Text>
             <RippleEffectView isPressedIn={isPressedIn}/>
         </Pressable>
@@ -32,7 +35,7 @@ const styles = StyleSheet.create({
         borderRadius: 12,
         overflow: "hidden",
         padding: 0,
-        justifyContent: "flex-end",
+        justifyContent: "center",
         alignItems: "center"
     },
     speedText: {
