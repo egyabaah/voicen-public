@@ -120,7 +120,7 @@ async function handleTextChange(newText: string) {
                     labelText={t("general.continue_text").toUpperCase()}
                     onPress={handleContinuePress}
                     width={"100%"}
-                    marginBottom={Margins.m}
+                    marginBottom={Margins.xl}
                     marginTop={0}
                     hitSlop={10}
                 />
@@ -160,6 +160,8 @@ const styles = StyleSheet.create({
     },
     buttonView: {
         marginTop: 'auto',
-        marginHorizontal: Margins.l
+        marginHorizontal: Margins.l,
+        // marginBottom: Margins.l,
+        // flex: 1
     }
 });

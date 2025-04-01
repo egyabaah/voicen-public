@@ -71,7 +71,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
     const TopComponents = useMemo(() => {
         return(
             <View style={styles.topView}>
-                <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text>
+                <Text style={[GeneralStyles.titleText, {color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text>
             </View>
         );
     }, [])
@@ -132,6 +132,7 @@ const styles = StyleSheet.create({
     topView: {
         width: "100%",
         height: 30,
+        paddingHorizontal: 20
         // backgroundColor: "red",
         // position: "absolute",
         // bottom: 0,        

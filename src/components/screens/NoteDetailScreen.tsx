@@ -4,7 +4,7 @@ import Book from '@/src/data/wmdb/models/Book';
 import Note from '@/src/data/wmdb/models/Note';
 import { useDatabaseItem } from '@/src/hooks/useDatabaseItem';
 import { TNoteDetailScreen } from '@/src/types/props';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from '../others/constants';
@@ -12,7 +12,7 @@ import Colors from '../ui/colors';
 import { FontStyles, Margins } from '../ui/styles/styles';
 import { formatDate } from '../utils/displayUtils';
 import GeneralStyles from '../ui/styles/generalStyles';
-import { Stack } from 'expo-router';
+import { Stack, useNavigation } from 'expo-router';
 import AddNoteModal from '../modals/AddNoteModal';
 import PressableIcon from '../buttons/PressableIcon';
 
@@ -21,6 +21,27 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
     const note = useDatabaseItem<Note>(TableNames.NOTES, noteId);
     const book = useDatabaseItem<Book>(TableNames.BOOKS, note?.[NoteFields.BOOK]?.id || "");
     const [noteModalVisible, setNoteModalVisible] = useState(false);
+    const navigation = useNavigation();
+
+    useEffect(()=>{
+        navigation.setOptions({
+            headerRight: () => (
+                <View style={{height: "100%", justifyContent: "center"}}>
+
+                    <PressableIcon
+                        iconName="square-edit-outline"
+                        iconSize={24}
+                        iconColor={Colors.general.black}
+                        onPress={handleOnHeaderRightPress}
+                        hitSlop={10}
+                        pressableStyle={{ marginRight: Margins.m, }}
+                        materialCommunity={true}
+                    />
+                </View>
+            )
+        })
+
+    }, [navigation])
 
     function changeNoteModalVisible(value: boolean) {
         // console.log("NOTE MODAL PRESSED")
@@ -38,21 +59,24 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
 
     return (
         <>
-            <Stack.Screen
-                options={{
-                    headerRight: () => (
-                        <PressableIcon
-                            iconName="square-edit-outline"
-                            iconSize={24}
-                            iconColor={Colors.general.black}
-                            onPress={handleOnHeaderRightPress}
-                            hitSlop={10}
-                            pressableStyle={{ marginRight: Margins.m }}
-                            materialCommunity={true}
-                        />
-                    )
-                }} 
-            />
+            {/* <Stack.Screen
+                // options={{
+                //     headerRight: () => (
+                //         <View style={{height: "100%"}}>
+
+                //             <PressableIcon
+                //                 iconName="square-edit-outline"
+                //                 iconSize={24}
+                //                 iconColor={Colors.general.black}
+                //                 onPress={handleOnHeaderRightPress}
+                //                 hitSlop={10}
+                //                 pressableStyle={{ marginRight: Margins.m, backgroundColor: 'green', marginTop: 3, marginBottom: 3  }}
+                //                 materialCommunity={true}
+                //             />
+                //         </View>
+                //     )
+                // }} 
+            // /> */}
             <View style={styles.container}>
                 <ScrollView
                     style={[

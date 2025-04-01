@@ -15,6 +15,7 @@ import { useColorScheme } from '@/src/hooks/useColorScheme';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { PlatformPressable } from '@react-navigation/elements';
 
 export default function TabLayout() {
   const insets = useSafeAreaInsets();
@@ -33,7 +34,13 @@ export default function TabLayout() {
           tabBarStyle: styles.tabBar,
           tabBarHideOnKeyboard: true,
           tabBarItemStyle: {height: 56},
-          tabBarLabelPosition: "below-icon"
+          tabBarLabelPosition: "below-icon",
+          tabBarButton: (props) => (
+            <PlatformPressable
+              {...props}
+              android_ripple={{ color: 'transparent' }}  // Disables the ripple effect for Android
+            />
+          ),
           // headerShown: false,
         }}>
         <Tabs.Screen
