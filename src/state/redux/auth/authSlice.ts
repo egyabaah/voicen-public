@@ -95,7 +95,9 @@ export const signOut = createAsyncThunk(
             await FileService.clearLocalFiles();
 
             // 6. Clear storage
-            storage.clearAll();
+            // storage.clearAll();
+            // storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, '')
+            // storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, '')
 
             // 7. Finally, sign out from Supabase
             const { error } = await supabase.auth.signOut();

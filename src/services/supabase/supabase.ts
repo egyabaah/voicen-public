@@ -3,6 +3,7 @@ import 'react-native-url-polyfill/auto'
 import { createClient, SupportedStorage, Session } from '@supabase/supabase-js'
 import {supabaseStorage} from '../../data/rnmmkv/storage';
 import { SUPABASE_AUTH_TOKEN_STORAGE_KEY } from '@/src/components/others/constants';
+import { database } from '@/src/data/wmdb/database';
 
 const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
@@ -15,7 +16,7 @@ export const supabaseMMKVStorageConfig = {
         supabaseStorage.set(key, data)
         // console.log("JUST: ", supabaseStorage.getString(key))
         // setting a value
-        // await database.localStorage.set(key, JSON.stringify(data))
+        await database.localStorage.set<string>(key, data);
         return new Promise((resolve, reject)=>{
             resolve()
         })
@@ -23,8 +24,16 @@ export const supabaseMMKVStorageConfig = {
     getItem: async (key: string) : Promise<string | null> => {
         // console.log(`gettingITEM: key: ${key} ${supabaseStorage.contains(key)}\n\n Value: ${supabaseStorage.getString(key)}`); 
         // return supabaseStorage.getString(key) ?? null
-        // const result: string | void = await database.localStorage.get(key);
-        const result: string | undefined = supabaseStorage.getString(key);
+        let result;
+        result = supabaseStorage.getString(key);
+        if (!result) {
+            const locStore = await database.localStorage.get<string>(key);
+            if (locStore){
+                supabaseStorage.set(key, locStore);
+                result = locStore;
+            }
+        }
+        // result = result || await database.localStorage.get<string>(key);
         // result !== void ? result : null;
         // return result  ? result : null;
         return new Promise((resolve, reject)=>{
@@ -35,8 +44,8 @@ export const supabaseMMKVStorageConfig = {
         // console.log("removingITEM: ", key); 
         // console.log("removingITEM: ", supabaseStorage.getAllKeys()); 
         // supabaseStorage.delete(key)
-        supabaseStorage.set(key, "")
-        // await database.localStorage.remove(key);
+        supabaseStorage.set(key, "");
+        await database.localStorage.remove(key);
         return new Promise((resolve, reject)=>{
             resolve()
         })

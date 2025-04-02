@@ -19,9 +19,9 @@ export async function initializePlayers() {
         }
         // New version of voices available
         if (!storage.contains(ALL_VOICES_STORAGE_KEY) || storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION){
-            storage.delete(IS_TTS_INITIALIZED_STORAGE_KEY);
-            storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
-            storage.delete(ALL_VOICES_STORAGE_KEY)
+            storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, "");
+            // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+            // storage.delete(ALL_VOICES_STORAGE_KEY)
         }
         if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
             Tts.voices().then((voices: TTTSVoiceModel[])=>{

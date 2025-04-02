@@ -57,7 +57,7 @@ export default function DocumentViewer() {
     // setCurrentBook(bookId);
     if (bookId !== currentBook) {
       await playbackService.stop();
-      storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
+      // storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
       setCurrentBook(bookId);
     }
   };

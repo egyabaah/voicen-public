@@ -121,7 +121,6 @@ const FileService = {
         let uniqueFileName = fileName;
         let fullPath = `${filesDir}${uniqueFileName}`;
         let fileExists = await RNFS.exists(fullPath);
-        console.log("filname: ", fullPath)
         let counter = 1;
 
         // Loop to find a unique file name

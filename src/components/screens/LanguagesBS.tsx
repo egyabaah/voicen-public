@@ -28,8 +28,17 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
 
     const [filter, setFilter] = useState<VoiceFilters>(VoiceFilters.PREMIUM);
     
-    const [sortedFinalVoicesObj] = useMMKVObject(ALL_VOICES_STORAGE_KEY, storage);
-    const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
+    const sortedFinalVoices = useMemo(()=> {
+        const result = storage.getString(ALL_VOICES_STORAGE_KEY);
+        if (result) {
+            return JSON.parse(result) as Record<string, TVoiceObject[]> || []
+        } else return [];
+    }, [])
+    // const sortedFinalVoicesObj = useMemo(()=> {
+    //     return storage.getString(ALL_VOICES_STORAGE_KEY);
+    // }, [])
+    
+    // const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj? as Record<string, TVoiceObject[]> || [];
 
     // const languagesData = useMemo(() => {return Object.keys(sortedFinalVoices)}, [sortedFinalVoices]);
 

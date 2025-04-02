@@ -14,10 +14,10 @@ export const TrackPlayerPlaybackService = async function (){
         await playbackService.pause();
     }
     async function handleRemoteSkipToNext(){
-        // await playbackService.
+        await playbackService.seekForward();
     }
     async function handleRemoteSkipToPrevious(){
-
+        await playbackService.seekPrevious();
     }
     async function handleRemoteStop(){
         await playbackService.stop();
@@ -79,6 +79,8 @@ export async function setupTrackPlayer(){
                 Capability.JumpForward,
                 // Capability.SkipToNext, 
                 Capability.Stop, 
+                Capability.SkipToNext,
+                Capability.SkipToPrevious
             ],
             icon: require("../../assets/images/icon.png"),
             // nextIcon: require('../../assests/images/onb2.png'),

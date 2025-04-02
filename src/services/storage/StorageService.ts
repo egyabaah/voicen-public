@@ -27,7 +27,7 @@ export default class StorageService {
         } 
         const compressedBuffer = this.compressText(pageText);
         // const arrayBuffer: ArrayBuffer = compressedBuffer.buffer.slice(0);
-        console.log(compressedBuffer, typeof compressedBuffer)
+        // console.log(compressedBuffer, typeof compressedBuffer)
         storage.set(key, compressedBuffer);
         // this.savedKeys.push(key);
     }

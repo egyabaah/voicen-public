@@ -64,7 +64,7 @@ export default class WordCountManager {
      */
     private async saveWordCounts(): Promise<void> {
         const key = this.createKey();
-        storage.delete(key);
+        // storage.delete(key);
         storage.set(key, JSON.stringify(this.wordCounts));
     }
 

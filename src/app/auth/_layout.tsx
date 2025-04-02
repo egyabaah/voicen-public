@@ -45,7 +45,7 @@ export default function UnAuthenticatedLayout() {
     }, [session])
     async function getSession() {
         const localSession = await getOfflineSession();
-        console.log("LOCAL SESSION: ", localSession);
+        // console.log("LOCAL SESSION: ", localSession);
         if (localSession) {
             // setSession(localSession);
             // const {data, error} = await supabase.auth.setSession({

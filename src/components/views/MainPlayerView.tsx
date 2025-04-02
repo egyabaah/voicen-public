@@ -112,7 +112,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             const voiceInfo = sortedFinalVoices[lang]?.[0];
     
             if (voiceInfo) {
-                storage.delete(SELECTED_VOICE_STORAGE_KEY);
+                // storage.delete(SELECTED_VOICE_STORAGE_KEY);
                 storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
                     ...voiceInfo, language: title, cc 
                 }));
@@ -150,7 +150,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     function changeNoteModalVisible(value: boolean) {
-        console.log("NOTE MODAL PRESSED", value);
+        // console.log("NOTE MODAL PRESSED", value);
         setNoteModalVisible(value)
     }
     function changeLoadingModalVisible(value: boolean) {
@@ -178,10 +178,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         
         loadAd(); // Call the function
     }, [])
-
-    useEffect(()=>{
-        console.log("Note: ", noteModalVisible)
-    }, [noteModalVisible])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
@@ -236,7 +232,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 text: t("snackbar.note_added_action_text"),
                 textColor: Colors.light.primaryColor as string,
                 onPress: () => { 
-                    console.log("sNACKBAR PRESSED................")
+                    // console.log("sNACKBAR PRESSED................")
                     changeNoteModalVisible(true) 
                 },
             },
