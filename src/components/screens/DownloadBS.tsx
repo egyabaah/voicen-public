@@ -1,6 +1,6 @@
 import storage from "@/src/data/rnmmkv/storage";
 import { FlashList, ListRenderItem } from "@shopify/flash-list";
-import React, { useCallback, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
@@ -11,6 +11,7 @@ import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
+import { useSync } from "../contexts/SyncContext";
 
 
 
@@ -19,6 +20,8 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
 
     
     const [isSheetPresented, setIsSheetPresented] = useState(false);
+    const { idsToBeUploaded, idsToBeDownloaded } = useSync();
+
 
     const handlePresent = () => {
         setIsSheetPresented(true);
@@ -38,17 +41,23 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         );
     }, [])
 
-    const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
+    // const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
+    // const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
     const [currentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
     const [currentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
 
 
     // Merge the two lists
-    const queueItems = [
-        ...(idsToBeUploaded || []),
-        ...(idsToBeDownloaded || [])
-    ];
+    // const [queueItems, setQueueItems] = useState([
+    //     ...(idsToBeUploaded || []),
+    //     ...(idsToBeDownloaded || [])
+    // ]);
+
+    const [queueItems, setQueueItems] = useState<TDownloadQueueItem[]>([]);
+
+    useEffect(() => {
+        setQueueItems([...(idsToBeUploaded || []), ...(idsToBeDownloaded || [])]);
+    }, [idsToBeUploaded, idsToBeDownloaded]);
 
     const renderItem : ListRenderItem<TDownloadQueueItem> = useCallback(({ item }) => (
         <DownloadProgressItemCard

@@ -33,7 +33,7 @@ export async function presentPaywallIfNeeded() {
             requiredEntitlementIdentifier: "Premium"
         });
     
-        console.log(paywallResult)
+        // console.log(paywallResult)
     
         switch (paywallResult) {
             case PAYWALL_RESULT.NOT_PRESENTED:

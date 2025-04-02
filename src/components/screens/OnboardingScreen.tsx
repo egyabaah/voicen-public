@@ -1,4 +1,6 @@
+import { supabase } from "@/src/services/supabase/supabase";
 import { Routes } from "@/src/types/Enums";
+import { TSubscriptionResult } from "@/src/types/types";
 import { Image } from 'expo-image';
 import { router } from "expo-router";
 import React, { useState } from "react";
@@ -10,11 +12,8 @@ import SecondaryButton from "../buttons/SecondaryButton";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import { supabase } from "@/src/services/supabase/supabase";
 import { getDeviceId } from "../utils/getDeviceId";
-import { secStorage } from "@/src/data/rnmmkv/storage";
-import { TSubscriptionResult } from "@/src/types/types";
-import { SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY } from "../others/constants";
+import { storeUserSub } from "../utils/savedInLocalStorage";
 
 export default function OnboardingScreen(): React.JSX.Element {
     const safeAreaInsets = useSafeAreaInsets();
@@ -50,7 +49,8 @@ export default function OnboardingScreen(): React.JSX.Element {
 
             // Success case - handled by auth state listener
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
-            secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
+            // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
+            await storeUserSub(initialSubType);
         } catch (error: any) {
             Alert.alert(
                 t("auth.login_error_title"),

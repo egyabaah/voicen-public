@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useMMKV, useMMKVBoolean, useMMKVObject } from "react-native-mmkv";
 import { supabase } from "@/src/services/supabase/supabase";
 import storage, { secStorage } from "@/src/data/rnmmkv/storage";
@@ -10,6 +10,8 @@ import { presentPaywallIfNeeded } from "../purchases/presentPayWall";
 import { RootState } from "@/src/state/redux/store";
 import { useSelector } from "react-redux";
 import { TCoinsObj, TSubscriptionResult } from "@/src/types/types";
+import { database } from "@/src/data/wmdb/database";
+import { storeCachedPremium, storeCoinsObj, storeUserSub } from "../utils/savedInLocalStorage";
 
 type UserContextType = {
     isPremium: boolean;
@@ -35,25 +37,16 @@ const UserContext = createContext<UserContextType>({
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const session = useSelector((state: RootState) => state.auth.session);
+    const cachedPremiumRef = useRef<boolean | undefined>();
+    const sbUserSubObjRef = useRef<TSubscriptionResult | undefined>();
+    const coinsObjRef = useRef<TCoinsObj | undefined>();
+    const isLocalDataFetchedRef = useRef<boolean>(false);
     const [isRCInitialized, setRCInitialized] = useState<boolean>(false);
-    const [cachedPremium, setCachedPremium] = useState<boolean | undefined>(secStorage.getBoolean(USER_PREMIUM_STATUS_STORAGE_KEY));
-    // const [sbUserSubObj, setSbUserSubObj] = useState<TSubcriptionResult | undefined>(JSON.parse(secStorage.getString(USER_PREMIUM_STATUS_STORAGE_KEY) ?? 'undefined'));
-    const [sbUserSubObj, setSbUserSubObj] = useState<TSubscriptionResult | undefined>(() => {
-        const storedValue = secStorage.getString(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
-        // console.log("STRED VSL: ", storedValue)
-        if (!storedValue) return undefined;
-        return storedValue ? JSON.parse(storedValue) as TSubscriptionResult : undefined;
-    });
-    const [isPremium, setIsPremium] = useState<boolean>(cachedPremium ?? false);
-    const [isNew, setIsNew] = useState<boolean>(sbUserSubObj?.st === "n" ? true : false);
+    const [isPremium, setIsPremium] = useState<boolean>(cachedPremiumRef.current ?? false);
+    const [isNew, setIsNew] = useState<boolean>(sbUserSubObjRef.current?.st === "n" ? true : false);
     const [totalCoins, setTotalCoins] = useState<number>(0);
-    const [coinsObj, setCoinsObj] = useState<{ totalCoins: number } | undefined>(() => {
-        const storedValue = secStorage.getString(USER_COINS_STORAGE_KEY);
-        // console.log("STORED VALUE: ", storedValue);
-        if (!storedValue) return undefined;
-        return JSON.parse(storedValue) as { totalCoins: number };
-    });
     const [shouldShowAds, setShouldShowAds] = useState(false);
+
     // console.log("IS_NEW: ", sbUserSubObj);
     // console.log("IS_NEW: ", isNew);
     // console.log("IS_PREMIUM: ", isPremium);
@@ -80,8 +73,9 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }
 
+    
     const fetchPremiumStatus = async (): Promise<boolean> => {
-        const cachedIsNew = sbUserSubObj?.st === "n" ? true : false;
+        const cachedIsNew = sbUserSubObjRef.current?.st === "n" ? true : false;
         let ssa: boolean = true;
         try {
 
@@ -89,13 +83,15 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
             const { entitlements } = await Purchases.getCustomerInfo();
             let isPremium: boolean = Object.keys(entitlements.active).includes("Premium");
-            secStorage.set(USER_PREMIUM_STATUS_STORAGE_KEY, isPremium);
+            // secStorage.set(USER_PREMIUM_STATUS_STORAGE_KEY, isPremium);
+            await storeCachedPremium(isPremium);
+
             // console.log(entitlements);
 
     
             if (isPremium) {
                 // return true;
-                setCachedPremium(isPremium);
+                cachedPremiumRef.current = isPremium;
                 setIsPremium(isPremium);
                 
                 ssa = false;
@@ -128,12 +124,15 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
                     const { st, i_s } = data as TSubscriptionResult;
         
-                    // console.log(data)
+                    // console.log("DATA: ", data, typeof data)
             
             
                     // Store data.u_st in cache
-                    setSbUserSubObj(data as TSubscriptionResult);
-                    secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, data);
+                    sbUserSubObjRef.current = data as TSubscriptionResult;
+                    
+                    // setSbUserSubObj(data as TSubscriptionResult);
+                    // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, data);
+                    await storeUserSub(sbUserSubObjRef.current);
             
                     if (st === "n"){
                         // Set to true
@@ -155,7 +154,8 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             return isPremium;
         } catch {
             // Fetch cached value;
-            setIsPremium(cachedPremium || false);
+            // setIsPremium(cachedPremiumRef || false);
+            setIsPremium(cachedPremiumRef.current || false);
             
             // setIsNew(sbUserSubObj?.st === "n" ? true : false);
             if (cachedIsNew){
@@ -182,15 +182,16 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             const { data, error } = await supabase.rpc('get_available_coins'); // Replace with your RPC function
             if (error) {
                 // console.error("Error fetching total coins:", error);
-                setTotalCoins(coinsObj?.totalCoins || 0)
+                setTotalCoins(coinsObjRef.current?.totalCoins || 0)
                 return;
             }
             let totalCoins = Number(data);
             setTotalCoins(totalCoins);
-            setCoinsObj({ totalCoins: totalCoins });
+            // setCoinsObj({ totalCoins: totalCoins });
+            storeCoinsObj({ totalCoins: totalCoins })
             // console.log("Total coins:", totalCoins);
         } catch (error) {
-            setTotalCoins(coinsObj?.totalCoins || 0)
+            setTotalCoins(coinsObjRef.current?.totalCoins || 0)
         }
         
     };
@@ -207,13 +208,46 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     }
 
+    
+
+    useEffect(() => {
+        const fetchData = async () => {
+            try {
+                const premiumStatus = await database.localStorage.get<boolean>(USER_PREMIUM_STATUS_STORAGE_KEY);
+                // console.log("PREMIUM STAT", premiumStatus);
+                cachedPremiumRef.current = premiumStatus || false;
+    
+                const storedValue = await database.localStorage.get<TSubscriptionResult>(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
+                // console.log("STORED USSK: ", storedValue);
+                if (storedValue) {
+                    sbUserSubObjRef.current = storedValue;
+                }
+
+                const storedCoinObj = await database.localStorage.get<TCoinsObj>(USER_COINS_STORAGE_KEY);
+                // console.log("STORED USSK: ", storedCoinObj);
+                if (storedCoinObj) {
+                    coinsObjRef.current = storedCoinObj;
+                }
+                await fetchPremiumStatus();
+                await fetchTotalCoins();
+                isLocalDataFetchedRef.current = true;
+            } catch (error) {
+                console.error("Error fetching from database:", error);
+            }
+        };
+    
+        fetchData();
+    }, []);
+
     useEffect(() => {
         // console.log("IS_NEW: ", sbUserSubObj);
         // console.log("IS_NEW: ", isNew);
         // console.log("IS_PREMIUM: ", isPremium);
         initializeRC();
-        fetchPremiumStatus();
-        fetchTotalCoins();
+        if (isLocalDataFetchedRef.current) {
+            fetchPremiumStatus();
+            fetchTotalCoins();
+        }
 
         return ()=> {
 

@@ -23,7 +23,6 @@ import * as Linking from 'expo-linking';
 import { supabase } from "@/src/services/supabase/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import Purchases from "react-native-purchases";
-import { deletePremiumStatus } from "../utils/deletePremiumStatus";
 
 
 export default function SettingScreen() : React.JSX.Element {
@@ -157,7 +156,6 @@ export default function SettingScreen() : React.JSX.Element {
                 throw new Error("DASEFE03: " + error)
 
             }
-            deletePremiumStatus();
             await dispatchSignOut(true);
             
         } catch (error) {

@@ -10,7 +10,7 @@ import { RootState } from "@/src/state/redux/store";
 import { MimeTypes } from "@/src/types/mimeTypes";
 import { addEventListener, useNetInfo } from "@react-native-community/netinfo";
 import { RealtimeChannel } from "@supabase/supabase-js";
-import { createContext, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, Dispatch, SetStateAction, useContext, useEffect, useRef, useState } from "react";
 import { useMMKV, useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { useSelector } from "react-redux";
 import { debounceTime, filter, skip } from "rxjs";
@@ -21,6 +21,8 @@ import { Alert } from "react-native";
 
 type TSyncProviderValue = {
     isSyncing: boolean;
+    idsToBeDownloaded: TDownloadQueueItem[];
+    idsToBeUploaded: TDownloadQueueItem[];
     sync: () => Promise<void>;
     enqueueFileUpload: (fileId: string) => void;
     enqueueFileDownload: (fileId: string) => void;
@@ -30,7 +32,9 @@ const SyncContext = createContext<TSyncProviderValue>({
     isSyncing: false, 
     sync: () => Promise.resolve(),
     enqueueFileUpload: (fileId: string) => {},
-    enqueueFileDownload: (fileId: string) => {} 
+    enqueueFileDownload: (fileId: string) => {},
+    idsToBeDownloaded: [],
+    idsToBeUploaded: []
     // queueFileUpload: () => {} 
 });
 function useSync() {
@@ -46,8 +50,24 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const uploadDownloadQueue = useRef<number[]>([]);
     const user = useSelector((state: RootState) => state.auth.session?.user);
     const isUploading = useRef(false);
-    const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
+    const [idsToBeUploaded, setIdsToBeUploaded] = useState<TDownloadQueueItem[]>(()=>{
+        const result = storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY)
+        if (result) {
+            return JSON.parse(result)  as TDownloadQueueItem[];
+        }
+        return [];
+    });
+    const [idsToBeDownloaded, setIdsToBeDownloaded] = useState<TDownloadQueueItem[]>(()=>{
+        const result = storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY)
+        if (result) {
+            return JSON.parse(result) as TDownloadQueueItem[];
+        }
+        return [];
+    });
+    const isSyncing1Ref = useRef(false);
+
+    // const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
+    // const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
     const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
     const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
     const isConnected = useNetInfo().isConnected;
@@ -118,24 +138,43 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Queue operations
-    const enqueueId = (fileId: string, type: 'upload' | 'download', setList: (value: TDownloadQueueItem[] | ((prevValue: TDownloadQueueItem[] | undefined) => TDownloadQueueItem[] | undefined) | undefined) => void) => {
+    const enqueueId = (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
         // console.log("Adding to queue: ", fileId);
-        const newItem = { id: fileId, type };
-        setList(prev => {
-            // Avoid duplicates
-            if (prev?.some(item=>item.id === fileId)) return prev;
-            return [...(prev || []), newItem];
-        });
+        try {
+            const newItem = { id: fileId, type: type};
+            setList(prev => {
+                // Avoid duplicates
+                if (prev?.some(item=>item.id === fileId)) return prev;
+                const newList = [...(prev || []), newItem];
+                if (type === 'upload'){
+                    storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+                } else {
+                    storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+                }
+                return newList;
+            });
+        } catch (error) {
+            console.log("EID ERRROR: ", error);
+            throw error
+        }
     };
 
-    const removeFromList = (fileId: string, setList: (value: TDownloadQueueItem[] | ((prevValue: TDownloadQueueItem[] | undefined) => TDownloadQueueItem[] | undefined) | undefined) => void) => {
-        setList(prev => prev?.filter(item => item.id !== fileId));
+    const removeFromList = (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>) => {
+        setList(prev => {
+            const newList = prev?.filter(item => item.id !== fileId)
+            if (type === 'upload'){
+                storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+            } else {
+                storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+            }
+            return newList;
+        });
     };
 
     const enqueueFileUpload = (fileId: string) => enqueueId(fileId, "upload", setIdsToBeUploaded);
     const enqueueFileDownload = (fileId: string) => enqueueId(fileId, "download", setIdsToBeDownloaded);
-    const removeFileFromUploadQueue = (fileId: string) => removeFromList(fileId, setIdsToBeUploaded);
-    const removeFileFromDownloadQueue = (fileId: string) => removeFromList(fileId, setIdsToBeDownloaded);
+    const removeFileFromUploadQueue = (fileId: string) => removeFromList(fileId, "upload", setIdsToBeUploaded);
+    const removeFileFromDownloadQueue = (fileId: string) => removeFromList(fileId, "download", setIdsToBeDownloaded);
 
     async function processFileUploads() {
         // const files = [...uploadQueueRef.current];
@@ -171,8 +210,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 console.error('Upload exception:', error);
                 // Re-queue failed uploads
             } finally {
-                storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
+                storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }
         }
     }
@@ -208,8 +249,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 console.error('Download exception:', error);
                 // Re-queue failed uploads
             } finally {
-                storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
+                storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }
         }
 
@@ -220,14 +263,28 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         await sync();
     }
 
-    useEffect(()=>{
-        // sync().then(()=>{})
-        if (isSyncingRef.current && isProcessingDownloadRef.current && isProcessingUploadRef.current){
+    // useEffect(()=>{
+    //     // sync().then(()=>{})
+    //     if (isSyncingRef.current && isProcessingDownloadRef.current && isProcessingUploadRef.current){
+    //         uploadDownloadQueue.current.push(1);
+    //     } else {
+    //         callSync();
+    //     }
+    // }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
+
+
+    useEffect(() => {
+        if (isSyncing1Ref.current) return; // 🔹 Prevent recursive calls
+        isSyncing1Ref.current = true;
+
+        if (isSyncingRef.current && isProcessingDownloadRef.current && isProcessingUploadRef.current) {
             uploadDownloadQueue.current.push(1);
         } else {
             callSync();
         }
-    }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
+
+        setTimeout(() => (isSyncing1Ref.current = false), 1000); // Reset after 1s (adjust as needed)
+    }, [idsToBeUploaded, idsToBeDownloaded, isConnected]);
     
     useEffect(()=>{
         if (uploadDownloadQueue.current.length > 0 && !isSyncingRef.current){
@@ -312,6 +369,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     const value = {
         isSyncing,
+        idsToBeDownloaded,
+        idsToBeUploaded,
         sync,
         enqueueFileDownload,
         enqueueFileUpload

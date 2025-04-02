@@ -20,6 +20,7 @@ import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
 import { TCurrentlySelectedVoiceObject } from "@/src/types/types"
+import { useSync } from "../contexts/SyncContext"
 
 type TPlayerContentProps = {
     title: string
@@ -92,10 +93,11 @@ function DownloadButton({ onPress }: { onPress: () => void }) {
 
 export default function MiniPlayerView() : React.JSX.Element {
     // const fileType = SupportedMimeTypes.PDF
+    const { idsToBeDownloaded, idsToBeUploaded } = useSync();
     const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
     const { downloadSheetRef } = useSheet();
-    const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
+    // const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
+    // const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
 
     const hasDownloads = (idsToBeDownloaded && idsToBeDownloaded?.length > 0) || (idsToBeUploaded && idsToBeUploaded?.length > 0);
 
