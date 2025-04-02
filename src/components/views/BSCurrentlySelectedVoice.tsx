@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import BottomSheetButton from "../buttons/BottomSheetButton";
 import Colors from "../ui/colors";
@@ -17,7 +17,11 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
-    const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+    // const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+    
+    const selectedVoice = useMemo(() => {
+        return storedVoice ? JSON.parse(storedVoice) : null;
+    }, [storedVoice]);
     return (
         <>
             {selectedVoice && (
