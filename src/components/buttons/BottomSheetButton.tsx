@@ -43,7 +43,7 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
             >
                 
                 {props.rippleDuration === 0 ? null :
-                    <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
+                    <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 400}/>
                 }
                 <View style={[
                     styles.textView, 

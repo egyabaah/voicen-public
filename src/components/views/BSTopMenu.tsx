@@ -14,6 +14,7 @@ export default function BSTopMenu({activeFilter, onFilterPress}: TBSTopMenuProps
                 borderColor={Colors.general.listBottomDivider}
                 width={70}
                 isActive={activeFilter === VoiceFilters.ALL}
+                rippleDuration={400}
             />
             <BottomSheetButton
                 labelText="Premium"
@@ -22,6 +23,7 @@ export default function BSTopMenu({activeFilter, onFilterPress}: TBSTopMenuProps
                 width={100}
                 marginLeft={10}
                 isActive={activeFilter === VoiceFilters.PREMIUM}
+                rippleDuration={400}
             />
             <BottomSheetButton
                 labelText="Offline"
@@ -30,6 +32,7 @@ export default function BSTopMenu({activeFilter, onFilterPress}: TBSTopMenuProps
                 width={100}
                 marginLeft={10}
                 isActive={activeFilter === VoiceFilters.OFFLINE}
+                rippleDuration={400}
             />
             
             {/* <BottomSheetButton
