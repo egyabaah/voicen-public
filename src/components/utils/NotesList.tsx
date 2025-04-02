@@ -11,6 +11,7 @@ import NoteItemCard from "../cards/NoteItemCard";
 import Colors from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { formatDate } from "./displayUtils";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 // const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
 export default function NotesList() :  React.JSX.Element {
@@ -30,21 +31,21 @@ export default function NotesList() :  React.JSX.Element {
             .sort((a, b) => (b[NoteFields.UPDATED_AT] || b[NoteFields.CREATED_AT]).getTime() - (a[NoteFields.UPDATED_AT] ||  a[NoteFields.CREATED_AT]).getTime());
     }, [allNotes]);  
 
-    const renderNoteItem = useCallback(({ item: note, index }: { 
-        item: Note, 
-        index: number 
-    }) => {
+    const renderNoteItem = useCallback(({ item: note, index }: LegendListRenderItemProps<Note>) => {
         // console.log(note.color);
         return (
-            <NoteItemCard
-                noteId={note.id}  // Pass just the ID
-                title={note.title}  // Pass display data for list performance
-                bookTitle={note.bookTitle}
-                color={note.color || ""}
-                position={index}
-                note={note[NoteFields.CURRENT_TEXT] || note[NoteFields.INITIAL_TEXT]}
-                date={formatDate(note?.[NoteFields.UPDATED_AT] || note[NoteFields.CREATED_AT])}
-            />
+            <View>
+
+                <NoteItemCard
+                    noteId={note.id}  // Pass just the ID
+                    title={note.title}  // Pass display data for list performance
+                    bookTitle={note.bookTitle}
+                    color={note.color || ""}
+                    position={index}
+                    note={note[NoteFields.CURRENT_TEXT] || note[NoteFields.INITIAL_TEXT]}
+                    date={formatDate(note?.[NoteFields.UPDATED_AT] || note[NoteFields.CREATED_AT])}
+                />
+            </View>
         );
     }, []);
 
@@ -52,14 +53,15 @@ export default function NotesList() :  React.JSX.Element {
     return(
         
         <View style={styles.mainView}>
-            <FlashList
+            <LegendList
                 data={sortedNotes}
                 renderItem={renderNoteItem}
-                estimatedItemSize={100}
+                estimatedItemSize={110}
                 nestedScrollEnabled
                 indicatorStyle="white"
                 contentContainerStyle={styles.flashlistContentContainer}
                 extraData={updateCounter.current}
+                recycleItems
             />
         </View>
     )

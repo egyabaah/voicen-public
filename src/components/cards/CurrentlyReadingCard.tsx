@@ -5,6 +5,7 @@ import { TFileListCardProps } from "@/src/types/props";
 import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { SlideInUp } from "react-native-reanimated";
+import { View } from "react-native";
 
 export default function CurrentlyReadingCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
@@ -20,8 +21,8 @@ export default function CurrentlyReadingCard({data}: TFileListCardProps) : React
     // console.log("Created")
 
     return (
-        <>
+        <View>
             {MemoizedListCardView}
-        </>
+        </View>
     )
 }

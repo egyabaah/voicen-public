@@ -13,6 +13,8 @@ import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { useMMKVString } from "react-native-mmkv";
 import { PlaybackService } from "@/src/services/playback/PlaybackService";
 import { Pressable } from "react-native-gesture-handler";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+
 
 
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
@@ -20,7 +22,9 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
-    const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
+    const selectedVoice = useMemo(() => {
+        return storedVoice ? JSON.parse(storedVoice) : null;
+    }, [storedVoice]);
 
     const [isExpanded, setIsExpanded] = useState(false);
     // const dataLength = useRef(props.data.length)
@@ -50,8 +54,10 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         // setStoredVoice(JSON.stringify(voiceInfo));
     }, [props.cc, props.title, props])
     
-    const RenderVoiceList : ListRenderItem<TVoiceObject> = ({item, index}) =>{
-        return <VoiceListItem
+    const RenderVoiceList = ({item, index}: LegendListRenderItemProps<TVoiceObject>) =>{
+        return (
+            <View>
+                <VoiceListItem
                     cc={item.local? item.local.split("_")[1] : props.cc!}
                     isLastItem={index === props.data.length - 1}
                     position={index}
@@ -62,15 +68,18 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                     onPress={onSelectLanguage}
                     // onPress
                 />
+            </View>
+        )
     }
     const MemoizedVoicesList = useMemo(()=>{
         return(
-            <FlashList
+            <LegendList
                 data={props.data}
                 renderItem={RenderVoiceList}
-                estimatedItemSize={50}
+                estimatedItemSize={70}
                 nestedScrollEnabled
                 extraData={selectedVoice}
+                recycleItems
                 // renderScrollComponent={ScrollView}
                 // estimatedItemSize={50}
                 // nestedScrollEnabled
@@ -80,8 +89,14 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         )
     }, [props.data, selectedVoice])
 
+    useEffect(()=>{
+        setIsExpanded(false);
+    }, [props.filter])
+
+
      // Optimize Pressable with useCallback
     const toggleExpand = useCallback(() => {
+        // console.log("TOGGLER PRESSED")
         setIsExpanded((prevState) => !prevState);
     }, []);
     return (
@@ -93,7 +108,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
             <Pressable style={[
                 // styles.mainView,
                 {
-                    minHeight: isExpanded ? Math.min(6, props.data.length) * 50 : 50
+                    minHeight: isExpanded ? Math.min(6, props.data.length) * 70 : 70
                 }
             ]}
                 onPress={toggleExpand}
@@ -122,7 +137,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                         style={[styles.icon]}
                     />
                 </View>
-                {isExpanded ? MemoizedVoicesList : null}
+                {isExpanded && MemoizedVoicesList}
             </Pressable>
         </View>
     )

@@ -12,6 +12,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import { useSync } from "../contexts/SyncContext";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 
 
@@ -21,6 +22,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
     
     const [isSheetPresented, setIsSheetPresented] = useState(false);
     const { idsToBeUploaded, idsToBeDownloaded } = useSync();
+    
 
 
     const handlePresent = () => {
@@ -59,13 +61,15 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         setQueueItems([...(idsToBeUploaded || []), ...(idsToBeDownloaded || [])]);
     }, [idsToBeUploaded, idsToBeDownloaded]);
 
-    const renderItem : ListRenderItem<TDownloadQueueItem> = useCallback(({ item }) => (
-        <DownloadProgressItemCard
-            bookId={item.id}
-            type={item.type}
-            isActive={item.id === currentTransferId}
-            progress={item.id === currentTransferId ? currentTransferProgress || 0 : 0} // You can manage active state as needed
-        />
+    const renderItem = useCallback(({ item }: LegendListRenderItemProps<TDownloadQueueItem>) => (
+        <View>
+            <DownloadProgressItemCard
+                bookId={item.id}
+                type={item.type}
+                isActive={item.id === currentTransferId}
+                progress={item.id === currentTransferId ? currentTransferProgress || 0 : 0} // You can manage active state as needed
+            />
+        </View>
     ), [currentTransferId, currentTransferProgress]);
     return (
         <TrueBottomSheetView 
@@ -84,11 +88,12 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
                 contentContainerStyle={{paddingBottom: 50}} 
             >
                 {/* <DownloadSheetView/> */}
-                <FlashList
+                <LegendList
                     // data={isSheetPresented ? queueItems : []}
                     data={queueItems}
                     renderItem={renderItem}
-                    estimatedItemSize={40}
+                    estimatedItemSize={50}
+                    recycleItems
                     // keyExtractor={item => `${item.type}-${item.id}`}
                 />
             </ScrollView>

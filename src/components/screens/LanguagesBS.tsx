@@ -18,6 +18,8 @@ import { ALL_VOICES_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "../other
 import storage from "@/src/data/rnmmkv/storage";
 import { TVoiceObject } from "@/src/types/types";
 import { VoiceFilters } from "@/src/types/Enums";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+
 
 
 
@@ -106,11 +108,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
-        onScroll: (event) => {
-            scrollY.value = event.contentOffset.y;
-        },
+        // onScroll: (event) => {
+        //     scrollY.value = event.contentOffset.y;
+        // },
 
-    });
+    }, []);
 
     // sheetRef.current?.
     const disappearingViewStyle = useAnimatedStyle(() => {
@@ -120,7 +122,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         opacity,
         height,
         };
-    });
+    }, [scrollY]);
     const TopComponents = useMemo(() => {
         return(
             <>
@@ -134,13 +136,16 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             </>
         );
     }, [filter])
-    const RenderLanguageCard: ListRenderItem<string> = ({item}) => {
+    const RenderLanguageCard = ({item}: LegendListRenderItemProps<string>) => {
         return (
-            <LanguageCardView 
-                data={filteredSortedFinalVoices[item]} 
-                title={SupportedLanguages[item].language_name} 
-                cc={SupportedLanguages[item].country_code} 
-            />
+            <View>
+                <LanguageCardView 
+                    data={filteredSortedFinalVoices[item]} 
+                    title={SupportedLanguages[item].language_name} 
+                    cc={SupportedLanguages[item].country_code}
+                    filter={filter}
+                />
+            </View>
         )
     
     }
@@ -161,20 +166,22 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                     // nestedScrollEnabled
                 >
                     <View style={styles.languagesView}>
-                        <FlashList 
-                            estimatedItemSize={50}
+                        <LegendList 
+                            estimatedItemSize={90}
                             data={isSheetPresented ? languagesData : []}
                             renderItem={RenderLanguageCard}
                             nestedScrollEnabled={true}
                             contentContainerStyle={{paddingBottom: 100}}
                             // onBlankArea={}
+                            recycleItems
+                            extraData={filter}
                         />
                         {
-                            isSheetPresented ?
-                            <></>
-                            // <BufferingSpinner/>
-                            :
-                            <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
+                            // isSheetPresented ?
+                            // <></>
+                            // // <BufferingSpinner/>
+                            // :
+                           !isSheetPresented && <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
                         }
                     </View>
                 </Animated.ScrollView>

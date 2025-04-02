@@ -11,8 +11,8 @@ import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Divider from "../utils/Divider";
-import { isEqual } from "lodash";
 import Animated, { SlideInDown } from "react-native-reanimated";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 const positionMapper = [3, 2, 1]
 const BATCH_SIZE = 3;
@@ -20,21 +20,23 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     const [data, setData] = useState<Book[]>([]);
     const { t } = useTranslation();
     const currentItemsLength = useRef(3);
-    const RenderBookItem: ListRenderItem<Book> = ({ item, index }) => {
+    const RenderBookItem = ({ item, index }: LegendListRenderItemProps<Book>) => {
         return (
-            <FileListItem
-                filename={item[BookFields.TITLE]}
-                fileType={item[BookFields.FILE_TYPE] as SupportedMimeTypes}
-                fileSize={item[BookFields.FILE_SIZE] || 0}
-                readProgress={item[BookFields.READ_PROGRESS] || 0}
-                dateAdded={item[BookFields.CREATED_AT]}
-                uri={item[BookFields.LOCAL_PATH]}
-                remoteUrl={item[BookFields.REMOTE_URL]}
-                // isLastItem={index === data.length - 1}
-                position={index}
-                // isFirstItem={index === 0}
-                bookId={item.id}
-            />
+            <View>
+                <FileListItem
+                    filename={item[BookFields.TITLE]}
+                    fileType={item[BookFields.FILE_TYPE] as SupportedMimeTypes}
+                    fileSize={item[BookFields.FILE_SIZE] || 0}
+                    readProgress={item[BookFields.READ_PROGRESS] || 0}
+                    dateAdded={item[BookFields.CREATED_AT]}
+                    uri={item[BookFields.LOCAL_PATH]}
+                    remoteUrl={item[BookFields.REMOTE_URL]}
+                    // isLastItem={index === data.length - 1}
+                    position={index}
+                    // isFirstItem={index === 0}
+                    bookId={item.id}
+                />
+            </View>
         )
     }
 
@@ -103,17 +105,17 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     return (
         <Animated.View
             entering={props.entering}
-            exiting={props.exiting}
+            // exiting={props.exiting}
         >
             <View style={styles.titleView}>
                 <Text style={styles.title}>{props.title}</Text>
             </View>
             <View style={styles.mainView}>
-                <FlashList
+                <LegendList
                     data={data}
                     renderItem={RenderBookItem}
                     ItemSeparatorComponent={Divider}
-                    estimatedItemSize={85}
+                    estimatedItemSize={86}
                     nestedScrollEnabled
                 />
                 {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>

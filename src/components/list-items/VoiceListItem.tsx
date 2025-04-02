@@ -11,7 +11,8 @@ import { AnimatedPressable } from "../animated/AnimatedPressable";
 import Animated, { SlideInRight, useSharedValue } from "react-native-reanimated";
 import { useIsFocused } from "@react-navigation/native";
 import { useUser } from "../contexts/UserContext";
-import { Pressable } from "react-native-gesture-handler";
+import { Gesture, GestureDetector, Pressable } from "react-native-gesture-handler";
+import { PressableEvent } from "react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -19,7 +20,14 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     const { isPremium, isStandard, presentPaywall, totalCoins } = useUser();
     const [isPressedIn, setIsPressedIn] = useState(false);
 
+    const singleTap = Gesture.Tap()
+    .maxDuration(250)
+    .runOnJS(true)
+    .onStart(handlePress);
+
     async function handlePress(){
+        // event.nativeEvent.
+        console.log("Here is pressed")
         if (isStandard && totalCoins < 100) {
             await presentPaywall();
             // Check premium status again if for example user subscribed
@@ -54,7 +62,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     }, [])
     return (
         <Animated.View
-        entering={SlideInRight}
+        entering={SlideInRight.duration(1000)}
         style={[
             styles.listItemPressable,  
             {
@@ -63,46 +71,48 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
         ]} 
         >
 
-            <Pressable 
-                style={styles.listItemPressable}
-                onPressIn={handlePressIn} 
-                onPressOut={handlePressOut}
-                onPress={handlePress}
-            >
-                <RippleEffectView isPressedIn={isPressedIn} />
+            <GestureDetector gesture={singleTap}>
+                <View 
+                    style={styles.listItemPressable}
+                    // onPressIn={handlePressIn} 
+                    // onPressOut={handlePressOut}
+                    // onPress={handlePress}
+                >
+                        <RippleEffectView isPressedIn={isPressedIn} />
 
-                <View style={styles.listItemView}>
-                    <View style={[
-                            styles.imageView,
-                            {
-                                borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
-                                borderWidth: 2
+                        <View style={styles.listItemView}>
+                            <View style={[
+                                    styles.imageView,
+                                    {
+                                        borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
+                                        borderWidth: 2
+                                    }
+                                ]}
+                            >
+                                {props.SvgFlag}
+                            </View>
+                            <View style={styles.textView}>
+                                <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
+                                <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
+                            </View>
+
+                            {props.isSelected &&
+                                (<View style={styles.checkBoxView}>
+                                    <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
+                                </View> )
+                                // :
+                                // <></>
                             }
-                        ]}
-                    >
-                        {props.SvgFlag}
-                    </View>
-                    <View style={styles.textView}>
-                        <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
-                        <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.local?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
-                    </View>
+                            {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
+                                <View style={styles.checkBoxView}>
+                                    <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
+                                </View>) 
+                            }
 
-                    {props.isSelected &&
-                        (<View style={styles.checkBoxView}>
-                            <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
-                        </View> )
-                        // :
-                        // <></>
-                    }
-                    {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
-                        <View style={styles.checkBoxView}>
-                            <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
-                        </View>) 
-                    }
-
+                        </View>
+                        {props.isLastItem ? null : <Divider/>}
                 </View>
-                {props.isLastItem ? null : <Divider/>}
-            </Pressable>
+            </GestureDetector>
         </Animated.View>
     )
 }

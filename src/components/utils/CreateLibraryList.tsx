@@ -5,19 +5,21 @@ import { FontStyles, Margins } from "../ui/styles/styles";
 import Colors from "../ui/colors";
 import SingleItemCard from "../cards/SingleItemCard";
 import { TLibraryListProps } from "@/src/types/props";
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
 export default function LibraryList({data, ListHeaderComponent}: TLibraryListProps) :  React.JSX.Element {    
     return(
         
         <View style={styles.mainView}>
-            <FlashList
+            <LegendList
                 ListHeaderComponent={ListHeaderComponent}
                 data={sampleData}
                 renderItem={({item, index})=> {return <SingleItemCard title="Animal" position={index} iconName="folder-table-outline"/>}}
                 estimatedItemSize={85}
                 nestedScrollEnabled
                 contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 136: 0}}
+                recycleItems
             />
         </View>
     )

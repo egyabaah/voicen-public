@@ -8,11 +8,11 @@ import AppLanguageListItem from "../list-items/AppLanguageListItem";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
-import { FlatList } from "react-native-gesture-handler";
+// import { FlatList } from "react-native-gesture-handler";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { useMMKV, useMMKVString } from "react-native-mmkv";
 import { useTranslation } from "react-i18next";
-
+import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 
 export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
@@ -29,7 +29,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
     }
     
     // Is sheetPresented
-    const RenderAppLanguageListItem: ListRenderItem<string> = ({item, index}) => {
+    const RenderAppLanguageListItem = ({item, index}: LegendListRenderItemProps<string>) => {
         return (
             <AppLanguageListItem
                 name={SupportedAppLanguages[item]}
@@ -88,22 +88,16 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
             <ScrollView 
                 style={styles.languagesView}
             >
-                    {/* <FlashList 
-                        estimatedItemSize={50}
-                        data={isSheetPresented ? languagesData : []}
-                        renderItem={RenderAppLanguageListItem}
-                        nestedScrollEnabled={fals}
-                        // contentContainerStyle={{paddingBottom: 100}}
-                        // onBlankArea={}
-                    /> */}
-                    <FlatList
-                        // estimatedItemSize={50}
-                        data={languagesData}
-                        renderItem={RenderAppLanguageListItem}
-                        nestedScrollEnabled={true}
-                        contentContainerStyle={{paddingBottom: 250, backgroundColor: "white"}}
-                        // onBlankArea={}
-                    />
+                <LegendList
+                    // estimatedItemSize={50}
+                    data={languagesData}
+                    renderItem={RenderAppLanguageListItem}
+                    nestedScrollEnabled={true}
+                    contentContainerStyle={{paddingBottom: 250, backgroundColor: "white"}}
+                    recycleItems
+                    extraData={selectedLanguage}
+                    // onBlankArea={}
+                />
             </ScrollView>
         </TrueBottomSheetView>
     )
