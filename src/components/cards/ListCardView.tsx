@@ -4,15 +4,15 @@ import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import Book from "@/src/data/wmdb/models/Book";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
+// import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { TListCardViewProps } from "../../types/props";
 import FileListItem from "../list-items/FileListItem";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Divider from "../utils/Divider";
-import Animated, { SlideInDown } from "react-native-reanimated";
-import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+import Animated from "react-native-reanimated";
+import { LegendList, LegendListRenderItemProps } from "@legendapp/list";
 
 const positionMapper = [3, 2, 1]
 const BATCH_SIZE = 3;
@@ -20,23 +20,21 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     const [data, setData] = useState<Book[]>([]);
     const { t } = useTranslation();
     const currentItemsLength = useRef(3);
-    const RenderBookItem = ({ item, index }: LegendListRenderItemProps<Book>) => {
+    const RenderBookItem = ({ item, index } : LegendListRenderItemProps<Book>) => {
         return (
-            <View>
-                <FileListItem
-                    filename={item[BookFields.TITLE]}
-                    fileType={item[BookFields.FILE_TYPE] as SupportedMimeTypes}
-                    fileSize={item[BookFields.FILE_SIZE] || 0}
-                    readProgress={item[BookFields.READ_PROGRESS] || 0}
-                    dateAdded={item[BookFields.CREATED_AT]}
-                    uri={item[BookFields.LOCAL_PATH]}
-                    remoteUrl={item[BookFields.REMOTE_URL]}
-                    // isLastItem={index === data.length - 1}
-                    position={index}
-                    // isFirstItem={index === 0}
-                    bookId={item.id}
-                />
-            </View>
+            <FileListItem
+                filename={item[BookFields.TITLE]}
+                fileType={item[BookFields.FILE_TYPE] as SupportedMimeTypes}
+                fileSize={item[BookFields.FILE_SIZE] || 0}
+                readProgress={item[BookFields.READ_PROGRESS] || 0}
+                dateAdded={item[BookFields.CREATED_AT]}
+                uri={item[BookFields.LOCAL_PATH]}
+                remoteUrl={item[BookFields.REMOTE_URL]}
+                // isLastItem={index === data.length - 1}
+                position={index}
+                // isFirstItem={index === 0}
+                bookId={item.id}
+            />
         )
     }
 
@@ -103,27 +101,33 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     }, [props.data])
 
     return (
-        <Animated.View
-            entering={props.entering}
-            // exiting={props.exiting}
-        >
-            <View style={styles.titleView}>
-                <Text style={styles.title}>{props.title}</Text>
-            </View>
-            <View style={styles.mainView}>
-                <LegendList
-                    data={data}
-                    renderItem={RenderBookItem}
-                    ItemSeparatorComponent={Divider}
-                    estimatedItemSize={86}
-                    nestedScrollEnabled
-                />
-                {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>
-                    <Text style={GeneralStyles.titleText}>{t("listcard.more_text")}</Text>
-                </Pressable>)
-                }
-            </View>
-        </Animated.View>
+        <>
+            {data.length > 0 && (
+                <Animated.View
+                    entering={props.entering}
+                    exiting={props.exiting}
+                    style={{minHeight: 20 + (data.length * 86)}}
+                >
+                    <View style={styles.titleView}>
+                        <Text style={styles.title}>{props.title}</Text>
+                    </View>
+                    <View style={[styles.mainView, {minHeight: data.length * 86}]}>
+                        <LegendList
+                            data={data}
+                            renderItem={RenderBookItem}
+                            ItemSeparatorComponent={Divider}
+                            estimatedItemSize={86}
+                            nestedScrollEnabled
+                            recycleItems
+                        />
+                        {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>
+                            <Text style={GeneralStyles.titleText}>{t("listcard.more_text")}</Text>
+                        </Pressable>)
+                        }
+                    </View>
+                </Animated.View>
+            )}
+        </>
     )
 }
 
@@ -140,7 +144,7 @@ const styles = StyleSheet.create({
         overflow: "hidden",
         elevation: 3,
         shadowColor: "#000000",
-        minHeight: 85
+        // minHeight: 86
         // height: 290.5
 
     },
