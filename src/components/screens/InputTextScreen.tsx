@@ -50,7 +50,7 @@ async function handleTextChange(newText: string) {
 
             if (book) {
                 // console.log("enqueeFileUp", enqueueFileUpload)
-                enqueueFileUpload(book.id);
+                await enqueueFileUpload(book.id);
                 // console.log('Document added to library:', book);
                 // Makes back button redirect to home
                 // await router.replace(Routes.HOME);

@@ -24,15 +24,15 @@ type TSyncProviderValue = {
     idsToBeDownloaded: TDownloadQueueItem[];
     idsToBeUploaded: TDownloadQueueItem[];
     sync: () => Promise<void>;
-    enqueueFileUpload: (fileId: string) => void;
-    enqueueFileDownload: (fileId: string) => void;
+    enqueueFileUpload: (fileId: string) => Promise<void>;
+    enqueueFileDownload: (fileId: string) => Promise<void>;
     // queueFileUpload: (fileId: string) => void;
 }
 const SyncContext = createContext<TSyncProviderValue>({ 
     isSyncing: false, 
     sync: () => Promise.resolve(),
-    enqueueFileUpload: (fileId: string) => {},
-    enqueueFileDownload: (fileId: string) => {},
+    enqueueFileUpload: (fileId: string) => Promise.resolve(),
+    enqueueFileDownload: (fileId: string) => Promise.resolve(),
     idsToBeDownloaded: [],
     idsToBeUploaded: []
     // queueFileUpload: () => {} 
@@ -138,43 +138,52 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Queue operations
-    const enqueueId = (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
+    const enqueueId = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
         // console.log("Adding to queue: ", fileId);
         try {
             const newItem = { id: fileId, type: type};
+            let newList: TDownloadQueueItem[] = [];
             setList(prev => {
                 // Avoid duplicates
                 if (prev?.some(item=>item.id === fileId)) return prev;
-                const newList = [...(prev || []), newItem];
-                if (type === 'upload'){
-                    storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                } else {
-                    storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                }
+                newList = [...(prev || []), newItem];
                 return newList;
             });
+            if (newList.length > 0) {
+                if (type === 'upload'){
+                    storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+                    await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
+                } else {
+                    storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+                    await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
+                }
+            }
         } catch (error) {
             console.log("EID ERRROR: ", error);
             throw error
         }
     };
 
-    const removeFromList = (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>) => {
+    const removeFromList = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>) => {
+        let newList: TDownloadQueueItem[] = [];
         setList(prev => {
-            const newList = prev?.filter(item => item.id !== fileId)
-            if (type === 'upload'){
-                storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            } else {
-                storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            }
+            newList = prev?.filter(item => item.id !== fileId)
             return newList;
         });
+        if (type === 'upload'){
+            storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+            await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
+        } else {
+            storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
+            await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
+
+        }
     };
 
-    const enqueueFileUpload = (fileId: string) => enqueueId(fileId, "upload", setIdsToBeUploaded);
-    const enqueueFileDownload = (fileId: string) => enqueueId(fileId, "download", setIdsToBeDownloaded);
-    const removeFileFromUploadQueue = (fileId: string) => removeFromList(fileId, "upload", setIdsToBeUploaded);
-    const removeFileFromDownloadQueue = (fileId: string) => removeFromList(fileId, "download", setIdsToBeDownloaded);
+    const enqueueFileUpload = async (fileId: string) => await enqueueId(fileId, "upload", setIdsToBeUploaded);
+    const enqueueFileDownload = async (fileId: string) => await enqueueId(fileId, "download", setIdsToBeDownloaded);
+    const removeFileFromUploadQueue = async (fileId: string) => await removeFromList(fileId, "upload", setIdsToBeUploaded);
+    const removeFileFromDownloadQueue = async (fileId: string) => await removeFromList(fileId, "download", setIdsToBeDownloaded);
 
     async function processFileUploads() {
         // const files = [...uploadQueueRef.current];
@@ -197,13 +206,13 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id, onProgress);
                     // setIdsToBeUploaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful upload
-                    removeFileFromUploadQueue(fileId);
+                    await removeFileFromUploadQueue(fileId);
                     // console.log("IDS to be uploaded: ", idsToBeUploaded);
                 }
 
             } catch (error: any) {
                 if (error?.statusCode && error?.statusCode === "409"){
-                    removeFileFromUploadQueue(fileId);
+                    await removeFileFromUploadQueue(fileId);
                     // console.log("IDS to be uploaded: ", idsToBeUploaded);
                     continue;
                 }
@@ -235,14 +244,14 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     setCurrentTransferProgress(0);
                     if (!book.remoteUrl) {
                         Alert.alert("Error", `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`);
-                        removeFileFromDownloadQueue(fileId);
+                        await removeFileFromDownloadQueue(fileId);
                         continue;
                     }
                     const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id, onProgress);
                     await BookService.updateBook(book.id, { [BookFields.LOCAL_PATH] : localPath } );
                     // setIdsToBeDownloaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful download
-                    removeFileFromDownloadQueue(fileId);
+                    await removeFileFromDownloadQueue(fileId);
                 }
 
             } catch (error) {
@@ -271,6 +280,23 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     //         callSync();
     //     }
     // }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
+
+    async function fetchDataFromLocalStorage(){
+        const storedIdsToBeUploaded = await database.localStorage.get<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY);
+        // console.log("STORED USSK: ", storedIdsToBeUploaded);
+        if (storedIdsToBeUploaded) {
+            setIdsToBeUploaded(storedIdsToBeUploaded);
+        }
+        const storedIdsToBeDownloaded = await database.localStorage.get<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY);
+        // console.log("STORED USSK: ", storedIdsToBeDownloaded);
+        if (storedIdsToBeDownloaded) {
+            setIdsToBeDownloaded(storedIdsToBeDownloaded);
+        }
+    }
+
+    useEffect(()=>{
+        fetchDataFromLocalStorage();
+    }, [])
 
 
     useEffect(() => {

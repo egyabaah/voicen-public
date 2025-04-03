@@ -96,6 +96,9 @@ export const signOut = createAsyncThunk(
 
             // 6. Clear storage
             // storage.clearAll();
+            for (const key in storage.getAllKeys()) {
+              storage.delete(key);
+            }
             // storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, '')
             // storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, '')
 
