@@ -135,16 +135,25 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                         const pagesCount = documentProcessor.totalPageCount;
                                         let i = 1;
     
-                                        for (i; i < Math.min(pagesCount+1, 11); i++) {
-                                            if (!documentProcessor.isPageSavedInStorage(i)){
-                                                // documentProcessor.getPageText(i);
-                                                await webViewService.getBatchPages(i, i, "hMEPTLR")
-                                            }
-                                            // console.log("PAGE: " + i)
+                                        // for (i; i < Math.min(pagesCount+1, 11); i++) {
+                                        if (!documentProcessor.isPageSavedInStorage(i)){
+                                            // documentProcessor.getPageText(i);
+                                            await webViewService.getBatchPages(i, 11, "hMEPTLR")
+                                            i = 10;
                                         }
+                                            // console.log("PAGE: " + i)
+                                        // }
                                         // console.log("PAGE COUNT READY")
-                                        eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
-                                        documentProcessor.isInitialRenderingDone = true;
+                                        // Schedule event emission after 30 seconds
+                                        setTimeout(() => {
+                                            if (!documentProcessor.isInitialRenderingDone){
+                                                // console.warn("Processing time exceeded 30 seconds. Emitting event but continuing execution.");
+                                                eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+                                                documentProcessor.isInitialRenderingDone = true;
+                                            }
+                                        }, 45000);
+                                        // eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+                                        // documentProcessor.isInitialRenderingDone = true;
     
                                         for (i; i < pagesCount+1; i++){
                                             if (!documentProcessor.isPageSavedInStorage(i)){
@@ -166,6 +175,11 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                             
                                             await webViewService.getBatchPages(start, end, "hMEPTLR");
                                             // await delay(2000)
+                                        }
+                                        if (!documentProcessor.isInitialRenderingDone){
+                                            // console.warn("Processing time exceeded 30 seconds. Emitting event but continuing execution.");
+                                            eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+                                            documentProcessor.isInitialRenderingDone = true;
                                         }
                                     }
                                 }

@@ -65,10 +65,19 @@ class WebViewService {
             // await Promise.all(pagesTexts.map(async (text) => {
             //     await documentProcessor.processPage(text); // Make processPage async if it's not
             // }));
-            pagesTexts.forEach(async (text, index) => {
-                await this.documentProcessor.processPage(text, -2, false);
-                // documentProcessor.saveRawPage(text);
-            });
+            // pagesTexts.forEach(async (text, index) => {
+            //     await this.documentProcessor.processPage(text, -2, false);
+            //     // documentProcessor.saveRawPage(text);
+            // });
+
+            // Use for...of to properly await each processPage call
+            // for (const text of pagesTexts) {
+            //     await this.documentProcessor.processPage(text, -2, false);
+            // }
+
+            await Promise.all(
+                pagesTexts.map((text) => this.documentProcessor.processPage(text, -2, false))
+            );
             // console.log(`Batch ${start}-${end} result:`, "DONE");
 
             // Process the batch result
