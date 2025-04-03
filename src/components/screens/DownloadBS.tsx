@@ -38,7 +38,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         return(
             <View style={styles.topView}>
                 {/* <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text> */}
-                <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{"DOWNLOADS/UPLOADS".toUpperCase()}</Text>
+                <Text style={[GeneralStyles.titleText, {marginLeft: Margins.xl, color: Colors.light.subtitleText}]}>{"DOWNLOADS/UPLOADS".toUpperCase()}</Text>
             </View>
         );
     }, [])
@@ -94,6 +94,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
                     renderItem={renderItem}
                     estimatedItemSize={50}
                     recycleItems
+                    extraData={currentTransferProgress}
                     // keyExtractor={item => `${item.type}-${item.id}`}
                 />
             </ScrollView>

@@ -89,7 +89,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
                 style={styles.languagesView}
             >
                 <LegendList
-                    // estimatedItemSize={50}
+                    estimatedItemSize={56}
                     data={languagesData}
                     renderItem={RenderAppLanguageListItem}
                     nestedScrollEnabled={true}
