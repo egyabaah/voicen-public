@@ -18,7 +18,7 @@ export enum CustomPlayBackState {
 export enum Routes {
     HOME = "/",
     INPUTTEXT = "/(app)/input-text",
-    ADD = "/(app)/add",
+    ADD = "/(app)/(tabs)/add",
     NOTES = "/(app)/(tabs)/notes",
     LIBRARY = "/(app)/(tabs)/library",
     ONBOARDING = "/auth",
