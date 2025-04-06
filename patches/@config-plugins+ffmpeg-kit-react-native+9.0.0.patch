@@ -1,0 +1,15 @@
+diff --git a/node_modules/@config-plugins/ffmpeg-kit-react-native/build/withCocoaPodsImport.js b/node_modules/@config-plugins/ffmpeg-kit-react-native/build/withCocoaPodsImport.js
+index 3848f72..713cd04 100644
+--- a/node_modules/@config-plugins/ffmpeg-kit-react-native/build/withCocoaPodsImport.js
++++ b/node_modules/@config-plugins/ffmpeg-kit-react-native/build/withCocoaPodsImport.js
+@@ -37,7 +37,9 @@ function addCocoaPodsImport(src) {
+     return (0, generateCode_1.mergeContents)({
+         tag: `ffmpeg-kit-react-native-import`,
+         src,
+-        newSrc: `  pod 'ffmpeg-kit-react-native', :subspecs => podfile_properties['ffmpeg-kit-react-native.subspecs'] || [], :podspec => File.join(File.dirname(\`node --print "require.resolve('ffmpeg-kit-react-native/package.json')"\`), "ffmpeg-kit-react-native.podspec")`,
++        newSrc: `  pod 'ffmpeg-kit-react-native', :subspecs => podfile_properties['ffmpeg-kit-react-native.subspecs'] || [], :podspec => File.join(File.dirname(\`node --print "require.resolve('ffmpeg-kit-react-native/package.json')"\`), "ffmpeg-kit-react-native.podspec")
++           pod 'ffmpeg-kit-ios-audio', :podspec => '../extra_podspecs/ffmpeg-kit-ios-audio.podspec'
++        `,
+         anchor: /use_native_modules/,
+         // We can't go after the use_native_modules block because it might have parameters, causing it to be multi-line (see react-native template).
+         offset: 0,

@@ -1,0 +1,72 @@
+// /src/services/FFmpegHelper.ts
+import { FFmpegKit } from 'ffmpeg-kit-react-native';
+import * as RNFS from '@dr.pogodin/react-native-fs';
+
+
+async function getAudioFilesDir() {
+    const audioFilesDir = `${RNFS.DocumentDirectoryPath}/audio/`;
+    const folderExists = await RNFS.exists(audioFilesDir);
+    if (!folderExists) {
+        await RNFS.mkdir(audioFilesDir);
+    }
+    return audioFilesDir;
+}
+
+/**
+ * Generates a silent audio file.
+ * @param {number} durationInSeconds - Duration of the silent audio in seconds.
+ * @param {string} outputPath - Path to save the generated audio file.
+ * @returns {Promise} - Promise resolving to the result of FFmpeg command execution.
+ */
+export const generateEmptyAudio = async (durationInSeconds: number, outputPath: string): Promise<void> => {
+  try {
+    const audioFilesDir = await getAudioFilesDir();
+    const path = `${audioFilesDir}${outputPath}`;
+    // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
+    const command = `-y -f lavfi -t ${durationInSeconds} -i anullsrc=r=48000:cl=mono -c:a libopus -b:a  24k -vbr off ${path}`;
+    
+    const session = await FFmpegKit.execute(command);
+    const result = await session.getReturnCode();
+
+    // Check the return code for success
+    if (result.isValueSuccess()) {
+      console.log('Empty audio file created successfully:', outputPath);
+    } else {
+      console.error('Error generating empty audio file:', result.getValue());
+      throw new Error('FFmpeg execution failed');
+    }
+  } catch (error) {
+    console.error('Error executing FFmpeg command:', error);
+    throw error;
+  }
+};
+
+/**
+ * Generates a silent audio file.
+ * @param {number} iP - file name of the .ogg file.
+ * @returns {Promise} - Promise resolving to the result of FFmpeg command execution.
+ */
+export const convertOggToCaf = async (iP: string): Promise<void> => {
+  try {
+    const audioFilesDir = await getAudioFilesDir();
+    const inputPath = `${audioFilesDir}${iP}`;
+    const outputPath = `${audioFilesDir}${iP.split('.')[0]}.caf`;
+    // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
+    const command = `-y -i ${inputPath} -c:a copy -vbr off ${outputPath}`;
+    
+    const session = await FFmpegKit.execute(command);
+    const result = await session.getReturnCode();
+
+    // Check the return code for success
+    if (result.isValueSuccess()) {
+      console.log('Successfully converted .ogg to .caf:', inputPath, outputPath);
+      await RNFS.unlink(inputPath);
+    } else {
+      console.error('Error converting .ogg to .caf:', inputPath, result.getValue());
+      throw new Error('FFmpeg execution failed');
+    }
+  } catch (error) {
+    console.error('Error executing FFmpeg command:', error);
+    throw error;
+  }
+};

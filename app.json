@@ -83,10 +83,17 @@
     },
     "plugins": [
       "./app.plugin.js",
+      "./withCopyFfmpegAndroidModule.js",
       "expo-router",
       "@react-native-firebase/app",
       "@react-native-firebase/crashlytics",
       "@react-native-firebase/messaging",
+      [
+        "@config-plugins/ffmpeg-kit-react-native",
+        {
+          "package": "audio"
+        }
+      ],
       [
         "@react-native-google-signin/google-signin",
         {
@@ -117,7 +124,7 @@
               ]
             },
             "newArchEnabled": true,
-            "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; } \n-dontwarn android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener\n-dontwarn android.media.LoudnessCodecController"
+            "extraProguardRules": "-keep class com.google.android.gms.internal.consent_sdk.** { *; } \n-dontwarn android.media.LoudnessCodecController$OnLoudnessCodecUpdateListener\n-dontwarn android.media.LoudnessCodecController\n-keep class com.arthenica.smartexception.java.Exceptions"
           },
           "ios": {
             "newArchEnabled": true,

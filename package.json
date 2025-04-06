@@ -16,6 +16,7 @@
     "preset": "jest-expo"
   },
   "dependencies": {
+    "@config-plugins/ffmpeg-kit-react-native": "^9.0.0",
     "@dr.pogodin/react-native-fs": "^2.32.1",
     "@expo/vector-icons": "^14.0.2",
     "@legendapp/list": "^1.0.0-beta.26",
@@ -61,6 +62,7 @@
     "expo-system-ui": "~4.0.8",
     "expo-tracking-transparency": "~5.1.1",
     "expo-web-browser": "~14.0.2",
+    "ffmpeg-kit-react-native": "github:egyabaah/ffmpeg-kit",
     "i18next": "^24.1.0",
     "lodash": "^4.17.21",
     "observable-hooks": "^4.2.4",

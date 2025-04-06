@@ -139,7 +139,7 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "local": "fr-CA", 
         "offline": false, 
         "premium": true,
-        supportedLanguages: ['fr-CA'],
+        "supportedLanguages": ['fr-CA'],
         "gender": "Male",
         "name": "Antoine"
        // fr-CA-ThierryNeural (Male)
