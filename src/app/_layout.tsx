@@ -23,6 +23,7 @@ import deepLinkHandler from '../components/utils/deepLinkHandler';
 import { ShareIntentProvider, useShareIntentContext } from "expo-share-intent";
 import shareIntentHandler from '../components/utils/shareIntentHandler';
 import { useNetInfo } from '@react-native-community/netinfo';
+import { ModalProvider } from '../components/contexts/ModalContext';
 
 
 
@@ -157,7 +158,9 @@ function RootLayout() {
         <KeyboardProvider>
           <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
             <SystemBars style="auto" />
-            <AppContent/>
+            <ModalProvider>
+              <AppContent/>
+            </ModalProvider>
           </ThemeProvider>
         </KeyboardProvider>
       </ShareIntentProvider>
