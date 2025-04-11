@@ -23,7 +23,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice = useMemo(() => {
-        return storedVoice ? JSON.parse(storedVoice) : null;
+        return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
 
     const [isExpanded, setIsExpanded] = useState(false);

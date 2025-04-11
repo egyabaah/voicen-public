@@ -20,7 +20,7 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
     // const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
     
     const selectedVoice = useMemo(() => {
-        return storedVoice ? JSON.parse(storedVoice) : null;
+        return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
     return (
         <>
@@ -38,7 +38,7 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
                         </View>
                         <View style={styles.textView}>
                             <Text style={[GeneralStyles.titleText]} numberOfLines={1}>{selectedVoice?.name}</Text>
-                            <Text style={[GeneralStyles.subtitleText]} numberOfLines={1}> • {selectedVoice?.language} • {selectedVoice?.cc?.toUpperCase()} • {selectedVoice?.premium? "Premium": "Offline"} </Text>
+                            <Text style={[GeneralStyles.subtitleText]} numberOfLines={1}> • {selectedVoice?.language} • {(selectedVoice?.local?.split("-")[1] || selectedVoice?.cc)?.toUpperCase()} • {selectedVoice?.premium? "Premium": "Offline"} </Text>
                         </View>
                     
                     </View>
