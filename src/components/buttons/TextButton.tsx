@@ -26,7 +26,11 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
                     marginLeft: props.marginLeft ?? undefined,
                     marginRight: props.marginRight ?? undefined,
                     alignSelf: props.alignSelf ?? undefined,
-                    opacity: props.disabled ? 0.5 : 1
+                    opacity: props.disabled ? 0.5 : 1,
+                    borderColor: props.borderColor ?? undefined,
+                    borderWidth: props.borderColor ? 1 : 0,
+                    borderRadius: props.roundedCorners == false ? 8: 20,
+                    width: props.width ?? undefined
                     // backgroundColor: "red"
                 }
             ]}
