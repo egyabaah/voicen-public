@@ -43,6 +43,7 @@ export default function AddTextInputDialog({visible, changeVisibility, onDismiss
         <BaseDialogModal
             visible={visible}
             changeVisibility={changeVisibility}
+            dismissModalOnOutsidePress={true}
         >
             <Pressable style={styles.mainView}>
                 {/* <Text 

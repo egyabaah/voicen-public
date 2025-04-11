@@ -6,7 +6,7 @@ import Colors from "../ui/colors";
 import { FontStyles } from "../ui/styles/styles";
 
 
-export default function BaseDialogModal({visible, changeVisibility, children}: TDefaultModalProps): React.JSX.Element {
+export default function BaseDialogModal({visible, changeVisibility, children, dismissModalOnOutsidePress}: TDefaultModalProps): React.JSX.Element {
 
     const {height} = useWindowDimensions();
     function dismissModal(){
@@ -18,12 +18,12 @@ export default function BaseDialogModal({visible, changeVisibility, children}: T
         <View style={{display: "contents"}}>
             <Modal
                 visible={visible}
-                animationType="slide"
+                animationType="fade"
                 transparent={true}
                 onRequestClose={dismissModal}
             >
                 <Pressable
-                    onPress={dismissModal}
+                    onPress={dismissModalOnOutsidePress ? dismissModal : undefined}
                 >
 
                     <KeyboardAwareScrollView

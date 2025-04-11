@@ -483,13 +483,22 @@ export type TDefaultModalProps = {
     visible: boolean,
     changeVisibility: (value: boolean)=>void,
     onDismissModal?: ()=>void,
-    children?: ReactNode
+    children?: ReactNode,
+    dismissModalOnOutsidePress?: boolean
 }
 
 export type TAddTextInputDialogProps = TDefaultModalProps & {
     onSave: (title: string)=>Promise<void>
 }
 
+export type TAlertDialogProps = TDefaultModalProps & {
+    title?: string;
+    message: string;
+    confirmText?: string;
+    cancelText?: string;
+    onConfirm?: () => void;
+    onCancel?: () => void;
+};
 // export type TBaseDialogModalProps = TDefaultModalProps & {
 //     height?: number
 // }

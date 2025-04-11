@@ -53,6 +53,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
         <BaseDialogModal
             visible={visible}
             changeVisibility={changeVisibility}
+            dismissModalOnOutsidePress={true}
         >
             {note ?
                 <Pressable style={styles.mainView}>
