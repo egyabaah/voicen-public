@@ -210,31 +210,31 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
     
 
-    useEffect(() => {
-        const fetchData = async () => {
-            try {
-                const premiumStatus = await database.localStorage.get<boolean>(USER_PREMIUM_STATUS_STORAGE_KEY);
-                // console.log("PREMIUM STAT", premiumStatus);
-                cachedPremiumRef.current = premiumStatus || false;
-    
-                const storedValue = await database.localStorage.get<TSubscriptionResult>(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
-                // console.log("STORED USSK: ", storedValue);
-                if (storedValue) {
-                    sbUserSubObjRef.current = storedValue;
-                }
+    const fetchData = async () => {
+        try {
+            const premiumStatus = await database.localStorage.get<boolean>(USER_PREMIUM_STATUS_STORAGE_KEY);
+            // console.log("PREMIUM STAT", premiumStatus);
+            cachedPremiumRef.current = premiumStatus || false;
 
-                const storedCoinObj = await database.localStorage.get<TCoinsObj>(USER_COINS_STORAGE_KEY);
-                // console.log("STORED USSK: ", storedCoinObj);
-                if (storedCoinObj) {
-                    coinsObjRef.current = storedCoinObj;
-                }
-                await fetchPremiumStatus();
-                await fetchTotalCoins();
-                isLocalDataFetchedRef.current = true;
-            } catch (error) {
-                console.error("Error fetching from database:", error);
+            const storedValue = await database.localStorage.get<TSubscriptionResult>(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
+            // console.log("STORED USSK: ", storedValue);
+            if (storedValue) {
+                sbUserSubObjRef.current = storedValue;
             }
-        };
+
+            const storedCoinObj = await database.localStorage.get<TCoinsObj>(USER_COINS_STORAGE_KEY);
+            // console.log("STORED USSK: ", storedCoinObj);
+            if (storedCoinObj) {
+                coinsObjRef.current = storedCoinObj;
+            }
+            await fetchPremiumStatus();
+            await fetchTotalCoins();
+            isLocalDataFetchedRef.current = true;
+        } catch (error) {
+            console.error("Error fetching from database:", error);
+        }
+    };
+    useEffect(() => {
     
         fetchData();
     }, []);

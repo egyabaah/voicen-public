@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { StyleSheet, View, TextInput, useWindowDimensions, Keyboard, Alert } from "react-native";
+import { StyleSheet, View, TextInput, useWindowDimensions, Keyboard} from "react-native";
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PrimaryButton from "../buttons/PrimaryButton";
@@ -11,15 +11,17 @@ import { Routes } from "@/src/types/Enums";
 import { router, useLocalSearchParams } from "expo-router";
 import { createDefaultBook } from "../utils/bookUtils";
 import { useSync } from "../contexts/SyncContext";
-import LoadingModal from "../modals/LoadingModal";
+import { useModal } from "../contexts/ModalContext";
 
 export default function InputTextScreen(): React.JSX.Element {
     const { initialText } = useLocalSearchParams(); // Get filePath param
 
+    const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
+
+
     const { t } = useTranslation();
     const { height } = useWindowDimensions();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
-    const [loadingModalVisible, setLoadingModalVisible] = useState(false);
     const [addTitleModalVisible, setAddTitleModalVisible] = useState(false);
     const [text, setText] = useState("");
     const { enqueueFileUpload } = useSync();
@@ -29,14 +31,28 @@ export default function InputTextScreen(): React.JSX.Element {
         setAddTitleModalVisible(value)
     }
 
+    function showLoadingModal() {
+        showLoading({
+            loadingText: t("add.screen_loading_modal_text"),
+            disableClosePressable: true,
+        });
+    }
+    function hideLoadingModal() {
+        hideLoading();
+    }
 
-async function handleTextChange(newText: string) {
-    setText(newText.replace(/￼/g, "\n\n"));
-}
+
+    async function handleTextChange(newText: string) {
+        setText(newText.replace(/￼/g, "\n\n"));
+    }
 
     function handleContinuePress() {
         if (!text.trim()) {
-            Alert.alert(t("alert.input_text_dialog_error_title"), t("alert.input_text_dialog_error_message"));
+            showAlert({ 
+                title: t("alert.input_text_dialog_error_title"), 
+                message: t("alert.input_text_dialog_error_message"),
+                confirmText: "OK",
+            });
             return;
         }
         changeModalVisible(true)
@@ -44,27 +60,28 @@ async function handleTextChange(newText: string) {
 
     async function saveText(title: string) {
         try {
-            setLoadingModalVisible(true);
+            showLoadingModal();
             const result = await FileService.saveTextInputAsFile(text, title);
             const book = await createDefaultBook(result)
 
             if (book) {
                 // console.log("enqueeFileUp", enqueueFileUpload)
                 await enqueueFileUpload(book.id);
-                // console.log('Document added to library:', book);
-                // Makes back button redirect to home
-                // await router.replace(Routes.HOME);
                 router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                setLoadingModalVisible(false);
+                hideLoadingModal();
                 return;
             } else {
                 throw new Error("Failed to create book");
             }
         } catch (error) {
-            console.log("err");
+            // console.log("err");
             console.log('Error picking file:', error);
-            setLoadingModalVisible(false);
-            Alert.alert(t("general.error_text"), t("alert.add_document_error"));
+            hideLoadingModal();
+            showAlert({
+                title: t("general.error_text"), 
+                message: t("alert.add_document_error"),
+                confirmText: "OK",
+            });
         }
     }
     
@@ -129,12 +146,6 @@ async function handleTextChange(newText: string) {
                 visible={addTitleModalVisible}
                 changeVisibility={changeModalVisible}
                 onSave={saveText}
-            />
-            <LoadingModal
-                visible={loadingModalVisible} 
-                changeVisibility={(value: boolean)=>{}}
-                disableClosePressable={true}
-                loadingText={t("add.screen_loading_modal_text")}
             />
         </KeyboardAwareScrollView>
     );

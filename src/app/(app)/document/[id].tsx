@@ -1,6 +1,6 @@
 import React from 'react';
 import { useRouter, useLocalSearchParams, router } from 'expo-router';
-import { Alert, Text } from 'react-native';
+import { Alert, Text, View } from 'react-native';
 import PDFViewer from '../pdf-viewer';
 import TextViewer from '../text-viewer';
 import { useEffect, useState } from 'react';
@@ -14,9 +14,15 @@ import storage from '@/src/data/rnmmkv/storage';
 import ServiceManager from '@/src/services/ServiceManager';
 import FileService from '@/src/services/io/FileService';
 import { useSync } from '@/src/components/contexts/SyncContext';
+import { useModal } from '@/src/components/contexts/ModalContext';
+import { useTranslation } from 'react-i18next';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
+  const { t } = useTranslation();
+
+  const {showLoading, hideLoading, showAlert, hideAlert} = useModal();
+
   const bookId = Array.isArray(id) ? id[0] : id;
   const [currentBook, setCurrentBook] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
   const playbackService = ServiceManager.getService("PlaybackService");
@@ -24,6 +30,15 @@ export default function DocumentViewer() {
 
 
   const [book, setBook] = useState<Book | null>(null);
+
+
+  function showLoadingModal() {
+    showLoading({
+      loadingText: t("player.loading_modal_text"),
+      disableClosePressable: false,
+      onDismissModal: navigateBack
+    });
+  }
 
   const checkIfFileExistsLocally = async (path: string | null) => {
     if (!path) {
@@ -34,14 +49,21 @@ export default function DocumentViewer() {
   };
 
   const navigateBack = () => {
-    router.back();
+    if (router.canGoBack()){
+      router.back();
+    }
   };
 
   const fetchBook = async () => {
     const fetchedBook = await BookService.getBookById(bookId);
     if (!fetchedBook) {
       // Throw error
-      Alert.alert("Error", "Document not found.");
+      // Alert.alert("Error", "Document not found.");
+      showAlert({
+        title: "Error", 
+        message: "Document not found.",
+        confirmText: "OK",
+      });
       navigateBack();
       return;
     }
@@ -49,7 +71,12 @@ export default function DocumentViewer() {
     if (!bookExistsLocally) {
       await BookService.updateBook(bookId, { [BookFields.LOCAL_PATH]: null });
       enqueueFileDownload(fetchedBook[BookFields.ID])
-      Alert.alert("ATTENTION", "Sorry, file not downloaded yet. Please try again later.");
+      // Alert.alert("ATTENTION", "Sorry, file not downloaded yet. Please try again later.");
+      showAlert({
+        title: "ATTENTION", 
+        message: "Sorry, file not downloaded yet. Please try again later.",
+        confirmText: "OK",
+      });
       navigateBack();
       return;
     }
@@ -63,6 +90,7 @@ export default function DocumentViewer() {
   };
   // Fetch the book data using the bookId (from your BookService)
   useEffect(() => {
+    showLoadingModal();
     fetchBook();
   }, [bookId]);
 
@@ -95,7 +123,7 @@ export default function DocumentViewer() {
   const isPdf = book[BookFields.FILE_TYPE] === MimeTypes.PDF;  // Assuming the document ID has file extension
 
   return (
-    <>
+    <View style={{flex: 1}}>
       {isPdf ? (
         <PDFViewer 
           bookId={bookId} 
@@ -111,6 +139,6 @@ export default function DocumentViewer() {
           language={book[BookFields.LANGUAGE] || undefined}
         />
       )}
-    </>
+    </View>
   );
 }

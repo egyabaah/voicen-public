@@ -18,6 +18,7 @@ import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY,
 import storage from "@/src/data/rnmmkv/storage";
 import { TDownloadQueueItem } from "@/src/types/props";
 import { Alert } from "react-native";
+import { useModal } from "./ModalContext";
 
 type TSyncProviderValue = {
     isSyncing: boolean;
@@ -42,6 +43,7 @@ function useSync() {
 }
 
 function SyncProvider({ children }: { children: React.ReactNode }) {
+    const { showAlert } = useModal();
     const [isSyncing, setIsSyncing] = useState(false);
     const isSyncingRef = useRef(false);
     const isProcessingUploadRef = useRef(false);
@@ -243,7 +245,12 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     setCurrentTransferId(fileId);
                     setCurrentTransferProgress(0);
                     if (!book.remoteUrl) {
-                        Alert.alert("Error", `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`);
+                        const errorMessage = `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`
+                        showAlert({
+                            title: "ERROR", 
+                            message: errorMessage,
+                            confirmText: "OK",
+                        });
                         await removeFileFromDownloadQueue(fileId);
                         continue;
                     }

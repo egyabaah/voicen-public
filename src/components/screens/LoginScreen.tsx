@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, Alert, Dimensions, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, StyleSheet, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
@@ -7,17 +7,15 @@ import { AuthFieldNames, Routes } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
-import { already_have_account_text, create_new_account_text, email_label, forgot_password_text, login_intro_text_subtitle, login_intro_text_title, login_label, password_label } from "../others/strings";
 import { router } from "expo-router";
-import { useDispatch } from "react-redux";
 import { supabase } from "@/src/services/supabase/supabase";
-import { setAuthState } from "@/src/state/redux/auth/authSlice";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { useModal } from "../contexts/ModalContext";
 
 export default function LoginScreen () : React.JSX.Element {
     const { t } = useTranslation();
+    const { showAlert } = useModal();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
     const [email, setEmail] = useState("")
@@ -62,7 +60,11 @@ export default function LoginScreen () : React.JSX.Element {
             // Validate inputs
             const validationError = validateInputs();
             if (validationError) {
-                Alert.alert(t("auth.login_error_title"), validationError);
+                showAlert({ 
+                    title: t("auth.login_error_title"), 
+                    message: validationError,
+                    confirmText: "OK",
+                });
                 return;
             }
 
@@ -81,10 +83,12 @@ export default function LoginScreen () : React.JSX.Element {
 
             // Success case - handled by auth state listener
         } catch (error: any) {
-            Alert.alert(
-                t("auth.login_error_title"),
-                error.message || t("auth.unexpected_error_text")
-            );
+            showAlert({ 
+                title: t("auth.login_error_title"), 
+                message: error.message || t("auth.unexpected_error_text"),
+                confirmText: "OK",
+            });
+            
             console.error('SignIn Error:', error);
         } finally {
             setIsLoading(false);

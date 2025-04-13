@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import { ActivityIndicator, Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
+import { ActivityIndicator, Alert, Dimensions, StyleSheet, TextInput } from "react-native";
 import Colors from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
@@ -7,21 +7,18 @@ import { AuthFieldNames, Routes } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
-import { already_have_account_text, email_label, password_label, sign_up_label, signup_intro_text_subtitle, signup_intro_text_title } from "../others/strings";
 import { router } from "expo-router";
 import { supabase } from "@/src/services/supabase/supabase";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
-import delay from "../utils/delay";
 import { getDeviceId } from "../utils/getDeviceId";
-import { secStorage } from "@/src/data/rnmmkv/storage";
 import { TSubscriptionResult } from "@/src/types/types";
-import { SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY } from "../others/constants";
 import { storeUserSub } from "../utils/savedInLocalStorage";
+import { useModal } from "../contexts/ModalContext";
 
 export default function SignUpScreen () : React.JSX.Element {
     const { t } = useTranslation();
+    const { showAlert } = useModal();
 
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
 
@@ -53,7 +50,11 @@ export default function SignUpScreen () : React.JSX.Element {
             // Validate inputs
             const validationError = validateInputs();
             if (validationError) {
-                Alert.alert(t("auth.validation_error_title_text"), validationError);
+                showAlert({ 
+                    title: t("auth.validation_error_title_text"), 
+                    message: validationError,
+                    confirmText: "OK",
+                });
                 return;
             }
 
@@ -78,16 +79,12 @@ export default function SignUpScreen () : React.JSX.Element {
             }
 
             if (!data.session) {
-                Alert.alert(
-                    t("auth.verification_required_error_title_text"),
-                    t("auth.verification_required_error_message_text"),
-                    [
-                        {
-                            text: 'OK',
-                            onPress: () => router.replace(Routes.SIGNIN)
-                        }
-                    ]
-                );
+                showAlert({ 
+                    title: t("auth.verification_required_error_title_text"), 
+                    message: t("auth.verification_required_error_message_text"),
+                    confirmText: "OK",
+                    onConfirm: () => router.replace(Routes.SIGNIN)
+                });
             }
             // Success case is handled by auth state change listener
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
@@ -95,10 +92,11 @@ export default function SignUpScreen () : React.JSX.Element {
             await storeUserSub(initialSubType);
         } catch (error: any) {
             console.log(error.code)
-            Alert.alert(
-                t("auth.sign_up_error_title"),
-                error.message || t("auth.unexpected_error_text")
-            );
+            showAlert({ 
+                title: t("auth.sign_up_error_title"), 
+                message: error.message || t("auth.unexpected_error_text"),
+                confirmText: "OK"
+            });
             console.error('SignUp Error:', error);
         } finally {
             setIsLoading(false);

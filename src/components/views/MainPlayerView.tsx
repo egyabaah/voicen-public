@@ -28,16 +28,18 @@ import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
 import { useAd } from "../contexts/AdContext";
 import AddNoteModal from "../modals/AddNoteModal";
-import LoadingModal from "../modals/LoadingModal";
 import { ALL_VOICES_STORAGE_KEY, DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE, SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { langToLoc } from "../others/langToLoc";
 import { SupportedLanguages } from "../others/languages";
 import delay from "../utils/delay";
 import { eventEmitter } from "../utils/EventEmitter";
+import { useModal } from "../contexts/ModalContext";
+import { use } from "i18next";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const {t} = useTranslation();
+    const { showLoading, hideLoading } = useModal();
     const [noteModalVisible, setNoteModalVisible] = useState(false);
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
     const { setModalVisible } = props;
@@ -50,6 +52,17 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const [ttsPlaying, setTtsPlaying] = useState(false);
     const [shouldShowLoadingModal, setShouldShowloadingModal] = useState(true);
     const { showInterstitialAd } = useAd();
+
+    function showLoadingModal() {
+        showLoading({
+            loadingText: t("player.loading_modal_text"),
+            disableClosePressable: false,
+            onDismissModal: handleLoadingModalOnDismiss
+        });
+    }
+    function hideLoadingModal() {
+        hideLoading();
+    }
 
     
     async function handlePageCountReady(){
@@ -109,7 +122,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             }
     
             const cc = SupportedLanguages[lang].country_code;
-            const voiceInfo = sortedFinalVoices[lang]?.[0];
+            let voiceInfo = sortedFinalVoices[lang]?.[0];
+
+            // i
     
             if (voiceInfo) {
                 // storage.delete(SELECTED_VOICE_STORAGE_KEY);
@@ -162,7 +177,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     useEffect(() => {
-        eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady)
+        eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady);
+        showLoadingModal();
         // console.log(playbackService)
         // playbackServiceRef.current.setBookId(props.bookId)
         setPlaybackBookId();
@@ -178,6 +194,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         
         loadAd(); // Call the function
     }, [])
+
+    useEffect(()=>{
+        if (!loadingModalVisible && !shouldShowLoadingModal){
+            hideLoadingModal();
+        }
+    }, [loadingModalVisible, shouldShowLoadingModal])
 
     const speedPitchSheetRef = useRef<TrueSheet>(null);
     const languageSheetRef = useRef<TrueSheet>(null);
@@ -331,12 +353,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 changeVisibility={changeNoteModalVisible}
                 note={note}
                 onDismissModal={handleNoteModalOnDismiss}
-            />
-            <LoadingModal
-                visible={loadingModalVisible || shouldShowLoadingModal} 
-                changeVisibility={changeLoadingModalVisible}
-                onDismissModal={handleLoadingModalOnDismiss}
-                loadingText={t("player.loading_modal_text")}
             />
         </View>
     )

@@ -9,7 +9,7 @@ import SingleItemCard from "../cards/SingleItemCard";
 import { ScrollView } from "react-native-gesture-handler";
 import Share, { ShareOptions } from 'react-native-share';
 import { useTranslation } from "react-i18next";
-import { useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import AppLanguageBottomSheetView from "./AppLanguageBS";
 import { useMMKVString } from "react-native-mmkv";
@@ -23,18 +23,51 @@ import * as Linking from 'expo-linking';
 import { supabase } from "@/src/services/supabase/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
 import Purchases from "react-native-purchases";
+import { useModal } from "../contexts/ModalContext";
+import { shareOptions } from "../utils/setttingsScreenUtils";
+import { useFocusEffect } from "expo-router";
+import { useUser } from "../contexts/UserContext";
 
 
 export default function SettingScreen() : React.JSX.Element {
     const { t } = useTranslation();
+    const { showLoading, showAlert, hideLoading} = useModal();
+    const { isPremium } = useUser()
+
     const MMKV = useMMKV({id: "general"});
     const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
     const [loading, setLoading] = useState(false);
-    const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Anonymous" || "Loading..."
+    const userEmail = useSelector((state: RootState) => state.auth.user?.email) || "Anonymous" || "Loading...";
     const [loadingModalText, setLoadingModalText] = useState(t("settings.modal_signout_loading_text"));
+    const loadingModalTextRef = useRef<string>("");
 
+    const [showLanguageSheet, setShowLanguageSheet] = useState(false);
     const appLanguageBSRef = useRef<TrueSheet>(null);
     const dispatch = useDispatch<AppDispatch>();
+
+    useFocusEffect(
+        // Callback should be wrapped in `React.useCallback` to avoid running the effect too often.
+        useCallback(() => {
+          // Invoked whenever the route is focused.
+        //   console.log("Hello, I'm focused!");
+            setShowLanguageSheet(true);
+        
+            // Return function is invoked whenever the route gets out of focus.
+            return () => {
+                console.log('This route is now unfocused.');
+            };
+        }, [])
+    );
+
+    function showLoadingModal() {
+        showLoading({
+            loadingText: loadingModalTextRef.current,
+            disableClosePressable: true,
+        });
+    }
+    function hideLoadingModal() {
+        hideLoading();
+    }
 
     const loadLink = async (url: string) =>{
         // const canOpenUrl = await Linking.canOpenURL(url)
@@ -42,37 +75,6 @@ export default function SettingScreen() : React.JSX.Element {
             await Linking.openURL(url)
         // }
     }
-
-    const url = Platform.OS === "ios" ? 'https://apps.apple.com/us/app/voicen/id6743101399' : 'https://play.google.com/store/apps/details?id=com.manny.voicen';
-    const title = 'Read More In Less Time';
-    const message = '🎧 Read more in less time with Voicen! Listen to PDFs, text, and more on the go. Try it now!\n\niOS:\nhttps://apps.apple.com/us/app/voicen/id6743101399\n\nAndroid:\nhttps://play.google.com/store/apps/details?id=com.manny.voicen\n';
-    // const icon = 'data:<data_type>/<file_extension>;base64,<base64_data>';
-    const shareOptions : ShareOptions = Platform.select({
-        ios: {
-            activityItemSources: [
-            {
-                // For sharing text.
-                placeholderItem: { type: 'text', content: message },
-                item: {
-                default: { type: 'text', content: message },
-                message: null, // Specify no text to share via Messages app.
-                },
-                subject:{
-                default: title
-                },
-                linkMetadata: {
-                // For showing app icon on share preview.
-                title: message,
-                },
-            },
-            ],
-        },
-        default: {
-            title,
-            subject: title,
-            message: `${message} ${url}`,
-        },
-    });
 
     async function handleShare(){
         try {
@@ -108,24 +110,34 @@ export default function SettingScreen() : React.JSX.Element {
     // https://www.termsfeed.com/live/67b669bf-a595-408e-9a40-075366e39b5d
     
     async function handleLanguage() {
+        // setShowLanguageSheet(true);
         appLanguageBSRef.current?.present();
     }
 
     const dispatchSignOut = async (skipSync: boolean = false) => {
         try {
-            setLoadingModalText(t("settings.modal_signout_loading_text"));
-            setLoading(true);
+            // setLoadingModalText(t("settings.modal_signout_loading_text"));
+            // setLoading(true);
+            loadingModalTextRef.current = t("settings.modal_signout_loading_text");
+            showLoadingModal();
             await dispatch(signOut(skipSync)).unwrap();
             // Handle successful signout if needed
         } catch (error: any) {
             // Handle any errors
-            Alert.alert(
-                'Sign Out Failed',
-                error.message || 'Failed to sign out'
-            );
+            // Alert.alert(
+            //     'Sign Out Failed',
+            //     error.message || 'Failed to sign out'
+            // );
+            showAlert({ 
+                title: "Sign Out Failed", 
+                message: error.message || 'Failed to sign out',
+                confirmText: "OK",
+            });
+            
             console.error('SignOut Error:', error);
         } finally {
-            setLoading(false);
+            // setLoading(false);
+            hideLoadingModal();
         }
     };
     const handleSignOut = async () => {
@@ -134,8 +146,10 @@ export default function SettingScreen() : React.JSX.Element {
 
     async function deleteAccount() {
         try {
-            setLoadingModalText("Deleting Account...");
-            setLoading(true);
+            // setLoadingModalText("Deleting Account...");
+            // setLoading(true);
+            loadingModalTextRef.current = "Deleting Account..."
+            showLoadingModal();
             const { data: user, error: userError } = await supabase.auth.getUser();
             if (userError || !user?.user) {
                 console.error('Unauthorized');
@@ -159,10 +173,16 @@ export default function SettingScreen() : React.JSX.Element {
             await dispatchSignOut(true);
             
         } catch (error) {
-            console.log("Error thrown")
-            Alert.alert('Error', 'Failed to delete the account. Please try again later.');
+            // console.log("Error thrown")
+            // Alert.alert('Error', 'Failed to delete the account. Please try again later.');
+            showAlert({ 
+                title: "Error", 
+                message: "Failed to delete the account. Please try again later.",
+                confirmText: "OK",
+            });
         } finally {
-            setLoading(false);
+            // setLoading(false);
+            hideLoadingModal();
         }
         
 
@@ -199,22 +219,40 @@ export default function SettingScreen() : React.JSX.Element {
     } 
 
     async function handleRestorePurchase() {
-        setLoadingModalText("Restoring Purchases...");
-        setLoading(true);
+        // setLoadingModalText("Restoring Purchases...");
+        // setLoading(true);
+        loadingModalTextRef.current = "Restoring Purchases...";
+        showLoadingModal();
         try{
             // console.log("Here")
             const restore = await Purchases.restorePurchases();
             if (restore.activeSubscriptions.length < 1) {
                 // console.log("No active subscriptions found.");
-                Alert.alert("", "No active subscriptions found.");
+                // Alert.alert("", "No active subscriptions found.");
+                showAlert({ 
+                    title: "SORRY", 
+                    message: "No active subscriptions found.",
+                    confirmText: "OK",
+                });
             } else {
-                Alert.alert("", "Purchases restored successfully.");
+                // Alert.alert("", "Purchases restored successfully.");
+                showAlert({ 
+                    title: "SUCCESS", 
+                    message: "Purchases restored successfully.",
+                    confirmText: "OK",
+                });
             }
         } catch (error) {
-            console.log("ERR: ", error);
-            Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
+            // console.log("ERR: ", error);
+            // Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
+            showAlert({ 
+                title: "ERROR", 
+                message: "Failed to restore purchases. Please try again later.",
+                confirmText: "OK",
+            });
         } finally {
-            setLoading(false);
+            // setLoading(false);
+            hideLoadingModal()
         }
     }
 
@@ -226,7 +264,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={userEmail} 
                     iconName="account-circle" 
                     position={0}
-                    // subtitle={t("settings.upgrade_to_premium_text")}
+                    subtitle={isPremium ? "Premium" : t("settings.upgrade_to_premium_text")}
                     noImageBackground={true}  
                 />
                 <SettingsGroupView 
@@ -297,15 +335,9 @@ export default function SettingScreen() : React.JSX.Element {
                         iconName="information-outline"
                     />
                 </SettingsGroupView>
-                <AppLanguageBottomSheetView
+                {showLanguageSheet && (<AppLanguageBottomSheetView
                     sheetRef={appLanguageBSRef}
-                />
-                <LoadingModal 
-                    visible={loading} 
-                    changeVisibility={()=>{}}
-                    loadingText={loadingModalText}
-                    disableClosePressable={true}
-                />
+                />)}
             </ScrollView>
 
         // </SafeAreaView>

@@ -32,7 +32,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     // const [permission, requestPermission] = useTrackingPermissions();
     const isInterstitialAdShowing = useRef(false);
     const isEUUser = useIsUserInEU();
-    const { isPremium: premium, isNew, isStandard: isStandard } = useUser();
+    const { isPremium: premium, isNew, isStandard } = useUser();
     // const isPremium = !shouldShowAds;
     // const isPremium = false;
 
@@ -50,7 +50,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const disableTrackingAndClearData = async (): Promise<void> => {
         //     // Disable ad-related logic and clear data if user is premium
         //     await mobileAds().disableSDK();
-        //     console.log('Ads and tracking disabled for premium user.');
+            // console.log('Ads and tracking disabled for premium user.');
         setMobileAdsReady(false);
     };
 
@@ -196,13 +196,13 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     };
 
     useEffect(() => {
+        // console.log("IT'S NOT PREMIUM", premium);
         if (isStandard) {
-            // console.log("IT'S NOT PREMIUM");
             handleConsent();
         } else {
             disableTrackingAndClearData()
         }
-    }, [isMobileAdsStartCalled, isStandard, isEUUser]);
+    }, [isMobileAdsStartCalled, isStandard, isEUUser, premium]);
 
     useEffect(()=>{
         if (!mobileAdsReady && isStandard ){
@@ -246,7 +246,10 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const showInterstitialAd = async (): Promise<void> => {
         return new Promise(async (resolve, reject) => {
             try {
-
+                if (!isStandard) {
+                    resolve()
+                    return;
+                }
                 if (isInterstitialLoaded && interstitialAd) {
                     await interstitialAd.show();
                     // isInterstitialAdShowing.current = true;
@@ -273,6 +276,11 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     // Function to show rewarded ad (with optional callback when reward is given)
     const showRewardedAd = async (onReward?: () => void) => {
         try {
+
+            // if (!isStandard) {
+            //     resolve()
+            //     return;
+            // }
 
             if (isRewardedLoaded && rewardedAd) {
                 await rewardedAd.show();

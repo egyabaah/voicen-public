@@ -3,10 +3,9 @@ import { Routes } from "@/src/types/Enums";
 import { TSubscriptionResult } from "@/src/types/types";
 import { Image } from 'expo-image';
 import { router } from "expo-router";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
 import Colors from "../ui/colors";
@@ -14,10 +13,11 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { getDeviceId } from "../utils/getDeviceId";
 import { storeUserSub } from "../utils/savedInLocalStorage";
+import { useModal } from "../contexts/ModalContext";
 
 export default function OnboardingScreen(): React.JSX.Element {
-    const safeAreaInsets = useSafeAreaInsets();
     const { t } = useTranslation();
+    const { showAlert } = useModal();
     const [isLoading, setIsLoading] = useState(false);
 
     function navigateToLoginScreen(){
@@ -52,10 +52,15 @@ export default function OnboardingScreen(): React.JSX.Element {
             // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
             await storeUserSub(initialSubType);
         } catch (error: any) {
-            Alert.alert(
-                t("auth.login_error_title"),
-                error.message || t("auth.unexpected_error_text")
-            );
+            // Alert.alert(
+            //     t("auth.login_error_title"),
+            //     error.message || t("auth.unexpected_error_text")
+            // );
+            showAlert({ 
+                title: t("auth.login_error_title"), 
+                message: error.message || t("auth.unexpected_error_text"),
+                confirmText: "OK",
+            });
             console.error('SignIn Error:', error);
         } finally {
             setIsLoading(false);
