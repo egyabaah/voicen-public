@@ -2,7 +2,7 @@ import { appSchema, tableSchema } from "@nozbe/watermelondb";
 import { TableNames } from "../enums/TableNames";
 
 export const AppSchema = appSchema({
-    version: 1,
+    version: 2,
     tables: [
         tableSchema({
             name: TableNames.BOOKS,
@@ -82,6 +82,14 @@ export const AppSchema = appSchema({
             columns: [
                 { name: "word", type: "string" },           // The word itself
                 { name: "phonetic", type: "string" }       // Phonetic representation of the word
+            ]
+        }),
+        tableSchema({
+            name: TableNames.VOICE_PREFERENCE,
+            columns: [
+                { name: "language_code", type: "string" },
+                { name: "voice_id", type: "string", isOptional: true },
+                { name: "locale", type: "string", isOptional: true },
             ]
         }),
     ]

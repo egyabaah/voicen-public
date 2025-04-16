@@ -8,6 +8,7 @@ import Note from './models/Note'
 import Library from './models/Library'
 import LibraryBook from './models/LibraryBook'
 import Phonetic from './models/Phonetic'
+import VoicePreference from './models/VoicePreference'
 
 // import schema from './model/schema'
 // import migrations from './model/migrations'
@@ -28,6 +29,7 @@ export const database = new Database({
         Note,
         Library,
         LibraryBook,
-        Phonetic
+        Phonetic,
+        VoicePreference
     ]
 })

@@ -53,3 +53,9 @@ export enum PhoneticFields {
     WORD = "word",
     PHONETIC = "phonetic"
 }
+
+export enum VoicePreferenceFields {
+    LANGUAGE = "language",
+    VOICE = "voice",
+    LOCALE = "locale", 
+}

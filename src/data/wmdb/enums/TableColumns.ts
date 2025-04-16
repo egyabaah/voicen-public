@@ -52,3 +52,9 @@ export enum PronunciationDictionaryColumns {
     WORD = "word",
     PHONETIC = "phonetic"
 }
+
+export enum VoicePreferenceColumns {
+    LANGUAGE_CODE = "language_code",
+    VOICE_ID = "voice_id", 
+    LOCALE = "locale", 
+}
