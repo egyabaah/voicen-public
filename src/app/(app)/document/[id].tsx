@@ -51,6 +51,7 @@ export default function DocumentViewer() {
   const navigateBack = () => {
     if (router.canGoBack()){
       router.back();
+      hideLoading();
     }
   };
 
