@@ -81,13 +81,22 @@ export class PlaybackService {
   }
 
   // Expose TTS-specific methods
-  async setTTSVoice(voiceId: string): Promise<void> {
+  async setVoice(voiceId: string): Promise<void> {
     if (this.engine instanceof TTSEngine) {
       await this.engine.setVoice(voiceId);
     } else {
       throw new Error('setTTSVoice is only available for TTS playback');
     }
   }
+
+  // // Expose TTS-specific methods
+  // async setTTSVoice(voiceId: string): Promise<void> {
+  //   if (this.engine instanceof TTSEngine) {
+  //     await this.engine.setVoice(voiceId);
+  //   } else {
+  //     throw new Error('setTTSVoice is only available for TTS playback');
+  //   }
+  // }
   getTTSVoice(): string | null {
     if (this.engine instanceof TTSEngine) {
       return this.engine.getVoice();

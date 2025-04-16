@@ -25,7 +25,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice = useMemo(() => {
-        console.log("Stored Voice", storedVoice)
+        // console.log("Stored Voice", storedVoice)
         return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
 
@@ -45,14 +45,14 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
 
     const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{        
         // Store the currently selected voice
-        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: voiceInfo.defaultLocale?.split("-")[1] || props.cc, locale: props.locale}));
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: props.locale.split("-")[1] || voiceInfo.defaultLocale?.split("-")[1] || props.cc, locale: props.locale}));
         // Save in db
         await VoicePreferenceService.createVoicePreference({language: props.language, locale: props.locale, voice: voiceInfo.id});
         const playbackService = PlaybackService.getInstance();
         if (voiceInfo.offline) {
             await playbackService.stop();
             await playbackService.setEngine("tts");
-            await playbackService.setTTSVoice(voiceInfo.id);
+            await playbackService.setVoice(voiceInfo.id);
             await playbackService.play();
         }
 

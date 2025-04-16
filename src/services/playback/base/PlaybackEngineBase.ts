@@ -34,6 +34,7 @@ export default abstract class PlaybackEngineBase {
         if (book) {
             this.currentUtteranceMarker.pageIndex = book.lastReadPage!;
             this.currentUtteranceMarker.sentenceIndex = book.lastReadSentence!;
+            // this.highlightLastReadSentence();
             if (this.currentUtteranceMarker.pageIndex === 0 && this.currentUtteranceMarker.sentenceIndex === 0){
                 this.reset();
                 return;

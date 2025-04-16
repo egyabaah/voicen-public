@@ -28,17 +28,21 @@ import Snackbar from 'react-native-snackbar';
 import ServiceManager from "../../services/ServiceManager";
 import { useAd } from "../contexts/AdContext";
 import AddNoteModal from "../modals/AddNoteModal";
-import { ALL_VOICES_STORAGE_KEY, DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE, SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
+import { ALL_VOICES_STORAGE_KEY, DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE_CODE, DEFAULT_VOICE_LOCAL, SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { langToLoc } from "../others/langToLoc";
 import { SupportedLanguages } from "../others/languages";
 import delay from "../utils/delay";
 import { eventEmitter } from "../utils/EventEmitter";
 import { useModal } from "../contexts/ModalContext";
 import { use } from "i18next";
+import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
+import { useUser } from "../contexts/UserContext";
+import VoiceStore from "@/src/services/VoiceStore";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const {t} = useTranslation();
+    const { isStandard } = useUser();
     const { showLoading, hideLoading } = useModal();
     const [noteModalVisible, setNoteModalVisible] = useState(false);
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
@@ -66,10 +70,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
     
     async function handlePageCountReady(){
-        const sortedFinalVoicesObj = JSON.parse(storage.getString(ALL_VOICES_STORAGE_KEY) || "[]");
-        const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj as Record<string, TVoiceObject[]> || [];
-        // console.log("HDPCR: ", props.language)  
-        if (!props.language){
+        const sortedFinalVoices = VoiceStore.getInstance().loadVoices();
+        if (!props.language || props.language.length > 2){
             const sentences = await textServiceRef.current.fetchSentenceBatch(0, 0, 10);
             let sentence: string;
             let lang: string;
@@ -95,13 +97,13 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                     const langLocCode = langToLoc[lang]?.loc;
                     if (langLocCode && langLocCode in sortedFinalVoices) {
                         // console.log("langLocCode exists in sortedFinalVoices!", langLocCode);
-                        lang = langLocCode;
+                        // lang = langLocCode;
                     } else {
-                        lang = "en-US"
+                        lang = "en"
 
                     }
                 } catch (error) {
-                    lang = "en-US"
+                    lang = "en"
                 }
                 await BookService.updateBook(props.bookId, {
                     [BookFields.LANGUAGE]: lang
@@ -110,38 +112,73 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             }
 
             // console.log("LANGUAGE: ", lang);
-        } 
+        }
         try {
             const book = await BookService.getBookById(props.bookId);
-            let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
-            let title = SupportedLanguages[lang]?.language_name;
-    
+        
+            // Get language code (e.g., "en", "fr") or default
+            let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE_CODE;
+        
+            // Get locale code (e.g., "en-US", "fr-FR") or fallback to default
+            let langLocCode = langToLoc[lang]?.loc;
+            if (!langLocCode || !(langLocCode in sortedFinalVoices)) {
+                lang = DEFAULT_VOICE_LANGUAGE_CODE;
+                langLocCode = langToLoc[lang]?.loc || DEFAULT_VOICE_LOCAL;
+            }
+        
+            // Get display title
+            let title = SupportedLanguages[langLocCode]?.language_name;
             if (!title) {
-                lang = DEFAULT_VOICE_LANGUAGE;
-                title = SupportedLanguages[lang].language_name;
+                lang = DEFAULT_VOICE_LANGUAGE_CODE;
+                langLocCode = DEFAULT_VOICE_LOCAL;
+                title = SupportedLanguages[langLocCode]?.language_name || "English";
             }
-    
-            const cc = SupportedLanguages[lang].country_code;
-            let voiceInfo = sortedFinalVoices[lang]?.[0];
-
-            // i
-    
-            if (voiceInfo) {
-                // storage.delete(SELECTED_VOICE_STORAGE_KEY);
-                storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
-                    ...voiceInfo, language: title, cc 
-                }));
-    
-                await playbackServiceRef.current.setTTSVoice(voiceInfo.id);
-            } else {
-                console.warn(`No voice found for language: ${lang}`);
+        
+            const voiceId = langToLoc[lang]?.rawId;
+            const voicePreference = await VoicePreferenceService.getVoicePreferenceById(voiceId);
+            
+            let cc = SupportedLanguages[langLocCode]?.country_code || "US";
+            let voiceWasSet = false;
+        
+            if (voicePreference?.locale) {
+                langLocCode = voicePreference.locale;
+                cc = SupportedLanguages[langLocCode]?.country_code || cc;
+        
+                const preferredVoice = sortedFinalVoices[langLocCode]?.find(v => v.id === voicePreference.voice);
+                if (preferredVoice) {
+                    storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
+                        ...preferredVoice, language: title, cc, locale: langLocCode 
+                    }));
+                    // console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
+                    await playbackServiceRef.current.setVoice(preferredVoice.id);
+                    voiceWasSet = true;
+                }
             }
+        
+            // Only run fallback if preferred voice was not set
+            if (!voiceWasSet) {
+                let fallbackVoice = sortedFinalVoices[langLocCode]?.[0];
+                if (isStandard) {
+                    fallbackVoice = sortedFinalVoices[langLocCode]?.at(-1)!;
+                }
+        
+                if (fallbackVoice) {
+                    storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
+                        ...fallbackVoice, language: title, cc 
+                    }));
+                    await playbackServiceRef.current.setVoice(fallbackVoice.id);
+                } else {
+                    console.warn(`No voice found for language: ${lang}`);
+                }
+            }
+        
         } catch (error) {
             console.error("Error handling book and voice selection:", error);
         } finally {
             playbackServiceRef.current.highlightLastReadSentence();
             changeLoadingModalVisible(false);
         }
+        
         // const book = await BookService.getBookById(props.bookId);
         // let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
         // let title = SupportedLanguages[lang].language_name;

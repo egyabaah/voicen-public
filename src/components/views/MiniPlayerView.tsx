@@ -167,7 +167,7 @@ export default function MiniPlayerView() : React.JSX.Element {
             return;
         }
 
-        await playbackServiceRef.current.setTTSVoice(currentBookVoiceId);
+        await playbackServiceRef.current.setVoice(currentBookVoiceId);
 
         // TODO: Handle if file does not exist
         

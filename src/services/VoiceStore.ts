@@ -1,0 +1,32 @@
+import storage from "@/src/data/rnmmkv/storage";
+import { ALL_VOICES_STORAGE_KEY } from "../components/others/constants";
+import { TVoiceObject } from "../types/types";
+
+class VoiceStore {
+    private static instance: VoiceStore;
+    private sortedFinalVoices: Record<string, TVoiceObject[]> | null = null;
+
+    private constructor() {}
+
+    public static getInstance(): VoiceStore {
+        if (!VoiceStore.instance) {
+            VoiceStore.instance = new VoiceStore();
+        }
+        return VoiceStore.instance;
+    }
+
+    public loadVoices(): Record<string, TVoiceObject[]> {
+        if (!this.sortedFinalVoices) {
+            const storedVoices = storage.getString(ALL_VOICES_STORAGE_KEY);
+            this.sortedFinalVoices = storedVoices ? JSON.parse(storedVoices) : {};
+        }
+        return this.sortedFinalVoices || {};
+    }
+
+    public updateVoices(voices: Record<string, TVoiceObject[]>): void {
+        this.sortedFinalVoices = voices;
+        storage.set(ALL_VOICES_STORAGE_KEY, JSON.stringify(voices));
+    }
+}
+
+export default VoiceStore; 

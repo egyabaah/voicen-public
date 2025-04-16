@@ -6,6 +6,7 @@ import { TTTSVoiceModel } from "@/src/types/types"
 import { Platform } from "react-native"
 import Tts from "react-native-tts"
 import { setupTrackPlayer } from "./trackPlayerPlaybackService"
+import VoiceStore from "../VoiceStore"
 // import PDF_STRING from "@/src/components/pdf/viewer/pdf_source/pdf/build";
 
 export async function initializePlayers() {
@@ -34,7 +35,10 @@ export async function initializePlayers() {
             // console.log("Initialized TTS.......")
             // await Tts.setDucking(true)
             // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
-        }
+        } 
+        // Initialize VoiceStore with existing voices
+        VoiceStore.getInstance().loadVoices();
+        
     });
 }
 

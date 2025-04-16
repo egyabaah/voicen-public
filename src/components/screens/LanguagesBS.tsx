@@ -5,20 +5,13 @@ import { TBaseTrueBottomSheetProps} from "../../types/props";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import LanguageCardView from "../cards/LanguageCardView";
 import BSCurrentlySelectedVoice from "../views/BSCurrentlySelectedVoice";
-import { sortedFinalVoices } from "../utils/addVoices";
-import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { SupportedLanguages } from "../others/languages";
 import BSTopMenu from "../views/BSTopMenu";
-import { ScrollView } from "react-native-gesture-handler";
 import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
-import BufferingSpinner from "../utils/BufferingSpinner";
-import { useMMKVObject } from "react-native-mmkv";
-import { ALL_VOICES_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY } from "../others/constants";
-import storage from "@/src/data/rnmmkv/storage";
-import { TVoiceObject } from "@/src/types/types";
 import { VoiceFilters } from "@/src/types/Enums";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+import VoiceStore from "@/src/services/VoiceStore";
 
 
 
@@ -31,10 +24,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     const [filter, setFilter] = useState<VoiceFilters>(VoiceFilters.PREMIUM);
     
     const sortedFinalVoices = useMemo(()=> {
-        const result = storage.getString(ALL_VOICES_STORAGE_KEY);
-        if (result) {
-            return JSON.parse(result) as Record<string, TVoiceObject[]> || []
-        } else return [];
+        return VoiceStore.getInstance().loadVoices();
     }, [])
     // const sortedFinalVoicesObj = useMemo(()=> {
     //     return storage.getString(ALL_VOICES_STORAGE_KEY);
@@ -183,7 +173,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                             // <></>
                             // // <BufferingSpinner/>
                             // :
-                           !isSheetPresented && <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
+                            !isSheetPresented && <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
                         }
                     </View>
                 </Animated.ScrollView>
