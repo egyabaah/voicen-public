@@ -92,7 +92,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 try {
                     
 
-                    const langLocCode = langToLoc[lang];
+                    const langLocCode = langToLoc[lang]?.loc;
                     if (langLocCode && langLocCode in sortedFinalVoices) {
                         // console.log("langLocCode exists in sortedFinalVoices!", langLocCode);
                         lang = langLocCode;

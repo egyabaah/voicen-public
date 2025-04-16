@@ -38,7 +38,7 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
                         </View>
                         <View style={styles.textView}>
                             <Text style={[GeneralStyles.titleText]} numberOfLines={1}>{selectedVoice?.name}</Text>
-                            <Text style={[GeneralStyles.subtitleText]} numberOfLines={1}> • {selectedVoice?.language} • {(selectedVoice?.local?.split("-")[1] || selectedVoice?.cc)?.toUpperCase()} • {selectedVoice?.premium? "Premium": "Offline"} </Text>
+                            <Text style={[GeneralStyles.subtitleText]} numberOfLines={1}> • {selectedVoice?.language} • {(selectedVoice?.defaultLocale?.split("-")[1] || selectedVoice?.cc)?.toUpperCase()} • {selectedVoice?.premium? "Premium": "Offline"} </Text>
                         </View>
                     
                     </View>

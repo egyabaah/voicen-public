@@ -144,6 +144,8 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                     title={SupportedLanguages[item].language_name} 
                     cc={SupportedLanguages[item].country_code}
                     filter={filter}
+                    language={item.split("-")[0]}
+                    locale={item}
                 />
             </View>
         )

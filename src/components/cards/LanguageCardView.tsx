@@ -14,6 +14,8 @@ import { useMMKVString } from "react-native-mmkv";
 import { PlaybackService } from "@/src/services/playback/PlaybackService";
 import { Pressable } from "react-native-gesture-handler";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
+import { langToLoc } from "../others/langToLoc";
 
 
 
@@ -23,6 +25,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice = useMemo(() => {
+        console.log("Stored Voice", storedVoice)
         return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
 
@@ -40,10 +43,11 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         );
     }, [props.cc]); // Add 'cc' as a dependency to update when it changes
 
-    const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{
-        // console.log(voiceInfo)
-        // storage.delete(SELECTED_VOICE_STORAGE_KEY);
-        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: voiceInfo.local?.split("_")[1] || props.cc}));
+    const onSelectLanguage = useCallback(async (voiceInfo: TVoiceObject)=>{        
+        // Store the currently selected voice
+        storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: props.title, cc: voiceInfo.defaultLocale?.split("-")[1] || props.cc, locale: props.locale}));
+        // Save in db
+        await VoicePreferenceService.createVoicePreference({language: props.language, locale: props.locale, voice: voiceInfo.id});
         const playbackService = PlaybackService.getInstance();
         if (voiceInfo.offline) {
             await playbackService.stop();
@@ -51,20 +55,20 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
             await playbackService.setTTSVoice(voiceInfo.id);
             await playbackService.play();
         }
-        // setStoredVoice(JSON.stringify(voiceInfo));
-    }, [props.cc, props.title, props])
+
+    }, [props.cc, props.title, props]);
     
     const RenderVoiceList = ({item, index}: LegendListRenderItemProps<TVoiceObject>) =>{
         return (
             <View>
                 <VoiceListItem
-                    cc={item.local? item.local.split("_")[1] : props.cc!}
+                    cc={item.defaultLocale? item.defaultLocale.split("_")[1] : props.cc!}
                     isLastItem={index === props.data.length - 1}
                     position={index}
                     name={`${props.title} ${index}`}
                     SvgFlag={MemoizedFlagSvg}
                     voiceInfo={item}
-                    isSelected={selectedVoice?.id === item.id}
+                    isSelected={selectedVoice?.id === item.id && (selectedVoice.locale? selectedVoice.locale === props.locale : true)}
                     onPress={onSelectLanguage}
                     // onPress
                 />

@@ -13,15 +13,18 @@ export type TVoiceObject = {
     premium: boolean; 
     name?: string;
     gender?: string;
-    local?: string;
+    defaultLocale?: string;
 }
 export type TPremiumVoiceObject = TVoiceObject & {
     supportedLanguages?: string[];
 
 }
 export type TCurrentlySelectedVoiceObject = TVoiceObject & {
+    /** Language name eg: English */
     language: string;
     cc: string;
+    /** language */
+    locale?: string;
 }
 
 export type TTTSVoiceModel = {

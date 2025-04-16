@@ -130,7 +130,10 @@ export type TLanguageCardViewProps = {
     isExpanded?: false,
     /** Country iso code */
     cc?: string,
-    filter?: VoiceFilters
+    filter?: VoiceFilters,
+    /** Language bcr47 code */
+    language: string,
+    locale: string
 }
 
 export type TBSTopMenuProps = {

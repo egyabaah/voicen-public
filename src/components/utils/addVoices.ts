@@ -56,7 +56,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
                 if (!finalVoices[lang]) {
                     finalVoices[lang] = [];
                 }
-                if (voice.local && voice.local === lang) {
+                if (voice.defaultLocale && voice.defaultLocale === lang) {
                     finalVoices[lang].unshift(compactVoice);
                     continue;
                 } else {
