@@ -23,7 +23,7 @@ import { TBaseSliderProps, TSliderProps, TSliderRef } from "../../types/props";
 
 
 const Slider = React.forwardRef<TSliderRef, TBaseSliderProps>((props, ref) => {
-  const { isVertical = true, sliderLength, knobSize = 10, onValueChange, maxValue, decimalPlaces, step, sliderTintColor, progressTintColor, text, initialValue, textOffset } = props;
+  const { isVertical = true, sliderLength, knobSize = 10, onValueChange, maxValue, decimalPlaces, step, sliderTintColor, progressTintColor, text, initialValue, textOffset, minValue } = props;
 
   return (
     <>
@@ -33,6 +33,7 @@ const Slider = React.forwardRef<TSliderRef, TBaseSliderProps>((props, ref) => {
           knobSize={knobSize} 
           onValueChange={onValueChange} 
           maxValue={maxValue} 
+          minValue={minValue}
           decimalPlaces={decimalPlaces}
           step={step}
           sliderTintColor={sliderTintColor}

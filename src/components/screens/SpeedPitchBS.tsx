@@ -111,6 +111,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         step={0.1} 
                         onValueChange={handleRateChange} 
                         maxValue={MAX_SPEED}
+                        minValue={MIN_SPEED}
                         sliderTintColor={Colors.light.activeTabIconBackground}
                         progressTintColor={Colors.light.primaryColor}
                         text={speedText}

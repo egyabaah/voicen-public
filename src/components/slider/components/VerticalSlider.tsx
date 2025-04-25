@@ -9,9 +9,9 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
 // export default function VerticalSlider<>(props: VerticalSliderProps): React.JSX.Element {
   const VerticalSlider = forwardRef<TSliderRef, TSliderProps>((props, ref) => {
-  const { sliderLength, knobSize, onValueChange, maxValue, decimalPlaces, step:sliderStep, sliderTintColor, progressTintColor, text, initialValue, textOffset } = props;
+  const { sliderLength, knobSize, onValueChange, maxValue, decimalPlaces, step:sliderStep, sliderTintColor, progressTintColor, text, initialValue, textOffset, minValue } = props;
   const step = sliderStep? (sliderStep / (maxValue??sliderLength)) * sliderLength : 1;
-  const adjustedInitialValue = initialValue ? initialValue / (maxValue??sliderLength) * sliderLength : 0;
+  const adjustedInitialValue = initialValue ? initialValue / (maxValue??sliderLength) * sliderLength : minValue ? minValue : 0;
 
   const translateY = useSharedValue(adjustedInitialValue);
   const isSliding = useSharedValue(false);
@@ -40,7 +40,7 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
     })
     .onUpdate((event) => {
       translateY.value = clamp(event.translationY * -1 + offsetY.value, 0, sliderLength);
-      translateY.value = formatSliderTranslateValue(translateY.value, maxValue??sliderLength, sliderLength, decimalPlaces, step);
+      translateY.value = formatSliderTranslateValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, decimalPlaces, step);
     //   if (onValueChange) onValueChange(translateY.value);
     })
     .onEnd(() => {
@@ -54,7 +54,7 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
     .onStart((event) => {
         // console.log(event.y);
         translateY.value = sliderLength - event.y
-        translateY.value = formatSliderTranslateValue(translateY.value, maxValue??sliderLength, sliderLength, decimalPlaces, step);
+        translateY.value = formatSliderTranslateValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, decimalPlaces, step);
     });
 
     const gestures = Gesture.Exclusive(panGesture, tapGesture);
@@ -73,10 +73,10 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
   useDerivedValue(()=>{
     if (text){
-      text.value = (convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step) + (textOffset || 0)).toFixed(2);
+      text.value = (convertSliderValueToValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, step) + (textOffset || 0)).toFixed(2);
     }
     if (onValueChange && !isSliding.value) {
-        let value = convertSliderValueToValue(translateY.value, maxValue??sliderLength, sliderLength, step) + (textOffset || 0);
+        let value = convertSliderValueToValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, step) + (textOffset || 0);
         runOnJS(onValueChange)(value)
     }
   }, [translateY])

@@ -423,6 +423,7 @@ export type TSliderProps = {
     knobSize: number;
     onValueChange?: (value: number) => void;
     maxValue?: number;
+    minValue?: number;
     decimalPlaces?: number;
     step?: number,
     sliderTintColor?: ColorValue,
