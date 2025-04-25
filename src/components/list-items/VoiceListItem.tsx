@@ -27,15 +27,18 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
 
     async function handlePress(){
         // event.nativeEvent.
-        console.log("Here is pressed")
-        if (isStandard && totalCoins < 100) {
+        if (isStandard && props.voiceInfo.premium) {
+            console.log("Here is pressed")
             await presentPaywall();
             // Check premium status again if for example user subscribed
-            if (isStandard && totalCoins < 100){
+            if (isStandard){
                 // Present an ad viewing option;
                 return;
             }
         }
+        // if (isStandard && totalCoins < 100) {
+        //     await presentPaywall();
+        // }
         // setIsPressedIn(true);
         // pText
         props.onPress?.({...props.voiceInfo, name: props.voiceInfo.name ?? props.name})

@@ -49,12 +49,15 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         // Save in db
         await VoicePreferenceService.createVoicePreference({language: props.language, locale: props.locale, voice: voiceInfo.id});
         const playbackService = PlaybackService.getInstance();
-        if (voiceInfo.offline) {
-            await playbackService.stop();
-            await playbackService.setEngine("tts");
-            await playbackService.setVoice(voiceInfo.id);
-            await playbackService.play();
-        }
+        await playbackService.stop();
+        await playbackService.setVoice(voiceInfo.id);
+        await playbackService.play();
+        // if (voiceInfo.offline) {
+        //     await playbackService.stop();
+        //     await playbackService.setEngine("tts");
+        //     await playbackService.setVoice(voiceInfo.id);
+        //     await playbackService.play();
+        // }
 
     }, [props.cc, props.title, props]);
     

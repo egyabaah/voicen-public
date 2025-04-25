@@ -20,6 +20,26 @@ export default class StorageService {
         this.savedKeys = storage.getAllKeys();
     }
 
+    public saveSentenceAudioFilePath(bookId: string, voiceModel: string, pageIndex: number, sentenceIndex: number, path: string) {
+        const key = this.createKey(`${bookId}_${voiceModel}_${pageIndex}`, sentenceIndex);
+        // if (this.keyExists(key)){
+        //     return;
+        // }
+        // console.log("SAVING AUDIO PATH:", path)
+        storage.set(key, path);
+    }
+    public getSentenceAudioFilePath(bookId: string, voiceModel: string, pageIndex: number, sentenceIndex: number): string | null {
+        const key = this.createKey(`${bookId}_${voiceModel}_${pageIndex}`, sentenceIndex);
+        if (!this.keyExists(key)){
+            return null;
+        }
+        return storage.getString(key)!;
+    }
+    public isSentenceAudioSaved(bookId: string, voiceModel: string, pageIndex: number, sentenceIndex: number): boolean {
+        const key = this.createKey(`${bookId}_${voiceModel}_${pageIndex}`, sentenceIndex);
+        return this.keyExists(key)
+    }
+
     public savePage(bookId: string, pageIndex: number, pageText: string){
         const key = this.createKey(bookId, pageIndex);
         if (this.keyExists(key)){

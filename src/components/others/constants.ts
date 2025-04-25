@@ -1,6 +1,7 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
 import { AddTrack } from "@weights-ai/react-native-track-player";
+import { Platform } from "react-native";
 
 export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.yellow;
 
@@ -24,8 +25,17 @@ export const silentTrack: AddTrack = {
     artwork: require("../../assets/images/icon.png"), // Load artwork from the network
     // duration: 40002, // Duration in seconds,
     
-    
-};
+}
+export const periodTrack: AddTrack = {
+    // url:  require('../../assets/audio/period.ogg'),
+    url: Platform.OS === 'ios'
+      ? require('../../assets/audio/period.caf')
+      : require('../../assets/audio/period.m4a'),
+    title: 'Voicen',
+    artist: 'Voicen App',
+    album: 'Voicen App',
+    artwork: require('../../assets/images/icon.png'),
+  };
 
 export const DEFAULT_WEBVIEW_ACTION_PREFIX = "vcnact¬:";
 
@@ -77,6 +87,7 @@ export const HAS_PDF_TEXT_STORAGE_KEY = "hPT";
 export const ASCENT_CACHE_STORAGE_KEY_PREFIX = "ascentCache_";
 export const SUPABASE_STORAGE_URL = "storage/v1/object";
 export const DOCUMENTS_BUCKET = "documents";
+export const TTS_BUCKET = "tts";
 export const MAX_RETRIES = 5; // Limit retries
 export const RETRY_DELAY_BASE = 2000; // Start with 2s, increase exponentially
 export const DEFAULT_VOICE_LOCAL = "en-US";

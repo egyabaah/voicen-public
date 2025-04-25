@@ -84,7 +84,8 @@ export async function setupTrackPlayer(){
             ],
             icon: require("../../assets/images/icon.png"),
             // nextIcon: require('../../assests/images/onb2.png'),
-            color:  0xFFFFFFFF // ARGB6
+            color:  0xFFFFFFFF, // ARGB6,
+            progressUpdateEventInterval: 0.2,
         
             // Icons for the notification on Android (if you don't like the default ones)
             // playIcon: require('./play-icon.png'),

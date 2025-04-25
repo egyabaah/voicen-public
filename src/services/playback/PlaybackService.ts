@@ -27,8 +27,15 @@ export class PlaybackService {
   }
 
   async setEngine(engineType: TEngineType){
+    // Stop and cleanup current engine if it exists
+    if (this.engine) {
+      await this.engine.cleanup();
+      // this.engine = null;
+    }
+    // this.engine = null;
     if (engineType === "tp"){
       this.engine = new TrackPlayerEngine();
+      console.log("TPPPPPPPPPPPPPTPPPP")
     } else {
 
       this.engine = new TTSEngine();
@@ -39,7 +46,7 @@ export class PlaybackService {
   async setBookId(bookId: string){
     this.bookId = bookId;
     // console.log("SETTING BOOK ID: ", bookId)
-    await this.engine.setBookId(bookId);
+    await this.engine?.setBookId(bookId);
   }
 
   getPlaybackState() {
@@ -50,42 +57,59 @@ export class PlaybackService {
   }
 
   async play() {
-    await this.engine.play();
+    if (this.engine instanceof TTSEngine) {
+      console.log("PLAYING TTS ENGINE")
+    } 
+    await this.engine?.play();
   }
 
   async pause() {
-    await this.engine.pause();
+    await this.engine?.pause();
   }
 
   async stop() {
-    await this.engine.stop();
+    await this.engine?.stop();
   }
 
   async seek(position: number) {
-    await this.engine.seek(position);
+    await this.engine?.seek(position);
   }
   async seekForward() {
-    await this.engine.seekForward();
+    await this.engine?.seekForward();
     // await this.engine.;
   }
   async seekPrevious() {
-    await this.engine.seekPrevious();
+    await this.engine?.seekPrevious();
     // await this.engine.;
   }
   getCurrentUtteranceMarker() {
-    return this.engine.getCurrentUtteranceMarker();
+    return this.engine?.getCurrentUtteranceMarker();
   }
 
   getStatus() {
-    return this.engine.getStatus();
+    return this.engine?.getStatus();
   }
 
   // Expose TTS-specific methods
   async setVoice(voiceId: string): Promise<void> {
-    if (this.engine instanceof TTSEngine) {
-      await this.engine.setVoice(voiceId);
-    } else {
-      throw new Error('setTTSVoice is only available for TTS playback');
+    try {
+      const voiceIdInt = parseInt(voiceId);
+      if (isNaN(voiceIdInt)) {
+        // If voiceId is not a number, use TTS engine
+        if (!(this.engine instanceof TTSEngine)) {
+          // await this.stop();
+          await this.setEngine("tts");
+        }
+      } else {
+        // If voiceId is a number, use TrackPlayer engine
+        if (!(this.engine instanceof TrackPlayerEngine)) {
+          // await this.stop();
+          await this.setEngine("tp");
+        }
+      }
+      await this.engine?.setVoice(voiceId);
+    } catch (error) {
+      console.error("PSSV Error in setVoice:", error);
     }
   }
 
@@ -97,12 +121,12 @@ export class PlaybackService {
   //     throw new Error('setTTSVoice is only available for TTS playback');
   //   }
   // }
-  getTTSVoice(): string | null {
-    if (this.engine instanceof TTSEngine) {
-      return this.engine.getVoice();
-    } else {
-      throw new Error('setTTSVoice is only available for TTS playback');
-    }
+  getCurrentVoice(): string | null {
+    // if (this.engine instanceof TTSEngine) {
+      return this.engine?.getVoice() || null;
+    // } else {
+    //   throw new Error('setTTSVoice is only available for TTS playback');
+    // }
   }
 
   async getAvailableVoices(): Promise<any[]> {
@@ -114,13 +138,13 @@ export class PlaybackService {
   }
 
   async setRate(rate: number): Promise<void> {
-    await this.engine.setSpeechRate(rate);
+    await this.engine?.setSpeechRate(rate);
   }
   async setPitch(pitch: number): Promise<void> {
-    await this.engine.setPitch(pitch);
+    await this.engine?.setPitch(pitch);
   }
   highlightLastReadSentence() {
-    this.engine.highlightLastReadSentence();
+    this.engine?.highlightLastReadSentence();
   }
 
   // async updateBookProgress(pageIndex: number, sentenceIndex: number){

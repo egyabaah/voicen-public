@@ -66,10 +66,12 @@ export type TLanguageDetails = {
 export type TLanguagesMap = Record<string, TLanguageDetails>;
 
 export type TUtteranceMarker = {
-    utteranceId : number | string,
+    utteranceId: number | string,
     sentenceIndex: number;
     pageIndex: number;
     sentence: string;
+    audioPath?: string;
+    jsonPath?: string;
 }
 
 export type TSentenceDetail = {
@@ -105,6 +107,29 @@ export type TSubscriptionResult = {
 }
 export type TCoinsObj = {
     totalCoins: number;
+}
+
+export type TGenerateCloudTTSOptions = {
+    text: string, 
+    voiceModel: string, 
+    language: string,
+}
+export type TGenerateCloudTTSPosition = {
+    bookId: string, 
+    marker: TUtteranceMarker,
+    voiceModel: string
+}
+export type TGenerateCloudTTSResult = {
+    detail: string
+}
+
+export type TWordBoundary = {
+    word: string;
+    audioOffset: number; // in ms
+    duration: number;    // in 10^-7 seconds
+    wordStart: number;
+    wordEnd: number;
+    boundaryType: "SentenceBoundary" | "WordBoundary";
 }
 
 // export type CustomPlayBackState = {

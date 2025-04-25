@@ -6,6 +6,8 @@ import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } 
 import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
+import NetInfo, { NetInfoState } from '@react-native-community/netinfo';
+
 
 export default abstract class PlaybackEngineBase {
     protected bookId: string;
@@ -15,11 +17,28 @@ export default abstract class PlaybackEngineBase {
     protected textService: TextService;
     protected webViewService: WebViewService;
     protected uid = 0;
+    protected voiceId: string | null = null;
+    protected isInternetAvailable = true;
 
     constructor(bookId: string = "") {
         this.bookId = bookId;
         this.textService = TextService.getInstance();
         this.webViewService = WebViewService.getInstance();
+        NetInfo.addEventListener(this.handleConnectionChange.bind(this));
+        eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
+            // console.log("HERE")
+            this.handleSentenceClicked(event);
+        })
+
+    }
+
+    private async handleConnectionChange(state: NetInfoState){
+        if (state.isConnected === true && state.isInternetReachable === true){
+            this.isInternetAvailable = true;
+        } else {
+            this.isInternetAvailable = false;
+        }
+
     }
     getCurrentUtteranceMarker() {
         return this.currentUtteranceMarker;
@@ -59,10 +78,15 @@ export default abstract class PlaybackEngineBase {
         this.uid = 0;
     }
 
-    protected addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
+    public async cleanup(){
+        eventEmitter.removeAllListeners(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`)
+        await this.stop();
+    }
+
+    protected async addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
         try{
             for (let sentenceDetail of sentenceDetailBatch) {
-                this.addSentenceToUtteranceMarkers(sentenceDetail);
+                await this.addSentenceToUtteranceMarkers(sentenceDetail);
             }
         } catch(e){
             // TODO: Handle error
@@ -73,7 +97,7 @@ export default abstract class PlaybackEngineBase {
         let nextSentence = await this.textService.getNextSentence();
         // console.log(`Next batch: ${nextSentence}`)
         if (nextSentence){
-            this.addSentenceToUtteranceMarkers(nextSentence);
+            await this.addSentenceToUtteranceMarkers(nextSentence);
         }
         else if (nextSentence === null) {
             this.utteranceMarkers.enqueue({
@@ -89,7 +113,7 @@ export default abstract class PlaybackEngineBase {
         // console.log(`Next batch: ${previousSentence}`)
         if (previousSentence){
             // this.utteranceMarkers.enqueueFront(previousSentence)
-            this.addSentenceToUtteranceMarkers(previousSentence);
+            await this.addSentenceToUtteranceMarkers(previousSentence);
         }
     }
     protected async fetchSeekForwardSentences(){
@@ -111,16 +135,29 @@ export default abstract class PlaybackEngineBase {
         
         // Enqueue the marker
         this.utteranceMarkers.enqueue(utteranceMarker);
+        return utteranceMarker;
     }
     async handleSelectSentence(utteranceMarker: TUtteranceMarker, shouldSelect: boolean){
-        eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, shouldSelect);
+        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, shouldSelect);
+        // async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
+            // await this.stop();
+            // await this.handleSentenceClicked({pageIndex: utteranceMarker.pageIndex, sentenceIndex: utteranceMarker.sentenceIndex});
+        // }
         if (shouldSelect){
             await this.updateBookProgress(utteranceMarker.pageIndex, utteranceMarker.sentenceIndex);
         }
     }
-    async handleSentenceClicked(event: TSentenceLocation){
+
+    async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
+        // console.log("HERE");
+        // console.log(event);
+        await this.stop();
+        await this._handleSentenceClicked(event);
+        await this.play();
+    }
+    async _handleSentenceClicked(event: TSentenceLocation){
         // console.log(this.utteranceMarkers.getValues());
-        await this.handleSentenceFinished(); 
+        await this.handleSentenceFinished();
         this.currentUtteranceMarker = {utteranceId: 0, pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, sentence: ""};
         await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10, sentence: ""}, true)
     }
@@ -138,6 +175,7 @@ export default abstract class PlaybackEngineBase {
         return initialSentences;
     }
     async handleSentenceFinished() {
+        console.log(".......................jkkjh", this.currentUtteranceMarker)
         this.handleHighlightWord(this.currentUtteranceMarker, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId})
         await this.handleSelectSentence(this.currentUtteranceMarker, false)
     }
@@ -146,7 +184,10 @@ export default abstract class PlaybackEngineBase {
         await BookService.updateBook(this.bookId, {[BookFields.READ_PROGRESS]: 100})
         eventEmitter.emit(EventEmitterEvents.BOOK_COMPLETED, this.bookId)
     }
-    protected abstract addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail): void;
+    getVoice(): string | null {
+        return this.voiceId
+    }
+    protected abstract addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail): Promise<void>;
     abstract play(title?: string, sentences?: TSentenceDetail[]): Promise<void>;
     abstract pause(): Promise<void>;
     abstract stop(): Promise<void>;
@@ -157,6 +198,8 @@ export default abstract class PlaybackEngineBase {
     /** Speech speed */
     abstract setSpeechRate(rate: number): Promise<void>;
     abstract setPitch(value: number): Promise<void>;
+    abstract setVoice(voiceId: string): Promise<void>;
+    // abstract getVoice(voiceId: string): string | null;
 }
 
 export interface PlaybackStatus {

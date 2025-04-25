@@ -42,7 +42,7 @@ import VoiceStore from "@/src/services/VoiceStore";
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const {t} = useTranslation();
-    const { isStandard } = useUser();
+    const { isStandard, presentPaywall } = useUser();
     const { showLoading, hideLoading } = useModal();
     const [noteModalVisible, setNoteModalVisible] = useState(false);
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
@@ -146,12 +146,18 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         
                 const preferredVoice = sortedFinalVoices[langLocCode]?.find(v => v.id === voicePreference.voice);
                 if (preferredVoice) {
+                    if (isStandard && preferredVoice.premium) {
+                        await presentPaywall();
+                    }
+                    
                     storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
                         ...preferredVoice, language: title, cc, locale: langLocCode 
                     }));
-                    // console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
+                    console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
                     await playbackServiceRef.current.setVoice(preferredVoice.id);
-                    voiceWasSet = true;
+                    if (!isStandard || !preferredVoice.premium) {
+                        voiceWasSet = true;
+                    }
                 }
             }
         

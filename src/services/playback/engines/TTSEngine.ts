@@ -16,7 +16,6 @@ import storage from '@/src/data/rnmmkv/storage';
 export class TTSEngine extends PlaybackEngineBase {
     private isPlaying: boolean = false;
     private position: number = 0;
-    private voiceId: string | null = null;
     private isReady: boolean = false;
     // private utteranceMarkers: TUtteranceMarker[] = [];
     
@@ -37,10 +36,10 @@ export class TTSEngine extends PlaybackEngineBase {
         Tts.addEventListener("tts-progress", this.handleTtsProgress.bind(this));
         Tts.addEventListener("tts-finish", this.handleTtsFinish.bind(this));
         // Tts.addEventListener("tts-error", this.handleTtsError);
-        eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
-            // console.log("HERE")
-            this.handleSentenceClicked(event)
-        })
+    //     eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
+    //         // console.log("HERE")
+    //         this.handleSentenceClicked(event)
+    //     })
     }
     
     
@@ -51,9 +50,9 @@ export class TTSEngine extends PlaybackEngineBase {
         this.voiceId = voiceId;
         await Tts.setDefaultVoice(this.voiceId);
     }
-    getVoice(): string | null {
-        return this.voiceId
-    }
+    // getVoice(): string | null {
+    //     return this.voiceId
+    // }
 
     // Get a list of available voices
     async getAvailableVoices(): Promise<any[]> {
@@ -71,7 +70,7 @@ export class TTSEngine extends PlaybackEngineBase {
     }
 
     
-    protected addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
+    protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
         try{
             // console.log(sentenceDetail)
             if(sentenceDetail.sentence){
@@ -194,13 +193,13 @@ export class TTSEngine extends PlaybackEngineBase {
         
     }
 
-    async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
-        // console.log("HERE");
-        // console.log(event);
-        await this.stop();
-        await super.handleSentenceClicked(event);
-        await this.play();
-    }
+    // async _handleSentenceClicked(event: TSentenceLocation): Promise<void> {
+    //     // console.log("HERE");
+    //     // console.log(event);
+    //     await this.stop();
+    //     await super._handleSentenceClicked(event);
+    //     await this.play();
+    // }
 
 
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
@@ -257,6 +256,7 @@ export class TTSEngine extends PlaybackEngineBase {
         await super.handleSentenceFinished();
         await Tts.stop();
         await TrackPlayer.stop();
+        await TrackPlayer.reset();
         this.utteranceMarkers.clear();
         this.position = 0;
         // Tts.s

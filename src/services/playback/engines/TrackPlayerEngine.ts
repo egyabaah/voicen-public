@@ -1,63 +1,394 @@
-import TrackPlayer from '@weights-ai/react-native-track-player';
-import { IPlaybackEngine, PlaybackStatus } from '../interface/IPlaybackEngine';
-import { silentTrack } from '../../../components/others/constants';
+import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUpdatedEvent, PlaybackState, RepeatMode, State, Track } from '@weights-ai/react-native-track-player';
+import { eventEmitter } from '@/src/components/utils/EventEmitter';
+import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
+import { TProgressEvent, TSentenceDetail, TSentenceLocation, TWordBoundary } from '../../../types/types';
+import { periodTrack, silentTrack } from '../../../components/others/constants';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
+import { PlaybackStatus } from '../interface/IPlaybackEngine';
+import storage from '@/src/data/rnmmkv/storage';
+import { INITIAL_SPEED_STORAGE_KEY } from '../../../components/others/constants';
+import FileService from '../../io/FileService';
+import { CloudTTSDownloaderService } from '../helpers/CloudTTSDownloader';
+import Queue from '@/src/data-structures/Queue';
+
 
 export class TrackPlayerEngine extends PlaybackEngineBase {
+    private isPlaying: boolean = false;
+    private position: number = 0;
+    private currentWordStart: number = -1;
+    private currentWordEnd: number = -1;
+    private currentUtteranceId: number | string = -1;
+    private currentWordBoundaries: TWordBoundary[] = [];
+    private shouldFetchNextSentences: boolean = true;
+    private currentWordBoundary: TWordBoundary | null = null;
+
+    // --- Queue State ---
+    // Queue for sentence details waiting for TTS generation and adding to TrackPlayer
+    private sentenceProcessingQueue = new Queue<TSentenceDetail>();
+    // Queue for utterance markers corresponding to tracks successfully added to TrackPlayer
+    // This replaces the direct usage of this.utteranceMarkers from PlaybackEngineBase for playback sequence logic
+    // private readyUtteranceMarkers = new Queue<TUtteranceMarker>();
+    private isProcessingSentenceQueue: boolean = false;
+    private prefetchThreshold: number = 5; // How many tracks ahead to prepare
+    private isEndOfBook: boolean = false; // Flag to stop fetching
+
     constructor() {
         super();
-    }
-    getStatus(): PlaybackStatus {
-        throw new Error('Method not implemented.');
-    }
-    async seekForward(): Promise<void> {
-        await TrackPlayer.skipToNext();
-    }
-    async seekPrevious(): Promise<void> {
-        await TrackPlayer.getActiveTrackIndex();
-        await TrackPlayer.skipToPrevious();
-    }
-    async setSpeechRate(rate: number): Promise<void> {
-        await TrackPlayer.setRate(rate);
-    }
-    async setPitch(value: number): Promise<void> {
-        // DO NOTHING
+        this.setupEventListeners();
     }
 
-    async play(): Promise<void> {
-        await TrackPlayer.reset();
-        // await TrackPlayer.add({
-        //     id: 'trackId',
-        //     url: this.trackUrl,
-        //     title: 'Track Title',
-        //     artist: 'Track Artist',
+    private setupEventListeners() {
+        // eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation) => {
+        //     await this.handleSentenceClicked(event);
         // });
-        await TrackPlayer.add(silentTrack);
+
+        // TrackPlayer event listeners
+        TrackPlayer.addEventListener(Event.PlaybackActiveTrackChanged, this.handleTrackChanged.bind(this));
+        TrackPlayer.addEventListener(Event.PlaybackState, this.handlePlaybackState.bind(this));
+        // TrackPlayer.addEventListener('playback-state', this.handlePlaybackState.bind(this));
+        TrackPlayer.addEventListener(Event.PlaybackProgressUpdated, this.handlePlaybackProgress.bind(this));
+        // TrackPlayer.addEventListener(Event., this.handlePlaybackProgress.bind(this));
+    }
+
+    
+
+    private async handleTrackChanged(event: PlaybackActiveTrackChangedEvent) {
+        // console.log("TRACK CHANGED:", event)
+        // console.log("TRACK CHANGED:", this.utteranceMarkers)
+        // If we are done playing all sentences or if there is no current track or if the current track is a silent track
+        if (event.index !== undefined && (this.utteranceMarkers.isEmpty() || !event.index || event.index % 2 === 0 || event.index === 0)) {
+            await this.handleTtsFinish();
+            // this.currentUtteranceId = -1;
+            this.currentUtteranceMarker = this.utteranceMarkers.dequeue()!;
+            if (this.currentUtteranceMarker.pageIndex === Infinity || this.currentUtteranceMarker.utteranceId === undefined || this.currentUtteranceMarker.utteranceId === "") return;
+            let wordBoundary;
+            if (this.currentUtteranceMarker.jsonPath){
+                wordBoundary = await FileService.readJsonFile(this.currentUtteranceMarker.jsonPath)
+                // console.log("WordBoundary: ", wordBoundary)
+            } else {
+                return;
+            }
+            this.currentWordBoundaries = wordBoundary || [];
+            // console.log("JSONNNNPATH: ", this.currentUtteranceMarker.jsonPath)
+            this.currentWordStart = -1;
+            this.currentWordEnd = -1;
+            this.currentWordBoundary = null;
+            this.fetchNextSentence();
+            await super.handleSelectSentence(this.currentUtteranceMarker, true);
+            this.position++;
+            this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
+            this.currentUtteranceId = this.currentUtteranceMarker.utteranceId;
+            return;
+        }
+    }
+
+    private async handlePlaybackState(state: PlaybackState) {
+        console.log("PLAYBACK STATE:", state);
+        if (state.state === State.Playing || state.state === State.Buffering || state.state === State.Loading || state.state === State.Ready){
+            this.isPlaying = true;
+        } else if (state.state === State.Ended) {
+            this.isPlaying = false;
+            await TrackPlayer.reset();
+            // await TrackPlayer.setPlayWhenReady(true);
+            // await super.handleSentenceFinished();
+        } else{
+            this.isPlaying = false;
+            await super.handleSentenceFinished();
+            // await TrackPlayer.skipToNext();
+        }
+    }
+
+    // Set a custom voice by ID
+    async setVoice(voiceId: string): Promise<void> {
+        this.voiceId = voiceId;
+    }
+
+
+
+    async handlePlaybackProgress(event: PlaybackProgressUpdatedEvent) {
+
+        if (event.track % 2 === 0) {
+            // await this.handleTtsFinish();
+            return;
+        }
+        // Do something with event.position, event.duration, etc.
+        // console.log('Progress update:', event);
+        // if ()
+        const positionMs = event.position * 1000;
+
+        if (this.currentWordBoundary && positionMs <= this.currentWordBoundary.audioOffset + this.currentWordBoundary.duration) {
+            return;
+        }
+
+        const matchingWord = this.currentWordBoundaries.find(word => {
+            const start = word.audioOffset;
+            const end = word.audioOffset + word.duration; // convert to ms
+            return positionMs >= start && positionMs <= end && word.boundaryType === "WordBoundary";
+        });
+
+        if (matchingWord) {
+            console.log('Current word:', matchingWord.word);
+            if (this.currentUtteranceMarker.utteranceId !== this.currentUtteranceId || (matchingWord.wordStart !== this.currentWordStart && matchingWord.wordEnd !== this.currentWordEnd) ) {
+                this.currentWordBoundary = matchingWord;
+                this.currentWordStart = matchingWord.wordStart;
+                this.currentWordEnd = matchingWord.wordEnd;
+                // eventEmitter.emit("highlightWordTxt", {...event, ...this.currentUtteranceMarker});
+                // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {...event, ...this.currentUtteranceMarker});
+                console.log("EVENT Triggered", this.currentUtteranceMarker);
+                // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, event);
+                this.webViewService?.highlightCurrentWord(
+                    {start: this.currentWordStart, end: this.currentWordEnd, utteranceId: this.currentUtteranceId}, 
+                    this.currentUtteranceMarker
+                )
+                super.handleHighlightWord(
+                    this.currentUtteranceMarker,
+                    {start: this.currentWordStart, end: this.currentWordEnd, utteranceId: this.currentUtteranceId}
+                )
+            }
+        } else {
+            // console.log('No matching word found at position', positionMs);
+        }
+    }
+
+    private async handleTtsFinish() {
+        // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
+        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
+        await super.handleSentenceFinished();
+        
+        const nextUtterance = this.utteranceMarkers.peek();
+        if (nextUtterance?.pageIndex === Infinity){
+            await this.stop()
+            await super.handleOnCompleteBook();
+        }
+    }
+
+    // --- Core Queue Processing Logic ---
+
+    /** Starts the background process of handling sentences in the queue */
+    private async startSentenceQueueProcessing(): Promise<void> {
+        if (this.isProcessingSentenceQueue) {
+            return; // Already running
+        }
+        this.isProcessingSentenceQueue = true;
+        console.log("Starting sentence queue processing...");
+
+        while (!this.sentenceProcessingQueue.isEmpty()) {
+             
+            // if (!this.isPlaying && !this.sentenceProcessingQueue.isEmpty()) {
+            //     console.log("Queue processing paused because player is stopped.");
+            //     // Keep isProcessingSentenceQueue = true, will resume on next play()
+            //     await TrackPlayer.play();
+            //     // return;
+            // }
+
+            const sentenceDetail = this.sentenceProcessingQueue.peek();
+            if (!sentenceDetail) continue; // Should not happen with isEmpty check, but safety first
+
+            try {
+                console.log(`Processing sentence: ${sentenceDetail.sentenceIndex}`);
+                // This function now handles TTS generation and adding the track
+                await this.processSentence(sentenceDetail);
+                this.sentenceProcessingQueue.dequeue();
+                // Check stop condition before processing next item
+                if (!this.isPlaying) {
+                    console.log("Player is stopped.");
+                    const queue = await TrackPlayer.getQueue();
+                    console.log("Player is stopped.");
+                    await TrackPlayer.play()
+                    const currentIndex = await TrackPlayer.getActiveTrackIndex();
+                    console.log("Player started", "Queue:", queue.length, "Current Index:", currentIndex);
+                    
+                }
+            } catch (error) {
+                console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
+                break;
+                // this.sentenceProcessingQueue.clear();
+                // Decide how to handle errors: skip sentence, stop playback, etc.
+                // For now, just log and continue processing the queue.
+            }
+        }
+
+        console.log("Sentence processing queue is empty.");
+        this.isProcessingSentenceQueue = false;
+
+         // Check if we hit the end and need to add a final marker
+         if (this.isEndOfBook && this.isPlaying) {
+             // Optional: Add a final silent track or marker to signal completion?
+            console.log("Reached end of book during processing.");
+         }
+    }
+
+    private async processSentence(sentenceDetail: TSentenceDetail) {
+        try {
+
+            const utteranceMarker = super.enqueueUtteranceMarker(sentenceDetail);
+                // Enqueue the marker *before* await, using data from sentenceDetail
+                // This marker is used for UI highlighting and tracking progress
+                if (!utteranceMarker) {
+                    console.error("Failed to enqueue base utterance marker for sentence:", sentenceDetail.sentenceIndex);
+                    return; // Cannot proceed without the base marker
+                }
+                // console.log("Adding..................");
+                // if (utteranceMarker.pageIndex) {
+                if (utteranceMarker.utteranceId === "" || utteranceMarker.pageIndex < 0 || utteranceMarker.pageIndex === Infinity) {
+                    console.log("Infinity reached..............................", utteranceMarker);
+                    return;
+                }
+                console.log(sentenceDetail);
+                // For TrackPlayer, we'll handle the actual playback in the play method
+                const localAudioPath = await CloudTTSDownloaderService.getInstance().generateTTS(
+                    {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-GB'}, 
+                    {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
+                );
+    
+                // console.log("Local Path: ", localAudioPath)
+                const track: Track = {
+                    url: `file://${localAudioPath}`, // Ensure correct format for local files
+                    // title: `Sentence ${utteranceMarker.pageIndex}-${utteranceMarker.sentenceIndex}`, // Example title
+                    // artist: 'Voicen', // Example artist
+                    // Include utteranceMarker details for easy retrieval in events if needed
+                    // Note: Not all fields might be standard Track props, check library docs
+                    // You might need to store a mapping elsewhere if you need the full marker later
+                    // Alternatively, use `TrackPlayer.getActiveTrack()` and map its index back to `readyUtteranceMarkers`
+                    // Let's keep it simple for now.
+                    title: 'Voicen',
+                    artist: 'Voicen App',
+                    album: 'Voicen App',
+                    artwork: require('../../../assets/images/icon.png'),
+                };
+    
+                // Add silent track first, then the actual track
+                    // This maintains the pattern: index 0=silent, 1=real, 2=silent, 3=real...
+                await TrackPlayer.add([periodTrack, track]);
+                // console.log(this.utteranceMarkers)
+                // await TrackPlayer.add([track]);
+                
+                // console.log(`Added track to TrackPlayer for sentence: ${utteranceMarker.sentenceIndex}`);
+                // console.log("Added sentence to utterance markers", utteranceMarker);
+        } catch (error) {
+            console.log("Error: ", error)
+        }
+    }
+
+    
+
+    /** Handles TTS generation and adds the track to TrackPlayer */
+    protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail) {
+        try {
+            if (!sentenceDetail || !sentenceDetail.sentence) {
+                console.warn("Skipping processSentence for empty detail.");
+                return;
+            }
+
+            if (sentenceDetail.sentence) {
+                this.sentenceProcessingQueue.enqueue(sentenceDetail);
+                this.startSentenceQueueProcessing();
+
+
+            }
+        } catch (e) {
+            throw e;
+        }
+    }
+
+    async seekForward(): Promise<void> {
+        // TODO: Just skip forward
+        await this.stop();
+        const newSentences = await this.fetchSeekForwardSentences();
+        await this.play("", newSentences);
+    }
+
+    async seekPrevious(): Promise<void> {
+        await this.stop();
+        const newSentences = await this.fetchSeekPreviousSentences();
+        await this.play("", newSentences);
+    }
+
+    async setSpeechRate(rate: number): Promise<void> {
+        await TrackPlayer.setRate(rate);
+        // if (this.isPlaying) {
+        //     // await this.stop();
+        //     // await this.play();
+        // }
+    }
+
+    async setPitch(value: number): Promise<void> {
+        // TrackPlayer doesn't support pitch changes
+        // if (this.isPlaying) {
+        //     await this.stop();
+        //     await this.play();
+        // }
+    }
+
+    // async _handleSentenceClicked(event: TSentenceLocation): Promise<void> {
+    //     await this.stop();
+    //     await super._handleSentenceClicked(event);
+    //     await this.play();
+    // }
+
+    async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
+        const rate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) || 1.0;
+        await TrackPlayer.setRate(rate);
+        if (this.voiceId) {
+        }
+        console.log(`VOICE ID: ${this.voiceId}`);
+
+        const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(
+            this.currentUtteranceMarker.pageIndex,
+            this.currentUtteranceMarker.sentenceIndex
+        );
+
+        await this.stop();
+        this.reset();
+        await TrackPlayer.reset();
+        // await TrackPlayer.add(silentTrack);
+        // await TrackPlayer.setRepeatMode(RepeatMode.Track);
+        // Reset TrackPlayer and add initial silent track
+
+        // Add initial sentences to the processing queue
+        if (sentencesToRead && sentencesToRead.length > 0) {
+            sentencesToRead.forEach(s => this.addSentenceToUtteranceMarkers(s));
+            console.log(`Enqueued ${sentencesToRead.length} initial sentences.`);
+        } 
+
+        // Start processing the queue in the background
+        // this.startSentenceQueueProcessing();
+
+        
+        // await this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
+        this.isPlaying = true;
         await TrackPlayer.play();
     }
 
     async pause(): Promise<void> {
+        this.isPlaying = false;
         await TrackPlayer.pause();
+        await this.stop()
+        // await super.handleSentenceFinished();
+        // this.utteranceMarkers.clear();
+        // this.position = 0;
     }
 
     async stop(): Promise<void> {
+        this.isPlaying = false;
+        await super.handleSentenceFinished();
+        this.sentenceProcessingQueue.clear();
+        this.utteranceMarkers.clear();
+        this.currentWordBoundaries = [];
+        this.currentWordBoundary = null;
         await TrackPlayer.stop();
+        await TrackPlayer.reset();
+        this.position = 0;
     }
 
     async seek(position: number): Promise<void> {
         await TrackPlayer.seekTo(position);
     }
 
-    // async addToQueue(track){
-    //     await TrackPlayer.add()
-    // }
-    // async getStatus(): Promise<PlaybackStatus> {
-    //     const isPlaying = await TrackPlayer.getState() === TrackPlayer.STATE_PLAYING;
-    //     const position = await TrackPlayer.getPosition();
-
-    //     return {
-    //         isPlaying,
-    //         position
-    //     };
-    // }
+    getStatus(): PlaybackStatus {
+        return {
+            isPlaying: this.isPlaying,
+            position: this.position
+        };
+    }
 }

@@ -21,6 +21,7 @@ import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
 import { TCurrentlySelectedVoiceObject } from "@/src/types/types"
 import { useSync } from "../contexts/SyncContext"
+import { useUser } from "../contexts/UserContext"
 
 type TPlayerContentProps = {
     title: string
@@ -92,6 +93,8 @@ function DownloadButton({ onPress }: { onPress: () => void }) {
 }
 
 export default function MiniPlayerView() : React.JSX.Element {
+    const { isStandard, presentPaywall } = useUser();
+
     // const fileType = SupportedMimeTypes.PDF
     const { idsToBeDownloaded, idsToBeUploaded } = useSync();
     const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
@@ -155,13 +158,20 @@ export default function MiniPlayerView() : React.JSX.Element {
             goToDocument();
             return;
         }
-        let currentBookVoiceId = playbackServiceRef.current.getTTSVoice();
+        let currentBookVoiceId = playbackServiceRef.current.getCurrentVoice();
         if (!currentBookVoiceId){
             const storedVoice = storage.getString(SELECTED_VOICE_STORAGE_KEY);
             // Parse the stored voice from MMKV
             const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
-            currentBookVoiceId = selectedVoice?.id || "";
+            if (isStandard && selectedVoice?.premium) {
+                await presentPaywall();
+            }
+            if (selectedVoice && (!isStandard || !selectedVoice.premium)) {
+                // voiceWasSet = true;
+                currentBookVoiceId = selectedVoice?.id || "";
+            }
         }
+        
         if (!currentBookVoiceId){
             goToDocument();
             return;

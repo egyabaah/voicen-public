@@ -1,5 +1,5 @@
 import { MimeTypes, SupportedMimeTypes } from '@/src/types/mimeTypes';
-import { TFileResult } from '@/src/types/types';
+import { TFileResult, TWordBoundary } from '@/src/types/types';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 import * as RNFS from '@dr.pogodin/react-native-fs';
@@ -216,6 +216,25 @@ const FileService = {
             throw error;
         }
     },
+    async getAudioFilesDir() {
+        const audioFilesDir = `${RNFS.DocumentDirectoryPath}/audio/`;
+        const folderExists = await RNFS.exists(audioFilesDir);
+        if (!folderExists) {
+            await RNFS.mkdir(audioFilesDir);
+        }
+        return audioFilesDir;
+    },
+    async readJsonFile(filePath: string) : Promise<TWordBoundary[] | null> {
+        try {
+            const jsonString = await RNFS.readFile(filePath, "utf8")
+            // console.log(jsonString)
+            const json: TWordBoundary[] = JSON.parse(jsonString);
+            return json;
+        } catch (error) {
+            console.warn("RJF01");
+            return null;
+        }
+    }
 };
 
 export default FileService;

@@ -1,0 +1,89 @@
+import { B64_ENCODING, DOCUMENTS_BUCKET, SUPABASE_STORAGE_URL, TTS_BUCKET } from "@/src/components/others/constants";
+import { writeFile } from "@dr.pogodin/react-native-fs";
+import supabaseApi from "../api/axios";
+import FileService from "./FileService";
+import axios, { CancelTokenSource } from 'axios';
+import { Platform } from "react-native";
+import { convertOggToCaf, convertOggToM4a } from "../ffmpeg/AudioProcessor";
+
+type DownloadOptions = {
+  onProgress?: (progress: number) => void;
+  retries?: number;
+  cancelToken?: CancelTokenSource;
+}
+
+type TtsDownloadParams = {
+  remoteFilepath: string;
+//   userId: string;
+  isJson?: boolean;
+  options?: DownloadOptions;
+}
+
+
+export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, options = {} }: TtsDownloadParams): Promise<{ path: string; }> {
+  const {
+    onProgress,
+    retries = 2,
+    cancelToken,
+  } = options;
+
+  const audioFilesDir = await FileService.getAudioFilesDir();
+  const filename = remoteFilepath.split('/').pop() || '';
+  let localPath = `${audioFilesDir}${filename}`;
+  const downloadUrl = `/${SUPABASE_STORAGE_URL}/${TTS_BUCKET}/${remoteFilepath}`;
+
+  let attempts = 0;
+
+  while (attempts <= retries) {
+    try {
+      const { data } = await supabaseApi.get(downloadUrl, {
+        responseType: isJson ? 'json' : 'blob',
+        cancelToken: cancelToken?.token,
+        onDownloadProgress(progressEvent) {
+          if (onProgress && progressEvent.progress) {
+            onProgress(progressEvent.progress);
+          }
+        },
+      });
+
+      // console.log("DATA: ", data)
+
+      if (isJson) {
+        const jsonContent = typeof data === 'string' ? JSON.parse(data) : data;
+        await writeFile(localPath, JSON.stringify(jsonContent), 'utf8');
+        return { path: localPath };
+      } else {
+        const blob = data as Blob;
+        const base64Data = await new Promise<string>((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result as string);
+          reader.onerror = reject;
+          reader.readAsDataURL(blob);
+        });
+
+        const base64Content = base64Data.split(',')[1];
+        await writeFile(localPath, base64Content, B64_ENCODING);
+        // console.log("Downloaded file:", localPath);
+        if (Platform.OS === "ios") {
+          localPath = await convertOggToCaf(filename);
+          // localPath = await convertOggToM4a(filename);
+        }
+        return { path: localPath };
+      }
+    } catch (err: any) {
+      if (axios.isCancel(err)) {
+        console.warn("Download cancelled.");
+        throw err;
+      }
+
+      if (++attempts > retries) {
+        console.error(`Download failed after ${retries} retries:`, err);
+        throw err;
+      }
+
+      console.warn(`Retrying download... (Attempt ${attempts}/${retries})`);
+    }
+  }
+
+  throw new Error("Download failed unexpectedly.");
+}

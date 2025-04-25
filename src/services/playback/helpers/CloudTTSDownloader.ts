@@ -1,0 +1,603 @@
+
+import { FunctionsHttpError, RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
+import { supabase } from '../../supabase/supabase';
+import { TGenerateCloudTTSOptions, TGenerateCloudTTSPosition, TGenerateCloudTTSResult } from '@/src/types/types';
+import axios, { CancelTokenSource } from 'axios';
+import { downloadTtsFromSupabase } from '../../io/TtsDownloader';
+import Queue from '@/src/data-structures/Queue';
+import StorageService from '../../storage/StorageService';
+import FileService from '../../io/FileService';
+import { TTS_BUCKET } from '@/src/components/others/constants';
+
+// Type for timeout IDs (adjust if necessary for your environment)
+type TimeoutId = number | NodeJS.Timeout;
+
+export class CloudTTSDownloaderService {
+    static instance: CloudTTSDownloaderService | null = null;
+    private supabase: SupabaseClient = supabase;
+    // Map to store active Realtime channel subscriptions, keyed by channelName (TTS ID)
+    private channels = new Map<string, RealtimeChannel>();
+    // Map to store ongoing download Promises, keyed by remote path (URL)
+    private ongoingDownloads = new Map<string, Promise<string | undefined>>();
+    // Store position data needed for saving/caching, keyed by filename (e.g., 'abc.ogg')
+    private pendingPositions = new Map<string, TGenerateCloudTTSPosition>();
+    // Store resolve functions for pending async TTS generations, keyed by filename
+    private pendingResolves = new Map<string, (path: string) => void>();
+    // Store reject functions for pending async TTS generations, keyed by filename
+    private pendingRejects = new Map<string, (reason?: any) => void>();
+    // Store overall timeout timer IDs, keyed by filename
+    private overallTimeoutTimers = new Map<string, TimeoutId>();
+
+    // Configurable overall timeout duration in milliseconds
+    private readonly ASYNC_TTS_TIMEOUT_MS = 5000; // e.g., 5 seconds
+    // Configurable timeout durations in milliseconds
+    private readonly ASYNC_TTS_RETRY_INTERVAL_MS = 5000; // Check every 5 seconds
+    private readonly TOTAL_ASYNC_TTS_TIMEOUT_MS = 40000; // Total timeout of 40 seconds
+
+
+    private constructor() {}
+
+    public static getInstance(): CloudTTSDownloaderService {
+        if (!CloudTTSDownloaderService.instance) {
+            CloudTTSDownloaderService.instance = new CloudTTSDownloaderService();
+        }
+        return CloudTTSDownloaderService.instance;
+    }
+
+    // --- Helper Functions ---
+    private extractFilenameFromPath(path: string): string | null {
+        try {
+            // Use URL parsing for potentially more robust path handling
+            const url = new URL(path, 'http://dummybase/'); // Provide a dummy base if path is relative
+            const pathname = url.pathname;
+            const parts = pathname.split('/');
+            const filename = parts[parts.length - 1];
+            // Basic check if it looks like a filename
+            return filename && filename.includes('.') ? filename : null;
+        } catch (e) {
+            // Fallback for simple string splitting if URL parsing fails
+            const parts = path.split('/');
+            const filename = parts[parts.length - 1];
+            return filename && filename.includes('.') ? filename : null;
+        }
+    }
+
+    private getChannelNameFromFilename(filename: string): string {
+        // Assuming filename is ID.extension (e.g., abcdef.ogg)
+        return filename.substring(0, filename.lastIndexOf('.')) || filename;
+    }
+
+    private generateTtsPath(position: TGenerateCloudTTSPosition, channelName: string): string {
+        const voiceModel = position.voiceModel || "0";
+        // Consider making the base path configurable if it changes
+        return `public/${voiceModel}/audio/${channelName}.ogg`;
+    }
+
+    // --- Centralized Cleanup and Promise Resolution ---
+
+    /** Handles successful download completion for async TTS. */
+    private handleDownloadSuccess(localPath: string, filename: string): void {
+        // console.log(`Async TTS download successful for ${filename}. Path: ${localPath}`);
+        const resolver = this.pendingResolves.get(filename);
+        const rejecter = this.pendingRejects.get(filename); // Needed for cleanup
+
+        if (resolver) {
+            // console.log("RESOLVER: ", resolver)
+            resolver(localPath); // Resolve the original generateTTS promise
+        } else {
+            console.warn(`No pending resolver found for ${filename} on success.`);
+        }
+
+        // Perform cleanup regardless of whether resolver was found
+        this.cleanupPendingState(filename);
+    }
+
+    /** Handles failure for async TTS (timeout or errors). */
+    private handleDownloadFailure(error: any, filename: string): void {
+        // console.error(`Async TTS processing failed for ${filename}:`, error);
+        const rejecter = this.pendingRejects.get(filename);
+        const resolver = this.pendingResolves.get(filename); // Needed for cleanup
+
+        if (rejecter) {
+            rejecter(error); // Reject the original generateTTS promise
+        } else {
+            console.warn(`No pending rejecter found for ${filename} on failure.`);
+        }
+
+        // Perform cleanup regardless of whether rejecter was found
+        this.cleanupPendingState(filename);
+    }
+
+    /** Centralized cleanup logic. */
+    private cleanupPendingState(filename: string): void {
+        const channelName = this.getChannelNameFromFilename(filename);
+
+        // Clear overall timeout timer
+        const timerId = this.overallTimeoutTimers.get(filename);
+        if (timerId) {
+            clearTimeout(timerId);
+            this.overallTimeoutTimers.delete(filename);
+            // console.log(`Cleared overall timeout for ${filename}.`);
+        }
+
+        // Unsubscribe and remove channel reference
+        this.unsubscribe(channelName); // Safe to call even if not subscribed
+
+        // Clear pending state maps
+        this.pendingResolves.delete(filename);
+        this.pendingRejects.delete(filename);
+        this.pendingPositions.delete(filename); // Position data no longer needed
+
+        // console.log(`Cleaned up pending state for ${filename}.`);
+    }
+
+    private _startTimeoutLoop(
+        filename: string,
+        channelName: string,
+        position: TGenerateCloudTTSPosition,
+        startTime: number
+    ): void {
+        if (!this.pendingResolves.has(filename) && !this.pendingRejects.has(filename)) {
+            // console.log(`Timeout loop check for ${filename}: Already resolved/rejected.`);
+            const timerId = this.overallTimeoutTimers.get(filename);
+            if (timerId) {
+                clearTimeout(timerId);
+                this.overallTimeoutTimers.delete(filename);
+            }
+            return;
+        }
+    
+        const elapsed = Date.now() - startTime;
+    
+        // Base Case: Total Timeout Reached
+        if (elapsed >= this.TOTAL_ASYNC_TTS_TIMEOUT_MS) {
+            // console.warn(`Total timeout (${this.TOTAL_ASYNC_TTS_TIMEOUT_MS}ms) reached for ${filename}. Attempting final direct download.`);
+            this.overallTimeoutTimers.delete(filename);
+    
+            const finalDownloadPath = this.generateTtsPath(position, channelName);
+    
+            (async () => {
+                try {
+                    const localPath = await this.downloadTTS(finalDownloadPath);
+                    if (localPath) {
+                        // console.log(`Final download attempt successful for ${filename} after total timeout.`);
+                        if (this.pendingResolves.has(filename) || this.pendingRejects.has(filename)) {
+                            this.handleDownloadSuccess(localPath, filename);
+                        } else {
+                            // console.log(`Final download success for ${filename}, but it was already settled.`);
+                        }
+                    } else {
+                        throw new Error("Final download attempt returned no path.");
+                    }
+                } catch (finalErr: any) {
+                    console.error(`Final download attempt failed for ${filename}:`, finalErr);
+                    if (this.pendingResolves.has(filename) || this.pendingRejects.has(filename)) {
+                        this.handleDownloadFailure(new Error(`TTS timed out after ${this.TOTAL_ASYNC_TTS_TIMEOUT_MS}ms and final download failed: ${finalErr.message || finalErr}`), filename);
+                    } else {
+                        // console.log(`Final download failure for ${filename}, but it was already settled.`);
+                    }
+                }
+            })();
+            return;
+        }
+    
+        // --- Retry Download Attempt in Loop ---
+        const downloadPath = this.generateTtsPath(position, channelName);
+        (async () => {
+            try {
+                const localPath = await this.downloadTTS(downloadPath);
+                if (localPath) {
+                    // console.log(`Retry download successful for ${filename}.`);
+                    if (this.pendingResolves.has(filename) || this.pendingRejects.has(filename)) {
+                        this.handleDownloadSuccess(localPath, filename);
+                    } else {
+                        // console.log(`Retry download success for ${filename}, but it was already settled.`);
+                    }
+                    return; // Don't schedule further retries
+                } else {
+                    // console.log(`Retry download attempt for ${filename} returned no path.`);
+                }
+            } catch (retryErr: any) {
+                // console.log(`Retry download attempt failed for ${filename}:`, retryErr.message || retryErr);
+            }
+    
+            // Schedule next retry only if not settled
+            if (this.pendingResolves.has(filename) || this.pendingRejects.has(filename)) {
+                const timerId = setTimeout(() => {
+                    this._startTimeoutLoop(filename, channelName, position, startTime);
+                }, this.ASYNC_TTS_RETRY_INTERVAL_MS);
+    
+                this.overallTimeoutTimers.set(filename, timerId);
+            }
+        })();
+    }    
+
+
+    // --- Subscription Logic ---
+
+    /**
+     * Subscribes to a Realtime channel for TTS updates for a specific file.
+     * Sets up a Realtime listener and an overall timeout.
+     */
+    public subscribeToTTSChannel(channelName: string, associatedFilename: string): void {
+        // 1. Check if already being handled (robust check)
+        if (this.pendingResolves.has(associatedFilename) || this.pendingRejects.has(associatedFilename)) {
+             // A request for this filename is already pending resolution/rejection
+            if (this.channels.has(channelName)) {
+                // console.log(`Already subscribed and pending for ${channelName} (${associatedFilename}). Ignoring duplicate subscribe call.`);
+                return;
+            } else {
+                console.warn(`Pending promis me exists for ${associatedFilename}, but no active channel found for ${channelName}. State might be inconsistent.`);
+                // Attempting to subscribe again might be risky. Consider rejecting the original promise here?
+                // Or rely on the existing timeout to eventually clean it up.
+            }
+        } else {
+             // This is unexpected if called from generateTTS which should have set pendingResolve/Reject
+             console.error(`subscribeToTTSChannel called for ${associatedFilename}, but no pending promise found.`);
+             // Cannot proceed without the promise context.
+             // This might happen if generateTTS logic changes.
+             return;
+        }
+
+        // 2. Get Position Data (essential for timeout fallback)
+        const position = this.pendingPositions.get(associatedFilename);
+        if (!position) {
+            console.error(`Cannot subscribe: Position data missing for ${associatedFilename}.`);
+            this.handleDownloadFailure(new Error("Position data missing during subscribe"), associatedFilename);
+            return;
+        }
+        // console.log(`Subscribing to channel ${channelName} for updates on ${associatedFilename}`);
+        // console.log("STTC (Position Data): ", position);
+
+
+        // 3. Create and Store Channel Subscription
+        if (this.channels.has(channelName)) {
+            // This case should ideally be caught by the pendingResolves check above,
+            // but as a safeguard:
+            console.warn(`Attempting to re-subscribe to active channel ${channelName}. This might indicate an issue.`);
+            // Optionally, unsubscribe the old one first? For now, log and continue.
+            // this.unsubscribe(channelName);
+        }
+        const channel = this.supabase.channel(channelName);
+        this.channels.set(channelName, channel);
+
+        // 4. Setup Realtime Event Listener
+        channel.on(
+            'broadcast',
+            { event: 'tts-generated' },
+            async (event) => {
+                // Check if the promise is still pending before processing
+                 if (!this.pendingResolves.has(associatedFilename) && !this.pendingRejects.has(associatedFilename)) {
+                    //  console.log(`Realtime event for ${associatedFilename} received, but promise already settled. Ignoring.`);
+                     return;
+                 }
+
+                if (!event.payload || !event.payload.path) {
+                    console.warn(`Received TTS update broadcast for ${channelName} with invalid payload:`, event);
+                    return; // Ignore malformed events
+                }
+
+                const receivedPath = event.payload.path;
+                const receivedFilename = this.extractFilenameFromPath(receivedPath);
+                // console.log(`Received TTS update via Realtime for ${channelName}: ${receivedPath}`);
+
+                // Validate if the event is for the file we are actually waiting for
+                if (receivedFilename !== associatedFilename) {
+                    // console.warn(`Realtime update path ${receivedPath} doesn't match expected ${associatedFilename}. Ignoring.`);
+                    return;
+                }
+
+                // Attempt to download the file based on the Realtime event
+                try {
+                    // downloadTTS handles concurrency itself now
+                    const localPath = await this.downloadTTS(receivedPath);
+                    if (localPath) {
+                        // Success! Handle completion and cleanup.
+                        this.handleDownloadSuccess(localPath, associatedFilename);
+                    } else {
+                        // Download function returned undefined without erroring (should be rare)
+                        console.warn(`Realtime download attempt for ${associatedFilename} returned no path. Waiting for overall timeout.`);
+                        // Don't reject yet, let the overall timeout handle final failure.
+                    }
+                } catch (err) {
+                    console.error(`Realtime download attempt failed for ${associatedFilename}:`, err);
+                    // Don't reject yet, let the overall timeout handle final failure.
+                }
+            }
+        );
+
+        // 5. Setup Subscription Lifecycle Callbacks and Overall Timeout
+        channel.subscribe((status, err) => {
+             // Check if the promise is still pending before processing status changes
+             if (!this.pendingResolves.has(associatedFilename) && !this.pendingRejects.has(associatedFilename)) {
+                 // console.log(`Subscription status change for ${channelName} (${status}), but promise already settled. Ignoring.`);
+                 // Unsubscribe if channel still exists but promise is settled (optional cleanup)
+                 if (status !== 'CLOSED') this.unsubscribe(channelName);
+                 return;
+             }
+
+            if (status === 'SUBSCRIBED') {
+                // console.log(`Successfully subscribed to ${channelName}. Setting overall timeout.`);
+
+                 // Clear any potentially existing timer for this filename first
+                 const existingTimerId = this.overallTimeoutTimers.get(associatedFilename);
+                 if (existingTimerId) clearTimeout(existingTimerId);
+
+                 // --- Start the Timeout Loop ---
+                const startTime = Date.now();
+                this._startTimeoutLoop(associatedFilename, channelName, position, startTime);
+                // --- ---
+
+
+                // Set the single overall timeout timer
+                // const timerId = setTimeout(async () => {
+                //     // if (shouldRe)
+                //     // Check if promise was resolved by Realtime before timeout fired
+                //     if (!this.pendingResolves.has(associatedFilename) && !this.pendingRejects.has(associatedFilename)) {
+                //         console.log(`Overall timeout for ${associatedFilename}: Already resolved.`);
+                //         this.overallTimeoutTimers.delete(associatedFilename); // Ensure deleted even if cleared elsewhere
+                //         return;
+                //     }
+
+                //     console.warn(`Overall timeout (${this.ASYNC_TTS_TIMEOUT_MS}ms) reached for ${associatedFilename}. Attempting final direct download.`);
+                //     // Timeout reached, Realtime event likely failed or was missed.
+                //     // Attempt one final direct download.
+                //     const finalDownloadPath = this.generateTtsPath(position, channelName);
+                //     try {
+                //         const localPath = await this.downloadTTS(finalDownloadPath);
+                //         if (localPath) {
+                //             console.log(`Final download attempt successful for ${associatedFilename} after timeout.`);
+                //             this.handleDownloadSuccess(localPath, associatedFilename);
+                //         } else {
+                //             // Should not happen if downloadTTS throws errors properly
+                //             throw new Error("Final download attempt returned no path.");
+                //         }
+                //     } catch (finalErr: any) {
+                //         console.error(`Final download attempt failed for ${associatedFilename}:`, finalErr);
+                //         this.handleDownloadFailure(new Error(`TTS timed out after ${this.ASYNC_TTS_TIMEOUT_MS}ms and final download failed: ${finalErr.message || finalErr}`), associatedFilename);
+                //     }
+                // }, this.ASYNC_TTS_TIMEOUT_MS);
+
+                // this.overallTimeoutTimers.set(associatedFilename, timerId);
+
+            } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+                console.error(`Subscription failed for channel ${channelName}. Status: ${status}`, err || '');
+                // Subscription itself failed, reject the original promise
+                this.handleDownloadFailure(new Error(`Subscription to channel ${channelName} failed: ${status}`), associatedFilename);
+            } else if (status === 'CLOSED') {
+                 console.log(`Subscription closed for ${channelName}.`);
+                 // Usually closed as part of cleanup, but log if unexpected.
+                 this.channels.delete(channelName); // Ensure ref is removed
+                 // Do not reject here if it was closed *after* success/failure handled.
+            }
+        });
+    }
+
+    /** Unsubscribes from a specific channel and removes internal references. */
+    public async unsubscribe(channelName: string): Promise<void> {
+        const channel = this.channels.get(channelName);
+        if (channel) {
+            try {
+                // console.log(`Attempting to unsubscribe from channel ${channelName}`);
+                await this.supabase.removeChannel(channel);
+                // console.log(`Successfully unsubscribed from channel ${channelName}`);
+            } catch (error) {
+                 console.error(`Error unsubscribing from channel ${channelName}:`, error);
+            } finally {
+                 // Always remove from map after attempting unsubscribe
+                 this.channels.delete(channelName);
+            }
+        }
+        // Note: Corresponding overallTimeoutTimer and pending state
+        // should be cleared by handleDownloadSuccess/Failure.
+    }
+
+
+    // --- Downloading and TTS Generation ---
+    // (Keep downloadTTS and generateTTS largely as they were from the previous good version,
+    // ensuring generateTTS sets up pendingResolves/Rejects before calling subscribeToTTSChannel)
+
+    public async downloadTTS(remoteFilepath: string): Promise<string | undefined> {
+        // --- Improved Concurrency Check ---
+        if (this.ongoingDownloads.has(remoteFilepath)) {
+            // console.log(`Download already in progress for: ${remoteFilepath}. Waiting...`);
+            // Return the existing promise to avoid duplicate downloads
+            return this.ongoingDownloads.get(remoteFilepath);
+        }
+
+        // Create the promise wrapper for the download logic
+        const downloadPromise = new Promise<string | undefined>(async (resolve, reject) => {
+            const filename = this.extractFilenameFromPath(remoteFilepath);
+            if (!filename) {
+                return reject(new Error(`Invalid remote path: ${remoteFilepath}`));
+            }
+
+            const position = this.pendingPositions.get(filename); // Get position data if available
+            // console.log(`Attempting download for GIVEN PATH: ${remoteFilepath} (Filename: ${filename})`);
+            // if (!position) {
+            //     console.warn(`Position data not found for ${filename} during download attempt. Cannot check cache effectively or save path.`);
+            // }
+
+            try {
+                // --- Cache Check ---
+                let localAudioPath: string | undefined | null = undefined;
+                let localJsonPath: string | undefined | null = undefined;
+                let filesExist = false;
+
+                if (position) {
+                    // localAudioPath = StorageService.getInstance().getSentenceAudioFilePath(position.bookId, position.marker.pageIndex, position.marker.sentenceIndex);
+                    localAudioPath = "";
+                    if (localAudioPath) {
+                        localJsonPath = localAudioPath.replace(/\.(ogg|m4a|caf)$/, ".json");;
+                        // Check if both audio and JSON exist (adjust if JSON isn't critical)
+                        filesExist = await FileService.exists(localAudioPath) && await FileService.exists(localJsonPath);
+                    }
+                }
+
+                if (position && filesExist && localAudioPath) {
+                    // console.log(`Cache hit for ${filename}. Using local path: ${localAudioPath}`);
+                    position.marker.audioPath = localAudioPath; // Ensure marker has path if needed later
+                    position.marker.jsonPath = localJsonPath // Update marker immediately
+                    return resolve(localAudioPath); // << RETURN EARLY on cache hit
+                } else if (position && localAudioPath) {
+                    // console.log(`Cache record exists for ${filename}, but files missing or incomplete. Proceeding with download.`);
+                }
+                // --- End Cache Check ---
+
+                // Define download tasks
+                const downloadAudioTask = downloadTtsFromSupabase({
+                    remoteFilepath: remoteFilepath,
+                    isJson: false,
+                    options: {
+                        onProgress: (p) => { /* console.log(`Downloading Audio (${filename}): ${Math.round(p * 100)}%`) */ },
+                        retries: 3
+                    }
+                });
+
+                const jsonRemotePath = remoteFilepath.replace('audio/', 'timings/').replace('.ogg', '.json');
+                const downloadJsonTask = downloadTtsFromSupabase({
+                    remoteFilepath: jsonRemotePath,
+                    isJson: true,
+                    options: {
+                        onProgress: (p) => { /* console.log(`Downloading Json (${filename}): ${Math.round(p * 100)}%`) */ },
+                        retries: 3,
+                    }
+                });
+
+                // Await both downloads
+                const [audioResult, jsonResult] = await Promise.all([downloadAudioTask, downloadJsonTask]);
+
+                // console.log("AUIDO RESULTS: ", audioResult);
+                // console.log("JSON RESULTS: ", jsonResult);
+
+                if (!audioResult || !audioResult.path || !jsonResult || !jsonResult.path) {
+                    throw new Error(`Download incomplete. Audio or JSON path missing for ${filename}`);
+                }
+
+                // Save path if position data was available
+                if (position) {
+                    StorageService.getInstance().saveSentenceAudioFilePath(position.bookId, position.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex, audioResult.path);
+                    position.marker.audioPath = audioResult.path; // Update marker immediately
+                    position.marker.jsonPath = jsonResult.path; // Update marker immediately
+                    // console.log(`Saved local path for ${filename}`);
+                } else {
+                    console.warn(`Cannot save local path for ${filename} - position data was missing.`);
+                }
+
+                resolve(audioResult.path);
+
+            } catch (error) {
+                console.error(`Download failed for ${remoteFilepath}:`, error);
+                reject(error); // Reject the promise on error
+            }
+        }); // End downloadPromise definition
+
+        // Store the promise in the map immediately
+        this.ongoingDownloads.set(remoteFilepath, downloadPromise);
+
+        // Add finally block to remove from map once settled (succeeded or failed)
+        downloadPromise.finally(() => {
+            this.ongoingDownloads.delete(remoteFilepath);
+        });
+
+        return downloadPromise; // Return the promise
+    } // End downloadTTS
+
+
+    public async generateTTS(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition): Promise<string> {
+        console.log("Adding..................") // Keep if useful
+        const filename = `${body.text.substring(0, 10)}_${position.marker.sentenceIndex}.ogg`; // Or generate a more robust temporary filename/ID if needed before getting real one
+
+        return new Promise(async (resolve, reject) => {
+            // --- Early Cache Check ---
+            try {
+                 if (StorageService.getInstance().isSentenceAudioSaved(position.bookId, body.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex)) {
+                    const audioFilePath = StorageService.getInstance().getSentenceAudioFilePath(position.bookId, body.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex);
+                    const jsonFilePath = audioFilePath?.replace(/\.(ogg|m4a|caf)$/, ".json");;
+                    if (audioFilePath && jsonFilePath && await FileService.exists(audioFilePath) && await FileService.exists(jsonFilePath)) {
+                        // console.log(`Cache hit before generation for sentence ${position.marker.sentenceIndex}. Using local path.`);
+                        position.marker.audioPath = audioFilePath;
+                        position.marker.jsonPath = jsonFilePath;
+                        return resolve(audioFilePath);
+                    }
+                 }
+            } catch(cacheError) {
+                 console.error("Error during pre-generation cache check:", cacheError);
+                 // Continue to generation attempt
+            }
+            // --- ---
+
+            try {
+                const { data: functionData, error: errorData } = await supabase.functions.invoke<TGenerateCloudTTSResult>('generate-tts', {
+                    body: body
+                });
+
+                if (errorData) { /* Handle function errors as before */
+                    console.error("Supabase function invocation error:", errorData);
+                     if (errorData instanceof FunctionsHttpError) {
+                        const errorMessage = await errorData.context.json();
+                        console.warn("Function HTTP Error:", errorMessage);
+                        return reject(new Error("DASEFE02: " + JSON.stringify(errorMessage)));
+                     } else {
+                        return reject(new Error("Unknown error occurred during TTS generation: " + errorData.message));
+                    }
+                 }
+                if (!functionData || !functionData.detail) { /* Handle invalid response */
+                    return reject(new Error("No detail received from TTS generation function."));
+                 }
+
+                const result: TGenerateCloudTTSResult = functionData;
+                // console.log("generateTTS result:", result);
+
+                // --- Sync Case ---
+                if (result.detail.endsWith(".ogg")) {
+                    const remotePath = result.detail;
+                    const actualFilename = this.extractFilenameFromPath(remotePath);
+                    if (!actualFilename) return reject(new Error("Failed to extract filename from sync result detail."));
+
+                    // console.log(`TTS generated immediately: ${remotePath}`);
+                    // Store position data before calling download
+                    this.pendingPositions.set(actualFilename, position);
+                    // Must store resolver/rejecter *before* calling download which might resolve/reject quickly (cache)
+                    this.pendingResolves.set(actualFilename, resolve);
+                    this.pendingRejects.set(actualFilename, reject);
+
+                    // Use centralized handlers indirectly via downloadTTS resolving/rejecting
+                    this.downloadTTS(remotePath).then(localPath => {
+                        if (!localPath) { // Should not happen if downloadTTS rejects properly
+                             this.handleDownloadFailure(new Error("Immediate download failed, no path."), actualFilename);
+                        } else {
+                            // Success is handled when downloadTTS resolves the promise we set above
+                            // console.log(localPath)
+                            this.handleDownloadSuccess(localPath, actualFilename);
+                            // console.log(`Immediate download promise resolved for ${actualFilename}`);
+                        }
+                    }).catch(err => {
+                         // Failure is handled when downloadTTS rejects the promise we set above
+                         console.error(`Immediate download failed for ${actualFilename}: ${err}`);
+                    });
+
+                // --- Async Case ---
+                } else {
+                    const channelName = result.detail; // The ID is the channel name
+                    const expectedFilename = `${channelName}.ogg`;
+
+                    // console.log(`[Info] TTS generation is asynchronous (${channelName}). Storing state for ${expectedFilename} and subscribing.`);
+                    // Store state needed for subscription and final download/resolution
+                    this.pendingPositions.set(expectedFilename, position);
+                    this.pendingResolves.set(expectedFilename, resolve); // Store the resolve function for this promise
+                    this.pendingRejects.set(expectedFilename, reject);   // Store the reject function for this promise
+
+                    // Start the subscription process
+                    this.subscribeToTTSChannel(channelName, expectedFilename);
+                    // The promise will resolve/reject later via handleDownloadSuccess/Failure called from subscription logic
+                }
+
+            } catch (err) {
+                console.error("Exception during generateTTS function call/processing:", err);
+                reject(err); // Reject the main promise
+            }
+        }); // End of outer Promise
+    } // End generateTTS
+
+} // End Class
