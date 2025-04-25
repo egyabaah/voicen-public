@@ -1,16 +1,8 @@
 // /src/services/FFmpegHelper.ts
 import { FFmpegKit } from 'ffmpeg-kit-react-native';
 import * as RNFS from '@dr.pogodin/react-native-fs';
+import FileService from '../io/FileService';
 
-
-async function getAudioFilesDir() {
-    const audioFilesDir = `${RNFS.DocumentDirectoryPath}/audio/`;
-    const folderExists = await RNFS.exists(audioFilesDir);
-    if (!folderExists) {
-        await RNFS.mkdir(audioFilesDir);
-    }
-    return audioFilesDir;
-}
 
 /**
  * Generates a silent audio file.
@@ -20,10 +12,10 @@ async function getAudioFilesDir() {
  */
 export const generateEmptyAudio = async (durationInSeconds: number, outputPath: string): Promise<void> => {
   try {
-    const audioFilesDir = await getAudioFilesDir();
+    const audioFilesDir = await FileService.getAudioFilesDir();
     const path = `${audioFilesDir}${outputPath}`;
     // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
-    const command = `-y -f lavfi -t ${durationInSeconds} -i anullsrc=r=48000:cl=mono -c:a libopus -b:a  24k -vbr off ${path}`;
+    const command = `-y -f lavfi -t ${durationInSeconds} -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 32k ${path}`;
     
     const session = await FFmpegKit.execute(command);
     const result = await session.getReturnCode();
@@ -46,13 +38,14 @@ export const generateEmptyAudio = async (durationInSeconds: number, outputPath: 
  * @param {number} iP - file name of the .ogg file.
  * @returns {Promise} - Promise resolving to the result of FFmpeg command execution.
  */
-export const convertOggToCaf = async (iP: string): Promise<void> => {
+export const convertOggToCaf = async (iP: string): Promise<string> => {
   try {
-    const audioFilesDir = await getAudioFilesDir();
+    const audioFilesDir = await FileService.getAudioFilesDir();
     const inputPath = `${audioFilesDir}${iP}`;
     const outputPath = `${audioFilesDir}${iP.split('.')[0]}.caf`;
     // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
-    const command = `-y -i ${inputPath} -c:a copy -vbr off ${outputPath}`;
+    // const command = `-y -i ${inputPath} -c:a copy -vbr off ${outputPath}`;
+    const command = `-y -i ${inputPath} -c:a libopus -ar 48000 -ac 1 -b:a 32k -vbr off ${outputPath}`;
     
     const session = await FFmpegKit.execute(command);
     const result = await session.getReturnCode();
@@ -61,6 +54,7 @@ export const convertOggToCaf = async (iP: string): Promise<void> => {
     if (result.isValueSuccess()) {
       console.log('Successfully converted .ogg to .caf:', inputPath, outputPath);
       await RNFS.unlink(inputPath);
+      return outputPath
     } else {
       console.error('Error converting .ogg to .caf:', inputPath, result.getValue());
       throw new Error('FFmpeg execution failed');
@@ -70,3 +64,31 @@ export const convertOggToCaf = async (iP: string): Promise<void> => {
     throw error;
   }
 };
+
+export const convertOggToM4a = async (iP: string): Promise<string> => {
+  try {
+    const audioFilesDir = await FileService.getAudioFilesDir();
+    const inputPath = `${audioFilesDir}${iP}`;
+    const outputPath = `${audioFilesDir}${iP.split('.')[0]}.m4a`;
+
+    // Convert Opus (.ogg) to AAC (.m4a) for iOS compatibility
+    // const command = `-y -i ${inputPath} -ac 1 -ar 48000 -c:a aac -b:a 64k ${outputPath}`;
+    const command = `-y -i ${inputPath} -c:a aac -b:a 64k -ac 1 -ar 4800 ${outputPath}`;
+    
+    const session = await FFmpegKit.execute(command);
+    const result = await session.getReturnCode();
+
+    if (result.isValueSuccess()) {
+      console.log('Successfully converted .ogg to .m4a:', inputPath, outputPath);
+      await RNFS.unlink(inputPath);
+      return outputPath;
+    } else {
+      console.error('Error converting .ogg to .m4a:', inputPath, result.getValue());
+      throw new Error('FFmpeg execution failed');
+    }
+  } catch (error) {
+    console.error('Error executing FFmpeg command:', error);
+    throw error;
+  }
+};
+
