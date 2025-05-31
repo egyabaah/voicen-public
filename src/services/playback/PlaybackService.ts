@@ -35,11 +35,12 @@ export class PlaybackService {
     // this.engine = null;
     if (engineType === "tp"){
       this.engine = new TrackPlayerEngine();
-      console.log("TPPPPPPPPPPPPPTPPPP")
+      // console.log("TPPPPPPPPPPPPPTPPPP")
     } else {
 
       this.engine = new TTSEngine();
     }
+    // console.log("BookId: ", this.bookId)
     await this.engine.setBookId(this.bookId);
   }
 
@@ -57,9 +58,9 @@ export class PlaybackService {
   }
 
   async play() {
-    if (this.engine instanceof TTSEngine) {
-      console.log("PLAYING TTS ENGINE")
-    } 
+    // if (this.engine instanceof TTSEngine) {
+    //   // console.log("PLAYING TTS ENGINE")
+    // } 
     await this.engine?.play();
   }
 

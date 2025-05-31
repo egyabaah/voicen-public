@@ -6,7 +6,7 @@ import { TProgressEvent, TSentenceDetail, TSentenceLocation, TUtteranceMarker } 
 import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
-import NetInfo, { NetInfoState } from '@react-native-community/netinfo';
+import NetInfo, { NetInfoState, NetInfoSubscription } from '@react-native-community/netinfo';
 
 
 export default abstract class PlaybackEngineBase {
@@ -19,12 +19,13 @@ export default abstract class PlaybackEngineBase {
     protected uid = 0;
     protected voiceId: string | null = null;
     protected isInternetAvailable = true;
+    protected netInfoSubscription: NetInfoSubscription;
 
     constructor(bookId: string = "") {
         this.bookId = bookId;
         this.textService = TextService.getInstance();
         this.webViewService = WebViewService.getInstance();
-        NetInfo.addEventListener(this.handleConnectionChange.bind(this));
+        this.netInfoSubscription = NetInfo.addEventListener(this.handleConnectionChange.bind(this));
         eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
             // console.log("HERE")
             this.handleSentenceClicked(event);
@@ -79,8 +80,9 @@ export default abstract class PlaybackEngineBase {
     }
 
     public async cleanup(){
-        eventEmitter.removeAllListeners(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`)
+        eventEmitter.removeAllListeners(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`);
         await this.stop();
+        // return this.netInfoSubscription;
     }
 
     protected async addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
@@ -100,8 +102,7 @@ export default abstract class PlaybackEngineBase {
             await this.addSentenceToUtteranceMarkers(nextSentence);
         }
         else if (nextSentence === null) {
-            this.utteranceMarkers.enqueue({
-                utteranceId: "",
+            await this.addSentenceToUtteranceMarkers({
                 sentenceIndex: Infinity,
                 pageIndex: Infinity,
                 sentence: ""
@@ -143,6 +144,7 @@ export default abstract class PlaybackEngineBase {
             // await this.stop();
             // await this.handleSentenceClicked({pageIndex: utteranceMarker.pageIndex, sentenceIndex: utteranceMarker.sentenceIndex});
         // }
+        // console.log("HSS SELECTING: ", utteranceMarker)
         if (shouldSelect){
             await this.updateBookProgress(utteranceMarker.pageIndex, utteranceMarker.sentenceIndex);
         }
@@ -151,17 +153,19 @@ export default abstract class PlaybackEngineBase {
     async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
         // console.log("HERE");
         // console.log(event);
-        await this.stop();
+        // await this.stop();
         await this._handleSentenceClicked(event);
         await this.play();
     }
     async _handleSentenceClicked(event: TSentenceLocation){
         // console.log(this.utteranceMarkers.getValues());
-        await this.handleSentenceFinished();
+        // console.log("HSC CLICKED: ", event)
         this.currentUtteranceMarker = {utteranceId: 0, pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, sentence: ""};
+        await this.handleSentenceFinished();
         await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10, sentence: ""}, true)
     }
     handleHighlightWord(utteranceMarker: TUtteranceMarker, event: TProgressEvent){
+        // console.log("HHW HIGHLIGHTING: ", utteranceMarker)
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);
     }
     async updateBookProgress(pageIndex: number, sentenceIndex: number){
@@ -175,7 +179,10 @@ export default abstract class PlaybackEngineBase {
         return initialSentences;
     }
     async handleSentenceFinished() {
-        console.log(".......................jkkjh", this.currentUtteranceMarker)
+        if (!this.currentUtteranceMarker || this.currentUtteranceMarker.pageIndex === Infinity) {
+            this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0, sentence: ""};
+        }
+        // console.log(".......................jkkjh", this.currentUtteranceMarker)
         this.handleHighlightWord(this.currentUtteranceMarker, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId})
         await this.handleSelectSentence(this.currentUtteranceMarker, false)
     }

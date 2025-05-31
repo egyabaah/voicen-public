@@ -147,6 +147,8 @@ class WebViewService {
     }
 
     highlightCurrentSentence(marker: TUtteranceMarker) {
+
+        // console.log("PAGE NUMBER: ", marker)
         const pageNumber = marker.pageIndex+1;
         if (this.currentPage !== pageNumber) {
             this.goToPage(pageNumber);

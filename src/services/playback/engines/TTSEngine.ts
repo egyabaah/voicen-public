@@ -73,7 +73,7 @@ export class TTSEngine extends PlaybackEngineBase {
     protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
         try{
             // console.log(sentenceDetail)
-            if(sentenceDetail.sentence){
+            if(sentenceDetail.sentence || sentenceDetail.pageIndex === Infinity){
                 super.enqueueUtteranceMarker(sentenceDetail);
                 let utteranceId = Tts.speak(sentenceDetail.sentence);
             }
@@ -185,8 +185,8 @@ export class TTSEngine extends PlaybackEngineBase {
         
         const nextUtterance = this.utteranceMarkers.peek();
         if (nextUtterance?.pageIndex === Infinity){
-            await this.stop()
             await super.handleOnCompleteBook();
+            await this.stop()
         }
     }
     async handleTtsError(event: TtsEvent) {
@@ -255,8 +255,8 @@ export class TTSEngine extends PlaybackEngineBase {
         // this.utteranceMarkers = [];
         await super.handleSentenceFinished();
         await Tts.stop();
-        await TrackPlayer.stop();
         await TrackPlayer.reset();
+        await TrackPlayer.stop();
         this.utteranceMarkers.clear();
         this.position = 0;
         // Tts.s

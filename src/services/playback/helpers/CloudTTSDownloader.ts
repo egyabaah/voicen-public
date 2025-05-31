@@ -31,7 +31,7 @@ export class CloudTTSDownloaderService {
     // Configurable overall timeout duration in milliseconds
     private readonly ASYNC_TTS_TIMEOUT_MS = 5000; // e.g., 5 seconds
     // Configurable timeout durations in milliseconds
-    private readonly ASYNC_TTS_RETRY_INTERVAL_MS = 5000; // Check every 5 seconds
+    private readonly ASYNC_TTS_RETRY_INTERVAL_MS = 10000; // Check every 10 seconds
     private readonly TOTAL_ASYNC_TTS_TIMEOUT_MS = 40000; // Total timeout of 40 seconds
 
 
@@ -425,12 +425,14 @@ export class CloudTTSDownloaderService {
                 let filesExist = false;
 
                 if (position) {
-                    // localAudioPath = StorageService.getInstance().getSentenceAudioFilePath(position.bookId, position.marker.pageIndex, position.marker.sentenceIndex);
-                    localAudioPath = "";
-                    if (localAudioPath) {
-                        localJsonPath = localAudioPath.replace(/\.(ogg|m4a|caf)$/, ".json");;
-                        // Check if both audio and JSON exist (adjust if JSON isn't critical)
-                        filesExist = await FileService.exists(localAudioPath) && await FileService.exists(localJsonPath);
+                    if (StorageService.getInstance().isSentenceAudioSaved(position.bookId, position.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex)) {
+                        localAudioPath = StorageService.getInstance().getSentenceAudioFilePath(position.bookId, position.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex);
+                        // localAudioPath = ""; // For testing only: To always download even if cached
+                        if (localAudioPath) {
+                            localJsonPath = localAudioPath.replace(/\.(ogg|m4a|caf)$/, ".json");;
+                            // Check if both audio and JSON exist (adjust if JSON isn't critical)
+                            filesExist = await FileService.exists(localAudioPath) && await FileService.exists(localJsonPath);
+                        }
                     }
                 }
 
@@ -505,8 +507,8 @@ export class CloudTTSDownloaderService {
 
 
     public async generateTTS(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition): Promise<string> {
-        console.log("Adding..................") // Keep if useful
-        const filename = `${body.text.substring(0, 10)}_${position.marker.sentenceIndex}.ogg`; // Or generate a more robust temporary filename/ID if needed before getting real one
+        // console.log("Adding..................") // Keep if useful
+        // const filename = `${body.text.substring(0, 10)}_${position.marker.sentenceIndex}.ogg`; // Or generate a more robust temporary filename/ID if needed before getting real one
 
         return new Promise(async (resolve, reject) => {
             // --- Early Cache Check ---
