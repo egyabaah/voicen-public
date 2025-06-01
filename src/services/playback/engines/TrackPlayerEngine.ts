@@ -21,6 +21,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     private currentWordBoundaries: TWordBoundary[] = [];
     private shouldFetchNextSentences: boolean = true;
     private currentWordBoundary: TWordBoundary | null = null;
+    private lastHandledTrackUrl: null | string = null;
+    private lastHandledIndex: null | number = null;
 
     // --- Queue State ---
     // Queue for sentence details waiting for TTS generation and adding to TrackPlayer
@@ -58,11 +60,22 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // if (state.state === State.Stopped){
         //     return;
         // }
-        // console.log("TRACK CHANGED:")
+        // console.log("TRACK CHANGED:", event.track?.url)
+
+        if (this.lastHandledIndex === event.index && this.lastHandledTrackUrl === event.track?.url) {
+            return;
+        }
+
         // If we are done playing all sentences or if there is no current track or if the current track is a silent track
-        if (event.index !== undefined && !this.utteranceMarkers.isEmpty() && (event.index % 2 === 0 || event.index === 0)) {
+        // if (event.index !== undefined && !this.utteranceMarkers.isEmpty() && (event.index % 2 === 0 || event.index === 0)) {
+        //     await this.handleTtsFinish();
+        // }
+        // If we are done playing all sentences or if there is no current track or if the current track is a silent track
+        if (event.index !== undefined && !this.utteranceMarkers.isEmpty() && (event.index % 2 !== 0 && event.index !== 0)) {
             await this.handleTtsFinish();
             // console.log("Utterance Markers:", this.utteranceMarkers, event.index, this.currentUtteranceMarker)
+            this.lastHandledTrackUrl = event.track?.url || null;
+            this.lastHandledIndex = event.index;
             // console.log("Utterance Markers:", event.index)
             // this.currentUtteranceId = -1;
             this.currentUtteranceMarker = this.utteranceMarkers.dequeue()!;
@@ -71,6 +84,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 await this.stop();
                 return;
             }
+            await super.handleSelectSentence(this.currentUtteranceMarker, true);
+            this.position++;
+            this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
             let wordBoundary;
             if (this.currentUtteranceMarker.jsonPath){
                 wordBoundary = await FileService.readJsonFile(this.currentUtteranceMarker.jsonPath)
@@ -84,11 +100,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
             this.currentWordStart = -1;
             this.currentWordEnd = -1;
             this.currentWordBoundary = null;
-            this.fetchNextSentence();
-            await super.handleSelectSentence(this.currentUtteranceMarker, true);
-            this.position++;
-            this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
             this.currentUtteranceId = this.currentUtteranceMarker.utteranceId;
+            this.fetchNextSentence();
             // console.log("Current Utterance ID:", this.currentUtteranceId);
             return;
         }
@@ -410,6 +423,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         this.utteranceMarkers.clear();
         this.currentWordBoundaries = [];
         this.currentWordBoundary = null;
+        this.lastHandledIndex  = null;
+        this.lastHandledTrackUrl = null;
         this.position = 0;
     }
 

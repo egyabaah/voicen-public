@@ -30,7 +30,7 @@ export const periodTrack: AddTrack = {
     // url:  require('../../assets/audio/period.ogg'),
     url: Platform.OS === 'ios'
       ? require('../../assets/audio/period.caf')
-      : require('../../assets/audio/period.m4a'),
+      : require('../../assets/audio/period.ogg'),
     title: 'Voicen',
     artist: 'Voicen App',
     album: 'Voicen App',
