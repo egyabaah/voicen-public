@@ -12,6 +12,8 @@ export const txtViewerScript =`
     const _0x4797ed=_0x5808;function _0x5808(e,t){const n=_0x1ef5();return(_0x5808=function(e,t){return n[e-=113]})(e,t)}(function(e,t){const n=_0x5808,c=_0x1ef5();for(;;)try{if(226406===parseInt(n(211))/1*(parseInt(n(127))/2)+-parseInt(n(183))/3+-parseInt(n(116))/4+parseInt(n(171))/5+-parseInt(n(205))/6+parseInt(n(146))/7+parseInt(n(164))/8)break;c.push(c.shift())}catch(e){c.push(c.shift())}})(),self[_0x4797ed(201)]={},self[_0x4797ed(178)]=0,self.mp=${MAX_PAGES},MPF.rswih=function replaceSpanWithInnerHTML(e){const t=_0x4797ed,n=e.innerHTML,c=document[t(152)](n),o=e[t(204)];o.replaceChild(c,e),o[t(194)]()},MPF.hw=function highlightWord(e,t,n,c,o){const s=_0x4797ed;try{{const a=parseInt(e),r=parseInt(t),i=(parseInt(n),parseInt(c)),l=parseInt(o);document[s(167)](".vcnword")[s(150)]((e=>{MPF[s(198)](e)}));const d=document[s(132)]("span.vcnsen"+l+"_"+a);if(!d)return;const f=document[s(209)]();f[s(202)](d[s(115)],r),f[s(145)](d[s(115)],i);let x=0,u=document[s(124)](s(119));u[s(114)]=s(154),u.id=s(120)+x,f[s(184)](u)}}catch(e){console[s(179)](e)}},MPF[_0x4797ed(210)]=function handleSentenceClick(e){const t=_0x4797ed;var n;null===(n=window[t(195)])||void 0===n||n[t(113)](t(203)+e[t(131)][t(208)][0].split(t(199))[1]),MPF.ss(e.target[t(208)][0])},MPF.hs=function highlightSentence(e,t,n,c){const o=_0x4797ed;try{let s=document.createElement(o(119));s[o(134)].left=e[o(193)],s[o(134)][o(175)]=e[o(175)],s[o(134)][o(149)]=e.width,s[o(134)][o(189)]=e[o(189)],s[o(114)]=o(199)+c+"_"+n+o(133),0!==e[o(174)]&&(s[o(134)][o(118)]=o(143)+e[o(174)]+"deg)"),s[o(177)](o(161),(function(e){const t=o;var n;null===(n=window[t(195)])||void 0===n||n[t(113)]("vcnact¬:selectedSentence="+e[t(131)][t(208)][0][t(170)](t(199))[1]),MPF.ss(e[t(131)][t(208)][0])})),t[o(122)](s)}catch(e){if("nWqMW"===o(139)){for(let e of _0x3e078e)_0x1658fd.hs(e,_0x983a08,_0x4e57a4,_0x28211f);_0x482a3d++}}},MPF.ss=function selectSentence(e){const t=_0x4797ed;document.querySelectorAll(".vcnselectedsen").forEach((function(e){const t=_0x5808;return t(180)==t(180)?e.classList[t(123)]("vcnselectedsen"):_0x443ccb[t(208)][t(123)](t(144))})),document.querySelectorAll("."+e)[t(150)]((function(e,n){const c=t;if("jyZjl"===c(162))return 0===n&&e[c(190)]({behavior:c(155),block:"nearest"}),e[c(208)][c(168)](c(144));_0xa42e26[c(190)]({behavior:"smooth",block:c(173)})}))},MPF[_0x4797ed(138)]=function highlightPageSentences(e,t){const n=_0x4797ed;try{const o=JSON[n(197)](e),s=parseInt(t);let a=document.querySelector(n(176)+(s+1)+"']")[n(165)](n(147))[0],r=0;for(let e of o)if(n(141)===n(163)){var c;null===(c=_0x5f4a68[n(195)])||void 0===c||c[n(113)](n(203)+_0x25964a.target[n(208)][0].split(n(199))[1]),_0x1206fe.ss(_0x41716f[n(131)][n(208)][0])}else{for(let c of e)"uxfKF"===n(207)?MPF.hs(c,a,r,t):_0x26b943.hs(_0x4704e4,_0x14fe67,_0x22bfbb,_0xca02bb);r++}}catch(e){}},MPF[_0x4797ed(157)]=function setCurrentPage(e){},MPF[_0x4797ed(129)]=function scrollToPage(e){const t=_0x4797ed,n=document[t(135)](t(160)+e);n&&n[t(190)]({behavior:t(155),block:t(188)})},MPF[_0x4797ed(121)]=function toggleTextSelection(e){const t=_0x4797ed;if(e)if("PZihH"===t(156)){_0x2e3898[t(142)][t(181)](0);const e=_0x20c5c4[t(172)]?_0x199efd[t(172)]():_0x49c3fe[t(159)];e&&e.empty()}else!function _0x17ea1f(){const e=_0x5808;let t=document[e(135)](e(153));!t&&(t=document[e(124)](e(134)),t.id=e(153),document.head[e(122)](t)),t[e(142)][e(126)](e(182),0)}();else!function _0x20ef05(){const e=_0x5808;if("dpAth"===e(137)){const t=document[e(135)](e(153));if(t)if(e(117)==e(117)){t[e(142)][e(181)](0);const n=window[e(172)]?window.getSelection():document.selection;if(n)if(e(166)!=e(166)){_0x57daba.querySelectorAll(".vcnselectedsen")[e(150)]((function(t){const n=e;return t[n(208)][n(123)](n(144))})),_0x4c8364[e(167)]("."+_0x1639a2)[e(150)]((function(t,n){const c=e;return 0===n&&t[c(190)]({behavior:c(155),block:c(173)}),t[c(208)][c(168)](c(144))}))}else n[e(186)]()}else{const t=_0x35e468[e(151)][e(200)],n=_0x54ab97[e(151)][e(169)];_0x1080aa[e(185)](e(196),_0x27f7d6);_0x4957f5[e(151)][e(169)];const c=t+_0x5e8497.scrollHeight-n;_0x1417a7((()=>{const t=e;_0x42bc2f[t(151)][t(200)]=c})),_0x1214a3[e(178)]>=_0x409d52&&_0x2ad732.lastChild&&(_0x58a61f[e(192)](_0x3ec7d9[e(140)]),_0x48b2fa[e(178)]--)}}else _0x2356a6.log(_0x1ccf35)}()},MPF[_0x4797ed(191)]=function resetReader(){const e=_0x4797ed;document[e(135)]("container")[e(148)]="",self[e(178)]=0},MPF.ac=function addContent(e,t=!1){const n=_0x4797ed,c=document[n(135)](n(187));if(t){const t=document[n(151)].scrollTop,o=document[n(151)][n(169)];c.insertAdjacentHTML(n(196),e);document.body[n(169)];const s=t+c[n(169)]-o;requestAnimationFrame((()=>{const e=n;e(158)===e(128)?_0x47204f.requestAnimationFrame(_0x541541):document[e(151)][e(200)]=s})),self[n(178)]>=mp&&c[n(140)]&&(c[n(192)](c[n(140)]),self.cdp--)}else c[n(185)]("beforeend",e),self[n(178)]>=mp&&c[n(115)]&&(c[n(192)](c.firstChild),self[n(178)]--);self[n(178)]+=1};const animationStarted=new Promise((function(e){window[_0x4797ed(136)](e)}));function _0x1ef5(){const e=["scrollHeight","split","137135jFuySf","getSelection","nearest","angle","top","[data-page-number='","addEventListener","cdp","log","VVaZW","deleteRule",".vcnsentence { pointer-events: none; }","834654uixley","surroundContents","insertAdjacentHTML","empty","container","start","height","scrollIntoView","rhc","removeChild","left","normalize","ReactNativeWebView","afterbegin","parse","rswih","vcnsen","scrollTop","MPF","setStart","vcnact¬:selectedSentence=","parentNode","263652ntVzJm","then","uxfKF","classList","createRange","handleSentenceClick","47189OrxcIY","postMessage","className","firstChild","928256CzmlBD","VdsIh","transform","span","vcnword-","tts","appendChild","remove","createElement","vcnact¬:scriptLoaded=","insertRule","14Mqvbvg","kKKJL","sptv","animationStarted","target","querySelector"," vcnsentence","style","getElementById","requestAnimationFrame","dpAth","hps","MqMzp","lastChild","PvALi","sheet","rotate(","vcnselectedsen","setEnd","1322188hXxxfF","highlightLayer","innerHTML","width","forEach","body","createTextNode","text-selection-style","vcnword","smooth","WaKwg","scp","ucRRU","selection","page","click","jyZjl","naXcy","1871968zxDbvc","getElementsByClassName","hlhwU","querySelectorAll","add"];return(_0x1ef5=function(){return e})()}animationStarted[_0x4797ed(206)]((async function(){const e=_0x4797ed;var t;window[e(130)]||(null===(t=window[e(195)])||void 0===t||t[e(113)]("vcnact¬:scriptLoaded="),window.animationStarted=!0)}));
 `
 
+export const webToPdfScript = `function _0x4b29(e,t){var a=_0x4af0();return(_0x4b29=function(e,t){return a[e-=490]})(e,t)}function _0x4af0(){var e=["ReactNativeWebView","2692ATERZr","1846735RfevQi","cors","postMessage","parentNode","text/css","getAttribute","img[src]","MxhjK","12288987IfYlkW","zaJwo","6895LzYVff","onload","head","SxvGK","vaaw¬:res=","data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMGYwIiBzdHJva2U9IiNjY2MiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+TG9hZGluZyBUaW1lb3V0PC90ZXh0Pjwvc3ZnPg==","insertBefore","1107BgTehc","data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMGYwIiBzdHJva2U9IiNjY2MiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2UgVW5hdmFpbGFibGU8L3RleHQ+PC9zdmc+","toDataURL","setAttribute","width","326893QFkASV","name","documentElement","rmgLM","textContent","2440DDAbcP","push","outerHTML","height","drawImage","EZtOe","naturalHeight","meta","querySelector","data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBBdmFpbGFibGU8L3RleHQ+PC9zdmc+","createElement","remove","KSybF","vaaw¬:error=1","style","all","2976996urytLg","min","data-original-href","src","appendChild","ownerDocument","data:","Voicen AI App","naturalWidth","complete","length","querySelectorAll","getContext","canvas","href","content","293540cuAXdi"];return(_0x4af0=function(){return e})()}(function(e,t){for(var a=_0x4b29,n=_0x4af0();;)try{if(267719===-parseInt(a(543))/1+parseInt(a(518))/2+-parseInt(a(538))/3*(-parseInt(a(520))/4)+-parseInt(a(521))/5+-parseInt(a(502))/6+parseInt(a(531))/7*(-parseInt(a(548))/8)+parseInt(a(529))/9)break;n.push(n.shift())}catch(e){n.push(n.shift())}})(),async function(){var e=_0x4b29;let t=await new Promise((async function(e){var t=_0x4b29,a=document.cloneNode(!0)[t(545)];a.querySelectorAll("script, noscript, iframe, embed, object").forEach((function(e){e[t(497)]()}));for(var n=a[t(513)](t(527)),i=[],r=0;r<n[t(512)];r++){var o=n[r];o[t(505)]&&!o[t(505)].startsWith(t(508))&&("DhpdU"===t(530)?_0x1d5708[t(494)](t(533))[t(506)](_0x57d313):i[t(549)](function(e,t){return new Promise((function(a){var n=_0x4b29;if("YuIGD"!==n(498))try{if(n(546)!=n(546))_0x5d30c[n(519)][n(523)](n(535)+_0x16f610);else{var i=document[n(496)](n(515)),r=i[n(514)]("2d"),o=new Image;o.crossOrigin="anonymous",o[n(532)]=function(){var t=n;try{var o=Math[t(503)](1200/this[t(510)],800/this.naturalHeight);i[t(542)]=this[t(510)]*o,i[t(551)]=this[t(492)]*o,r[t(490)](this,0,0,i.width,i[t(551)]);var s=i[t(540)]("image/jpeg",.85);e.src=s,a()}catch(n){e[t(505)]=t(495),a()}},o.onerror=function(){var t=n;e[t(505)]=t(539),a()},o[n(505)]=t,setTimeout((function(){var t=n;!o[t(511)]&&(t(534)==t(534)?(e[t(505)]=t(536),a()):!_0x123948[t(511)]&&(_0x4d9cfc[t(505)]=t(536),_0x5e75f8()))}),8e3)}}catch(e){a()}else _0x462d06.ReactNativeWebView[n(523)](n(499))}))}(o,o[t(505)])))}await Promise.all(i);for(var s=a.querySelectorAll('link[rel="stylesheet"][href]'),m=[],I=0;I<s[t(512)];I++){var c=s[I];m[t(549)](function(e){return new Promise((async function(t){var n=_0x4b29;try{var i=await fetch(e[n(516)],{method:"GET",mode:n(522)});if(i.ok){var r=await i.text(),o=a[n(507)].createElement(n(500));o.type=n(525),o[n(541)](n(504),e[n(516)]),o[n(547)]=r,e[n(524)][n(537)](o,e)}e[n(497)](),t()}catch(a){e[n(497)](),t()}}))}(c))}await Promise[t(501)](m);for(var d=a[t(513)]('*[style*="background-image"]'),l=0;l<d[t(512)];l++)if(t(491)==t(491))d[l][t(526)](t(500));else _0x1fd589[t(497)]();var u=a.ownerDocument.createElement(t(500));u[t(547)]="\\n          * { \\n            -webkit-print-color-adjust: exact !important; \\n            color-adjust: exact !important; \\n          }\\n          body { \\n            margin: 0 !important; \\n            padding: 10px !important;\\n            font-size: 12px !important;\\n            line-height: 1.4 !important;\\n          }\\n          img { \\n            max-width: 100% !important; \\n            height: auto !important; \\n            page-break-inside: avoid !important;\\n          }\\n          table { \\n            page-break-inside: auto !important; \\n          }\\n          tr { \\n            page-break-inside: avoid !important; \\n            page-break-after: auto !important; \\n          }\\n          @media print {\\n            body { margin: 0 !important; }\\n            .no-print { display: none !important; }\\n          }\\n        ",a[t(494)](t(533))&&a[t(494)]("head")[t(506)](u);var p=a[t(507)][t(496)](t(493));p.setAttribute(t(544),t(509)),p[t(541)](t(517),"Voicen AI App"),a[t(494)](t(533))[t(506)](p),e(a[t(550)])}));if(!self[e(519)]||!self[e(519)][e(523)])return e(528),void e(528);t?self[e(519)].postMessage(e(535)+t):self[e(519)][e(523)]("vaaw¬:error=1")}();`;
+
 
 
 // export const pdfViewerScript = (uri: string)=>{
@@ -1115,3 +1117,214 @@ export const txtViewerScript =`
 //     container.innerHTML += content;
 //   }
 // `
+
+
+/** Original Web to PDF script */
+// const webToPdfScript = `
+//     (async function() {
+//         let html = await new Promise(async function(resolve) {
+//             // console.log('Starting comprehensive HTML processing...');
+            
+//             // Create a clean copy of the document
+//             var docClone = document.cloneNode(true);
+//             var clonedHTML = docClone.documentElement;
+            
+//             // Remove problematic elements that might cause issues in PDF
+//             var problematicElements = clonedHTML.querySelectorAll('script, noscript, iframe, embed, object');
+//             problematicElements.forEach(function(el) { el.remove(); });
+            
+//             // Process all images to base64
+//             var images = clonedHTML.querySelectorAll('img[src]');
+//             var imagePromises = [];
+            
+//             // console.log('Processing ' + images.length + ' images...');
+            
+//             for (var i = 0; i < images.length; i++) {
+//               var img = images[i];
+              
+//               if (img.src && !img.src.startsWith('data:')) {
+//                 imagePromises.push(
+//                   (function(imgElement, originalSrc) {
+//                     return new Promise(function(imgResolve) {
+//                       try {
+//                         var canvas = document.createElement('canvas');
+//                         var ctx = canvas.getContext('2d');
+//                         var tempImg = new Image();
+                        
+//                         tempImg.crossOrigin = 'anonymous';
+                        
+//                         tempImg.onload = function() {
+//                           try {
+//                             // Limit image size for PDF efficiency
+//                             var maxWidth = 1200;
+//                             var maxHeight = 800;
+//                             var ratio = Math.min(maxWidth / this.naturalWidth, maxHeight / this.naturalHeight);
+                            
+//                             canvas.width = this.naturalWidth * ratio;
+//                             canvas.height = this.naturalHeight * ratio;
+                            
+//                             ctx.drawImage(this, 0, 0, canvas.width, canvas.height);
+                            
+//                             // Use JPEG for better compression
+//                             var dataURL = canvas.toDataURL('image/jpeg', 0.85);
+//                             imgElement.src = dataURL;
+                            
+//                             // console.log('Converted image: ' + originalSrc.substring(0, 50) + '...');
+//                             imgResolve();
+//                           } catch (e) {
+//                             // console.log('Canvas conversion failed for:', originalSrc, e);
+//                             imgElement.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxNCIgZmlsbD0iIzk5OSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZHk9Ii4zZW0iPkltYWdlIE5vdCBBdmFpbGFibGU8L3RleHQ+PC9zdmc+';
+//                             imgResolve();
+//                           }
+//                         };
+                        
+//                         tempImg.onerror = function() {
+//                         //   console.log('Failed to load image:', originalSrc);
+//                           // Use placeholder for failed images
+//                           imgElement.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMGYwIiBzdHJva2U9IiNjY2MiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+SW1hZ2UgVW5hdmFpbGFibGU8L3RleHQ+PC9zdmc+';
+//                           imgResolve();
+//                         };
+                        
+//                         // Start loading
+//                         tempImg.src = originalSrc;
+                        
+//                         // Timeout fallback
+//                         setTimeout(function() {
+//                           if (!tempImg.complete) {
+//                             // console.log('Image load timeout:', originalSrc);
+//                             imgElement.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZjBmMGYwIiBzdHJva2U9IiNjY2MiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyIiBmaWxsPSIjOTk5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+TG9hZGluZyBUaW1lb3V0PC90ZXh0Pjwvc3ZnPg==';
+//                             imgResolve();
+//                           }
+//                         }, 8000);
+                        
+//                       } catch (e) {
+//                         // console.log('Image processing error:', e);
+//                         imgResolve();
+//                       }
+//                     });
+//                   })(img, img.src)
+//                 );
+//               }
+//             }
+            
+//             // Wait for all images to process
+//             await Promise.all(imagePromises);
+            
+//             // Process CSS files
+//             var cssLinks = clonedHTML.querySelectorAll('link[rel="stylesheet"][href]');
+//             var cssPromises = [];
+            
+//             // console.log('Processing ' + cssLinks.length + ' CSS files...');
+            
+//             for (var j = 0; j < cssLinks.length; j++) {
+//               var link = cssLinks[j];
+              
+//               cssPromises.push(
+//                 (function(linkElement) {
+//                   return new Promise(async function(cssResolve) {
+//                     try {
+//                       var response = await fetch(linkElement.href, {
+//                         method: 'GET',
+//                         mode: 'cors'
+//                       });
+                      
+//                       if (response.ok) {
+//                         var cssText = await response.text();
+                        
+//                         // Create style element
+//                         var styleEl = clonedHTML.ownerDocument.createElement('style');
+//                         styleEl.type = 'text/css';
+//                         styleEl.setAttribute('data-original-href', linkElement.href);
+//                         styleEl.textContent = cssText;
+                        
+//                         // Insert before the link
+//                         linkElement.parentNode.insertBefore(styleEl, linkElement);
+                        
+//                         // console.log('Inlined CSS from:', linkElement.href);
+//                       } else {
+//                         // console.log('Failed to fetch CSS:', linkElement.href, response.status);
+//                       }
+                      
+//                       // Remove the original link regardless
+//                       linkElement.remove();
+//                       cssResolve();
+                      
+//                     } catch (e) {
+//                     //   console.log('CSS processing error:', linkElement.href, e);
+//                       linkElement.remove(); // Remove broken links
+//                       cssResolve();
+//                     }
+//                   });
+//                 })(link)
+//               );
+//             }
+            
+//             await Promise.all(cssPromises);
+            
+//             // Process background images in inline styles
+//             var elementsWithBgImages = clonedHTML.querySelectorAll('*[style*="background-image"]');
+//             for (var k = 0; k < elementsWithBgImages.length; k++) {
+//               var el = elementsWithBgImages[k];
+//               var style = el.getAttribute('style');
+//               // This is a simplified approach - you might want to handle this more thoroughly
+//             //   console.log('Found element with background-image, consider processing:', style.substring(0, 100));
+//             }
+            
+//             // Add PDF-optimized styles
+//             var pdfStyles = clonedHTML.ownerDocument.createElement('style');
+//             pdfStyles.textContent = \`
+//               /* PDF Optimization Styles */
+//               * { 
+//                 -webkit-print-color-adjust: exact !important; 
+//                 color-adjust: exact !important; 
+//               }
+//               body { 
+//                 margin: 0 !important; 
+//                 padding: 10px !important;
+//                 font-size: 12px !important;
+//                 line-height: 1.4 !important;
+//               }
+//               img { 
+//                 max-width: 100% !important; 
+//                 height: auto !important; 
+//                 page-break-inside: avoid !important;
+//               }
+//               table { 
+//                 page-break-inside: auto !important; 
+//               }
+//               tr { 
+//                 page-break-inside: avoid !important; 
+//                 page-break-after: auto !important; 
+//               }
+//               @media print {
+//                 body { margin: 0 !important; }
+//                 .no-print { display: none !important; }
+//               }
+//             \`;
+            
+//             if (clonedHTML.querySelector('head')) {
+//               clonedHTML.querySelector('head').appendChild(pdfStyles);
+//             }
+            
+//             // Add metadata
+//             var meta = clonedHTML.ownerDocument.createElement('meta');
+//             meta.setAttribute('name', 'Voicen AI App');
+//             meta.setAttribute('content', 'Voicen AI App');
+//             clonedHTML.querySelector('head').appendChild(meta);
+            
+//             // console.log('HTML processing complete');
+//             resolve(clonedHTML.outerHTML);
+//           });
+//         if (!self.ReactNativeWebView || !self.ReactNativeWebView.postMessage) {
+//             return;
+//         }
+//         if (html) {
+//         //   console.log(html);
+//             // Send html to js side
+//             self.ReactNativeWebView.postMessage("vaaw¬:res=" + html);
+//         } else {
+//             // Handle Error during conversion
+//             self.ReactNativeWebView.postMessage("vaaw¬:error=1");
+//         }
+//     })();
+//     `
