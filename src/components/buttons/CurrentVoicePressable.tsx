@@ -31,7 +31,9 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
             <View style={styles.mainView}>
                 <FlagSvg cc={selectedVoice?.cc || "us"} width={"100%"} height={"100%"}/>
             </View>
-            <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{t("player.voice_label_text")}</Text>
+            <View style={styles.textView}>
+                <Text style={[GeneralStyles.subtitleText, styles.labelText]} numberOfLines={1}>{t("player.voice_label_text")}</Text>
+            </View>
             <RippleEffectView isPressedIn={isPressedIn}/>
         </Pressable>
     )
@@ -59,5 +61,10 @@ const styles = StyleSheet.create({
     },
     labelText: {
         marginTop: -3,
-    }
+        // flexWrap: "wrap"
+    },
+    textView: {
+        justifyContent: "center",
+        // flex: 1,
+    },
 })

@@ -99,7 +99,7 @@ const styles = StyleSheet.create({
     },
     listItemView: {
         flexDirection: "row",
-        marginVertical: Margins.l,
+        paddingVertical: 10,
         paddingHorizontal: 10,
         paddingLeft: 14,
         width: "100%"
@@ -127,7 +127,7 @@ const styles = StyleSheet.create({
         // alignItems: "flex-start",
         justifyContent: "center",
         width: "100%",
-        flexWrap: "wrap",
+        // flexWrap: "wrap",
         overflow: "hidden",
         flex: 1,
         

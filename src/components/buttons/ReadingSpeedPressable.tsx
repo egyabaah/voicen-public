@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Pressable, StyleSheet, Text } from "react-native";
+import { Pressable, StyleSheet, Text, View } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { reading_speed_label_text } from "../others/strings";
@@ -22,7 +22,10 @@ export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableP
         <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
             {/* <Text style={[GeneralStyles.subtitleText, styles.speedText]}>1x</Text> */}
             <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
-            <Text style={[GeneralStyles.subtitleText, styles.labelText]}>{t("player.speed_label_text")}</Text>
+            <View style={styles.textView}>
+                <Text style={[GeneralStyles.subtitleText, styles.labelText]} numberOfLines={1}>{t("player.speed_label_text")}</Text>
+            </View>
+
             <RippleEffectView isPressedIn={isPressedIn}/>
         </Pressable>
     )
@@ -45,5 +48,9 @@ const styles = StyleSheet.create({
     },
     labelText: {
         marginTop: -5
-    }
+    },
+    textView: {
+        justifyContent: "center",
+        // flex: 1,
+    },
 })
