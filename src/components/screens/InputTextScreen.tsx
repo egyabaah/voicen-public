@@ -3,7 +3,7 @@ import { StyleSheet, View, TextInput, useWindowDimensions, Keyboard} from "react
 import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PrimaryButton from "../buttons/PrimaryButton";
-import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useTranslation } from "react-i18next";
 import AddTextInputDialog from "../modals/AddTextInputDialog";
 import FileService from "@/src/services/io/FileService";
@@ -116,10 +116,10 @@ export default function InputTextScreen(): React.JSX.Element {
         }
     }, [initialText])
     return (
-        <KeyboardAwareScrollView
+        <KeyboardAvoidingView
             style={styles.mainView}
-            contentContainerStyle={[styles.scrollContentContainer, { height: isKeyboardVisible ? height - 10 : "100%" }]}
-            keyboardShouldPersistTaps="handled"
+            contentContainerStyle={[styles.scrollContentContainer, { height: isKeyboardVisible ? height  : "100%" }]}
+            // keyboardShouldPersistTaps="handled"
         >
             <View style={styles.contentContainer}>
                 <TextInput
@@ -147,7 +147,7 @@ export default function InputTextScreen(): React.JSX.Element {
                 changeVisibility={changeModalVisible}
                 onSave={saveText}
             />
-        </KeyboardAwareScrollView>
+        </KeyboardAvoidingView>
     );
 }
 
@@ -171,7 +171,11 @@ const styles = StyleSheet.create({
     },
     buttonView: {
         marginTop: 'auto',
-        marginHorizontal: Margins.l,
+        backgroundColor: Colors.general.white,
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        borderTopColor: Colors.general.inactiveBorder,
+        borderTopWidth: 1,
         // marginBottom: Margins.l,
         // flex: 1
     }
