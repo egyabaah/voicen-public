@@ -148,7 +148,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             style={styles.mainView}
         >
             <CustomWebView
-                source={{html: pdfHtml! || "", baseUrl: baseUrl}}
+                source={{html: pdfHtml! || "b", baseUrl: baseUrl}}
                 uri={uri}
                 script={script}
                 ref={webviewRef}

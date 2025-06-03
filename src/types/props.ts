@@ -17,6 +17,7 @@ import { BookFields } from "../data/wmdb/enums/ModelFields";
 import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/Keyframe";
 import { VoiceFilters } from "./Enums";
 import { PressableEvent } from "react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps";
+import { WebViewErrorEvent, WebViewNavigation, WebViewNavigationEvent, WebViewProgressEvent, WebViewSource } from "react-native-webview/lib/WebViewTypes";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -402,13 +403,24 @@ export type TWebViewOnScrollNativeEvent = {
     };
 };
 
+export type TProccessPageHtmlResults = {
+    html: string;
+    title: string;
+    success: boolean;
+}
+
 export type TCustomWebViewProps = {
-    source: { html: string; baseUrl: string };
-    uri: string;
+    source: WebViewSource;
+    uri?: string;
     script: string;
-    onLoad?: () => void;
+    onLoad?: (event: WebViewNavigationEvent) => void;
     onScroll?: (event: TWebViewOnScrollNativeEvent) => void;
-    onMessage?: (event: WebViewMessageEvent) => void;
+    onMessage?: (event: WebViewMessageEvent) => Promise<void | TProccessPageHtmlResults>;
+    onNavigationStateChange?: (event: WebViewNavigation) => void;
+    onLoadStart?: (event: WebViewNavigationEvent) => void;
+    onLoadEnd?: (event: WebViewNavigationEvent | WebViewErrorEvent) => void;
+    onLoadProgress?: (event: WebViewProgressEvent) => void;
+    onError?: (event: WebViewErrorEvent) => void
 }
 
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
