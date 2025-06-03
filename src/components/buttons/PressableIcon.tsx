@@ -23,6 +23,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
                     style={[styles.defaultPressable, props.pressableStyle]}
                     onPress={props.onPress}
                     hitSlop={props.hitSlop}
+                    disabled={props.disabled}
                 >
                     {props.rippleDuration === 0 ? null :
                         <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
@@ -43,7 +44,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
                     onPressOut={handlePressOut} 
                     style={[styles.defaultPressable, props.pressableStyle]}
                     onPress={props.onPress}
-                    
+                    disabled={props.disabled}
                     hitSlop={props.hitSlop}
                 >
                     {props.rippleDuration === 0 ? null :

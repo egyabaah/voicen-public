@@ -232,7 +232,8 @@ export type TPressableIconProps = {
     label?: string,
     onPress?: ((event: GestureResponderEvent | PressableEvent) => void),
     rippleDuration?: number,
-    shouldUseRNGestureHandler?: boolean
+    shouldUseRNGestureHandler?: boolean,
+    disabled?: boolean
 }
 
 export type TNoteItemCardProps = {
