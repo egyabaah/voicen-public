@@ -83,6 +83,13 @@ export default function AddScreen() : React.JSX.Element{
         await handlePickFile();
       };
 
+      const handleInputTextPress = async () => {
+        router.push(Routes.INPUTTEXT);
+      }
+      const handleLinkPress = async () => {
+        router.push(Routes.ADD_LINK);
+      }
+
       useEffect(()=>{
         if (filePath) {
           let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;
@@ -98,7 +105,7 @@ export default function AddScreen() : React.JSX.Element{
                     subtitle={t("add.text_subtitle")} 
                     iconName="text-box-outline" 
                     position={1}
-                    onPress={()=>{router.push(Routes.INPUTTEXT)}}
+                    onPress={handleInputTextPress}
                 />
                 <SingleItemCard 
                     title={t("add.document_title")} 
@@ -107,12 +114,13 @@ export default function AddScreen() : React.JSX.Element{
                     position={2}
                     onPress={handleDocumentPress}
                 />
-                {/* <SingleItemCard 
+                <SingleItemCard 
                     title={t("add.link_title")} 
                     subtitle={t("add.link_subtitle")} 
                     iconName="link-variant" 
-                    position={3}
-                /> */}
+                    position={4}
+                    onPress={handleLinkPress}
+                />
                 {/* Convert to camera */}
                 {/* <AddOptionItemCard title={add_link_title} subtitle={add_link_subtitle} iconName="camera" position={3}/> */}
                 {/* TODO: Add a text view describing requires permission */}

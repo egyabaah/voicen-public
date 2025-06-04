@@ -19,6 +19,7 @@ export enum Routes {
     HOME = "/",
     INPUTTEXT = "/(app)/input-text",
     ADD = "/(app)/(tabs)/add",
+    ADD_LINK = "/(app)/web-browser",
     NOTES = "/(app)/(tabs)/notes",
     LIBRARY = "/(app)/(tabs)/library",
     ONBOARDING = "/auth",

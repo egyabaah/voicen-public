@@ -4,6 +4,7 @@ import { WebViewMessageEvent } from "react-native-webview";
 import DocumentProcessor from "../processors/document/DocumentProcessor";
 import { requestResponseManager } from "./RequestResponseManager";
 import WebViewService from "./webviewService";
+import { TProccessPageHtmlResults } from "@/src/types/props";
 
 
 // utils/eventHandlers.js
@@ -266,3 +267,50 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
         }
     }
 };
+
+
+export const handleWebBrowserMessageEvent = async (event: WebViewMessageEvent) => {
+    if (event) {
+        let message = event.nativeEvent.data;
+        const results: TProccessPageHtmlResults = {html: "", title: "", success: false};
+        if (message) {
+            // console.log("MESSAGE: ", message);
+            const startRegex = /vaaw¬:\w+=/g;
+            const startIndex = message.indexOf("vaaw¬:");
+
+            if (startIndex === 0) {
+                const actionMatch = message.match(startRegex);
+                if (!actionMatch) return;
+
+                const action = actionMatch[0];
+                const actionName = action.split(":")[1].slice(0, -1);
+                console.log("action", actionName);
+
+                if (actionName) {
+                    let current, total, state;
+                    switch (actionName) {
+                        case "res":
+                            const messageContent = message.substring(action.length);
+                            const startOfTitleIndex = messageContent.lastIndexOf("vaaw¬:title=");
+                            const title = messageContent.substring(startOfTitleIndex + "vaaw¬:title=".length);
+                            const html = messageContent.substring(0, startOfTitleIndex);
+                            // console.log("HTML", html);
+                            // console.log("TITLE", title);
+                            // await webViewService.createPDF(html, title);
+                            results.html = html;
+                            results.title = title;
+                            results.success = true;
+                            break;
+                        case "error":
+                            console.log("error", message);
+                            break;
+                        default:
+                            // console.warn(`Unknown action: ${actionName}`);
+                            break;
+                    }
+                }
+            }
+        }
+        return results;
+    }
+}

@@ -74,6 +74,14 @@ export default function AppLayout() {
                                     }}  
                                 />
                                 <Stack.Screen 
+                                    name="web-browser"
+                                    options={{ 
+                                        headerShown: true,
+                                        headerTitle: "", 
+                                        headerBackTitle: "Back" 
+                                    }}  
+                                />
+                                <Stack.Screen 
                                     name="settings" 
                                     options={{ 
                                         headerShown: true, 
