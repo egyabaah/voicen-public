@@ -19,7 +19,7 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
             <Modal
                 visible={visible}
                 // visible={false}
-                onRequestClose={dismissModal}
+                onRequestClose={onDismissModal ? dismissModal : undefined}
                 // default(fullscreen) prevents covered screens from running any code in the background
                 presentationStyle="overFullScreen"
                 animationType="fade"
