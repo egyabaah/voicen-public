@@ -35,6 +35,7 @@ export const AppSchema = appSchema({
                 { name: "language", type: "string", isOptional: true },
                 { name: "total_pages", type: "number", isOptional: true },
                 { name: "last_read_word", type: "number", isOptional: true },
+                { name: "source_type", type: "string", isOptional: true }
             ]
         }),
         tableSchema({

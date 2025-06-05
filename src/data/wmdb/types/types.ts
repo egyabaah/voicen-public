@@ -7,6 +7,7 @@ export type BookFieldTypes = {
     [BookFields.LOCAL_PATH]?: string | null;
     [BookFields.REMOTE_URL]?: string | null;
     [BookFields.FILE_TYPE]: string;
+    [BookFields.SOURCE_TYPE]: string | null;
     [BookFields.THUMBNAIL_PATH]?: string | null;
     [BookFields.AUDIO_URL]?: string | null;
     [BookFields.LAST_READ_AT]: Date;

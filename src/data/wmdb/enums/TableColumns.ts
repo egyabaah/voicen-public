@@ -19,7 +19,8 @@ export enum BookColumns {
     CREATED_AT = "created_at",
     TOTAL_PAGES = "total_pages",
     LANGUAGE = "language",
-    LAST_READ_WORD = "last_read_word"
+    LAST_READ_WORD = "last_read_word",
+    SOURCE_TYPE = "source_type"
 }
 
 export enum NoteColumns {

@@ -20,7 +20,8 @@ export enum BookFields {
     ID = "id",
     LANGUAGE = "language",
     TOTAL_PAGES = "totalPages",
-    LAST_READ_WORD = "lastReadWord"
+    LAST_READ_WORD = "lastReadWord",
+    SOURCE_TYPE = "sourceType"
 }
 
 export enum NoteFields {

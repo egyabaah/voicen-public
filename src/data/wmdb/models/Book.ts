@@ -37,6 +37,7 @@ export default class Book extends Model {
     @text(BookColumns.LANGUAGE) language!: string | null;
     @field(BookColumns.TOTAL_PAGES) totalPages!: number | null;
     @field(BookColumns.LAST_READ_WORD) lastReadWord!: number | null;
+    @text(BookColumns.SOURCE_TYPE) sourceType!: string | null;
 
     @children(TableNames.NOTES) notes: Query<Note>
 
