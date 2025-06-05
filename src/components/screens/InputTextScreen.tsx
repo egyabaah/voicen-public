@@ -67,8 +67,8 @@ export default function InputTextScreen(): React.JSX.Element {
             if (book) {
                 // console.log("enqueeFileUp", enqueueFileUpload)
                 await enqueueFileUpload(book.id);
-                router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                hideLoadingModal();
+                router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
+                // hideLoadingModal();
                 return;
             } else {
                 throw new Error("Failed to create book");
