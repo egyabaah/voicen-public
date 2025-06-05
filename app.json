@@ -2,7 +2,7 @@
   "expo": {
     "name": "Voicen",
     "slug": "voicen",
-    "version": "0.2.0",
+    "version": "0.2.2",
     "orientation": "portrait",
     "icon": "./src/assets/images/icon.png",
     "scheme": "vcn",
@@ -40,11 +40,20 @@
             "LSItemContentTypes": ["public.plain-text"],
             "CFBundleTypeRole": "Viewer"
           }
+        ],
+        "LSApplicationQueriesSchemes": [
+          "fb",
+          "instagram",
+          "twitter",
+          "tiktoksharesdk"
         ]
       },
       "bundleIdentifier": "com.manny.voicen",
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
-      "appleTeamId": "YOUR_APPLE_TEAM_ID"
+      "appleTeamId": "YOUR_APPLE_TEAM_ID",
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -55,7 +64,12 @@
         "INTERNET",
         "WRITE_EXTERNAL_STORAGE",
         "READ_EXTERNAL_STORAGE",
-        "com.google.android.gms.permission.AD_ID"
+        "com.google.android.gms.permission.AD_ID",
+        "INTERNET",
+        "WRITE_EXTERNAL_STORAGE",
+        "READ_EXTERNAL_STORAGE",
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.CAMERA"
       ],
       "intentFilters": [
         {
@@ -69,12 +83,33 @@
               "mimeType": "text/plain"
             }
           ],
-          "category": ["BROWSABLE", "DEFAULT"]
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        },
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "mimeType": "application/pdf"
+            },
+            {
+              "mimeType": "text/plain"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
         }
       ],
       "package": "com.manny.voicen",
       "googleServicesFile": "./firebase/google-services.json",
-      "versionCode": 2
+      "runtimeVersion": {
+        "policy": "appVersion"
+      }
     },
     "web": {
       "bundler": "metro",
@@ -233,17 +268,26 @@
       [
         "expo-custom-assets",
         {
-          // Add asset directory paths, the plugin copies the files in the given paths to the app bundle folder named Assets
-          "assetsPaths": ["./custom-assets/"],
-          // if you want custom assets directory name use this prop (default: "Assets")
-          // "assetsDirName": "Assets/"
+          "assetsPaths": [
+            "./custom-assets/"
+          ]
         }
       ],
       [
         "expo-share-intent",
         {
           "iosActivationRules": "SUBQUERY(extensionItems, $extensionItem, SUBQUERY($extensionItem.attachments, $attachment, (ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"com.adobe.pdf\")).@count == $extensionItem.attachments.@count).@count < 3 OR SUBQUERY(extensionItems, $extensionItem, SUBQUERY($extensionItem.attachments, $attachment, (ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.text\" OR ANY $attachment.registeredTypeIdentifiers UTI-CONFORMS-TO \"public.plain-text\")).@count == $extensionItem.attachments.@count).@count == 1",
-          "androidIntentFilters": ["text/*", "application/pdf", "text/plain"]
+          "androidIntentFilters": [
+            "text/*",
+            "application/pdf",
+            "text/plain"
+          ]
+        }
+      ],
+      [
+        "react-native-vision-camera",
+        {
+          "cameraPermissionText": "$(PRODUCT_NAME) needs access to your Camera."
         }
       ]
     ],
@@ -255,6 +299,9 @@
         "projectId": "YOUR_EAS_PROJECT_ID"
       }
     },
-    "owner": "manny_inc"
+    "owner": "manny_inc",
+    "updates": {
+      "url": "https://u.expo.dev/YOUR_EAS_PROJECT_ID"
+    }
   }
 }
