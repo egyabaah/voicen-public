@@ -29,12 +29,13 @@ const FileService = {
 
     
                 if (!fileInfo) {
-                console.log("File does not exist");
+                // console.log("File does not exist");
                 return null;
                 }
                 // NB: originalFilePath is not available on ios
                 let realFilePath = Platform.OS === "android" ? fileInfo.originalFilepath : fileInfo.path;
                 // const { originalFilepath } = fileInfo; 
+                // console.log(fileInfo)
 
                 const name = realFilePath.split('/').pop() || "Untitled"; // Extracts filename
                 const mimeType = MimeType.lookup(realFilePath || '') || 'application/octet-stream'; // Guess MIME type
@@ -47,7 +48,7 @@ const FileService = {
                     multiple: false,
                 });
                 if (pickerResult.canceled || !pickerResult.assets?.length) {
-                    console.log('User canceled or no file selected');
+                    // console.log('User canceled or no file selected');
                     return null;
                 }
                 result = {...pickerResult.assets[0]}
@@ -79,17 +80,17 @@ const FileService = {
                 lastModified: mtime
             };
         } catch (error) {
-            console.error('Error moving file:', error);
+            // console.error('Error moving file:', error);
             throw new Error(`FSPMD01: ${error}`);
         }
     },
 
-    deleteDocument: async (fileUri: string): Promise<void> => {
+    deleteFile: async (fileUri: string): Promise<void> => {
         try {
             await RNFS.unlink(fileUri);
-            console.log(`File deleted: ${fileUri}`);
+            // console.log(`File deleted: ${fileUri}`);
         } catch (error) {
-            console.error('Error deleting file:', error);
+            // console.error('Error deleting file:', error);
             throw new Error(`FSDD01: ${error}`);
         }
     },
@@ -233,6 +234,57 @@ const FileService = {
         } catch (error) {
             console.warn("RJF01");
             return null;
+        }
+    },
+    moveFile: async (sourcePath: string, destinationPath: string): Promise<void> => {
+        try {
+            // Check if source file exists
+            const sourceExists = await RNFS.exists(sourcePath);
+            if (!sourceExists) {
+                throw new Error(`FSMF01: Source file does not exist: ${sourcePath}`);
+            }
+
+            // Check if destination directory exists, create if it doesn't
+            const destinationDir = destinationPath.substring(0, destinationPath.lastIndexOf('/'));
+            const dirExists = await RNFS.exists(destinationDir);
+            if (!dirExists) {
+                await RNFS.mkdir(destinationDir);
+            }
+
+            // Move the file
+            await RNFS.moveFile(sourcePath, destinationPath);
+            console.log(`File moved from ${sourcePath} to ${destinationPath}`);
+        } catch (error) {
+            console.error('Error moving file:', error);
+            throw new Error(`FSMF02: ${error}`);
+        }
+    },
+    renameFile: async (oldPath: string, newName: string): Promise<string> => {
+        try {
+            // Check if source file exists
+            const fileExists = await RNFS.exists(oldPath);
+            if (!fileExists) {
+                throw new Error(`FSRF01: File does not exist: ${oldPath}`);
+            }
+
+            // Construct new path
+            const lastSlashIndex = oldPath.lastIndexOf('/');
+            const directory = oldPath.substring(0, lastSlashIndex + 1);
+            const newPath = await FileService.ensureUniqueFileName(directory, newName);
+
+            // Check if new filename already exists
+            // const newPathExists = await RNFS.exists(newPath);
+            // if (newPathExists) {
+            //     throw new Error(`FSRF02: A file with the new name already exists: ${newPath}`);
+            // }
+
+            // Rename the file
+            await RNFS.moveFile(oldPath, newPath);
+            console.log(`File renamed from ${oldPath} to ${newPath}`);
+            return newPath;
+        } catch (error) {
+            console.error('Error renaming file:', error);
+            throw new Error(`FSRF03: ${error}`);
         }
     }
 };

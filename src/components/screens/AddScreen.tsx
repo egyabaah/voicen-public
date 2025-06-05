@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import FileService from "@/src/services/io/FileService";
 import { Routes } from "@/src/types/Enums";
 import { router, useLocalSearchParams } from "expo-router";
@@ -9,6 +9,7 @@ import { useSync } from "../contexts/SyncContext";
 import Colors from "../ui/colors";
 import { createDefaultBook } from "../utils/bookUtils";
 import { useModal } from "../contexts/ModalContext";
+import AddWebPageDialog from "../modals/AddWebPageDialog";
 
 
 export default function AddScreen() : React.JSX.Element{
@@ -19,6 +20,17 @@ export default function AddScreen() : React.JSX.Element{
   // console.log("File Path:", filePath); // Debugging
   const { t } = useTranslation();
   const { enqueueFileUpload } = useSync();
+
+  const [addWebPageModalVisible, setAddWebPageModalVisible] = useState(false);
+
+  function changeAddWebPageModalVisible(value: boolean) {
+      // console.log("NOTE MODAL PRESSED")
+      setAddWebPageModalVisible(value);
+  }
+  async function openUrl(url: string) {
+    setAddWebPageModalVisible(false);
+    router.push({pathname: Routes.ADD_LINK, params: {url: url}});
+  }
 
   function showLoadingModal() {
     showLoading({
@@ -72,7 +84,7 @@ export default function AddScreen() : React.JSX.Element{
     
       const handleDeleteFile = async (fileUri: string) => {
         try {
-          await FileService.deleteDocument(fileUri);
+          await FileService.deleteFile(fileUri);
           Alert.alert('Success', 'File deleted successfully.');
         } catch (error) {      
           Alert.alert('Error', 'Failed to delete the document.');
@@ -87,7 +99,7 @@ export default function AddScreen() : React.JSX.Element{
         router.push(Routes.INPUTTEXT);
       }
       const handleLinkPress = async () => {
-        router.push(Routes.ADD_LINK);
+        changeAddWebPageModalVisible(true);
       }
 
       useEffect(()=>{
@@ -115,19 +127,24 @@ export default function AddScreen() : React.JSX.Element{
                     onPress={handleDocumentPress}
                 />
                 <SingleItemCard 
+                    title={t("scan.title")} 
+                    subtitle={t("scan.subtitle")} 
+                    iconName="camera" 
+                    position={3}
+                    onPress={handleScanPress}
+                />
+                <SingleItemCard 
                     title={t("add.link_title")} 
                     subtitle={t("add.link_subtitle")} 
                     iconName="link-variant" 
                     position={4}
                     onPress={handleLinkPress}
                 />
-                {/* Convert to camera */}
-                {/* <AddOptionItemCard title={add_link_title} subtitle={add_link_subtitle} iconName="camera" position={3}/> */}
-                {/* TODO: Add a text view describing requires permission */}
-                {/* <SingleItemCard title={add_list_documents_title} subtitle={add_list_documents_subtitle} iconName="format-list-bulleted-square" position={4}/> */}
-                {/* TODO:
-                    Add Scan Image
-                 */}
+                <AddWebPageDialog
+                    visible={addWebPageModalVisible}
+                    changeVisibility={changeAddWebPageModalVisible}
+                    onOpen={openUrl}
+                />
             </ScrollView>
         </View>
     )

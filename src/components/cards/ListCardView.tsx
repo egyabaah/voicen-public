@@ -3,7 +3,7 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import Book from "@/src/data/wmdb/models/Book";
-import { SupportedMimeTypes } from "@/src/types/mimeTypes";
+import { DocumentSourceType, SupportedMimeTypes } from "@/src/types/mimeTypes";
 // import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { TListCardViewProps } from "../../types/props";
 import FileListItem from "../list-items/FileListItem";
@@ -25,6 +25,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             <FileListItem
                 filename={item[BookFields.TITLE]}
                 fileType={item[BookFields.FILE_TYPE] as SupportedMimeTypes}
+                sourceType={item[BookFields.SOURCE_TYPE] ? item[BookFields.SOURCE_TYPE] as DocumentSourceType: undefined}
                 fileSize={item[BookFields.FILE_SIZE] || 0}
                 readProgress={item[BookFields.READ_PROGRESS] || 0}
                 dateAdded={item[BookFields.CREATED_AT]}

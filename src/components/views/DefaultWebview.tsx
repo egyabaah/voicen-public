@@ -53,7 +53,7 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
     const defaultOnMessage = useCallback((event: WebViewMessageEvent) => {
         // console.log("NEW MESSAGE")
         handleMessageEvent(event, documentProcessor, webviewService)
-    }, [documentProcessor, webviewService]);
+    }, [documentProcessor, webviewService, script]);
     return (
         <WebView
             source={source}
@@ -65,9 +65,9 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
             startInLoadingState={true}
             allowsBackForwardNavigationGestures={true}
             onNavigationStateChange={onNavigationStateChange}
-            // webviewDebuggingEnabled={true}
+            // webviewDebuggingEnabled={__DEV__ && true}
             onError={onError}
-            onMessage={onMessage ?? defaultOnMessage}
+            onMessage={onMessage ? onMessage : defaultOnMessage}
             injectedJavaScript={script}
             onLoad={onLoad}
             onLoadStart={onLoadStart}

@@ -100,7 +100,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                 {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
+                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {props.sourceType || MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
                     <Text style={[GeneralStyles.subtitleText, {  }]}>{t("reading.progress_label")}</Text>
                     {showProgressBar ? <ProgressBar bookId={props.bookId}/> : null}
                 </View>

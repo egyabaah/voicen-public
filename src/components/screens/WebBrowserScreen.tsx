@@ -13,25 +13,36 @@ import Animated, {
     useSharedValue,
     useAnimatedStyle,
     withTiming,
-    withSpring,
 } from 'react-native-reanimated';
 import { webToPdfScript } from "../utils/webviewScripts";
 import { handleWebBrowserMessageEvent } from "@/src/services/webview/webviewMessageHandler";
 import { useModal } from "../contexts/ModalContext";
+import * as Print from 'expo-print';
+import FileService from "@/src/services/io/FileService";
+import { sanitizeForFilename } from "../utils/sanitizeForFilename";
+import { DocumentSourceType } from "@/src/types/mimeTypes";
+import { createDefaultBook } from "../utils/bookUtils";
+import { router, useLocalSearchParams } from "expo-router";
+import { Routes } from "@/src/types/Enums";
+import { useSync } from "../contexts/SyncContext";
 
+const DEFAULT_URL = "https://google.com"
 
 export default function WebBrowserScreen() {
     const { t } = useTranslation();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
-    const { height } = useWindowDimensions();
+    const { url: initialUrlParam } = useLocalSearchParams();
+
+    const initialUrl = Array.isArray(initialUrlParam) ? initialUrlParam[0] : initialUrlParam;
 
     const { showLoading, hideLoading, showAlert } = useModal()
+    const { enqueueFileUpload } = useSync()
 
-    const [url, setUrl] = useState('https://news.google.com');
-    const [inputUrl, setInputUrl] = useState('https://news.google.com');
+    const [url, setUrl] = useState(initialUrl || DEFAULT_URL);
+    const [inputUrl, setInputUrl] = useState(initialUrl || DEFAULT_URL);
     const [canGoBack, setCanGoBack] = useState(false);
     const [canGoForward, setCanGoForward] = useState(false);
-    const [loading, setLoading] = useState(false);
+    const [loading, setLoading] = useState(true);
     const progress = useSharedValue(0);
     const script = webToPdfScript;
 
@@ -118,21 +129,73 @@ export default function WebBrowserScreen() {
             disableClosePressable: true,
         });
     }
+    function hideLoadingModal() {
+        hideLoading();
+    }
+
+    const printToFile = async (html: string): Promise<string> => {
+        try {
+            // On iOS/android prints the given html. On web prints the HTML from the current page.
+            const { uri } = await Print.printToFileAsync({ html });
+            // console.log('File has been saved to:', uri);
+            return uri;
+        } catch (error) {
+            throw error;
+        }
+    };
 
     const onMessageHandler = useCallback(async (event: WebViewMessageEvent) => {
-        const result = await handleWebBrowserMessageEvent(event);
-        // TODO: Continue with the next process
-        if (result?.success) {
+        try {
+            const webPageData = await handleWebBrowserMessageEvent(event);
             
-        } else {
+            if (webPageData?.success && webPageData.html) {
+                const pdfFileUri = await printToFile(webPageData.html);
+                // console.log(webPageData.title)
+                
+                if (pdfFileUri) {
+                    const sanitizedFileName = sanitizeForFilename(webPageData.title.trim() || "webpage") + ".pdf";
+                    // console.log("PDF saved a new name: ", sanitizedFileName);
+                    const finalPdfPath = await FileService.renameFile(pdfFileUri, sanitizedFileName);
+                    // console.log("PDF saved at: ", finalPdfPath);
+                    const bookData = await FileService.pickAndMoveDocument(finalPdfPath);
+                    if (!bookData) {
+                        throw new Error("Failed to generate PDF file");
+                    }
+                    bookData.sourceType = DocumentSourceType.WEB;
+                    const book = await createDefaultBook(bookData);
+                    try {
+                        await FileService.deleteFile(finalPdfPath);
+                    } catch (error) {
+                        console.error('Error deleting file:', error);
+                    }
+                    if (book) {
+                        await enqueueFileUpload(book.id);
+                        router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
+                        // hideLoadingModal();
+                        return;
+                    } else {
+                        throw new Error("Failed to create book");
+                    }
+                } else {
+                    throw new Error("Failed to generate PDF file");
+                }
+            } else {
+                showAlert({
+                    title: t("general.error_text"),
+                    message: t("alert.add_web_link_error_message"),
+                    confirmText: "OK",
+                })
+                hideLoadingModal();
+            }
+            return
+        } catch (error) {
             showAlert({
                 title: t("general.error_text"),
                 message: t("alert.add_web_link_error_message"),
                 confirmText: "OK",
             })
-            hideLoading();
+            hideLoadingModal();
         }
-        return
     }, [])
 
 
@@ -353,3 +416,4 @@ const styles = StyleSheet.create({
         borderRadius: 2,
     },
 });
+

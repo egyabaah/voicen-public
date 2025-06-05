@@ -72,6 +72,11 @@ export enum SupportedMimeTypes {
     // CSV = 'text/csv',
 }
 
+export enum DocumentSourceType {
+    SCAN= 'SCAN',      // Directly added PDF
+    WEB = 'WEB',           // Converted from web page
+    UNKNOWN = 'unknown'    // Default/unknown source
+}
 
 // // Example usage
 // const fileMimeType: MimeTypes = MimeTypes.DOCX;

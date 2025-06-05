@@ -9,6 +9,7 @@ export async function createDefaultBook(result: TFileResult): Promise<Book | nul
         [BookFields.LOCAL_PATH]: result.path,
         [BookFields.FILE_SIZE]: result.size,
         [BookFields.FILE_TYPE]: result.mimeType,
+        [BookFields.SOURCE_TYPE]: result.sourceType,
         [BookFields.IS_DOWNLOADED]: true,
         [BookFields.LAST_READ_AT]: new Date(Date.now()),
         [BookFields.LAST_READ_PAGE]: 0,

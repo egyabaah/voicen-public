@@ -97,6 +97,7 @@ export type TFileResult = {
     size?: number;
     lastModified?: Date;
     mimeType?: string;
+    sourceType?: string;
 }
 
 export type TIconTypes = "FA6" | "MaterialCommunityIcons" | "MaterialIcons";

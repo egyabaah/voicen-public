@@ -10,7 +10,7 @@ import { TNotesColorObject } from "../components/ui/colors";
 import Book from "../data/wmdb/models/Book";
 import Library from "../data/wmdb/models/Library";
 import Note from "../data/wmdb/models/Note";
-import { SupportedMimeTypes } from "./mimeTypes";
+import { DocumentSourceType, SupportedMimeTypes } from "./mimeTypes";
 import { TIconTypes, TVoiceObject } from "./types";
 import { WebViewMessageEvent } from "react-native-webview";
 import { BookFields } from "../data/wmdb/enums/ModelFields";
@@ -46,6 +46,7 @@ export type THomeCardSquareProps = {
 export type TFileListItemProps = {
     filename: string,
     fileType: SupportedMimeTypes,
+    sourceType?: DocumentSourceType,
     fileSize: number,
     dateAdded: Date,
     readProgress: number,
@@ -506,6 +507,9 @@ export type TDefaultModalProps = {
 
 export type TAddTextInputDialogProps = TDefaultModalProps & {
     onSave: (title: string)=>Promise<void>
+}
+export type TAddWebInputDialogProps = TDefaultModalProps & {
+    onOpen: (url: string)=>Promise<void>
 }
 
 export type TAlertDialogProps = TDefaultModalProps & {
