@@ -62,18 +62,6 @@ class WebViewService {
         try {
             const batchResult = await promise;
             const pagesTexts = batchResult.split(batchEndText);
-            // await Promise.all(pagesTexts.map(async (text) => {
-            //     await documentProcessor.processPage(text); // Make processPage async if it's not
-            // }));
-            // pagesTexts.forEach(async (text, index) => {
-            //     await this.documentProcessor.processPage(text, -2, false);
-            //     // documentProcessor.saveRawPage(text);
-            // });
-
-            // Use for...of to properly await each processPage call
-            // for (const text of pagesTexts) {
-            //     await this.documentProcessor.processPage(text, -2, false);
-            // }
 
             await Promise.all(
                 pagesTexts.map((text) => this.documentProcessor.processPage(text, -2, false))
@@ -175,7 +163,7 @@ class WebViewService {
             // this.injectJavaScript(`MPF.highlightWordBridge('${JSON.stringify(wordMarker)}', '${pageIndex}')`)
             // console.log("wordMarker: ", wordMarker)
         } catch (e) {
-            console.log(e);
+            // console.log(e);
         }
     }
 
