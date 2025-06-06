@@ -153,7 +153,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                     storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
                         ...preferredVoice, language: title, cc, locale: langLocCode 
                     }));
-                    console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
+                    // console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
                     await playbackServiceRef.current.setVoice(preferredVoice.id);
                     if (!isStandard || !preferredVoice.premium) {
                         voiceWasSet = true;
