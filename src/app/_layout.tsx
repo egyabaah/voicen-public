@@ -24,6 +24,7 @@ import { ShareIntentProvider, useShareIntentContext } from "expo-share-intent";
 import shareIntentHandler from '../components/utils/shareIntentHandler';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ModalProvider } from '../components/contexts/ModalContext';
+import { SafeAreaProvider, useSafeArea } from '../components/contexts/SafeAreaContext';
 
 
 
@@ -53,6 +54,8 @@ function AppContent() : React.JSX.Element {
   const userSession = useSelector((state: RootState) => state.auth.session);
   const { hasShareIntent, shareIntent, resetShareIntent } = useShareIntentContext();
   const isConnected = useNetInfo().isConnected;
+  const insets = useSafeAreaInsets();
+  const { shouldShowPadding, paddingColor } = useSafeArea();
   useEffect(() => {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
@@ -94,10 +97,13 @@ function AppContent() : React.JSX.Element {
   }
 
   }, [])
-  const insets = useSafeAreaInsets();
 
   return (
-    <View style={{ flex: 1, paddingBottom: insets.bottom}}>
+    <View style={{ 
+      flex: 1, 
+      paddingBottom: shouldShowPadding ? insets.bottom : 0,
+      backgroundColor: paddingColor 
+    }}>
       <GestureHandlerRootView style={{ flex: 1 }}>
         <Slot/>
       </GestureHandlerRootView>
@@ -148,19 +154,16 @@ function RootLayout() {
         options={{
           debug: false,
           resetOnBackground: true,
-          // onResetShareIntent: () =>
-          //   // used when app going in background and when the reset button is pressed
-          //   router.replace({
-          //     pathname: "/",
-          //   }),
         }}
       >
         <KeyboardProvider>
           <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
             <SystemBars style="auto" />
-            <ModalProvider>
-              <AppContent/>
-            </ModalProvider>
+            <SafeAreaProvider>
+              <ModalProvider>
+                <AppContent/>
+              </ModalProvider>
+            </SafeAreaProvider>
           </ThemeProvider>
         </KeyboardProvider>
       </ShareIntentProvider>

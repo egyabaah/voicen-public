@@ -552,3 +552,22 @@ export type TProgressBarProps = {
 export type TAdProviderProps = {
     children: ReactNode; // Accepts React child components
 }
+
+export interface ScannedImage {
+    uri: string;
+    width: number;
+    height: number;
+}
+
+export interface CameraViewProps {
+    onCameraInitialized?: () => void;
+    onImagesScanned: (images: ScannedImage[]) => void;
+    onPreviewMode: () => void;
+}
+
+export interface PreviewViewProps {
+    scannedImages: ScannedImage[];
+    onImagesUpdated: (images: ScannedImage[]) => void;
+    onCameraMode: () => void;
+    onProcess: () => void;
+}
