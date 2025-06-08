@@ -74,6 +74,14 @@ export default function AppLayout() {
                                     }}  
                                 />
                                 <Stack.Screen 
+                                    name="(scanner)"
+                                    options={{ 
+                                        headerShown: false,
+                                        headerTitle: "", 
+                                        headerBackTitle: "Back" 
+                                    }}  
+                                />
+                                <Stack.Screen 
                                     name="web-browser"
                                     options={{ 
                                         headerShown: true,

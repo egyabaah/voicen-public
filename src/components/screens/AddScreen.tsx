@@ -102,6 +102,10 @@ export default function AddScreen() : React.JSX.Element{
         changeAddWebPageModalVisible(true);
       }
 
+      const handleScanPress = async () => {
+        router.replace(Routes.DOCUMENT_SCAN);
+      }
+
       useEffect(()=>{
         if (filePath) {
           let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;

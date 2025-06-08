@@ -4,7 +4,7 @@ import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/
 import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add this line
 import { Session, User } from "@supabase/supabase-js";
 import { ReactNode } from "react";
-import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle } from "react-native";
+import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle, TextStyle } from "react-native";
 import { EntryExitAnimationFunction, BaseAnimationBuilder, SharedValue } from "react-native-reanimated";
 import { TNotesColorObject } from "../components/ui/colors";
 import Book from "../data/wmdb/models/Book";
@@ -559,15 +559,35 @@ export interface ScannedImage {
     height: number;
 }
 
-export interface CameraViewProps {
-    onCameraInitialized?: () => void;
-    onImagesScanned: (images: ScannedImage[]) => void;
-    onPreviewMode: () => void;
+export type CameraViewProps = {
+    onCameraInitialized?: () => void,
+    onImageScanned: (image: ScannedImage) => void,
+    onPreviewMode: () => void,
+    onClose: () => void,
+    scannedImages: ScannedImage[]
 }
 
-export interface PreviewViewProps {
+export type ScannerPreviewScreenProps {
     scannedImages: ScannedImage[];
-    onImagesUpdated: (images: ScannedImage[]) => void;
+}
+
+// Base interface for common props
+export interface BasePreviewProps {
+    scannedImages: ScannedImage[];
+    onUpdateImages: (images: ScannedImage[]) => void;
     onCameraMode: () => void;
     onProcess: () => void;
+}
+
+// Props specific to PreviewView (Grid view)
+export interface PreviewViewProps extends BasePreviewProps {
+    onCropImage: (index: number) => void;
+    onRemoveImage: (index: number) => void;
+}
+
+// Props specific to PreviewParallaxView (Carousel view)
+export interface PreviewParallaxViewProps extends BasePreviewProps {
+    onCropImage: (index: number) => void;
+    onRemoveImage: (index: number) => void;
+    progress: SharedValue<number>;
 }

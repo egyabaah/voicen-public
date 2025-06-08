@@ -20,6 +20,8 @@ export enum Routes {
     INPUTTEXT = "/(app)/input-text",
     ADD = "/(app)/(tabs)/add",
     ADD_LINK = "/(app)/web-browser",
+    DOCUMENT_SCAN = "/(app)/(scanner)/camera",
+    DOCUMENT_SCAN_PREVIEW = "/(app)/(scanner)/preview",
     NOTES = "/(app)/(tabs)/notes",
     LIBRARY = "/(app)/(tabs)/library",
     ONBOARDING = "/auth",
