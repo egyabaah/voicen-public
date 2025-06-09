@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Camera } from 'react-native-vision-camera';
+import { Camera } from 'expo-camera';
 import { useTranslation } from 'react-i18next';
 import { useModal } from '../components/contexts/ModalContext';
 
@@ -13,9 +13,9 @@ export const useCameraPermission = () => {
     }, []);
 
     const requestPermission = async () => {
-        const cameraPermission = await Camera.requestCameraPermission();
-        setHasPermission(cameraPermission === 'granted');
-        return cameraPermission === 'granted';
+        const { status } = await Camera.requestCameraPermissionsAsync();
+        setHasPermission(status === 'granted');
+        return status === 'granted';
     };
 
     const handlePermissionRequest = async () => {

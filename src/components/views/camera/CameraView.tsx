@@ -1,19 +1,21 @@
 import React, { useRef, useState, useEffect, useCallback } from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, GestureResponderEvent } from 'react-native';
-import { Camera, useCameraDevice } from 'react-native-vision-camera';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import { Image, ImageBackground } from 'expo-image';
 import Colors from '../../ui/colors';
 import { useTranslation } from 'react-i18next';
 import { useModal } from '../../contexts/ModalContext';
-import { CameraViewProps, ScannedImage } from '../../../types/props';
+import { CameraViewProps, ScannedImage, ScannedImageSource } from '../../../types/props';
 import { useCameraPermission } from '../../../hooks/useCameraPermission';
 import PreviewButton from './PreviewButton';
 import TopControls from './TopControls';
 import { useIsFocused } from '@react-navigation/native';
 import Animated from 'react-native-reanimated';
 import { TapGestureHandler } from 'react-native-gesture-handler';
+import FileService from '@/src/services/io/FileService';
+import { useIsForeground } from '@/src/hooks/useIsForeground';
+import { CameraView as Camera, CameraType } from 'expo-camera';
 
 const CameraView: React.FC<CameraViewProps> = ({
     onCameraInitialized,
@@ -25,49 +27,51 @@ const CameraView: React.FC<CameraViewProps> = ({
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const camera = useRef<Camera>(null);
-    const [isCameraReady, setIsCameraReady] = useState(false);
+    const isPickerActive = useRef(false);
+    const isCameraReady = useRef(false);
     const [isCameraActive, setIsCameraActive] = useState(true);
-    const [isFrontCamera, setIsFrontCamera] = useState(false);
+    const [facing, setFacing] = useState<CameraType>('back');
     const { hasPermission, handlePermissionRequest } = useCameraPermission();
-    const [flash, setFlash] = useState<'off' | 'on'>('off')
-    const [enableNightMode, setEnableNightMode] = useState(false)
-    const [cameraPosition, setCameraPosition] = useState<'front' | 'back'>('back')
-    const device = useCameraDevice(cameraPosition);
+    const [flash, setFlash] = useState<'off' | 'on'>('off');
 
-    const supportsFlash = device?.hasFlash ?? false
-    const canToggleNightMode = device?.supportsLowLightBoost ?? false
+    // const supportsFlash = device?.hasFlash ?? false
+    // const canToggleNightMode = device?.supportsLowLightBoost ?? false
 
     
     // check if camera page is active
-    const isFocused = useIsFocused()
-    // const isForeground = useIsForeground()
-    const isActive = isFocused 
+    const isFocused = useIsFocused();
+    const isForeground = useIsForeground();
+    const isActive = isFocused && isForeground;
+
+    function toggleCameraFacing() {
+        setFacing(current => (current === 'back' ? 'front' : 'back'));
+    }
 
     const handleFlipCamera = useCallback(async () => {
         const hasCameraPermission = await handlePermissionRequest();
         if (!hasCameraPermission) return;
-        setCameraPosition((p) => (p === 'back' ? 'front' : 'back'))
+        toggleCameraFacing();
     }, [])
     const onFlashPressed = useCallback(() => {
         setFlash((f) => (f === 'off' ? 'on' : 'off'))
     }, [])
 
     //#region Tap Gesture
-    const onFocusTap = useCallback(
-        ({ nativeEvent: event }: GestureResponderEvent) => {
-        if (!device?.supportsFocus) return;
-        camera.current?.focus({
-            x: event.locationX,
-            y: event.locationY,
-        })
-    }, [device?.supportsFocus])
+    // const onFocusTap = useCallback(
+    //     ({ nativeEvent: event }: GestureResponderEvent) => {
+    //     if (!device?.supportsFocus) return;
+    //     camera.current?.focus({
+    //         x: event.locationX,
+    //         y: event.locationY,
+    //     })
+    // }, [device?.supportsFocus])
     
     const onDoubleTap = useCallback(() => {
-        handleFlipCamera();
+        // handleFlipCamera();
     }, [handleFlipCamera])
 
     const handleCameraInitialized = () => {
-        setIsCameraReady(true);
+        isCameraReady.current = true;
         onCameraInitialized?.();
     };
 
@@ -75,17 +79,29 @@ const CameraView: React.FC<CameraViewProps> = ({
         const hasCameraPermission = await handlePermissionRequest();
         if (!hasCameraPermission) return;
 
+        // Using custom directory to be able to cleanup easily later
+        // const photosDir = await FileService.getPhotosDirectory();
+
         try {
-            if (camera.current) {
-                const photo = await camera.current.takePhoto({
+            if (camera.current && isCameraReady.current && isActive) {
+                const photo = await camera.current.takePictureAsync({
                     // enableShutterSound: true,
-                    flash: flash,
+                    // flash: flash,
+                    // path: photosDir,
+                    shutterSound: false,
+                    quality: 0.8
                 });
+
+                // console.log('Captured photo:', photo.orientation);
+                if (!photo) {
+                    throw new Error("Failed to capture photo")
+                }
                 
                 onImageScanned({
-                    uri: `file://${photo.path}`,
+                    uri: photo.uri,
                     width: photo.width,
-                    height: photo.height
+                    height: photo.height,
+                    source: ScannedImageSource.Camera
                 });
             }
         } catch (error) {
@@ -100,8 +116,11 @@ const CameraView: React.FC<CameraViewProps> = ({
     };
 
     const handlePickImage = async () => {
+        if (isPickerActive.current) return;
+        
         try {
-            setIsCameraActive(false); // Pause camera while picking image
+            isPickerActive.current = true;
+            setIsCameraActive(false);
             const result = await launchImageLibraryAsync({
                 mediaTypes: "images",
                 allowsMultipleSelection: true,
@@ -113,13 +132,13 @@ const CameraView: React.FC<CameraViewProps> = ({
                 const newImages = result.assets.map(asset => ({
                     uri: asset.uri,
                     width: asset.width || 0,
-                    height: asset.height || 0
+                    height: asset.height || 0,
+                    source: ScannedImageSource.Gallery
                 }));
                 for (let image of newImages){
                     onImageScanned(image);
                 }
             }
-            setIsCameraActive(true); // Resume camera after picking
         } catch (error) {
             console.error('Error picking image:', error);
             showAlert({
@@ -127,7 +146,9 @@ const CameraView: React.FC<CameraViewProps> = ({
                 message: t('scan.pick_error'),
                 confirmText: 'OK'
             });
-            setIsCameraActive(true); // Ensure camera is active even if pick fails
+        } finally {
+            isPickerActive.current = false;
+            setIsCameraActive(true);
         }
     };
 
@@ -138,18 +159,22 @@ const CameraView: React.FC<CameraViewProps> = ({
     }
 
     return (
-        <Animated.View onTouchEnd={onFocusTap} style={styles.container}>
-            <TapGestureHandler onEnded={onDoubleTap} numberOfTaps={2}>
+        <View style={styles.container}>
+            {/* <TapGestureHandler onEnded={onDoubleTap} numberOfTaps={2}> */}
                 <View style={{height: "100%", width: "100%"}}>
-                    {hasPermission && device ? (
+                    {hasPermission ? (
                         <Camera
                             ref={camera}
                             style={styles.camera}
-                            device={device}
-                            isActive={isActive}
-                            photo={true}
-                            onInitialized={handleCameraInitialized}
-                            outputOrientation='device'
+                            facing={facing}
+                            active={isActive}
+                            mode="picture"
+                            mute={true}
+                            responsiveOrientationWhenOrientationLocked
+                            onCameraReady={handleCameraInitialized}
+                            flash={flash}
+                            // outputOrientation='portrait'
+                            // orientation={'portrait'}
                         />
                     ) : (
                         <View style={[styles.camera, styles.blackScreen]}>
@@ -157,13 +182,13 @@ const CameraView: React.FC<CameraViewProps> = ({
                         </View>
                     )}
                 </View>
-            </TapGestureHandler>
+            {/* </TapGestureHandler> */}
 
             <TopControls
                 onClose={onClose}
                 onFlashToggle={onFlashPressed}
                 flashEnabled={flash === 'on'}
-                supportsFlash={supportsFlash}
+                supportsFlash={true}
             />
 
             <View style={styles.bottomControls}>
@@ -193,7 +218,7 @@ const CameraView: React.FC<CameraViewProps> = ({
                     </TouchableOpacity>
                 </View>
             </View>
-        </Animated.View>
+        </View>
     );
 };
 

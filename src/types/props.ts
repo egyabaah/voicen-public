@@ -553,10 +553,15 @@ export type TAdProviderProps = {
     children: ReactNode; // Accepts React child components
 }
 
+export enum ScannedImageSource  {
+    Camera = 'camera',
+    Gallery = 'gallery'
+}
 export interface ScannedImage {
     uri: string;
     width: number;
     height: number;
+    source: ScannedImageSource;
 }
 
 export type CameraViewProps = {
@@ -567,7 +572,7 @@ export type CameraViewProps = {
     scannedImages: ScannedImage[]
 }
 
-export type ScannerPreviewScreenProps {
+export type ScannerPreviewScreenProps = {
     scannedImages: ScannedImage[];
 }
 
