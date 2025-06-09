@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { useModal } from '../contexts/ModalContext';
 import { router } from 'expo-router';
 import Colors from '../ui/colors';
-import { ScannedImage } from '../../types/props';
+import { ScannedImage, ScannedImageSource } from '../../types/props';
 import PreviewView from '../views/camera/PreviewView';
 import PreviewParallaxView from '../views/camera/PreviewParallaxView';
 import ImageCropPicker from 'react-native-image-crop-picker';
@@ -18,12 +18,17 @@ import { RootState } from '@/src/state/redux/store';
 import { useDispatch, useSelector } from 'react-redux';
 import { Margins } from '../ui/styles/styles';
 import PrimaryButton from '../buttons/PrimaryButton';
-import PressableIcon from '../buttons/PressableIcon';
 import { useSharedValue } from 'react-native-reanimated';
+import { convertImagesToPDF } from '../utils/convertImagesToPDF';
+import { createDefaultBook } from '../utils/bookUtils';
+import FileService from "@/src/services/io/FileService";
+import { DocumentSourceType } from "@/src/types/mimeTypes";
+import { useSync } from '../contexts/SyncContext';
 
 const ScannerPreviewScreen: React.FC = () => {
     const { t } = useTranslation();
     const { showLoading, hideLoading, showAlert } = useModal();
+    const { enqueueFileUpload } = useSync();
     const dispatch = useDispatch();
     const scannedImages = useSelector((state: RootState) => state.scanner.scannedImages);
     const [isGridView, setIsGridView] = useState(false);
@@ -65,11 +70,12 @@ const ScannerPreviewScreen: React.FC = () => {
                 path: image.uri,
                 mediaType: 'photo',
                 cropperToolbarTitle: t('scan.crop_image'),
-                cropperToolbarColor: Colors.light.primaryColor.toString(),
+                cropperToolbarColor: Colors.general.white.toString(),
                 cropperTintColor: Colors.light.primaryColor.toString(),
-                cropperStatusBarColor: Colors.light.primaryColor.toString(),
+                // cropperStatusBarColor: Colors.general.white.toString(),
                 cropperActiveWidgetColor: Colors.light.primaryColor.toString(),
-                cropperToolbarWidgetColor: Colors.light.primaryText.toString(),
+                cropperToolbarWidgetColor: Colors.light.primaryColor.toString(),
+                // hideBottomControls: true,
                 cropperCancelText: t('general.cancel_text'),
                 cropperChooseText: t('general.done_text'),
                 freeStyleCropEnabled: true
@@ -79,13 +85,14 @@ const ScannerPreviewScreen: React.FC = () => {
             updatedImages[index] = {
                 uri: croppedImage.path,
                 width: croppedImage.width,
-                height: croppedImage.height
+                height: croppedImage.height,
+                source: updatedImages[index].source
             };
             // setScannedImages(updatedImages);
             handleImagesUpdated(updatedImages)
         } catch (error: any) {
             if (error.code !== 'E_PICKER_CANCELLED') {
-                console.error('Error cropping image:', error);
+                // console.error('Error cropping image:', error);
                 showAlert({
                     title: t('general.error_text'),
                     message: t('scan.crop_error'),
@@ -121,9 +128,57 @@ const ScannerPreviewScreen: React.FC = () => {
 
         showLoading({ loadingText: t('scan.processing') });
         try {
-            // TODO: Process images and create document
-            dispatch(clearScannedImages());
-            router.replace(Routes.ADD)
+            // Convert images to PDF
+            const pdfPath = await convertImagesToPDF(scannedImages);
+
+            const bookData = await FileService.pickAndMoveDocument(pdfPath);
+            if (!bookData) {
+                throw new Error("Failed to generate PDF file");
+            }
+            bookData.sourceType = DocumentSourceType.SCAN;
+            const book = await createDefaultBook(bookData);
+
+            try {
+                await FileService.deleteFile(pdfPath);
+            } catch (error) {
+                console.error('Error deleting file:', error);
+            }
+
+            if (book) {
+                // Add book to the upload list
+                await enqueueFileUpload(book.id);
+                try {
+                    // Clean ImageCropPicker cache
+                    await ImageCropPicker.clean();
+                } catch (error) {
+                    // console.error('Error cleaning ImageCropPicker cache:', error);
+                }
+
+                // Find and delete expo-camera images directory
+                const cameraImage = scannedImages.find(img => img.source === ScannedImageSource.Camera);
+                if (cameraImage) {
+                    try {
+                        // Get the directory path from the URI
+                        const uriParts = cameraImage.uri.split('/');
+                        const fileName = uriParts.pop(); // Remove the filename
+                        const directoryPath = uriParts.join('/');
+                        console.log("Directory path: ", directoryPath);
+                        
+                        // Delete the entire directory
+                        await FileService.deleteFile(directoryPath + "/");
+                    } catch (error) {
+                        console.error('Error deleting camera images directory:', error);
+                    }
+                }
+
+                // Clear scanned images store
+                dispatch(clearScannedImages());
+                router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
+                // hideLoadingModal();
+                return;
+            } else {
+                throw new Error("Failed to create book");
+            }
         } catch (error) {
             console.error('Error processing images:', error);
             showAlert({
@@ -163,26 +218,6 @@ const ScannerPreviewScreen: React.FC = () => {
 
     return (
         <View style={styles.container}>
-            {/* <TouchableOpacity
-                style={styles.viewToggle}
-                onPress={toggleView}
-            >
-                <MaterialCommunityIcons 
-                    name={isGridView ? "view-carousel" : "grid"} 
-                    size={24} 
-                    color={Colors.light.primaryColor} 
-                />
-            </TouchableOpacity>
-            <TouchableOpacity
-                style={styles.addMoreButton}
-                onPress={handleCameraMode}
-            >
-                <MaterialCommunityIcons 
-                    name="image-plus" 
-                    size={24} 
-                    color={Colors.light.primaryColor} 
-                />
-            </TouchableOpacity> */}
             {isGridView ? (
                 <PreviewView 
                     {...sharedProps} 
