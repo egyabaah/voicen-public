@@ -371,10 +371,13 @@ async function loadNextBatch() {
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
     
     if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 50) {
+      if (chunkEndOffset.current >= (pageCount || 0)) {
+        return;
+      }
       setShowBottomIndicator(true);
       await loadNextPage();
       setTimeout(() => setShowBottomIndicator(false), 400);
-    } else if (contentOffset.y <= 50) {
+    } else if (contentOffset.y <= 50 && chunkStartOffset.current > 0) {
       setShowTopIndicator(true);
       await loadPreviousPage();
       setTimeout(() => setShowTopIndicator(false), 400);
@@ -412,15 +415,22 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
   return (
     <View style={styles.mainView}>
       {showTopIndicator && <ActivityIndicator size="large" color={Colors.light.primaryColor}/>}
-      <CustomWebView
-            source={{html: txtViewerHtml, baseUrl: baseUrl}}
-            uri={uri}
-            script={script}
-            ref={webviewRef}
-            // onLoad={onLoad}
-            onScroll={onScroll}
+      <View style={{flex: 1}}>
+        <CustomWebView
+              source={{html: txtViewerHtml, baseUrl: baseUrl}}
+              uri={uri}
+              script={script}
+              ref={webviewRef}
+              // onLoad={onLoad}
+              onScroll={onScroll}
+          />
+      </View>
+      {showBottomIndicator && <ActivityIndicator 
+        size="large" 
+        color={Colors.light.primaryColor} 
+        style={{position: "absolute", bottom: 120, left: 0, right: 0}}
         />
-      {showBottomIndicator && <ActivityIndicator size="large" color={Colors.light.primaryColor}/>}
+      }
       <View style={styles.playerView}>
         {/* {isLoading && (<ActivityIndicator size="large" color={Colors.light.primaryColor}/>)} */}
         <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>
@@ -433,13 +443,13 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
 
 const styles = StyleSheet.create({
   mainView: {
-    backgroundColor: Colors.general.white,
+    // backgroundColor: Colors.general.white,
     flex: 1,
     // paddingHorizontal: 10,
     height: "100%",
     width: "100%",
-    borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
-    borderTopWidth: 0.7, 
+    borderTopColor: Colors.general.inactiveBorder,
+    borderTopWidth: 1, 
     elevation: -8
   },
   text: {
@@ -449,6 +459,8 @@ const styles = StyleSheet.create({
     // flex: 1
   },
   playerView: {
-    marginTop: 110
+    marginTop: 110,
+    // backgroundColor: "transparent", 
+    width: "100%" 
   }
 })

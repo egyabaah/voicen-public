@@ -38,6 +38,7 @@ import { use } from "i18next";
 import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
 import { useUser } from "../contexts/UserContext";
 import VoiceStore from "@/src/services/VoiceStore";
+import VoicePreference from "@/src/data/wmdb/models/VoicePreference";
 
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
@@ -135,7 +136,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             }
         
             const voiceId = langToLoc[lang]?.rawId;
-            const voicePreference = await VoicePreferenceService.getVoicePreferenceById(voiceId);
+            let voicePreference: VoicePreference | null = null;
+            try {
+                voicePreference = await VoicePreferenceService.getVoicePreferenceById(voiceId);
+            } catch (error) {
+                // console.log("HPC: ", error)
+            }
             
             let cc = SupportedLanguages[langLocCode]?.country_code || "US";
             let voiceWasSet = false;
@@ -418,8 +424,13 @@ const styles = StyleSheet.create({
         // marginTop: 200,
         padding: 10,
         paddingVertical: 5,
-        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
-        borderTopWidth: 0.7,
+        borderColor: Colors.general.inactiveBorder,
+        borderTopWidth: 1,
+        borderTopEndRadius: 12,
+        borderTopStartRadius: 12,
+        borderStartWidth: 1,
+        borderEndWidth: 1
+        // borderEndWidth: 1,
         // elevation: 8
     },
     playPressable: {

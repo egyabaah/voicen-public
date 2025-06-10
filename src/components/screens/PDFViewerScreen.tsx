@@ -4,9 +4,8 @@ import { secStorage } from "@/src/data/rnmmkv/storage";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { Platform, StyleSheet, View } from "react-native";
-import { useMMKVString } from "react-native-mmkv";
 import { toByteArray } from "react-native-quick-base64";
-import WebView, { WebViewMessageEvent } from "react-native-webview";
+import WebView, { WebViewMessageEvent, WebViewNavigation } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
@@ -33,23 +32,19 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const fileLength = useRef<number>();
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
-    const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
+    // const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
+    const [pdfHtml, setPdfHtml] = useState<string>(secStorage.getString(PDF_TEXT_STORAGE_KEY) || "");
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
-    
-    // const isFocused = useIsFocused();
-    // const documentProcessor = ServiceManager.getService("DocumentProcessor");
-    // const webviewService = ServiceManager.getService("WebViewService");
-    // documentProcessor.setWebViewService(webviewService);
-    // documentProcessor.setBookId(bookId);
-    // documentProcessor.setFileType(SupportedMimeTypes.PDF);
-    // documentProcessor.setDocumentUrl(uri);
-    // console.log("SETTING BOOK");
-    // console.log("SETTING WEBVIEW KEY");
+
+    const fetchViewerHtmlAsync = async () => {
+    }
 
     useEffect(() => {
         const documentProcessor = documentProcessorRef.current;
         const webviewService = webviewServiceRef.current;
+        fetchViewerHtmlAsync();
+        // console.log(secStorage.getString(PDF_TEXT_STORAGE_KEY))
     
         documentProcessor.setWebViewService(webviewService);
         documentProcessor.setBookId(bookId);
@@ -152,8 +147,9 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
                 uri={uri}
                 script={script}
                 ref={webviewRef}
+                // onNavigationStateChange={(e: WebViewNavigation)=>{console.log(e)}}
             />
-            <View style={{marginTop: 110}}>
+            <View style={styles.playerView}>
                 <MainPlayerView 
                     ref={mainPlayerRef} 
                     setModalVisible={handleModalVisible} 
@@ -168,8 +164,13 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 const styles = StyleSheet.create({
     mainView: {
         flex: 1, 
-        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
-        borderTopWidth: 0.7, 
+        borderTopColor: Colors.general.inactiveBorder,
+        borderTopWidth: 1, 
         elevation: -8
+    },
+    playerView: {
+        marginTop: 110,
+        // backgroundColor: "transparent", 
+        width: "100%" 
     }
 })
