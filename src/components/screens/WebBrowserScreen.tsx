@@ -38,7 +38,15 @@ export default function WebBrowserScreen() {
     const { showLoading, hideLoading, showAlert } = useModal()
     const { enqueueFileUpload } = useSync()
 
-    const [url, setUrl] = useState(initialUrl || DEFAULT_URL);
+    const formatUrl = (rawUrl: string) => {
+        let formattedUrl = rawUrl.trim();
+        if (!formattedUrl.startsWith('http://') && !formattedUrl.startsWith('https://')) {
+            formattedUrl = `https://${formattedUrl}`;
+        }
+        return formattedUrl;
+    }
+
+    const [url, setUrl] = useState(formatUrl(initialUrl) || DEFAULT_URL);
     const [inputUrl, setInputUrl] = useState(initialUrl || DEFAULT_URL);
     const [canGoBack, setCanGoBack] = useState(false);
     const [canGoForward, setCanGoForward] = useState(false);
@@ -110,12 +118,15 @@ export default function WebBrowserScreen() {
         setLoading(false);
     }
 
+    const onOpenWindow = (targetUrl: string) => {
+        setUrl(targetUrl);
+    }
+
+    
+
     const handleUrlSubmit = () => {
-        dismissKeyboard()
-        let formattedUrl = inputUrl.trim();
-        if (!formattedUrl.startsWith('http://') && !formattedUrl.startsWith('https://')) {
-            formattedUrl = `https://${formattedUrl}`;
-        }
+        dismissKeyboard();
+        const formattedUrl = formatUrl(inputUrl.trim());
         setUrl(formattedUrl);
     };
 
@@ -247,6 +258,7 @@ export default function WebBrowserScreen() {
                 onError={handleLoadError}
                 onLoadProgress={onLoadProgress}
                 onMessage={onMessageHandler}
+                onOpenWindow={onOpenWindow}
             />
             <Pressable style={styles.bottomViewContainer} onPress={dismissKeyboard}>
                 {/* Loading Bar */}

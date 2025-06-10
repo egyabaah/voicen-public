@@ -3,6 +3,7 @@ import { handleMessageEvent } from '@/src/services/webview/webviewMessageHandler
 import { TCustomWebViewProps } from '@/src/types/props';
 import React, { forwardRef, useCallback } from 'react';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
+import { WebViewOpenWindowEvent } from 'react-native-webview/lib/WebViewTypes';
 
 
 
@@ -16,7 +17,9 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
   onLoadStart, 
   onLoadEnd, 
   onLoadProgress, 
-  onError }, ref) => {
+  onError,
+  onOpenWindow 
+}, ref) => {
     const documentProcessor = ServiceManager.getService("DocumentProcessor");
     const webviewService = ServiceManager.getService("WebViewService");
 
@@ -54,6 +57,10 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
         // console.log("NEW MESSAGE")
         handleMessageEvent(event, documentProcessor, webviewService)
     }, [documentProcessor, webviewService, script]);
+    const defaultOnOpenWindow = useCallback((event: WebViewOpenWindowEvent) => {
+        onOpenWindow?.(event.nativeEvent.targetUrl);
+        return false;
+    }, [onOpenWindow])
     return (
         <WebView
             source={source}
@@ -74,6 +81,8 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
             onLoadEnd={onLoadEnd}
             onLoadProgress={onLoadProgress}
             onScroll={onScroll}
+            useWebView2={true}
+            onOpenWindow={onOpenWindow ? defaultOnOpenWindow : undefined}
             ref={ref}
             {...conditionalProps}
         />

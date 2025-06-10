@@ -421,7 +421,8 @@ export type TCustomWebViewProps = {
     onLoadStart?: (event: WebViewNavigationEvent) => void;
     onLoadEnd?: (event: WebViewNavigationEvent | WebViewErrorEvent) => void;
     onLoadProgress?: (event: WebViewProgressEvent) => void;
-    onError?: (event: WebViewErrorEvent) => void
+    onError?: (event: WebViewErrorEvent) => void;
+    onOpenWindow?: (targetUrl: string) => void;
 }
 
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
