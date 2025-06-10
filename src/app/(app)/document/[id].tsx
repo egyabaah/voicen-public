@@ -9,13 +9,17 @@ import Book from '@/src/data/wmdb/models/Book';
 import { BookFields } from '@/src/data/wmdb/enums/ModelFields';
 import { MimeTypes } from '@/src/types/mimeTypes';
 import { useMMKVString } from 'react-native-mmkv';
-import { CURRENT_BOOK_ID_STORAGE_KEY } from '@/src/components/others/constants';
+import { CURRENT_BOOK_ID_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY } from '@/src/components/others/constants';
 import storage from '@/src/data/rnmmkv/storage';
 import ServiceManager from '@/src/services/ServiceManager';
 import FileService from '@/src/services/io/FileService';
 import { useSync } from '@/src/components/contexts/SyncContext';
 import { useModal } from '@/src/components/contexts/ModalContext';
 import { useTranslation } from 'react-i18next';
+import initializePlayersAsync from '@/src/services/playback/initializeEngines';
+import { AppDispatch, RootState } from '@/src/state/redux/store';
+import { useDispatch, useSelector } from 'react-redux';
+import { initializeTrackPlayer } from '@/src/state/redux/player/playerSlice';
 
 export default function DocumentViewer() {
   const { id } = useLocalSearchParams();  // Get dynamic document ID from URL
@@ -30,6 +34,10 @@ export default function DocumentViewer() {
 
 
   const [book, setBook] = useState<Book | null>(null);
+
+  const dispatch = useDispatch<AppDispatch>();
+
+  const isPlayerInitialized = useSelector((state: RootState) => state.player.isTrackPlayerInitialized);
 
 
   function showLoadingModal() {
@@ -89,10 +97,39 @@ export default function DocumentViewer() {
       setCurrentBook(bookId);
     }
   };
+
+  const initializePlayers = async () => {
+    try {
+        if (!isPlayerInitialized) {
+          dispatch(initializeTrackPlayer());
+        }
+    } catch (error) {
+        console.error('Error initializing TTS:', error);
+        // Reset the flag if initialization fails
+        throw error;
+    }
+  };
+
+  
   // Fetch the book data using the bookId (from your BookService)
   useEffect(() => {
-    showLoadingModal();
-    fetchBook();
+    const initialize = async () => {
+        try {
+            showLoadingModal();
+            // Wait for both initialization and book fetch to complete
+            await Promise.all([
+                initializePlayers(),
+                fetchBook()
+            ]);
+        } catch (error) {
+            console.error('Error during initialization:', error);
+            // Handle initialization error (e.g., show error message)
+        } finally {
+            hideLoading();
+        }
+    };
+
+    initialize();
   }, [bookId]);
 
   // Function to update last read page

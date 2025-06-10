@@ -8,7 +8,7 @@ import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SystemBars } from "react-native-edge-to-edge";
 import { useColorScheme } from '@/src/hooks/useColorScheme';
 import { Provider, useDispatch, useSelector } from 'react-redux';
-import { RootState, store } from '@/src/state/redux/store';
+import { AppDispatch, RootState, store } from '@/src/state/redux/store';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { supabase } from '@/src/services/supabase/supabase';
 import { setAuthState } from '@/src/state/redux/auth/authSlice';
@@ -25,6 +25,7 @@ import shareIntentHandler from '../components/utils/shareIntentHandler';
 import { useNetInfo } from '@react-native-community/netinfo';
 import { ModalProvider } from '../components/contexts/ModalContext';
 import { SafeAreaProvider, useSafeArea } from '../components/contexts/SafeAreaContext';
+import { initializeTrackPlayer } from '../state/redux/player/playerSlice';
 
 
 
@@ -50,12 +51,15 @@ Sentry.init({
 
 
 function AppContent() : React.JSX.Element {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch<AppDispatch>();
   const userSession = useSelector((state: RootState) => state.auth.session);
   const { hasShareIntent, shareIntent, resetShareIntent } = useShareIntentContext();
   const isConnected = useNetInfo().isConnected;
   const insets = useSafeAreaInsets();
   const { shouldShowPadding, paddingColor } = useSafeArea();
+  useEffect(() => {
+    dispatch(initializeTrackPlayer());
+  }, [dispatch]);
   useEffect(() => {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
@@ -127,9 +131,11 @@ function RootLayout() {
     if (loaded) {
       SplashScreen.hideAsync();
       initializeStorage();
-      initializePlayersAsync();
+      // initializePlayersAsync();
     }
   }, [loaded]);
+
+  
 
   useEffect(() => {
 

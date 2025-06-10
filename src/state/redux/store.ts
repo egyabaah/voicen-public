@@ -1,13 +1,15 @@
 import { configureStore } from "@reduxjs/toolkit";
 import authReducer from "./auth/authSlice";
 import scannerReducer from "./scanner/scannerSlice";
+import playerReducer from "./player/playerSlice";
 import currentHighlightMarkerSliceReducer from "./highlightMarker/highlightMarkerSlice";
 
 export const store = configureStore({
     reducer: {
         auth: authReducer,
         currentHighlightMarker: currentHighlightMarkerSliceReducer,
-        scanner: scannerReducer
+        scanner: scannerReducer,
+        player: playerReducer
     }
 })
 

@@ -44,8 +44,7 @@ export const TrackPlayerPlaybackService = async function (){
     // TrackPlayer.addEventListener(Event.PlaybackState, (event: PlaybackEvent)=>{})
 }
 
-export const DefaultAudioServiceBehaviour =
-  AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification;
+// export const DefaultAudioServiceBehaviour = AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification;
 export async function setupTrackPlayer(){
     try {
         
@@ -54,7 +53,7 @@ export async function setupTrackPlayer(){
         // console.log(`######################################\n${nm}\n##############################################################`)
         await TrackPlayer.updateOptions({
             android: {
-                appKilledPlaybackBehavior: DefaultAudioServiceBehaviour,
+                appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
             },
             // Media controls capabilities
             capabilities: [
@@ -86,6 +85,7 @@ export async function setupTrackPlayer(){
             // nextIcon: require('../../assests/images/onb2.png'),
             color:  0xFFFFFFFF, // ARGB6,
             progressUpdateEventInterval: 0.2,
+            
         
             // Icons for the notification on Android (if you don't like the default ones)
             // playIcon: require('./play-icon.png'),
