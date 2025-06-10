@@ -1,16 +1,15 @@
-
 import { FunctionsHttpError, RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import { supabase } from '../../supabase/supabase';
-import { TGenerateCloudTTSOptions, TGenerateCloudTTSPosition, TGenerateCloudTTSResult } from '@/src/types/types';
-import axios, { CancelTokenSource } from 'axios';
+import { TGenerateCloudTTSOptions, TGenerateCloudTTSPosition, TGenerateCloudTTSResult, TTTSError } from '@/src/types/types';
 import { downloadTtsFromSupabase } from '../../io/TtsDownloader';
-import Queue from '@/src/data-structures/Queue';
 import StorageService from '../../storage/StorageService';
 import FileService from '../../io/FileService';
-import { TTS_BUCKET } from '@/src/components/others/constants';
 
 // Type for timeout IDs (adjust if necessary for your environment)
 type TimeoutId = number | NodeJS.Timeout;
+
+const MAX_RETRIES = 3;
+const BASE_DELAY = 1000; // 1 second base delay
 
 export class CloudTTSDownloaderService {
     static instance: CloudTTSDownloaderService | null = null;
@@ -505,15 +504,92 @@ export class CloudTTSDownloaderService {
         return downloadPromise; // Return the promise
     } // End downloadTTS
 
+    private async retry(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition, retryCount: number) {
+        const delay = BASE_DELAY * Math.pow(2, retryCount);
+        console.log(`Retrying TTS generation in ${delay}ms (attempt ${retryCount + 1}/${MAX_RETRIES})`);
+        await new Promise(resolve => setTimeout(resolve, delay));
+        return this.generateTTSWithRetry(body, position, retryCount + 1);
+    }
+
+    private async generateTTSWithRetry(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition, retryCount: number = 0): Promise<{ result: TGenerateCloudTTSResult, errorDisplayKey?: string }> {
+        try {
+            const { data: functionData, error: errorData } = await supabase.functions.invoke<TGenerateCloudTTSResult>('generate-tts', {
+                body: body
+            });
+
+            if (errorData) {
+                // console.error("Supabase function invocation error:", errorData);
+                if (errorData instanceof FunctionsHttpError) {
+                    const errorMessage = await errorData.context.json();
+                    // console.log("Error Data: ", errorMessage.code);
+                    // console.warn("Function HTTP Error:", errorMessage);
+                    
+                    // Check if this is a known error that shouldn't be retried
+                    const errorDisplayKey = this.handleTtsError(errorMessage.details || "");
+                    if (errorDisplayKey) {
+                        // console.log("Error display: ", errorDisplayKey)
+                        const ttsError: TTTSError = {
+                            error: new Error("CGTSEFE01: " + JSON.stringify(errorMessage)),
+                            errorDisplayKey
+                        };
+                        throw ttsError;
+                    } else {
+                        // If we get here, it's an unknown error and we should retry if possible
+                        if (retryCount < MAX_RETRIES) {
+                            return this.retry(body, position, retryCount);
+                        }
+                        const ttsError: TTTSError = {
+                            error: new Error("CGTSEFE01: " + JSON.stringify(errorMessage)),
+                            errorDisplayKey: "tts.unknown_error"
+                        };
+                        throw ttsError;
+                    }
+                    
+                } else {
+                    // console.log("Error Data: ", errorData);
+                    // For non-HTTP errors, retry if possible
+                    if (retryCount < MAX_RETRIES) {
+                        return this.retry(body, position, retryCount);
+                    }
+                    const ttsError: TTTSError = {
+                        error: new Error("Unknown error occurred during TTS generation: " + errorData.message),
+                        errorDisplayKey: "tts.no_internet_connection"
+                    };
+                    throw ttsError;
+                }
+            }
+
+            if (!functionData || !functionData.detail) {
+                // For invalid response, retry if possible
+                if (retryCount < MAX_RETRIES) {
+                    return this.retry(body, position, retryCount);
+                }
+                const ttsError: TTTSError = {
+                    error: new Error("No detail received from TTS generation function."),
+                    errorDisplayKey: "tts.no_internet_connection"
+                };
+                throw ttsError;
+            }
+
+            return { result: functionData };
+        } catch (error) {
+            // If we've exhausted retries or hit a known error, propagate the error
+            // if (retryCount >= MAX_RETRIES || (error instanceof Error && error.message.startsWith("CGTSEFE01"))) {
+                throw error;
+            // }
+            // For unexpected errors, retry if possible
+            // return this.retry(body, position, retryCount);
+        }
+    }
 
     public async generateTTS(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition): Promise<string> {
         // console.log("Adding..................") // Keep if useful
         // const filename = `${body.text.substring(0, 10)}_${position.marker.sentenceIndex}.ogg`; // Or generate a more robust temporary filename/ID if needed before getting real one
 
         return new Promise(async (resolve, reject) => {
-            // --- Early Cache Check ---
             try {
-                 if (StorageService.getInstance().isSentenceAudioSaved(position.bookId, body.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex)) {
+                // --- Early Cache Check ---
+                if (StorageService.getInstance().isSentenceAudioSaved(position.bookId, body.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex)) {
                     const audioFilePath = StorageService.getInstance().getSentenceAudioFilePath(position.bookId, body.voiceModel, position.marker.pageIndex, position.marker.sentenceIndex);
                     const jsonFilePath = audioFilePath?.replace(/\.(ogg|m4a|caf)$/, ".json");;
                     if (audioFilePath && jsonFilePath && await FileService.exists(audioFilePath) && await FileService.exists(jsonFilePath)) {
@@ -522,34 +598,15 @@ export class CloudTTSDownloaderService {
                         position.marker.jsonPath = jsonFilePath;
                         return resolve(audioFilePath);
                     }
-                 }
+                }
             } catch(cacheError) {
-                 console.error("Error during pre-generation cache check:", cacheError);
-                 // Continue to generation attempt
+                console.error("Error during pre-generation cache check:", cacheError);
+                // Continue to generation attempt
             }
             // --- ---
 
             try {
-                const { data: functionData, error: errorData } = await supabase.functions.invoke<TGenerateCloudTTSResult>('generate-tts', {
-                    body: body
-                });
-
-                if (errorData) { /* Handle function errors as before */
-                    console.error("Supabase function invocation error:", errorData);
-                     if (errorData instanceof FunctionsHttpError) {
-                        const errorMessage = await errorData.context.json();
-                        console.warn("Function HTTP Error:", errorMessage);
-                        return reject(new Error("DASEFE02: " + JSON.stringify(errorMessage)));
-                     } else {
-                        return reject(new Error("Unknown error occurred during TTS generation: " + errorData.message));
-                    }
-                 }
-                if (!functionData || !functionData.detail) { /* Handle invalid response */
-                    return reject(new Error("No detail received from TTS generation function."));
-                 }
-
-                const result: TGenerateCloudTTSResult = functionData;
-                // console.log("generateTTS result:", result);
+                const { result, errorDisplayKey } = await this.generateTTSWithRetry(body, position);
 
                 // --- Sync Case ---
                 if (result.detail.endsWith(".ogg")) {
@@ -567,7 +624,7 @@ export class CloudTTSDownloaderService {
                     // Use centralized handlers indirectly via downloadTTS resolving/rejecting
                     this.downloadTTS(remotePath).then(localPath => {
                         if (!localPath) { // Should not happen if downloadTTS rejects properly
-                             this.handleDownloadFailure(new Error("Immediate download failed, no path."), actualFilename);
+                            this.handleDownloadFailure(new Error("Immediate download failed, no path."), actualFilename);
                         } else {
                             // Success is handled when downloadTTS resolves the promise we set above
                             // console.log(localPath)
@@ -575,8 +632,8 @@ export class CloudTTSDownloaderService {
                             // console.log(`Immediate download promise resolved for ${actualFilename}`);
                         }
                     }).catch(err => {
-                         // Failure is handled when downloadTTS rejects the promise we set above
-                         console.error(`Immediate download failed for ${actualFilename}: ${err}`);
+                        // Failure is handled when downloadTTS rejects the promise we set above
+                        console.error(`Immediate download failed for ${actualFilename}: ${err}`);
                     });
 
                 // --- Async Case ---
@@ -595,11 +652,40 @@ export class CloudTTSDownloaderService {
                     // The promise will resolve/reject later via handleDownloadSuccess/Failure called from subscription logic
                 }
 
-            } catch (err) {
-                console.error("Exception during generateTTS function call/processing:", err);
-                reject(err); // Reject the main promise
+            } catch (error: any) {
+                console.error("Exception during generateTTS function call/processing:", error);
+                // Pass the error with display key back to the caller
+                const ttsError: TTTSError = {
+                    error: error.error || error,
+                    errorDisplayKey: error.errorDisplayKey || "tts.no_internet_connection"
+                };
+                reject(ttsError);
             }
         }); // End of outer Promise
     } // End generateTTS
+
+    private handleTtsError(errorDetails?: string): string | null {
+        const code = errorDetails?.split(":")[0].toUpperCase(); // Extract error code (e.g., SGAC00)
+        switch (code) {
+            case "SGAC00":
+                return "tts.subscription_premium_required"; // "You need a premium subscription to access this voice."
+            case "GAC01":
+                return "tts.coins_insufficient"; // "You're out of TTS coins. Please subscribe or wait for renewal."
+            case "GRC01":
+                return "tts.characters_insufficient"; // "Not enough character quota left. Consider upgrading your plan."
+            case "RIF01":
+                return "tts.invalid_voice_model"; // "Unknown voice model provided."
+            case "RIF02":
+                return "tts.text_empty"; // "Text input cannot be empty."
+            case "GTTS00":
+            case "GAC00":
+            case "GRC00":
+                return "tts.generation_failed"; // "There was a problem generating the speech. Please try again later."
+            case "RAT00":
+                return "tts.generation_failed"; // "Token reduction failed. Please contact support."
+            default:
+                return null; // Fallback for unknown issues
+        }
+    }  
 
 } // End Class

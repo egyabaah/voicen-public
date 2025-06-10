@@ -6,5 +6,6 @@ export  enum EventEmitterEvents {
     MPF_SCRIPT_LOADED = "scriptLoaded",
     SPEED_CHANGED = "speedChanged",
     BOOK_COMPLETED = "bookCompleted",
-    GO_TO_PAGE = "goToPage"
+    GO_TO_PAGE = "goToPage",
+    TTS_ERROR = 'tts_error'
 }

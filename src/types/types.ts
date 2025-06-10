@@ -133,6 +133,11 @@ export type TWordBoundary = {
     boundaryType: "SentenceBoundary" | "WordBoundary";
 }
 
+export type TTTSError = {
+    error: Error;
+    errorDisplayKey: string;
+}
+
 // export type CustomPlayBackState = {
 //     state: "playing" | "paused" | "buffering"
 // }

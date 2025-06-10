@@ -61,7 +61,7 @@ export default function DefaultAlertDialog({
                         />
                     )}
                     <PrimaryButton
-                        labelText={confirmText || t("modal.ok_text")}
+                        labelText={confirmText || t("general.ok_text")}
                         onPress={handleConfirm}
                         marginTop={0}
                         marginBottom={0}

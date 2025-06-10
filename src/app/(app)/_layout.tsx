@@ -15,11 +15,11 @@ import { StyleSheet } from "react-native";
 import { useSelector } from "react-redux";
 import { HeaderBackButton } from "@react-navigation/elements";
 import { UserProvider } from "@/src/components/contexts/UserContext";
-// import { UserProvider } from "@/src/components/contexts/UserContext";
+import TtsErrorAlertHandler from "@/src/components/utils/TtsErrorAlertHandler";
 
 export default function AppLayout() {
-    const session = useSelector((state: RootState) => state.auth.session)
-    const { t } = useTranslation();
+    const session = useSelector((state: RootState) => state.auth.session);
+    // const { t } = useTranslation();
 
     if (!session) {
         // On web, static rendering will stop here as the user is not authenticated
@@ -29,7 +29,15 @@ export default function AppLayout() {
 
 
     const NavigateToHomeBackButton = () => {
-        return <HeaderBackButton onPress={()=>router.replace(Routes.HOME)}/>
+        return <HeaderBackButton onPress={()=>{
+            console.log("Back pressed")
+            // router.replace(Routes.HOME)
+            if (router.canGoBack()) {
+                router.back();
+            } else {
+                router.replace(Routes.HOME);
+            }
+        }}/>
     }
 
 
@@ -37,6 +45,7 @@ export default function AppLayout() {
     return (
         <DatabaseProvider database={database}>
             <UserProvider>
+                <TtsErrorAlertHandler />
                 <SheetProvider>
                     <AdProvider>
                         <SyncProvider>

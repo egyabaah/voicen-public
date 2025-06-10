@@ -1,7 +1,7 @@
 import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUpdatedEvent, PlaybackState, RepeatMode, State, Track } from '@weights-ai/react-native-track-player';
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
-import { TProgressEvent, TSentenceDetail, TSentenceLocation, TWordBoundary } from '../../../types/types';
+import { TProgressEvent, TSentenceDetail, TSentenceLocation, TTTSError, TWordBoundary } from '../../../types/types';
 import { periodTrack, silentTrack } from '../../../components/others/constants';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
 import { PlaybackStatus } from '../interface/IPlaybackEngine';
@@ -23,6 +23,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     private currentWordBoundary: TWordBoundary | null = null;
     private lastHandledTrackUrl: null | string = null;
     private lastHandledIndex: null | number = null;
+    private cloudTTSDownloader: CloudTTSDownloaderService = CloudTTSDownloaderService.getInstance();
 
     // --- Queue State ---
     // Queue for sentence details waiting for TTS generation and adding to TrackPlayer
@@ -235,7 +236,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                     
                 }
             } catch (error) {
-                console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
+                // console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
+                this.sentenceProcessingQueue.clear()
                 break;
                 // this.sentenceProcessingQueue.clear();
                 // Decide how to handle errors: skip sentence, stop playback, etc.
@@ -246,22 +248,26 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // console.log("Sentence processing queue is empty.");
         this.isProcessingSentenceQueue = false;
 
-         // Check if we hit the end and need to add a final marker
-         if (this.isEndOfBook && this.isPlaying) {
-             // Optional: Add a final silent track or marker to signal completion?
-            console.log("Reached end of book during processing.");
-         }
+        // Check if we hit the end and need to add a final marker
+        if (this.isEndOfBook && this.isPlaying) {
+            // Optional: Add a final silent track or marker to signal completion?
+        console.log("Reached end of book during processing.");
+        }
     }
 
     private async processSentence(sentenceDetail: TSentenceDetail) {
         try {
-
             const utteranceMarker = super.enqueueUtteranceMarker(sentenceDetail);
                 // Enqueue the marker *before* await, using data from sentenceDetail
                 // This marker is used for UI highlighting and tracking progress
                 if (!utteranceMarker) {
                     console.error("Failed to enqueue base utterance marker for sentence:", sentenceDetail.sentenceIndex);
-                    return; // Cannot proceed without the base marker
+                    const ttsError: TTTSError = {
+                        error: new Error("CGTSEFE01: " + "Utterance marker addition failed"),
+                        errorDisplayKey: "tts.unknown_error"
+                    };
+                    throw ttsError;
+                    // return; // Cannot proceed without the base marker
                 }
                 // console.log("Adding..................");
                 // if (utteranceMarker.pageIndex) {
@@ -272,7 +278,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 }
                 // console.log(sentenceDetail);
                 // For TrackPlayer, we'll handle the actual playback in the play method
-                const localAudioPath = await CloudTTSDownloaderService.getInstance().generateTTS(
+                const localAudioPath = await this.cloudTTSDownloader.generateTTS(
                     {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-GB'}, 
                     {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
                 );
@@ -280,13 +286,6 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // console.log("Local Path: ", localAudioPath)
                 const track: Track = {
                     url: `file://${localAudioPath}`, // Ensure correct format for local files
-                    // title: `Sentence ${utteranceMarker.pageIndex}-${utteranceMarker.sentenceIndex}`, // Example title
-                    // artist: 'Voicen', // Example artist
-                    // Include utteranceMarker details for easy retrieval in events if needed
-                    // Note: Not all fields might be standard Track props, check library docs
-                    // You might need to store a mapping elsewhere if you need the full marker later
-                    // Alternatively, use `TrackPlayer.getActiveTrack()` and map its index back to `readyUtteranceMarkers`
-                    // Let's keep it simple for now.
                     title: 'Voicen',
                     artist: 'Voicen App',
                     album: 'Voicen App',
@@ -306,8 +305,13 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 
                 // console.log(`Added track to TrackPlayer for sentence: ${utteranceMarker.sentenceIndex}`);
                 // console.log("Added sentence to utterance markers", utteranceMarker);
-        } catch (error) {
-            console.log("Error: ", error)
+        } catch (error: any) {
+            // console.log("Error: ", error)
+            if (error.errorDisplayKey) {
+                eventEmitter.emit(EventEmitterEvents.TTS_ERROR, error.errorDisplayKey);
+                await this.stop();
+            }
+            throw error; // Re-throw to be caught by startSentenceQueueProcessing
         }
     }
 
