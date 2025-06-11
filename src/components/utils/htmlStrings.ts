@@ -3,7 +3,15 @@ export const txtViewerHtml = `
         <head>
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <style>
-                body { font-family: Arial, sans-serif; line-height: 1.6; padding: 0px 0px 50px; background-color: white; }
+                body { 
+                  font-family: Arial, 
+                  sans-serif; 
+                  line-height: 1.6; 
+                  /* padding: 0px 0px 160px; */
+                  padding: 0px 0px 50px; 
+                  background-color: #f2f2ef; 
+                  margin: 0
+                }
                 /* Apply to the parent container or the <span> elements */
                 .container {
                     width: 100%;
@@ -12,7 +20,6 @@ export const txtViewerHtml = `
                     position: absolute
                 }
                 .container>div {
-                  // display: inline;
                   display: block;
                 }
 
@@ -42,6 +49,13 @@ export const txtViewerHtml = `
                 } 
                 .disabled{pointer-events: auto;}
                 .vcnselectedsen{border-radius: 0;background-color: #d5e6f5;   border-radius: 2px}
+                .page {
+                  /* min-height: calc(100vh - 120px); */
+                  min-height: calc(100vh - 10px);
+                  background-color: white;
+                  padding-left: 8px;
+                  padding-right: 8px;
+                }
 
             </style>
         </head>
