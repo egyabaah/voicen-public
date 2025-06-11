@@ -14,7 +14,7 @@ import Divider from "../utils/Divider";
 import Animated from "react-native-reanimated";
 import { LegendList, LegendListRenderItemProps } from "@legendapp/list";
 
-const positionMapper = [3, 2, 1]
+const positionMapper = [1, 2, 3]
 const BATCH_SIZE = 3;
 export default function ListCardView(props: TListCardViewProps): React.JSX.Element {
     const [data, setData] = useState<Book[]>([]);
@@ -32,7 +32,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                 uri={item[BookFields.LOCAL_PATH]}
                 remoteUrl={item[BookFields.REMOTE_URL]}
                 // isLastItem={index === data.length - 1}
-                position={index}
+                position={index < 4 ? 0 : positionMapper[index%3]}
                 // isFirstItem={index === 0}
                 bookId={item.id}
             />

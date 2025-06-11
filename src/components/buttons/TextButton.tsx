@@ -2,15 +2,18 @@ import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import Colors from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import RippleEffectView from "../utils/RippleEffectView";
 import { TButtonProps } from "../../types/props";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 
 export default function TextButton(props: TButtonProps) : React.JSX.Element {
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
+        // onPressInAnimation();
         setIsPressedIn(true);
     }
     function handlePressOut(){
+        // onPressOutAnimation();
         setIsPressedIn(false);
     }
     return (
@@ -18,7 +21,8 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
             onPressIn={handlePressIn}  
             onPressOut={handlePressOut}
             style={[
-                styles.mainView,
+                styles.container,
+                styles.pressable,
                 {
                     // width: props.width??"100%",
                     marginTop: props.marginTop ?? Margins.xl,
@@ -38,10 +42,6 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
             disabled={props.disabled}
             hitSlop={props.hitSlop ?? 5}
         >
-            {/* <RippleEffectView isPressedIn={isPressedIn} color={Colors.light.primaryColor}/> */}
-            {/* <View style={[
-                styles.textView, 
-            ]}> */}
                 <Text style={[
                     styles.buttonText,
                     {color: isPressedIn ? props.textColor??Colors.light.primaryColor : props.textColor??Colors.general.black  }
@@ -53,18 +53,22 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
 }
 
 const styles = StyleSheet.create({
-    mainView: {
-        // width: "100%",
+    container: {
         height: 40,
         borderRadius: 20,
+        marginVertical: Margins.xl,
+        overflow: "hidden",
+
+    },
+    pressable: {
+        // width: "100%",
+        
         // backgroundColor: Colors.light.primaryColor,
         justifyContent: "center",
-        marginVertical: Margins.xl,
         // borderColor: Colors.light.primaryColor,
         // borderWidth: 1,
         // backgroundColor: Colors.general.white,
         // elevation: 1,
-        overflow: "hidden",
         alignSelf: "center"
     },
     buttonText: {

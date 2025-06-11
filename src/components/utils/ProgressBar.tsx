@@ -40,7 +40,7 @@ export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Ele
         // progressValueAnim.setValue(0);
         Animated.timing(progressValueAnim, {
             toValue: value,
-            duration: 1000,
+            duration: 300,
             useNativeDriver: false,
         }).start() 
         

@@ -2,24 +2,28 @@ import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
 import Colors from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import RippleEffectView from "../utils/RippleEffectView";
 import { TBottomSheetButtonProps} from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import { Pressable } from "react-native-gesture-handler";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import Animated from "react-native-reanimated";
 
 export default function BottomSheetButton(props: TBottomSheetButtonProps) : React.JSX.Element {
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     return (
-        <View
+        <Animated.View
             style={[
-                styles.mainView,
+                styles.container,
                 {
                     width: props.width??100,
                     marginTop: props.marginTop ?? Margins.xl,
@@ -29,7 +33,8 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                     marginLeft: props.marginLeft ?? 0,
                     marginRight: props.marginRight ?? 0,
 
-                }
+                },
+                pressableAnimatedStyle
             ]}
         >
 
@@ -37,42 +42,39 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                 onPressIn={handlePressIn}  
                 onPressOut={handlePressOut}
                 style={[
-                    styles.pressableView
+                    styles.pressableView,
                 ]}
                 onPress={props.onPress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
             >
-                
-                {props.rippleDuration === 0 ? null :
-                    <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 400}/>
-                }
                 <View style={[
-                    styles.textView, 
+                    styles.textView,
                 ]}>
                     <Text style={[
                         styles.buttonText,
                         {
                             color: props.isActive? Colors.general.white : Colors.light.subtitleText
-                        }
-                        // {color: isPressedIn ? Colors.general.white : Colors.general.black }
-
-                        ]}>{props.labelText}</Text>
-                        {props.iconName?
-                            (
-                                props.materialCommunity ? 
-                                <MaterialCommunityIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
-                                :
-                                <MaterialIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
-                            )
-                            : null
-                        }
+                        },
+                    ]}>{props.labelText}</Text>
+                    {props.iconName?
+                        (
+                            props.materialCommunity ? 
+                            <MaterialCommunityIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
+                            :
+                            <MaterialIcon name={props.iconName!!} iconColor={props.iconColor} size={props.iconSize} style={[styles.icon, props.iconStyle]}/>
+                        )
+                        : null
+                    }
                 </View>
             </Pressable>
-        </View>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    mainView: {
+    container: {
         // width: 150,
         height: 40,
         borderRadius: 20,

@@ -4,6 +4,7 @@ import { ActivityIndicator, Modal, StyleSheet, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PressableIcon from "../buttons/PressableIcon";
 import Colors from "../ui/colors";
+import Animated from "react-native-reanimated";
 
 export default function LoadingModal({visible, changeVisibility, onDismissModal, disableClosePressable, loadingText}: TLoadingModalProps): React.JSX.Element {
     // const [visible, setVisible] = useState<boolean>(true)
@@ -26,15 +27,20 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
                 transparent={true}
             >
                 <View style={[styles.mainView]}>
-                    {!disableClosePressable && (<View style={[styles.closeView, {paddingTop: insets.top, paddingBottom: insets.bottom}]}>
-                        <PressableIcon 
-                            iconName={"close"} 
-                            iconSize={30} 
-                            iconColor={"black"} 
-                            onPress={dismissModal}
-                            hitSlop={20}
-                        />
-                    </View>)}
+                    {!disableClosePressable && (
+                        <Animated.View 
+                            style={[styles.closeView, 
+                            {paddingTop: insets.top, paddingBottom: insets.bottom}
+                        ]}>
+                            <PressableIcon 
+                                iconName={"close"} 
+                                iconSize={30} 
+                                iconColor={"black"} 
+                                onPress={dismissModal}
+                                hitSlop={20}
+                            />
+                        </Animated.View>
+                    )}
                     <View style={styles.loadingContainer}>
                         <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
                         <Text style={styles.loadingText}>{loadingText}</Text>

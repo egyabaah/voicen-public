@@ -3,27 +3,46 @@ import { StyleSheet, Text, Pressable } from "react-native";
 import Colors from "../ui/colors";
 import { TDefaultFABProps as TExtendedFABProps } from "../../types/props";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import RippleEffectView from "../utils/RippleEffectView";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import Animated from "react-native-reanimated";
 
 export default function ExtendedFAB(props: TExtendedFABProps) : React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={[styles.pressable, props.style]}>
-            <Text style={styles.titleText}>{props.title}</Text>
-            <RippleEffectView isPressedIn={isPressedIn}/>
-        </Pressable>
+        <Animated.View
+            style={[
+                styles.container,
+                props.style,
+                pressableAnimatedStyle
+
+            ]}   
+        >
+
+            <Pressable 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut} 
+                style={[styles.pressable]}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <Text style={styles.titleText}>{props.title}</Text>
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    pressable: {
+    container: {
         width: 180,
         height: 56,
         marginLeft: "auto",
@@ -33,6 +52,8 @@ const styles = StyleSheet.create({
         borderRadius: 16,
         margin: Margins.l,
         overflow: "hidden",
+    },
+    pressable: {
 
         // marginTop: "auto",
         // marginBottom: "auto"

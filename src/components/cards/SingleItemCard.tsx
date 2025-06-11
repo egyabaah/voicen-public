@@ -1,101 +1,101 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, Animated, useWindowDimensions } from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
+import { Pressable, View, Text, StyleSheet } from "react-native";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { TAddOptionItemCardProps } from "../../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
-import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { useIsFocused } from "@react-navigation/native";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
-import { SlideInRight } from "react-native-reanimated";
+import Animated, { FadeInDown, FadeInUp} from "react-native-reanimated";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useIsFocused } from "@react-navigation/native";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
+    const isFocused = useIsFocused();
+    const [animationKey, setAnimationKey] = useState(0);
 
+    useEffect(() => {
+        if (isFocused) {
+        // Force remount of Animated.View to retrigger entering animation
+        setAnimationKey(prev => prev + 1);
+        }
+    }, [isFocused]);
     function handlePressIn(){
-        setIsPressedIn(true);
-        // pText
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
-
-    const {width, height} = useWindowDimensions()
-    const initialValues = {x: width, y: height}
-
-    // const translateXYAnim = useRef(new Animated.ValueXY(initialValues)).current
-
-    // function slideIn() {
-    //     translateXYAnim.setValue(initialValues)
-    //     Animated.timing(translateXYAnim,{
-    //         toValue: {x: 0, y: 0},
-    //         duration: 300 + 100 * props.position,
-    //         useNativeDriver: true
-    //     }).start()
-        
-    // }
-    // const isFocused = useIsFocused()
-    // useEffect(()=>{
-    //     slideIn()
-    //     return() => {
-    //         translateXYAnim.setValue(initialValues)
-    //     }
-    // }, [])
     return (
-        <AnimatedPressable 
+        <Animated.View
             style={[
-                styles.listItemPressable, 
-                // {transform: translateXYAnim.getTranslateTransform()}
-            ]} 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut}
-            onPress={props.onPress}
-            entering={SlideInRight}
+                styles.container,
+                pressableAnimatedStyle
+            ]}
+            entering={FadeInUp.delay(props.position * 70)}
+            key={animationKey}
         >
-            <View style={styles.listItemView}>
-                {props.noImageBackground ? 
-                    <View style={styles.imageView}>
-                        <View style={styles.iconView}>
-                            {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
-                            <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
-                        </View>
-                    </View> 
-                    :
-                    <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
-                        <View style={styles.iconView}>
-                            {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
-                            <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
-                        </View>
-                    </ImageBackground>
-                }
-                {/* <View style={styles.imageView}></View> */}
-                <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>
-                    {props.subtitle ? <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text> : null}
+
+            <Pressable 
+                style={[
+                    styles.pressable, 
+                    // {transform: translateXYAnim.getTranslateTransform()}
+                ]} 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut}
+                onPress={props.onPress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <View style={styles.listItemView}>
+                    {props.noImageBackground ? 
+                        <View style={styles.imageView}>
+                            <View style={styles.iconView}>
+                                {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
+                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                            </View>
+                        </View> 
+                        :
+                        <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
+                            <View style={styles.iconView}>
+                                {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
+                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                            </View>
+                        </ImageBackground>
+                    }
+                    {/* <View style={styles.imageView}></View> */}
+                    <View style={styles.textView}>
+                        <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>
+                        {props.subtitle ? <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text> : null}
 
 
+                    </View>
+                    
                 </View>
-                
-            </View>
-            <RippleEffectView isPressedIn={isPressedIn}/>
-        </AnimatedPressable>
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    listItemPressable: {
+    container: {
         height: 80,
         backgroundColor: Colors.general.white,
-        alignSelf: "center",
         marginVertical: Margins.m,
         borderRadius: 12,
-        justifyContent: "center",
         marginHorizontal: Margins.l,
         width: "95%",
         overflow: "hidden"
+    },
+    pressable: {
+        alignSelf: "center",
+        justifyContent: "center",
     },
     listItemView: {
         flexDirection: "row",

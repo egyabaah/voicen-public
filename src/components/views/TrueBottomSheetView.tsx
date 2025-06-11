@@ -74,14 +74,20 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
 
                     {shouldUseScrollView? 
                         <>
-                            {isFullscreen && (<PressableIcon 
-                                    iconName={"close"} 
-                                    iconSize={20} iconColor={"black"} 
-                                    pressableStyle={styles.closePressable}
-                                    onPress={dismissModal}
-                                    hitSlop={20}
-                                    shouldUseRNGestureHandler={true}
-                                />)}
+                            {isFullscreen && (
+                                <Animated.View
+                                    style={styles.closeView}
+                                >
+                                    <PressableIcon 
+                                        iconName={"close"} 
+                                        iconSize={20} iconColor={"black"} 
+                                        pressableStyle={styles.closePressable}
+                                        onPress={dismissModal}
+                                        hitSlop={20}
+                                        shouldUseRNGestureHandler={true}
+                                    />
+                                </Animated.View>
+                            )}
                             {topComponent && (
                                 <View style={{
                                     paddingTop: isFullscreen ? Margins.zero : Margins.xl,
@@ -132,9 +138,15 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
 }
 
 const styles = StyleSheet.create({
-    closePressable: {
+    closeView: {
         marginLeft: "auto",
         marginRight: 20,
-        marginTop: 10
+        marginTop: 10,
+        height: 30,
+        width: 30
+    },
+    closePressable: {
+        width: "100%",
+        height: "100%"
     }
 })

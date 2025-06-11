@@ -1,79 +1,86 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 import Colors from "../ui/colors";
-import { View, Text,  StyleSheet, Animated, useWindowDimensions } from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
+import { View, Text,  StyleSheet, Pressable } from "react-native";
 import {TNoteItemCardProps} from "../../types/props";
 import GeneralStyles from "../ui/styles/generalStyles";
-import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { useIsFocused } from "@react-navigation/native";
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import { Margins } from "../ui/styles/styles";
-import { SlideInRight } from "react-native-reanimated";
+import Animated, { SlideInRight } from "react-native-reanimated";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
-    // console.log(props.color)
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
-        // pText
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     function handlePress(){
         router.push(`${Routes.NOTE_VIEWER_PREFIX}${props.noteId}`);
     }
-
-    const {width, height} = useWindowDimensions();
-    // useEffect(()=>{
-    //     slideIn()
-    //     return() => {
-    //         translateXYAnim.setValue(initialValues)
-    //     }
-    // }, [])
     return (
-        <AnimatedPressable 
+        <Animated.View
             style={[
-                styles.listItemPressable, 
-                {
-                    // transform: translateXYAnim.getTranslateTransform(), 
-                    backgroundColor: props.color ? props.color : DEFAULT_NOTE_BACKGROUND_COLOR
-                }
-            ]} 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut}
-            entering={SlideInRight}
-            onPress={handlePress}
+                styles.container,
+                pressableAnimatedStyle
+            ]}
+            entering={
+                props.position - 3 > 0 ? SlideInRight.delay((props.position - 1)*50) 
+                : undefined
+            }
         >
-            <View style={styles.listItemView}>
-                {/* <View style={styles.imageView}></View> */}
-                <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.title}</Text>
-                    <Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={2}>{props.note}</Text>
-                </View>
-                <View style={styles.dateTextView}>
-                    <Text style={[GeneralStyles.subtitleText, styles.dateText]}>{props.date}</Text>
+
+            <Pressable 
+                style={[
+                    styles.listItemPressable, 
+                    {
+                        // transform: translateXYAnim.getTranslateTransform(), 
+                        backgroundColor: props.color ? props.color : DEFAULT_NOTE_BACKGROUND_COLOR
+                    }
+                ]} 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut}
+                onPress={handlePress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <View style={styles.listItemView}>
+                    {/* <View style={styles.imageView}></View> */}
+                    <View style={styles.textView}>
+                        <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.title}</Text>
+                        <Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={2}>{props.note}</Text>
+                    </View>
+                    <View style={styles.dateTextView}>
+                        <Text style={[GeneralStyles.subtitleText, styles.dateText]}>{props.date}</Text>
+                        
+                    </View>
                     
                 </View>
-                
-            </View>
-            <RippleEffectView isPressedIn={isPressedIn}/>
-        </AnimatedPressable>
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    listItemPressable: {
+    container: {
         height: 100,
         marginVertical: Margins.m,
         borderRadius: 12,
-        justifyContent: "center",
         marginHorizontal: Margins.l,
         overflow: "hidden",
+    },
+    listItemPressable: {
+        width: "100%",
+        height: "100%",
+        justifyContent: "center",
     },
     listItemView: {
         // flexDirection: "row",

@@ -1,4 +1,3 @@
-import { BottomTabHeaderProps } from "@react-navigation/bottom-tabs";
 import React, { useState } from "react";
 import { StyleSheet, View } from "react-native";
 import Colors from "../ui/colors";
@@ -8,7 +7,6 @@ import SearchView from "./GptSearchView";
 import { TMainHeaderProps } from "../../types/props";
 import MainHeaderRight from "./MainHeaderRight";
 import HeaderTitle from "./HeaderTitle";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function MainHeader(props: TMainHeaderProps) : React.JSX.Element {
     const [shouldShowSearchMenu, setShowSearchMenu] = useState(props.shouldShowSearchMenu);

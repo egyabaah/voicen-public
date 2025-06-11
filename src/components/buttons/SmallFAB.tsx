@@ -1,48 +1,61 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet} from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
 import Colors from "../ui/colors";
 import {TPressableIconProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
+import Animated from "react-native-reanimated";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 
 export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     return (
-        <Pressable 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut} 
-            style={[styles.pressable, props.pressableStyle]}
-            onPress={props.onPress}
-            // onLongPress={}
+        <Animated.View 
+            style={[
+                styles.container,
+                props.pressableStyle,
+                !props.disabled && pressableAnimatedStyle
+            ]}
         >
-            <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
-            {/* <RippleEffectView isPressedIn={isPressedIn}/> */}
-            {props.rippleDuration === 0 ? null :
-                <RippleEffectView isPressedIn={isPressedIn} color={props.rippleColor} duration={!Number.isNaN(props.rippleDuration) ? props.rippleDuration : 100}/>
-            }
-        </Pressable>
+            <Pressable 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut} 
+                style={[styles.pressable]}
+                onPress={props.onPress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
+            </Pressable>
+        </Animated.View>
     )
 }
     
     const styles = StyleSheet.create({
-        pressable: {
+        container: {
             width: 40,
             height: 40,
             marginLeft: "auto",
             backgroundColor: Colors.light.primaryColor,
-            borderRadius: 12,
             margin: Margins.l,
+            borderRadius: 12,
             overflow: "hidden",
+        },
+        pressable: {
             alignItems: "center",
-            justifyContent: "center"
+            justifyContent: "center",
+            width: "100%",
+            height: "100%"
         },
     })

@@ -1,43 +1,64 @@
-import React, { useState } from "react";
+import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
 import GeneralStyles from "../ui/styles/generalStyles";
-import { reading_speed_label_text } from "../others/strings";
 import { TMainPlayerCustomPressableProps } from "../../types/props";
 import { useTranslation } from "react-i18next";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import Colors from "../ui/colors";
+import Animated from "react-native-reanimated";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 
 export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
     const { t } = useTranslation();
-    const [isPressedIn, setIsPressedIn] = useState(false);
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     return (
-        <Pressable onPressIn={handlePressIn} onPressOut={handlePressOut} style={styles.pressable} onPress={props.onPress}>
-            {/* <Text style={[GeneralStyles.subtitleText, styles.speedText]}>1x</Text> */}
-            <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
-            <View style={styles.textView}>
-                <Text style={[GeneralStyles.subtitleText, styles.labelText]} numberOfLines={1}>{t("player.speed_label_text")}</Text>
-            </View>
-
-            <RippleEffectView isPressedIn={isPressedIn}/>
-        </Pressable>
+        <Animated.View 
+            style={[
+                styles.container,
+                pressableAnimatedStyle
+            ]}
+        >
+            <Pressable 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut} 
+                style={styles.pressable}
+                onPress={props.onPress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
+                <View style={styles.textView}>
+                    <Text 
+                        style={[GeneralStyles.subtitleText, styles.labelText]} 
+                        numberOfLines={1}
+                    >{t("player.speed_label_text")}</Text>
+                </View>
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    pressable: {
+    container: {
         height: 60,
         width: 60,
         borderRadius: 12,
         overflow: "hidden",
         padding: 0,
+    },
+    pressable: {
+        width: "100%",
+        height: "100%",
         justifyContent: "center",
         alignItems: "center"
     },
@@ -51,6 +72,5 @@ const styles = StyleSheet.create({
     },
     textView: {
         justifyContent: "center",
-        // flex: 1,
     },
 })

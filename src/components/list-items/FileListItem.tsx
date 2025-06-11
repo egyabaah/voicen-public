@@ -1,40 +1,37 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Colors from "../ui/colors";
-import { Pressable, View, Text, TouchableHighlight, StyleSheet, ImageBackground, useWindowDimensions, Animated } from "react-native";
-import RippleEffectView from "../utils/RippleEffectView";
-import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
+import { Pressable, View, Text, StyleSheet} from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { TFileListItemProps } from "../../types/props";
 import ProgressBar from "../utils/ProgressBar";
-import { AnimatedPressable } from "../animated/AnimatedPressable";
-import { runOnJS, SlideInRight, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
+import Animated, { SlideInRight } from "react-native-reanimated";
 import { formatDate, formatFileSize } from "../utils/displayUtils";
 import { MimeTypeLabels, MimeTypes, SupportedMimeTypes } from "@/src/types/mimeTypes";
-import { read_progress_label } from "../others/strings";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
-import PressableIcon from "../buttons/PressableIcon";
 import MemoizedFileIcon from "../utils/MemoizedFileIcon";
 import { FileIconNames } from "../others/constants";
 import delay from "../utils/delay";
 import { useSheet } from "../contexts/DefBottomSheetContext";
 import { useTranslation } from "react-i18next";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
 export default function FileListItem(props : TFileListItemProps): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
     const [showProgressBar, setShowProgressBar] = useState(false);
     const { fileMenuSheetRef } = useSheet();
     const { t } = useTranslation();
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
-        // pText
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     function handlePress(){
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
@@ -43,23 +40,8 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         fileMenuSheetRef.current?.present();
     }
 
-    // function swipeIn() {
-    //     // console.log(props.position)
-    //     // Animated.timing(translateXAnim, {
-    //     //     toValue: 0,
-    //     //     duration: 100 + props.position * 100,
-    //     //     useNativeDriver: true,
-    //     // }).start(({finished})=>{swipeInCallback(finished)})
-    //     delayDisplayProgressBar()
-        
-    // }
     function displayProgressBarCaller() {
         // console.log(props.position)
-        // Animated.timing(translateXAnim, {
-        //     toValue: 0,
-        //     duration: 100 + props.position * 100,
-        //     useNativeDriver: true,
-        // }).start(({finished})=>{swipeInCallback(finished)})
         delayDisplayProgressBar()
         
     }
@@ -80,62 +62,78 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         displayProgressBarCaller();
     }, [])
     return (
-        <AnimatedPressable 
-            style={[styles.listItemPressable,  
-                // {transform: [{translateX: translateXAnim}]}
-            ]} 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut}
-            onPress={handlePress}
-            // entering={props.position > 2 ? SlideInRight: undefined}
-            entering={props.position > 2 ? SlideInRight : undefined}
+        <Animated.View
+            style={[
+                styles.container,
+                pressableAnimatedStyle
+            ]}
+            entering={
+                props.position > 0 ? SlideInRight.delay((props.position - 1)*50) 
+                : undefined
+            }
         >
-            {/* {props.isFirstItem ? null : <Divider/>} */}
-            <RippleEffectView isPressedIn={isPressedIn} />
-            <View style={styles.listItemView}>
-                <MemoizedFileIcon 
-                    iconName={FileIconNames[props.fileType]} 
-                    iconType={props.fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
-                />
-                {/* <View style={styles.imageView}></View> */}
-                <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {props.sourceType || MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
-                    <Text style={[GeneralStyles.subtitleText, {  }]}>{t("reading.progress_label")}</Text>
-                    {showProgressBar ? <ProgressBar bookId={props.bookId}/> : null}
+
+            <Pressable 
+                style={[
+                    styles.pressable,  
+                ]} 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut}
+                onPress={handlePress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <View style={styles.listItemView}>
+                    <MemoizedFileIcon 
+                        iconName={FileIconNames[props.fileType]} 
+                        iconType={props.fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
+                    />
+                    {/* <View style={styles.imageView}></View> */}
+                    <View style={styles.textView}>
+                        <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>
+                        <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {props.sourceType || MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
+                        <Text style={[GeneralStyles.subtitleText, {  }]}>{t("reading.progress_label")}</Text>
+                        {showProgressBar ? <ProgressBar bookId={props.bookId}/> : null}
+                    </View>
+
+                    {/* <PressableIcon
+                        pressableStyle={styles.morePressable}
+                        iconName="dots-vertical"
+                        iconColor={Colors.general.black}
+                        iconSize={24}
+                        materialCommunity={true}
+                        hitSlop={10}
+                        onPress={handleEllipsisPress}
+                        rippleDuration={1}
+                    /> */}
+                    {/* <Pressable style={styles.morePressable}>
+                        <TouchableHighlight 
+                            onPress={()=>{}}
+                            underlayColor={Colors.general.rippleColor}
+                            style={styles.moreTouchableHighlight}
+
+                        >
+                            <MaterialCommunityIcon name="dots-vertical" iconColor={Colors.general.black}/>
+                        </TouchableHighlight>
+                    </Pressable> */}
                 </View>
-
-                {/* <PressableIcon
-                    pressableStyle={styles.morePressable}
-                    iconName="dots-vertical"
-                    iconColor={Colors.general.black}
-                    iconSize={24}
-                    materialCommunity={true}
-                    hitSlop={10}
-                    onPress={handleEllipsisPress}
-                    rippleDuration={1}
-                /> */}
-                {/* <Pressable style={styles.morePressable}>
-                    <TouchableHighlight 
-                        onPress={()=>{}}
-                        underlayColor={Colors.general.rippleColor}
-                        style={styles.moreTouchableHighlight}
-
-                    >
-                        <MaterialCommunityIcon name="dots-vertical" iconColor={Colors.general.black}/>
-                    </TouchableHighlight>
-                </Pressable> */}
-            </View>
-            {/* {props.isLastItem ? null : <Divider/>} */}
-        </AnimatedPressable>
+                {/* {props.isLastItem ? null : <Divider/>} */}
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    listItemPressable: {
+    container: {
         width: "100%",
         height: 85,
         backgroundColor: Colors.general.white,
+    },
+    pressable: {
+        width: "100%",
+        height: "100%",
+        
         // borderBottomColor: Colors.general.listBottomDivider,
         // borderBottomWidth: 0.5
     },
