@@ -30,10 +30,10 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
 
         // Register the `fontkit` instance
         // pdfDoc.registerFontkit(fontkit
-
+        
         // Embed the standard font
         const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
+        
         // Process each image
         for (const image of images) {
             // Read the normalized image file as base64
@@ -77,7 +77,7 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
             }
 
             // console.log("PDF IMAGE: ", image.width, image.height)
-
+            
             // Add a new page with the same dimensions as the image
             const page = pdfDoc.addPage([image.width, image.height]);
             
@@ -100,7 +100,7 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
                             // const fontSize = font.sizeAtHeight(lineHeight);
                             const fontSize = computeFontSizeToFitBox(line.text, line.frame.width, lineHeight, line.angle || 0, font);
                             // console.log("LINE HEIGHT: ", lineHeight, "FONT SIZE: ", fontSize, "ANGLE: ", line.angle, "LINE TEXT: ", line.text, "LINE WIDTH: ", line.frame.width)
-
+                            
                             // Draw text at the correct position
                             // Note: PDF coordinates start from bottom-left, while our frame is top-left
                             // So we need to adjust the y-coordinate
@@ -120,25 +120,25 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
                 }
             }
         }
-
+        
         // Save the PDF
         const pdfBytes = await pdfDoc.save();
-
+        
         // Convert to base64
         const pdfBase64 = fromByteArray(pdfBytes);
-
+        
         // Generate a unique filename
         const pdfPath = `${RNFS.DocumentDirectoryPath}/scanned_document_${timestamp}.pdf`;
-
+        
         // Write the PDF file
         await RNFS.writeFile(pdfPath, pdfBase64, 'base64');
-
+        
         return pdfPath;
     } catch (error) {
         // console.error('Error converting images to PDF:', error);
         throw error;
     }
-}
+} 
 
 const toCompatibleAngle = (angle: number): number => {
     // Flip vertically to go from top-left to bottom-left coordinate logic
@@ -156,23 +156,23 @@ const getEffectiveFontWidth = (width: number, height: number, angleDeg: number):
     const angle = Math.abs(angleDeg % 180);
     return (angle > 45 && angle < 135) ? height : width;
 };
-
+  
 const computeFontSizeToFitBox = (
     text: string,
     boxWidth: number,
     boxHeight: number,
     angleDeg: number,
     font: PDFFont,
-): number => {
+  ): number => {
     const effectiveHeight = getEffectiveFontHeight(boxWidth, boxHeight, angleDeg);
     const effectiveWidth = getEffectiveFontWidth(boxWidth, boxHeight, angleDeg);
-
+  
     let fontSize = font.sizeAtHeight(effectiveHeight);
     const textWidth = font.widthOfTextAtSize(text, fontSize);
-
+  
     if (textWidth > effectiveWidth) {
-        fontSize *= effectiveWidth / textWidth; // scale down to fit in layout direction
+      fontSize *= effectiveWidth / textWidth; // scale down to fit in layout direction
     }
-
+  
     return fontSize;
 };

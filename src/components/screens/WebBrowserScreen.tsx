@@ -355,6 +355,8 @@ const styles = StyleSheet.create({
         backgroundColor: Colors.general.white,
         borderTopColor: Colors.general.inactiveBorder,
         borderTopWidth: 1,
+        // height: 120,
+        width: "100%"
     },
     bottomViewContent: {
         paddingHorizontal: 12,
@@ -380,6 +382,8 @@ const styles = StyleSheet.create({
         justifyContent: 'center',
         alignItems: 'center',
         marginRight: 4,
+        height: 36,
+        width: 36
     },
     navButtonText: {
         fontSize: 18,
