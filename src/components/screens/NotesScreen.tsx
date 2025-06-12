@@ -1,5 +1,5 @@
 import React, { useEffect } from "react";
-import { StyleSheet, SafeAreaView} from "react-native";
+import { StyleSheet, View} from "react-native";
 import Colors from "../ui/colors";
 import NotesList from "../utils/NotesList";
 
@@ -9,14 +9,14 @@ export default function NotesScreen() : React.JSX.Element{
 
     }, [])
     return (
-        <SafeAreaView style={styles.safeAreaView}>
+        <View style={styles.safeAreaView}>
             {/* <ScrollView style={styles.scrollView}> */}
                 <NotesList />
                 {/* TODO:
                     Add Scan Image
                 */}
             {/* </ScrollView> */}
-        </SafeAreaView>
+        </View>
     )
 }
 

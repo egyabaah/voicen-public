@@ -31,10 +31,7 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
                 styles.container,
                 pressableAnimatedStyle
             ]}
-            entering={
-                props.position - 3 > 0 ? SlideInRight.delay((props.position - 1)*50) 
-                : undefined
-            }
+            entering={SlideInRight.delay((props.position)*50)}
         >
 
             <Pressable 
