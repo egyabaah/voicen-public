@@ -105,7 +105,15 @@
     "log_out": "Log Out",
     "delete_account": "Delete Account",
     "auto_start_reading": "Start reading document automatically",
-    "modal_signout_loading_text": "Signing out..."
+    "modal_signout_loading_text": "Signing out...",
+    "sign_out_failed_title": "Sign Out Failed",
+    "sign_out_failed_message": "Failed to sign out",
+    "modal_deleting_account_text": "Deleting Account...",
+    "delete_account_failed_message": "Failed to delete the account. Please try again later.",
+    "modal_restoring_purchases_text": "Restoring Purchases...",
+    "no_active_subscriptions_found": "No active subscriptions found.",
+    "purchases_restored_successfully": "Purchases restored successfully.",
+    "restore_purchases_failed": "Failed to restore purchases. Please try again later."
   },
   "bottom_tab": {
     "label_home": "Home",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Edit Note",
     "title_label": "Title",
     "add_text_input_add_title_placeholder": "Enter text title",
+    "add_url_label": "Webpage url",
+    "add_web_page_add_url_placeholder": "Enter or paste url",
     "edit_note_note_title_placeholder_text": "Enter note title",
     "edit_note_note_description_label": "Note",
     "edit_note_note_description_placeholder_text": "Enter note",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Required Field",
     "add_text_input_dialog_error_message": "Please enter a title to continue.",
+    "add_web_page_dialog_error_message": "Please enter a url to continue.",
     "input_text_dialog_error_title": "Required Input",
     "input_text_dialog_error_message": "Please enter some text before continuing.",
-    "add_document_error": "Failed to add selected document. Please try again."
+    "add_document_error": "Failed to add selected document. Please try again.",
+    "add_web_link_error_message": "Failed to process web page. Please try again.",
+    "settings_delete_warning_message": "Are you sure you want to delete your account?\nNB: This action is irreversible."
   },
   "general": {
     "continue_text": "Continue",
+    "listen_text": "Listen",
     "error_text": "Error",
     "success_text": "Success",
     "attention_text": "Attention",
     "warning_text": "Warning",
     "last_modified_text": "Last modified",
-    "created_at_text": "Created at"
+    "created_at_text": "Created at",
+    "cancel_text": "Cancel",
+    "sorry_text": "Sorry",
+    "ok_text": "Ok"
+  },
+  "scan": {
+    "title": "Scan Document",
+    "subtitle": "Take photos or select from gallery",
+    "no_camera_permission": "Camera permission is required to scan documents",
+    "capture_error": "Failed to capture image. Please try again.",
+    "pick_error": "Failed to pick image. Please try again.",
+    "no_images": "Please add at least one image before processing",
+    "processing": "Preparing images...",
+    "process_error": "Failed to process images. Please try again."
+  },
+  "tts": {
+    "subscription_premium_required": "You need a premium subscription to access this voice. Otherwise, please switch to offline voices.",
+    "coins_insufficient": "Please subscribe to premiume to continue using our premium voices. Otherwise, please switch to offline voices.",
+    "characters_insufficient": "You have used all your available characters for this month. Please contact support.",
+    "invalid_voice_model": "Unknown voice model provided.",
+    "text_empty": "Text input cannot be empty.",
+    "generation_failed": "There was a problem generating the speech. Please try again later.",
+    "token_reduction_failed": "Token reduction failed. Please contact support.",
+    "unknown_error": "An unknown error occurred. Please try again.",
+    "no_internet_connection": "No internet connection. Please check your connection and try again."
   }
 }

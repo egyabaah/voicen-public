@@ -42,12 +42,12 @@
   },
   "onboarding": {
     "welcome_label": "Bem-vindo ao Voicen",
-    "subtitle_label": "Descubra como o Voicen dá voz ao seu texto. Transforme a maneira como você vivencia documentos ouvindo em qualquer lugar. Inscreva-se agora e dê vida ao seu texto!"
+    "subtitle_label": "Descubra como o Voicen dá voz ao seu texto. Transforme a maneira como você lida com documentos ouvindo-os em qualquer lugar. Cadastre-se agora e dê vida ao seu texto!"
   },
   "auth": {
     "login_label": "Conecte-se",
     "sign_up_label": "Registrar",
-    "skip_login_label": "Pular Login",
+    "skip_login_label": "Pular login",
     "reset_password_label": "Redefinir senha",
     "already_have_account_text": "Já tem uma conta?",
     "email_label": "E-mail",
@@ -59,9 +59,9 @@
     "login_intro_title": "Bem vindo de volta!",
     "login_intro_subtitle": "Efetue login para acessar sua conta e continuar de onde parou.",
     "reset_password_intro_title": "Redefinir senha",
-    "reset_password_intro_subtitle": "Insira o e-mail com o qual você criou sua conta.",
+    "reset_password_intro_subtitle": "Por favor, insira o e-mail com o qual você criou sua conta.",
     "forgot_password_intro_title": "Esqueceu sua senha?",
-    "forgot_password_intro_subtitle": "Digite seu endereço de e-mail e enviaremos um link para redefinir sua senha.",
+    "forgot_password_intro_subtitle": "Digite seu endereço de e-mail e lhe enviaremos um link para redefinir sua senha.",
     "sign_up_error_title": "Erro de inscrição",
     "login_error_title": "Erro de login",
     "unexpected_error_text": "Ocorreu um erro inesperado",
@@ -70,7 +70,7 @@
     "password_length_error": "A senha deve ter pelo menos 8 caracteres",
     "validation_error_title_text": "Erro de validação",
     "verification_required_error_title_text": "Verificação necessária",
-    "verification_required_error_message_text": "Verifique sua caixa de entrada para verificação de e-mail!"
+    "verification_required_error_message_text": "Por favor, verifique sua caixa de entrada para verificação de e-mail!"
   },
   "sliders": {
     "speed_label": "Velocidade",
@@ -84,7 +84,7 @@
     "currently_reading_text": "Lendo atualmente"
   },
   "settings": {
-    "upgrade_to_premium_text": "Atualizar para premium",
+    "upgrade_to_premium_text": "Atualize para premium",
     "premium_text": "Prêmio",
     "group": {
       "preferences_title": "PREFERÊNCIAS",
@@ -92,10 +92,10 @@
       "account_title": "CONTA",
       "build_title": "CONSTRUIR"
     },
-    "daily_tts_usage": "Uso diário de TTS",
+    "daily_tts_usage": "Uso diário do TTS",
     "dark_mode": "Modo escuro",
     "version": "Versão",
-    "terms_of_service": "Termos de serviço",
+    "terms_of_service": "Termos de Serviço",
     "privacy_policy": "política de Privacidade",
     "language": "Linguagem",
     "share": "Compartilhar Voicen",
@@ -105,7 +105,15 @@
     "log_out": "Sair",
     "delete_account": "Excluir conta",
     "auto_start_reading": "Comece a ler o documento automaticamente",
-    "modal_signout_loading_text": "Saindo..."
+    "modal_signout_loading_text": "Saindo...",
+    "sign_out_failed_title": "Falha ao sair",
+    "sign_out_failed_message": "Falha ao sair",
+    "modal_deleting_account_text": "Excluindo conta...",
+    "delete_account_failed_message": "Falha ao excluir a conta. Tente novamente mais tarde.",
+    "modal_restoring_purchases_text": "Restaurando compras...",
+    "no_active_subscriptions_found": "Nenhuma assinatura ativa encontrada.",
+    "purchases_restored_successfully": "Compras restauradas com sucesso.",
+    "restore_purchases_failed": "Falha ao restaurar as compras. Tente novamente mais tarde."
   },
   "bottom_tab": {
     "label_home": "Lar",
@@ -125,7 +133,9 @@
   "modal": {
     "edit_note_label_text": "Editar Nota",
     "title_label": "Título",
-    "add_text_input_add_title_placeholder": "Insira o título do texto",
+    "add_text_input_add_title_placeholder": "Digite o título do texto",
+    "add_url_label": "URL da página da web",
+    "add_web_page_add_url_placeholder": "Insira ou cole a URL",
     "edit_note_note_title_placeholder_text": "Insira o título da nota",
     "edit_note_note_description_label": "Observação",
     "edit_note_note_description_placeholder_text": "Insira a nota",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Campo obrigatório",
     "add_text_input_dialog_error_message": "Insira um título para continuar.",
+    "add_web_page_dialog_error_message": "Por favor, insira uma URL para continuar.",
     "input_text_dialog_error_title": "Entrada necessária",
     "input_text_dialog_error_message": "Por favor, insira algum texto antes de continuar.",
-    "add_document_error": "Falha ao adicionar o documento selecionado. Por favor, tente novamente."
+    "add_document_error": "Falha ao adicionar o documento selecionado. Por favor, tente novamente.",
+    "add_web_link_error_message": "Falha ao processar a página da web. Por favor, tente novamente.",
+    "settings_delete_warning_message": "Tem certeza de que deseja excluir sua conta?\nOBS: Esta ação é irreversível."
   },
   "general": {
     "continue_text": "Continuar",
+    "listen_text": "Ouvir",
     "error_text": "Erro",
     "success_text": "Sucesso",
     "attention_text": "Atenção",
     "warning_text": "Aviso",
     "last_modified_text": "Última modificação",
-    "created_at_text": "Criado em"
+    "created_at_text": "Criado em",
+    "cancel_text": "Cancelar",
+    "sorry_text": "Desculpe",
+    "ok_text": "OK"
+  },
+  "scan": {
+    "title": "Digitalizar documento",
+    "subtitle": "Tire fotos ou selecione na galeria",
+    "no_camera_permission": "É necessária permissão da câmera para digitalizar documentos",
+    "capture_error": "Falha ao capturar a imagem. Por favor, tente novamente.",
+    "pick_error": "Falha ao escolher a imagem. Por favor, tente novamente.",
+    "no_images": "Adicione pelo menos uma imagem antes de processar",
+    "processing": "Preparando imagens...",
+    "process_error": "Falha ao processar imagens. Por favor, tente novamente."
+  },
+  "tts": {
+    "subscription_premium_required": "Você precisa de uma assinatura premium para acessar esta voz. Caso contrário, mude para vozes offline.",
+    "coins_insufficient": "Assine o Premiume para continuar usando nossas vozes premium. Caso contrário, mude para vozes offline.",
+    "characters_insufficient": "Você usou todos os personagens disponíveis para este mês. Entre em contato com o suporte.",
+    "invalid_voice_model": "Modelo de voz desconhecido fornecido.",
+    "text_empty": "A entrada de texto não pode estar vazia.",
+    "generation_failed": "Ocorreu um problema ao gerar o discurso. Tente novamente mais tarde.",
+    "token_reduction_failed": "Falha na redução de token. Entre em contato com o suporte.",
+    "unknown_error": "Ocorreu um erro desconhecido. Por favor, tente novamente.",
+    "no_internet_connection": "Sem conexão com a internet. Verifique sua conexão e tente novamente."
   }
 }

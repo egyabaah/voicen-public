@@ -105,7 +105,15 @@
     "log_out": "Keluar",
     "delete_account": "Hapus Akun",
     "auto_start_reading": "Mulai membaca dokumen secara otomatis",
-    "modal_signout_loading_text": "Keluar..."
+    "modal_signout_loading_text": "Keluar...",
+    "sign_out_failed_title": "Keluar Gagal",
+    "sign_out_failed_message": "Gagal keluar",
+    "modal_deleting_account_text": "Menghapus Akun...",
+    "delete_account_failed_message": "Gagal menghapus akun. Silakan coba lagi nanti.",
+    "modal_restoring_purchases_text": "Memulihkan Pembelian...",
+    "no_active_subscriptions_found": "Tidak ada langganan aktif yang ditemukan.",
+    "purchases_restored_successfully": "Pembelian berhasil dipulihkan.",
+    "restore_purchases_failed": "Gagal memulihkan pembelian. Silakan coba lagi nanti."
   },
   "bottom_tab": {
     "label_home": "Rumah",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Edit Catatan",
     "title_label": "Judul",
     "add_text_input_add_title_placeholder": "Masukkan judul teks",
+    "add_url_label": "URL halaman web",
+    "add_web_page_add_url_placeholder": "Masukkan atau tempel url",
     "edit_note_note_title_placeholder_text": "Masukkan judul catatan",
     "edit_note_note_description_label": "Catatan",
     "edit_note_note_description_placeholder_text": "Masukkan catatan",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Bidang yang wajib diisi",
     "add_text_input_dialog_error_message": "Silakan masukkan judul untuk melanjutkan.",
+    "add_web_page_dialog_error_message": "Silakan masukkan url untuk melanjutkan.",
     "input_text_dialog_error_title": "Masukan yang Diperlukan",
     "input_text_dialog_error_message": "Harap masukkan beberapa teks sebelum melanjutkan.",
-    "add_document_error": "Gagal menambahkan dokumen yang dipilih. Silakan coba lagi."
+    "add_document_error": "Gagal menambahkan dokumen yang dipilih. Silakan coba lagi.",
+    "add_web_link_error_message": "Gagal memproses halaman web. Silakan coba lagi.",
+    "settings_delete_warning_message": "Apakah Anda yakin ingin menghapus akun Anda?\nNB: Tindakan ini tidak dapat dibatalkan."
   },
   "general": {
     "continue_text": "Melanjutkan",
+    "listen_text": "Mendengarkan",
     "error_text": "Kesalahan",
     "success_text": "Kesuksesan",
     "attention_text": "Perhatian",
     "warning_text": "Peringatan",
     "last_modified_text": "Terakhir diubah",
-    "created_at_text": "Dibuat di"
+    "created_at_text": "Dibuat di",
+    "cancel_text": "Membatalkan",
+    "sorry_text": "Maaf",
+    "ok_text": "Oke"
+  },
+  "scan": {
+    "title": "Pindai Dokumen",
+    "subtitle": "Ambil foto atau pilih dari galeri",
+    "no_camera_permission": "Izin kamera diperlukan untuk memindai dokumen",
+    "capture_error": "Gagal mengambil gambar. Silakan coba lagi.",
+    "pick_error": "Gagal memilih gambar. Silakan coba lagi.",
+    "no_images": "Harap tambahkan setidaknya satu gambar sebelum diproses",
+    "processing": "Mempersiapkan gambar...",
+    "process_error": "Gagal memproses gambar. Silakan coba lagi."
+  },
+  "tts": {
+    "subscription_premium_required": "Anda memerlukan langganan premium untuk mengakses suara ini. Jika tidak, silakan beralih ke suara offline.",
+    "coins_insufficient": "Silakan berlangganan premium untuk terus menggunakan suara premium kami. Jika tidak, silakan beralih ke suara offline.",
+    "characters_insufficient": "Anda telah menggunakan semua karakter yang tersedia untuk bulan ini. Silakan hubungi dukungan.",
+    "invalid_voice_model": "Model suara tidak dikenal yang diberikan.",
+    "text_empty": "Masukan teks tidak boleh kosong.",
+    "generation_failed": "Terjadi masalah saat membuat pidato. Silakan coba lagi nanti.",
+    "token_reduction_failed": "Pengurangan token gagal. Silakan hubungi dukungan.",
+    "unknown_error": "Terjadi kesalahan yang tidak diketahui. Silakan coba lagi.",
+    "no_internet_connection": "Tidak ada koneksi internet. Silakan periksa koneksi Anda dan coba lagi."
   }
 }

@@ -69,7 +69,7 @@
     "password_required": "पासवर्ड आवश्यक है",
     "password_length_error": "पासवर्ड कम से कम 8 वर्णों का होना चाहिए",
     "validation_error_title_text": "सत्यापन त्रुटि",
-    "verification_required_error_title_text": "सत्यापन आवश्यक",
+    "verification_required_error_title_text": "सत्यापन आवश्यक है",
     "verification_required_error_message_text": "कृपया ईमेल सत्यापन के लिए अपना इनबॉक्स जांचें!"
   },
   "sliders": {
@@ -105,7 +105,15 @@
     "log_out": "लॉग आउट",
     "delete_account": "खाता हटा दो",
     "auto_start_reading": "दस्तावेज़ को स्वचालित रूप से पढ़ना प्रारंभ करें",
-    "modal_signout_loading_text": "साइन आउट हो रहा है..."
+    "modal_signout_loading_text": "साइन आउट हो रहा है...",
+    "sign_out_failed_title": "साइन आउट विफल",
+    "sign_out_failed_message": "साइन आउट करने में विफल",
+    "modal_deleting_account_text": "खाता हटाया जा रहा है...",
+    "delete_account_failed_message": "खाता हटाने में विफल. कृपया बाद में पुन: प्रयास करें.",
+    "modal_restoring_purchases_text": "खरीदारी बहाल की जा रही है...",
+    "no_active_subscriptions_found": "कोई सक्रिय सदस्यता नहीं मिली.",
+    "purchases_restored_successfully": "खरीदारी सफलतापूर्वक बहाल हो गई.",
+    "restore_purchases_failed": "खरीदारी बहाल करने में विफल. कृपया बाद में पुन: प्रयास करें."
   },
   "bottom_tab": {
     "label_home": "घर",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "नोट संपादित करें",
     "title_label": "शीर्षक",
     "add_text_input_add_title_placeholder": "पाठ का शीर्षक दर्ज करें",
+    "add_url_label": "वेबपेज यूआरएल",
+    "add_web_page_add_url_placeholder": "यूआरएल दर्ज करें या चिपकाएँ",
     "edit_note_note_title_placeholder_text": "नोट का शीर्षक दर्ज करें",
     "edit_note_note_description_label": "टिप्पणी",
     "edit_note_note_description_placeholder_text": "नोट दर्ज करें",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "आवश्यक क्षेत्र",
     "add_text_input_dialog_error_message": "कृपया जारी रखने के लिए शीर्षक दर्ज करें.",
+    "add_web_page_dialog_error_message": "कृपया जारी रखने के लिए यूआरएल दर्ज करें.",
     "input_text_dialog_error_title": "आवश्यक इनपुट",
     "input_text_dialog_error_message": "कृपया आगे बढ़ने से पहले कुछ पाठ दर्ज करें.",
-    "add_document_error": "चयनित दस्तावेज़ जोड़ने में विफल. कृपया पुन: प्रयास करें."
+    "add_document_error": "चयनित दस्तावेज़ जोड़ने में विफल. कृपया पुन: प्रयास करें.",
+    "add_web_link_error_message": "वेब पेज संसाधित करने में विफल. कृपया पुन: प्रयास करें.",
+    "settings_delete_warning_message": "क्या आप इस खाते को हटाने के लिए सुनिश्चित हैं?\nनोट: यह कार्रवाई अपरिवर्तनीय है."
   },
   "general": {
     "continue_text": "जारी रखना",
+    "listen_text": "सुनना",
     "error_text": "गलती",
     "success_text": "सफलता",
     "attention_text": "ध्यान",
     "warning_text": "चेतावनी",
     "last_modified_text": "अंतिम बार संशोधित",
-    "created_at_text": "बनाया गया"
+    "created_at_text": "पर बनाया गया",
+    "cancel_text": "रद्द करना",
+    "sorry_text": "क्षमा मांगना",
+    "ok_text": "ठीक है"
+  },
+  "scan": {
+    "title": "दस्तावेज़ स्कैन करें",
+    "subtitle": "फ़ोटो लें या गैलरी से चुनें",
+    "no_camera_permission": "दस्तावेज़ों को स्कैन करने के लिए कैमरे की अनुमति आवश्यक है",
+    "capture_error": "छवि कैप्चर करने में विफल. कृपया पुन: प्रयास करें.",
+    "pick_error": "छवि चुनने में विफल. कृपया पुन: प्रयास करें.",
+    "no_images": "कृपया प्रसंस्करण से पहले कम से कम एक छवि जोड़ें",
+    "processing": "चित्र तैयार करना...",
+    "process_error": "छवियों को संसाधित करने में विफल. कृपया पुन: प्रयास करें."
+  },
+  "tts": {
+    "subscription_premium_required": "इस आवाज़ तक पहुंचने के लिए आपको प्रीमियम सदस्यता की आवश्यकता होगी. अन्यथा, कृपया ऑफ़लाइन आवाज़ पर स्विच करें.",
+    "coins_insufficient": "कृपया हमारी प्रीमियम आवाज़ों का उपयोग जारी रखने के लिए प्रीमियम की सदस्यता लें. अन्यथा, कृपया ऑफ़लाइन आवाज़ पर स्विच करें.",
+    "characters_insufficient": "आपने इस माह के लिए अपने सभी उपलब्ध वर्णों का उपयोग कर लिया है. कृपया सहायता से संपर्क करें.",
+    "invalid_voice_model": "अज्ञात आवाज़ मॉडल प्रदान किया गया.",
+    "text_empty": "पाठ इनपुट रिक्त नहीं हो सकता.",
+    "generation_failed": "भाषण तैयार करने में समस्या हुई. कृपया बाद में पुन: प्रयास करें.",
+    "token_reduction_failed": "टोकन कटौती असफल रही. कृपया सहायता से संपर्क करें.",
+    "unknown_error": "एक अज्ञात त्रुटि हुई. कृपया पुन: प्रयास करें.",
+    "no_internet_connection": "कोई इंटरनेट कनेक्शन नहीं. अपने कनेक्शन की जांच करें और पुन: प्रयास करें."
   }
 }

@@ -12,7 +12,7 @@
     "scan_subtitle": "Collez un lien vers n'importe quel site Web pour écouter son contenu",
     "screen_title": "Ajouter",
     "screen_loading_modal_text": "Préparation du document...",
-    "input_text_placeholder": "Tapez, collez ou modifiez du texte ici pour écouter"
+    "input_text_placeholder": "Tapez, collez ou modifiez le texte ici pour écouter"
   },
   "banners": {
     "upgrade_title": "Passez à Premium",
@@ -42,7 +42,7 @@
   },
   "onboarding": {
     "welcome_label": "Bienvenue chez Voicen",
-    "subtitle_label": "Découvrez comment Voicen donne de la voix à votre texte. Transformez votre expérience de lecture en écoutant vos documents où que vous soyez. Inscrivez-vous dès maintenant et donnez vie à vos textes !"
+    "subtitle_label": "Découvrez comment Voicen donne de la voix à votre texte. Transformez votre expérience de lecture en l'écoutant où que vous soyez. Inscrivez-vous dès maintenant et donnez vie à vos textes !"
   },
   "auth": {
     "login_label": "Se connecter",
@@ -105,7 +105,15 @@
     "log_out": "Se déconnecter",
     "delete_account": "Supprimer le compte",
     "auto_start_reading": "Commencer à lire le document automatiquement",
-    "modal_signout_loading_text": "Déconnexion..."
+    "modal_signout_loading_text": "Déconnexion...",
+    "sign_out_failed_title": "Échec de la déconnexion",
+    "sign_out_failed_message": "Échec de la déconnexion",
+    "modal_deleting_account_text": "Suppression du compte...",
+    "delete_account_failed_message": "Échec de la suppression du compte. Veuillez réessayer plus tard.",
+    "modal_restoring_purchases_text": "Restauration des achats...",
+    "no_active_subscriptions_found": "Aucun abonnement actif trouvé.",
+    "purchases_restored_successfully": "Achats restaurés avec succès.",
+    "restore_purchases_failed": "Échec de la restauration des achats. Veuillez réessayer plus tard."
   },
   "bottom_tab": {
     "label_home": "Maison",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Modifier la note",
     "title_label": "Titre",
     "add_text_input_add_title_placeholder": "Entrez le titre du texte",
+    "add_url_label": "URL de la page Web",
+    "add_web_page_add_url_placeholder": "Entrez ou collez l'URL",
     "edit_note_note_title_placeholder_text": "Entrez le titre de la note",
     "edit_note_note_description_label": "Note",
     "edit_note_note_description_placeholder_text": "Entrer une note",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Champ obligatoire",
     "add_text_input_dialog_error_message": "Veuillez entrer un titre pour continuer.",
+    "add_web_page_dialog_error_message": "Veuillez entrer une URL pour continuer.",
     "input_text_dialog_error_title": "Entrée requise",
     "input_text_dialog_error_message": "Veuillez saisir du texte avant de continuer.",
-    "add_document_error": "Échec de l'ajout du document sélectionné. Veuillez réessayer."
+    "add_document_error": "Échec de l'ajout du document sélectionné. Veuillez réessayer.",
+    "add_web_link_error_message": "Échec du traitement de la page Web. Veuillez réessayer.",
+    "settings_delete_warning_message": "Êtes-vous sûr de vouloir supprimer votre compte ?\nNB: Cette action est irréversible."
   },
   "general": {
     "continue_text": "Continuer",
+    "listen_text": "Écouter",
     "error_text": "Erreur",
     "success_text": "Succès",
     "attention_text": "Attention",
     "warning_text": "Avertissement",
     "last_modified_text": "Dernière modification",
-    "created_at_text": "Créé à"
+    "created_at_text": "Créé à",
+    "cancel_text": "Annuler",
+    "sorry_text": "Désolé",
+    "ok_text": "D'accord"
+  },
+  "scan": {
+    "title": "Numériser un document",
+    "subtitle": "Prenez des photos ou sélectionnez-en dans la galerie",
+    "no_camera_permission": "L'autorisation de l'appareil photo est requise pour numériser des documents",
+    "capture_error": "Échec de la capture de l'image. Veuillez réessayer.",
+    "pick_error": "Impossible de sélectionner l'image. Veuillez réessayer.",
+    "no_images": "Veuillez ajouter au moins une image avant le traitement",
+    "processing": "Préparation des images...",
+    "process_error": "Échec du traitement des images. Veuillez réessayer."
+  },
+  "tts": {
+    "subscription_premium_required": "Vous avez besoin d'un abonnement premium pour accéder à cette voix. Sinon, veuillez passer aux voix hors ligne.",
+    "coins_insufficient": "Veuillez vous abonner à Premiume pour continuer à utiliser nos voix premium. Sinon, veuillez passer aux voix hors ligne.",
+    "characters_insufficient": "Vous avez utilisé tous vos personnages disponibles pour ce mois. Veuillez contacter le support.",
+    "invalid_voice_model": "Modèle de voix inconnu fourni.",
+    "text_empty": "La saisie de texte ne peut pas être vide.",
+    "generation_failed": "Il y a eu un problème lors de la génération du discours. Veuillez réessayer plus tard.",
+    "token_reduction_failed": "La réduction du jeton a échoué. Veuillez contacter le support.",
+    "unknown_error": "Une erreur inconnue s'est produite. Veuillez réessayer.",
+    "no_internet_connection": "Pas de connexion internet. Veuillez vérifier votre connexion et réessayer."
   }
 }

@@ -25,15 +25,15 @@
     "more_subtitle": ""
   },
   "library": {
-    "create_fab_text": "Crea nuova libreria",
-    "reading_progress_text": "Progresso nella lettura",
+    "create_fab_text": "Crea una nuova libreria",
+    "reading_progress_text": "Progressi nella lettura",
     "screen_title": "Biblioteca",
     "favourites_text": "Preferiti",
-    "now_reading_text": "Ora in lettura",
+    "now_reading_text": "Ora sto leggendo",
     "completed_text": "Completato"
   },
   "notes": {
-    "screen_title": "Appunti"
+    "screen_title": "Note"
   },
   "reading": {
     "speed_label": "Velocità",
@@ -42,7 +42,7 @@
   },
   "onboarding": {
     "welcome_label": "Benvenuti a Voicen",
-    "subtitle_label": "Scopri come Voicen dà voce al tuo testo. Trasforma il modo in cui vivi i documenti ascoltandoli in movimento. Registrati ora e dai vita al tuo testo!"
+    "subtitle_label": "Scopri come Voicen dà voce al tuo testo. Trasforma il modo in cui fruisci dei documenti ascoltandoli ovunque ti trovi. Iscriviti ora e dai vita ai tuoi testi!"
   },
   "auth": {
     "login_label": "Login",
@@ -55,13 +55,13 @@
     "forgot_password_text": "Ha dimenticato la password?",
     "create_new_account_text": "Creare un account?",
     "signup_intro_title": "Creare un account",
-    "signup_intro_subtitle": "Crea un account ora per dare voce al tuo testo",
+    "signup_intro_subtitle": "Crea subito un account per dare voce al tuo testo",
     "login_intro_title": "Bentornato!",
     "login_intro_subtitle": "Accedi per accedere al tuo account e riprendere da dove eri rimasto.",
     "reset_password_intro_title": "Reimposta password",
     "reset_password_intro_subtitle": "Inserisci l'indirizzo email con cui hai creato il tuo account.",
     "forgot_password_intro_title": "Ha dimenticato la password?",
-    "forgot_password_intro_subtitle": "Inserisci il tuo indirizzo email e ti invieremo un link per reimpostare la tua password.",
+    "forgot_password_intro_subtitle": "Inserisci il tuo indirizzo email e ti invieremo un link per reimpostare la password.",
     "sign_up_error_title": "Errore di registrazione",
     "login_error_title": "Errore di accesso",
     "unexpected_error_text": "Si è verificato un errore imprevisto",
@@ -80,11 +80,11 @@
   },
   "home": {
     "no_item_text": "Nessun documento aggiunto ancora. Fare clic sul pulsante Aggiungi per aggiungere un documento.",
-    "recently_added_text": "Aggiunto di recente",
+    "recently_added_text": "Aggiunti di recente",
     "currently_reading_text": "Attualmente in lettura"
   },
   "settings": {
-    "upgrade_to_premium_text": "Passa a Premium",
+    "upgrade_to_premium_text": "Passa alla versione premium",
     "premium_text": "Premio",
     "group": {
       "preferences_title": "PREFERENZE",
@@ -99,19 +99,27 @@
     "privacy_policy": "politica sulla riservatezza",
     "language": "Lingua",
     "share": "Condividi Voicen",
-    "rate": "Valuta Voicen",
+    "rate": "Vota Voicen",
     "contact_us": "Contattaci",
     "restore_purchase": "Ripristina acquisto",
-    "log_out": "Esci",
+    "log_out": "Disconnetti",
     "delete_account": "Elimina account",
-    "auto_start_reading": "Avvia la lettura automatica del documento",
-    "modal_signout_loading_text": "Uscita in corso..."
+    "auto_start_reading": "Avvia automaticamente la lettura del documento",
+    "modal_signout_loading_text": "Uscita in corso...",
+    "sign_out_failed_title": "Disconnessione non riuscita",
+    "sign_out_failed_message": "Impossibile uscire",
+    "modal_deleting_account_text": "Eliminazione dell'account...",
+    "delete_account_failed_message": "Impossibile eliminare l'account. Riprova più tardi.",
+    "modal_restoring_purchases_text": "Ripristino degli acquisti...",
+    "no_active_subscriptions_found": "Nessun abbonamento attivo trovato.",
+    "purchases_restored_successfully": "Acquisti ripristinati con successo.",
+    "restore_purchases_failed": "Impossibile ripristinare gli acquisti. Riprova più tardi."
   },
   "bottom_tab": {
     "label_home": "Casa",
     "label_add": "Aggiungere",
     "label_library": "Biblioteca",
-    "label_notes": "Appunti"
+    "label_notes": "Note"
   },
   "search": {
     "home_placeholder": "Ricerca...",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Modifica nota",
     "title_label": "Titolo",
     "add_text_input_add_title_placeholder": "Inserisci il titolo del testo",
+    "add_url_label": "URL della pagina web",
+    "add_web_page_add_url_placeholder": "Inserisci o incolla l'URL",
     "edit_note_note_title_placeholder_text": "Inserisci il titolo della nota",
     "edit_note_note_description_label": "Nota",
     "edit_note_note_description_placeholder_text": "Inserisci nota",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Campo obbligatorio",
     "add_text_input_dialog_error_message": "Inserisci un titolo per continuare.",
-    "input_text_dialog_error_title": "Input richiesti",
+    "add_web_page_dialog_error_message": "Inserisci un URL per continuare.",
+    "input_text_dialog_error_title": "Input richiesto",
     "input_text_dialog_error_message": "Inserisci del testo prima di continuare.",
-    "add_document_error": "Impossibile aggiungere il documento selezionato. Riprova più tardi."
+    "add_document_error": "Impossibile aggiungere il documento selezionato. Riprova per favore.",
+    "add_web_link_error_message": "Impossibile elaborare la pagina web. Riprova per favore.",
+    "settings_delete_warning_message": "Sei sicuro di voler eliminare il tuo account?\nNB: Questa azione è irreversibile."
   },
   "general": {
     "continue_text": "Continuare",
+    "listen_text": "Ascoltare",
     "error_text": "Errore",
     "success_text": "Successo",
     "attention_text": "Attenzione",
     "warning_text": "Avvertimento",
     "last_modified_text": "Ultima modifica",
-    "created_at_text": "Creato a"
+    "created_at_text": "Creato a",
+    "cancel_text": "Cancellare",
+    "sorry_text": "Scusa",
+    "ok_text": "OK"
+  },
+  "scan": {
+    "title": "Scansiona documento",
+    "subtitle": "Scatta foto o seleziona dalla galleria",
+    "no_camera_permission": "Per scansionare i documenti è necessaria l'autorizzazione della fotocamera",
+    "capture_error": "Impossibile acquisire l'immagine. Riprova per favore.",
+    "pick_error": "Impossibile selezionare l'immagine. Riprova per favore.",
+    "no_images": "Si prega di aggiungere almeno un'immagine prima dell'elaborazione",
+    "processing": "Preparazione delle immagini...",
+    "process_error": "Impossibile elaborare le immagini. Riprova per favore."
+  },
+  "tts": {
+    "subscription_premium_required": "Per accedere a questa voce è necessario un abbonamento premium. Altrimenti, passa alle voci offline.",
+    "coins_insufficient": "Abbonati a Premium per continuare a utilizzare le nostre voci premium. Altrimenti, passa alle voci offline.",
+    "characters_insufficient": "Hai utilizzato tutti i personaggi disponibili per questo mese. Contatta l'assistenza.",
+    "invalid_voice_model": "Modello vocale fornito sconosciuto.",
+    "text_empty": "Il campo di testo immesso non può essere vuoto.",
+    "generation_failed": "Si è verificato un problema durante la generazione del discorso. Riprova più tardi.",
+    "token_reduction_failed": "Riduzione del token fallita. Contatta l'assistenza.",
+    "unknown_error": "Si è verificato un errore sconosciuto. Riprova per favore.",
+    "no_internet_connection": "Nessuna connessione Internet. Controlla la connessione e riprova."
   }
 }

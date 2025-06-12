@@ -3,7 +3,7 @@
     "text_title": "Tekst",
     "text_subtitle": "Wpisz lub wklej tekst, aby posłuchać",
     "link_title": "Wklej link internetowy",
-    "link_subtitle": "Posłuchaj zawartości dowolnej witryny internetowej",
+    "link_subtitle": "Słuchaj zawartości dowolnej witryny internetowej",
     "document_title": "Dodaj dokument",
     "document_subtitle": "Dodaj plik PDF lub TXT ze swojego urządzenia",
     "list_documents_title": "Wszystkie pliki PDF na Twoim urządzeniu",
@@ -61,7 +61,7 @@
     "reset_password_intro_title": "Zresetuj hasło",
     "reset_password_intro_subtitle": "Proszę wpisać adres e-mail użyty do utworzenia konta.",
     "forgot_password_intro_title": "Zapomniałeś hasła?",
-    "forgot_password_intro_subtitle": "Wprowadź swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła.",
+    "forgot_password_intro_subtitle": "Podaj swój adres e-mail, a my wyślemy Ci link umożliwiający zresetowanie hasła.",
     "sign_up_error_title": "Błąd rejestracji",
     "login_error_title": "Błąd logowania",
     "unexpected_error_text": "Wystąpił nieoczekiwany błąd",
@@ -105,7 +105,15 @@
     "log_out": "Wyloguj się",
     "delete_account": "Usuń konto",
     "auto_start_reading": "Rozpocznij czytanie dokumentu automatycznie",
-    "modal_signout_loading_text": "Wylogowywanie..."
+    "modal_signout_loading_text": "Wylogowywanie...",
+    "sign_out_failed_title": "Wylogowanie nie powiodło się",
+    "sign_out_failed_message": "Nie udało się wylogować",
+    "modal_deleting_account_text": "Usuwanie konta...",
+    "delete_account_failed_message": "Nie udało się usunąć konta. Spróbuj ponownie później.",
+    "modal_restoring_purchases_text": "Przywracanie zakupów...",
+    "no_active_subscriptions_found": "Nie znaleziono aktywnych subskrypcji.",
+    "purchases_restored_successfully": "Zakupy przywrócono pomyślnie.",
+    "restore_purchases_failed": "Nie udało się przywrócić zakupów. Spróbuj ponownie później."
   },
   "bottom_tab": {
     "label_home": "Dom",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Edytuj notatkę",
     "title_label": "Tytuł",
     "add_text_input_add_title_placeholder": "Wprowadź tytuł tekstu",
+    "add_url_label": "Adres URL strony internetowej",
+    "add_web_page_add_url_placeholder": "Wprowadź lub wklej adres URL",
     "edit_note_note_title_placeholder_text": "Wprowadź tytuł notatki",
     "edit_note_note_description_label": "Notatka",
     "edit_note_note_description_placeholder_text": "Wprowadź notatkę",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Pole wymagane",
     "add_text_input_dialog_error_message": "Proszę wpisać tytuł, aby kontynuować.",
+    "add_web_page_dialog_error_message": "Proszę wpisać adres URL, aby kontynuować.",
     "input_text_dialog_error_title": "Wymagane dane wejściowe",
     "input_text_dialog_error_message": "Aby kontynuować, wprowadź tekst.",
-    "add_document_error": "Nie udało się dodać wybranego dokumentu. Spróbuj ponownie."
+    "add_document_error": "Nie udało się dodać wybranego dokumentu. Spróbuj ponownie.",
+    "add_web_link_error_message": "Nie udało się przetworzyć strony internetowej. Spróbuj ponownie.",
+    "settings_delete_warning_message": "Czy na pewno chcesz usunąć swoje konto?\nUWAGA: Ta czynność jest nieodwracalna."
   },
   "general": {
     "continue_text": "Kontynuować",
+    "listen_text": "Słuchać",
     "error_text": "Błąd",
     "success_text": "Sukces",
     "attention_text": "Uwaga",
     "warning_text": "Ostrzeżenie",
     "last_modified_text": "Ostatnia modyfikacja",
-    "created_at_text": "Utworzono w"
+    "created_at_text": "Utworzono w",
+    "cancel_text": "Anulować",
+    "sorry_text": "Przepraszam",
+    "ok_text": "OK"
+  },
+  "scan": {
+    "title": "Skanuj dokument",
+    "subtitle": "Zrób zdjęcia lub wybierz z galerii",
+    "no_camera_permission": "Do skanowania dokumentów wymagane jest zezwolenie na korzystanie z aparatu",
+    "capture_error": "Nie udało się przechwycić obrazu. Spróbuj ponownie.",
+    "pick_error": "Nie udało się wybrać obrazu. Spróbuj ponownie.",
+    "no_images": "Proszę dodać co najmniej jedno zdjęcie przed przetworzeniem",
+    "processing": "Przygotowywanie obrazów...",
+    "process_error": "Nie udało się przetworzyć obrazów. Spróbuj ponownie."
+  },
+  "tts": {
+    "subscription_premium_required": "Aby uzyskać dostęp do tego głosu, musisz wykupić abonament premium. W przeciwnym razie prosimy o przełączenie się na głosy offline.",
+    "coins_insufficient": "Aby nadal korzystać z naszych głosów premium, zasubskrybuj wersję premium. W przeciwnym razie prosimy o przełączenie się na głosy offline.",
+    "characters_insufficient": "Wykorzystałeś wszystkie dostępne postacie w tym miesiącu. Skontaktuj się z pomocą techniczną.",
+    "invalid_voice_model": "Dostarczono nieznany model głosu.",
+    "text_empty": "Pole tekstowe nie może być puste.",
+    "generation_failed": "Wystąpił problem podczas generowania mowy. Spróbuj ponownie później.",
+    "token_reduction_failed": "Redukcja tokenów nie powiodła się. Skontaktuj się z pomocą techniczną.",
+    "unknown_error": "Wystąpił nieznany błąd. Spróbuj ponownie.",
+    "no_internet_connection": "Brak połączenia internetowego. Sprawdź połączenie i spróbuj ponownie."
   }
 }

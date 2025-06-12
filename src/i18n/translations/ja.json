@@ -9,10 +9,10 @@
     "list_documents_title": "デバイス上のすべての PDF ファイル",
     "list_documents_subtitle": "デバイス上のすべての PDF ファイルを一覧表示します",
     "scan_title": "Web リンクを貼り付ける",
-    "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けてそのコンテンツを聴くことができます",
+    "scan_subtitle": "任意のウェブサイトへのリンクを貼り付けて、そのコンテンツを聴くことができます",
     "screen_title": "追加",
     "screen_loading_modal_text": "ドキュメントを準備しています...",
-    "input_text_placeholder": "聞くにはここにテキストを入力、貼り付け、または編集してください"
+    "input_text_placeholder": "ここにテキストを入力、貼り付け、または編集して聞く"
   },
   "banners": {
     "upgrade_title": "プレミアムにアップグレード",
@@ -21,7 +21,7 @@
     "new_features_subtitle": "• ダークモード \n• オフライン音声",
     "special_offer_title": "特別オファー",
     "special_offer_subtitle": "近日公開...",
-    "more_title": "今後もさらに",
+    "more_title": "今後も続く",
     "more_subtitle": ""
   },
   "library": {
@@ -42,13 +42,13 @@
   },
   "onboarding": {
     "welcome_label": "Voicen へようこそ",
-    "subtitle_label": "Voicen がテキストに音声を与える仕組みをご覧ください。外出先で聴くことで、ドキュメントの体験方法が変わります。今すぐサインアップして、テキストに命を吹き込んでください。"
+    "subtitle_label": "Voicen がテキストに音声を与える仕組みをご覧ください。外出先で音声を聴くことで、ドキュメントの体験が変わります。今すぐ登録して、あなたの文章に命を吹き込みましょう！"
   },
   "auth": {
     "login_label": "ログイン",
     "sign_up_label": "登録する",
     "skip_login_label": "ログインをスキップ",
-    "reset_password_label": "パスワードをリセット",
+    "reset_password_label": "パスワードをリセットする",
     "already_have_account_text": "すでにアカウントをお持ちですか?",
     "email_label": "メール",
     "password_label": "パスワード",
@@ -58,7 +58,7 @@
     "signup_intro_subtitle": "今すぐアカウントを作成して、テキストに声を与えましょう",
     "login_intro_title": "おかえり！",
     "login_intro_subtitle": "ログインしてアカウントにアクセスし、中断したところから続行してください。",
-    "reset_password_intro_title": "パスワードをリセット",
+    "reset_password_intro_title": "パスワードをリセットする",
     "reset_password_intro_subtitle": "アカウントを作成したメールアドレスを入力してください。",
     "forgot_password_intro_title": "パスワードをお忘れですか？",
     "forgot_password_intro_subtitle": "メールアドレスを入力すると、パスワードをリセットするためのリンクが送信されます。",
@@ -98,14 +98,22 @@
     "terms_of_service": "利用規約",
     "privacy_policy": "プライバシーポリシー",
     "language": "言語",
-    "share": "シェアする",
+    "share": "シェアボイスン",
     "rate": "Voicen を評価する",
     "contact_us": "お問い合わせ",
     "restore_purchase": "購入を復元",
     "log_out": "ログアウト",
     "delete_account": "アカウントを削除",
     "auto_start_reading": "ドキュメントを自動的に読み始める",
-    "modal_signout_loading_text": "サインアウトしています..."
+    "modal_signout_loading_text": "サインアウトしています...",
+    "sign_out_failed_title": "サインアウトに失敗しました",
+    "sign_out_failed_message": "サインアウトに失敗しました",
+    "modal_deleting_account_text": "アカウントを削除しています...",
+    "delete_account_failed_message": "アカウントの削除に失敗しました。後ほどもう一度お試しください。",
+    "modal_restoring_purchases_text": "購入を復元しています...",
+    "no_active_subscriptions_found": "アクティブなサブスクリプションが見つかりません。",
+    "purchases_restored_successfully": "購入が正常に復元されました。",
+    "restore_purchases_failed": "購入の復元に失敗しました。後ほどもう一度お試しください。"
   },
   "bottom_tab": {
     "label_home": "家",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "メモを編集",
     "title_label": "タイトル",
     "add_text_input_add_title_placeholder": "テキストタイトルを入力",
+    "add_url_label": "ウェブページの URL",
+    "add_web_page_add_url_placeholder": "URL を入力または貼り付けます",
     "edit_note_note_title_placeholder_text": "メモのタイトルを入力",
     "edit_note_note_description_label": "注記",
     "edit_note_note_description_placeholder_text": "メモを入力",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "必須フィールド",
     "add_text_input_dialog_error_message": "続行するにはタイトルを入力してください。",
+    "add_web_page_dialog_error_message": "続行するには URL を入力してください。",
     "input_text_dialog_error_title": "必須入力",
     "input_text_dialog_error_message": "続行する前にテキストを入力してください。",
-    "add_document_error": "選択したドキュメントを追加できませんでした。もう一度お試しください。"
+    "add_document_error": "選択したドキュメントを追加できませんでした。もう一度お試しください。",
+    "add_web_link_error_message": "Web ページの処理に失敗しました。もう一度お試しください。",
+    "settings_delete_warning_message": "アカウントを削除してもよろしいですか?\n注意: この操作は元に戻せません。"
   },
   "general": {
     "continue_text": "続く",
+    "listen_text": "聞く",
     "error_text": "エラー",
     "success_text": "成功",
     "attention_text": "注意",
     "warning_text": "警告",
     "last_modified_text": "最終更新日",
-    "created_at_text": "作成日"
+    "created_at_text": "作成場所",
+    "cancel_text": "キャンセル",
+    "sorry_text": "ごめん",
+    "ok_text": "わかりました"
+  },
+  "scan": {
+    "title": "ドキュメントをスキャン",
+    "subtitle": "写真を撮るかギャラリーから選択する",
+    "no_camera_permission": "書類をスキャンするにはカメラの許可が必要です",
+    "capture_error": "画像のキャプチャに失敗しました。もう一度お試しください。",
+    "pick_error": "画像の選択に失敗しました。もう一度お試しください。",
+    "no_images": "処理する前に少なくとも 1 枚の画像を追加してください",
+    "processing": "画像を準備しています...",
+    "process_error": "画像の処理に失敗しました。もう一度お試しください。"
+  },
+  "tts": {
+    "subscription_premium_required": "この音声にアクセスするにはプレミアム サブスクリプションが必要です。それ以外の場合は、オフライン音声に切り替えてください。",
+    "coins_insufficient": "プレミアム音声を引き続きご利用いただくには、プレミアムにご登録ください。それ以外の場合は、オフライン音声に切り替えてください。",
+    "characters_insufficient": "今月は利用可能な文字をすべて使用しました。サポートにお問い合わせください。",
+    "invalid_voice_model": "不明な音声モデルが提供されました。",
+    "text_empty": "テキスト入力は空にできません。",
+    "generation_failed": "音声の生成中に問題が発生しました。後ほどもう一度お試しください。",
+    "token_reduction_failed": "トークンの削減に失敗しました。サポートにお問い合わせください。",
+    "unknown_error": "不明なエラーが発生しました。もう一度お試しください。",
+    "no_internet_connection": "インターネットに接続できません。接続を確認してもう一度お試しください。"
   }
 }

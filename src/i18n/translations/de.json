@@ -105,7 +105,15 @@
     "log_out": "Abmelden",
     "delete_account": "Konto löschen",
     "auto_start_reading": "Dokument automatisch lesen",
-    "modal_signout_loading_text": "Abmelden..."
+    "modal_signout_loading_text": "Abmelden...",
+    "sign_out_failed_title": "Abmeldung fehlgeschlagen",
+    "sign_out_failed_message": "Abmeldung fehlgeschlagen",
+    "modal_deleting_account_text": "Konto wird gelöscht...",
+    "delete_account_failed_message": "Das Löschen des Kontos ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "modal_restoring_purchases_text": "Käufe werden wiederhergestellt …",
+    "no_active_subscriptions_found": "Keine aktiven Abonnements gefunden.",
+    "purchases_restored_successfully": "Käufe erfolgreich wiederhergestellt.",
+    "restore_purchases_failed": "Käufe konnten nicht wiederhergestellt werden. Bitte versuchen Sie es später erneut."
   },
   "bottom_tab": {
     "label_home": "Heim",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Notiz bearbeiten",
     "title_label": "Titel",
     "add_text_input_add_title_placeholder": "Texttitel eingeben",
+    "add_url_label": "Webseiten-URL",
+    "add_web_page_add_url_placeholder": "URL eingeben oder einfügen",
     "edit_note_note_title_placeholder_text": "Notiztitel eingeben",
     "edit_note_note_description_label": "Notiz",
     "edit_note_note_description_placeholder_text": "Notiz eingeben",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Pflichtfeld",
     "add_text_input_dialog_error_message": "Bitte geben Sie einen Titel ein, um fortzufahren.",
+    "add_web_page_dialog_error_message": "Bitte geben Sie eine URL ein, um fortzufahren.",
     "input_text_dialog_error_title": "Erforderliche Eingabe",
     "input_text_dialog_error_message": "Bitte geben Sie einen Text ein, bevor Sie fortfahren.",
-    "add_document_error": "Das Hinzufügen des ausgewählten Dokuments ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+    "add_document_error": "Das Hinzufügen des ausgewählten Dokuments ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "add_web_link_error_message": "Die Verarbeitung der Webseite ist fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "settings_delete_warning_message": "Möchten Sie Ihr Konto wirklich löschen?\nNB: Diese Aktion ist irreversibel."
   },
   "general": {
     "continue_text": "Weitermachen",
+    "listen_text": "Hören",
     "error_text": "Fehler",
     "success_text": "Erfolg",
     "attention_text": "Aufmerksamkeit",
     "warning_text": "Warnung",
     "last_modified_text": "Zuletzt geändert",
-    "created_at_text": "Erstellt am"
+    "created_at_text": "Erstellt am",
+    "cancel_text": "Stornieren",
+    "sorry_text": "Entschuldigung",
+    "ok_text": "OK"
+  },
+  "scan": {
+    "title": "Dokument scannen",
+    "subtitle": "Machen Sie Fotos oder wählen Sie aus der Galerie aus",
+    "no_camera_permission": "Zum Scannen von Dokumenten ist eine Kameraberechtigung erforderlich",
+    "capture_error": "Bildaufnahme fehlgeschlagen. Bitte versuchen Sie es erneut.",
+    "pick_error": "Bild konnte nicht ausgewählt werden. Bitte versuchen Sie es erneut.",
+    "no_images": "Bitte fügen Sie vor der Verarbeitung mindestens ein Bild hinzu",
+    "processing": "Bilder werden vorbereitet...",
+    "process_error": "Die Bildverarbeitung ist fehlgeschlagen. Bitte versuchen Sie es erneut."
+  },
+  "tts": {
+    "subscription_premium_required": "Sie benötigen ein Premium-Abonnement, um auf diese Stimme zuzugreifen. Andernfalls wechseln Sie bitte zu Offline-Stimmen.",
+    "coins_insufficient": "Bitte abonnieren Sie Premiume, um unsere Premium-Stimmen weiterhin nutzen zu können. Andernfalls wechseln Sie bitte zu Offline-Stimmen.",
+    "characters_insufficient": "Sie haben alle für diesen Monat verfügbaren Zeichen verwendet. Bitte wenden Sie sich an den Support.",
+    "invalid_voice_model": "Unbekanntes Sprachmodell bereitgestellt.",
+    "text_empty": "Die Texteingabe darf nicht leer sein.",
+    "generation_failed": "Beim Generieren der Sprache ist ein Problem aufgetreten. Bitte versuchen Sie es später erneut.",
+    "token_reduction_failed": "Die Token-Reduzierung ist fehlgeschlagen. Bitte wenden Sie sich an den Support.",
+    "unknown_error": "Ein unbekannter Fehler ist aufgetreten. Bitte versuchen Sie es erneut.",
+    "no_internet_connection": "Keine Internetverbindung. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut."
   }
 }

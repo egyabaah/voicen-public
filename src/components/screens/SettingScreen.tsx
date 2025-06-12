@@ -7,7 +7,7 @@ import { Margins } from "../ui/styles/styles";
 import SettingsGroupView from "../views/SettingsGroupView";
 import SingleItemCard from "../cards/SingleItemCard";
 import { ScrollView } from "react-native-gesture-handler";
-import Share, { ShareOptions } from 'react-native-share';
+import Share from 'react-native-share';
 import { useTranslation } from "react-i18next";
 import { useCallback, useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
@@ -18,7 +18,6 @@ import { SupportedAppLanguages } from "@/src/i18n/languages";
 import { useDispatch, useSelector } from "react-redux";
 import { signOut } from "@/src/state/redux/auth/authSlice";
 import { AppDispatch, RootState } from "@/src/state/redux/store";
-import LoadingModal from "../modals/LoadingModal";
 import * as Linking from 'expo-linking';
 import { supabase } from "@/src/services/supabase/supabase";
 import { FunctionsHttpError } from "@supabase/supabase-js";
@@ -27,12 +26,12 @@ import { useModal } from "../contexts/ModalContext";
 import { shareOptions } from "../utils/setttingsScreenUtils";
 import { useFocusEffect } from "expo-router";
 import { useUser } from "../contexts/UserContext";
-
+import * as Application from 'expo-application';
 
 export default function SettingScreen() : React.JSX.Element {
     const { t } = useTranslation();
     const { showLoading, showAlert, hideLoading} = useModal();
-    const { isPremium } = useUser()
+    const { isPremium, presentPaywall } = useUser()
 
     const MMKV = useMMKV({id: "general"});
     const [selectedLanguage, setSelectedLanguage] = useMMKVString('user_language', MMKV);
@@ -55,7 +54,7 @@ export default function SettingScreen() : React.JSX.Element {
         
             // Return function is invoked whenever the route gets out of focus.
             return () => {
-                console.log('This route is now unfocused.');
+                // console.log('This route is now unfocused.');
             };
         }, [])
     );
@@ -107,8 +106,6 @@ export default function SettingScreen() : React.JSX.Element {
             console.log(error)
         }
     }
-
-    // https://www.termsfeed.com/live/67b669bf-a595-408e-9a40-075366e39b5d
     
     async function handleLanguage() {
         // setShowLanguageSheet(true);
@@ -130,12 +127,12 @@ export default function SettingScreen() : React.JSX.Element {
             //     error.message || 'Failed to sign out'
             // );
             showAlert({ 
-                title: "Sign Out Failed", 
-                message: error.message || 'Failed to sign out',
+                title: t("settings.sign_out_failed_title"), 
+                message: error.message || t("settings.sign_out_failed_message"),
                 confirmText: "OK",
             });
             
-            console.error('SignOut Error:', error);
+            // console.error('SignOut Error:', error);
         } finally {
             // setLoading(false);
             hideLoadingModal();
@@ -147,13 +144,11 @@ export default function SettingScreen() : React.JSX.Element {
 
     async function deleteAccount() {
         try {
-            // setLoadingModalText("Deleting Account...");
-            // setLoading(true);
-            loadingModalTextRef.current = "Deleting Account..."
+            loadingModalTextRef.current = t("settings.modal_deleting_account_text");
             showLoadingModal();
             const { data: user, error: userError } = await supabase.auth.getUser();
             if (userError || !user?.user) {
-                console.error('Unauthorized');
+                // console.error('Unauthorized');
                 throw new Error("DASEFE01: " + userError?.message || "Unauthorized")
             }
     
@@ -177,8 +172,8 @@ export default function SettingScreen() : React.JSX.Element {
             // console.log("Error thrown")
             // Alert.alert('Error', 'Failed to delete the account. Please try again later.');
             showAlert({ 
-                title: "Error", 
-                message: "Failed to delete the account. Please try again later.",
+                title: t("general.error_text"), 
+                message: t("settings.delete_account_failed_message"),
                 confirmText: "OK",
             });
         } finally {
@@ -199,10 +194,10 @@ export default function SettingScreen() : React.JSX.Element {
     }
 
     async function handleDeleteAccount() {
-        Alert.alert("WARNING", "Are you sure you want to delete your account?\nNB: This action is irreversible", 
+        Alert.alert(t("general.warning_text").toUpperCase(), t("alert.settings_delete_warning_message"), 
             [
                 {
-                    text: "Cancel",
+                    text: t("general.cancel_text"),
                     isPreferred: true,
                     style: 'default',
                 },
@@ -222,24 +217,22 @@ export default function SettingScreen() : React.JSX.Element {
     async function handleRestorePurchase() {
         // setLoadingModalText("Restoring Purchases...");
         // setLoading(true);
-        loadingModalTextRef.current = "Restoring Purchases...";
+        loadingModalTextRef.current = t("settings.modal_restoring_purchases_text");
         showLoadingModal();
         try{
             // console.log("Here")
             const restore = await Purchases.restorePurchases();
             if (restore.activeSubscriptions.length < 1) {
-                // console.log("No active subscriptions found.");
-                // Alert.alert("", "No active subscriptions found.");
                 showAlert({ 
-                    title: "SORRY", 
-                    message: "No active subscriptions found.",
+                    title: t("general.sorry_text").toUpperCase(), 
+                    message: t("settings.no_active_subscriptions_found"),
                     confirmText: "OK",
                 });
             } else {
                 // Alert.alert("", "Purchases restored successfully.");
                 showAlert({ 
-                    title: "SUCCESS", 
-                    message: "Purchases restored successfully.",
+                    title: t("general.success_text").toUpperCase(), 
+                    message: t("settings.purchases_restored_successfully"),
                     confirmText: "OK",
                 });
             }
@@ -247,8 +240,8 @@ export default function SettingScreen() : React.JSX.Element {
             // console.log("ERR: ", error);
             // Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
             showAlert({ 
-                title: "ERROR", 
-                message: "Failed to restore purchases. Please try again later.",
+                title: t("general.error_text").toUpperCase(), 
+                message: t("settings.restore_purchases_failed"),
                 confirmText: "OK",
             });
         } finally {
@@ -267,6 +260,7 @@ export default function SettingScreen() : React.JSX.Element {
                     position={0}
                     subtitle={isPremium ? "Premium" : t("settings.upgrade_to_premium_text")}
                     noImageBackground={true}  
+                    onPress={presentPaywall}
                 />
                 <SettingsGroupView 
                     title={t("settings.group.preferences_title")}
@@ -332,7 +326,7 @@ export default function SettingScreen() : React.JSX.Element {
                     title={t("settings.group.build_title")}
                 >
                     <SettingListItem 
-                        name={"36(0.2.0)"}
+                        name={`${Application.nativeBuildVersion}(${Application.nativeApplicationVersion})`}
                         iconName="information-outline"
                     />
                 </SettingsGroupView>

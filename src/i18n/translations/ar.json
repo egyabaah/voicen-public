@@ -1,7 +1,7 @@
 {
   "add": {
     "text_title": "نص",
-    "text_subtitle": "اكتب أو الصق النص للاستماع",
+    "text_subtitle": "اكتب أو ألصق النص للاستماع",
     "link_title": "لصق رابط الويب",
     "link_subtitle": "استمع إلى محتوى أي موقع ويب",
     "document_title": "إضافة مستند",
@@ -12,7 +12,7 @@
     "scan_subtitle": "ألصق رابطًا لأي موقع ويب للاستماع إلى محتواه",
     "screen_title": "يضيف",
     "screen_loading_modal_text": "تحضير الوثيقة...",
-    "input_text_placeholder": "اكتب أو الصق أو حرر النص هنا للاستماع إليه"
+    "input_text_placeholder": "اكتب أو ألصق أو حرر النص هنا للاستماع إليه"
   },
   "banners": {
     "upgrade_title": "الترقية إلى الإصدار المميز",
@@ -105,7 +105,15 @@
     "log_out": "تسجيل الخروج",
     "delete_account": "حذف الحساب",
     "auto_start_reading": "ابدأ قراءة المستند تلقائيًا",
-    "modal_signout_loading_text": "تسجيل الخروج..."
+    "modal_signout_loading_text": "تسجيل الخروج...",
+    "sign_out_failed_title": "فشل تسجيل الخروج",
+    "sign_out_failed_message": "فشل في تسجيل الخروج",
+    "modal_deleting_account_text": "حذف الحساب...",
+    "delete_account_failed_message": "فشل في حذف الحساب. يرجى المحاولة مرة أخرى لاحقًا.",
+    "modal_restoring_purchases_text": "استعادة المشتريات...",
+    "no_active_subscriptions_found": "لم يتم العثور على اشتراكات نشطة.",
+    "purchases_restored_successfully": "تمت استعادة المشتريات بنجاح.",
+    "restore_purchases_failed": "فشل في استعادة المشتريات. يرجى المحاولة مرة أخرى لاحقًا."
   },
   "bottom_tab": {
     "label_home": "بيت",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "تعديل الملاحظة",
     "title_label": "عنوان",
     "add_text_input_add_title_placeholder": "أدخل عنوان النص",
+    "add_url_label": "عنوان URL لصفحة الويب",
+    "add_web_page_add_url_placeholder": "أدخل عنوان URL أو ألصقه",
     "edit_note_note_title_placeholder_text": "أدخل عنوان الملاحظة",
     "edit_note_note_description_label": "ملحوظة",
     "edit_note_note_description_placeholder_text": "أدخل الملاحظة",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "حقل مطلوب",
     "add_text_input_dialog_error_message": "الرجاء إدخال عنوان للمتابعة.",
+    "add_web_page_dialog_error_message": "الرجاء إدخال عنوان URL للمتابعة.",
     "input_text_dialog_error_title": "المدخلات المطلوبة",
     "input_text_dialog_error_message": "الرجاء إدخال بعض النص قبل الاستمرار.",
-    "add_document_error": "فشل في إضافة المستند المحدد. من فضلك حاول مرة أخرى."
+    "add_document_error": "فشل في إضافة المستند المحدد. من فضلك حاول مرة أخرى.",
+    "add_web_link_error_message": "فشل في معالجة صفحة الويب. من فضلك حاول مرة أخرى.",
+    "settings_delete_warning_message": "هل أنت متأكد أنك تريد حذف حسابك؟\nملاحظة: هذا الإجراء لا رجعة فيه."
   },
   "general": {
     "continue_text": "يكمل",
+    "listen_text": "يستمع",
     "error_text": "خطأ",
     "success_text": "نجاح",
     "attention_text": "انتباه",
     "warning_text": "تحذير",
     "last_modified_text": "آخر تعديل",
-    "created_at_text": "تم إنشاؤه في"
+    "created_at_text": "تم إنشاؤه في",
+    "cancel_text": "يلغي",
+    "sorry_text": "آسف",
+    "ok_text": "نعم"
+  },
+  "scan": {
+    "title": "مسح المستند",
+    "subtitle": "التقط الصور أو اختر من المعرض",
+    "no_camera_permission": "مطلوب إذن الكاميرا لمسح المستندات",
+    "capture_error": "فشل في التقاط الصورة. من فضلك حاول مرة أخرى.",
+    "pick_error": "فشل في اختيار الصورة. من فضلك حاول مرة أخرى.",
+    "no_images": "يرجى إضافة صورة واحدة على الأقل قبل المعالجة",
+    "processing": "تحضير الصور...",
+    "process_error": "فشل في معالجة الصور. من فضلك حاول مرة أخرى."
+  },
+  "tts": {
+    "subscription_premium_required": "تحتاج إلى اشتراك مميز للوصول إلى هذا الصوت. بخلاف ذلك، يرجى التبديل إلى الأصوات غير المتصلة بالإنترنت.",
+    "coins_insufficient": "يرجى الاشتراك في Premiume لمواصلة استخدام أصواتنا المتميزة. بخلاف ذلك، يرجى التبديل إلى الأصوات غير المتصلة بالإنترنت.",
+    "characters_insufficient": "لقد استخدمت جميع الشخصيات المتاحة لك لهذا الشهر. يرجى الاتصال بالدعم.",
+    "invalid_voice_model": "تم توفير نموذج صوتي غير معروف.",
+    "text_empty": "لا يمكن أن يكون إدخال النص فارغًا.",
+    "generation_failed": "حدثت مشكلة أثناء إنشاء الكلام. يرجى المحاولة مرة أخرى لاحقًا.",
+    "token_reduction_failed": "فشل تخفيض الرمز. يرجى الاتصال بالدعم.",
+    "unknown_error": "حدث خطأ غير معروف. من فضلك حاول مرة أخرى.",
+    "no_internet_connection": "لا يوجد اتصال بالإنترنت. يرجى التحقق من اتصالك ومحاولة مرة أخرى."
   }
 }

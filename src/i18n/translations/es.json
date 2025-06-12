@@ -105,7 +105,15 @@
     "log_out": "Finalizar la sesión",
     "delete_account": "Eliminar cuenta",
     "auto_start_reading": "Comenzar a leer el documento automáticamente",
-    "modal_signout_loading_text": "Cerrando sesión..."
+    "modal_signout_loading_text": "Cerrando sesión...",
+    "sign_out_failed_title": "Error al cerrar sesión",
+    "sign_out_failed_message": "No se pudo cerrar sesión",
+    "modal_deleting_account_text": "Eliminando cuenta...",
+    "delete_account_failed_message": "No se pudo eliminar la cuenta. Por favor, inténtelo de nuevo más tarde.",
+    "modal_restoring_purchases_text": "Restaurando compras...",
+    "no_active_subscriptions_found": "No se encontraron suscripciones activas.",
+    "purchases_restored_successfully": "Compras restauradas exitosamente.",
+    "restore_purchases_failed": "No se pudieron restaurar las compras. Por favor, inténtelo de nuevo más tarde."
   },
   "bottom_tab": {
     "label_home": "Hogar",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Editar nota",
     "title_label": "Título",
     "add_text_input_add_title_placeholder": "Introduzca el título del texto",
+    "add_url_label": "URL de la página web",
+    "add_web_page_add_url_placeholder": "Ingrese o pegue la URL",
     "edit_note_note_title_placeholder_text": "Introduzca el título de la nota",
     "edit_note_note_description_label": "Nota",
     "edit_note_note_description_placeholder_text": "Introducir nota",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Campo obligatorio",
     "add_text_input_dialog_error_message": "Introduzca un título para continuar.",
+    "add_web_page_dialog_error_message": "Introduzca una URL para continuar.",
     "input_text_dialog_error_title": "Entrada requerida",
     "input_text_dialog_error_message": "Ingrese algún texto antes de continuar.",
-    "add_document_error": "No se pudo agregar el documento seleccionado. Por favor, inténtelo de nuevo."
+    "add_document_error": "No se pudo agregar el documento seleccionado. Por favor, inténtelo de nuevo.",
+    "add_web_link_error_message": "Error al procesar la página web. Por favor, inténtelo de nuevo.",
+    "settings_delete_warning_message": "¿Estás seguro que deseas eliminar tu cuenta?\nNB: Esta acción es irreversible."
   },
   "general": {
     "continue_text": "Continuar",
+    "listen_text": "Escuchar",
     "error_text": "Error",
     "success_text": "Éxito",
     "attention_text": "Atención",
     "warning_text": "Advertencia",
     "last_modified_text": "Última modificación",
-    "created_at_text": "Creado en"
+    "created_at_text": "Creado en",
+    "cancel_text": "Cancelar",
+    "sorry_text": "Lo siento",
+    "ok_text": "De acuerdo"
+  },
+  "scan": {
+    "title": "Escanear documento",
+    "subtitle": "Toma fotos o selecciona de la galería",
+    "no_camera_permission": "Se requiere permiso de la cámara para escanear documentos",
+    "capture_error": "No se pudo capturar la imagen. Por favor, inténtelo de nuevo.",
+    "pick_error": "No se pudo seleccionar la imagen. Por favor, inténtelo de nuevo.",
+    "no_images": "Agregue al menos una imagen antes de procesar",
+    "processing": "Preparando imágenes...",
+    "process_error": "No se pudieron procesar las imágenes. Por favor, inténtelo de nuevo."
+  },
+  "tts": {
+    "subscription_premium_required": "Necesita una suscripción premium para acceder a esta voz. De lo contrario, cambie a voces sin conexión.",
+    "coins_insufficient": "Suscríbete a premiume para seguir utilizando nuestras voces premium. De lo contrario, cambie a voces sin conexión.",
+    "characters_insufficient": "Has utilizado todos tus personajes disponibles para este mes. Por favor póngase en contacto con el soporte técnico.",
+    "invalid_voice_model": "Se proporcionó un modelo de voz desconocido.",
+    "text_empty": "El campo de entrada de texto no puede estar vacío.",
+    "generation_failed": "Hubo un problema al generar el discurso. Por favor, inténtelo de nuevo más tarde.",
+    "token_reduction_failed": "Error en la reducción de token. Por favor póngase en contacto con el soporte técnico.",
+    "unknown_error": "Se produjo un error desconocido. Por favor, inténtelo de nuevo.",
+    "no_internet_connection": "Sin conexión a Internet. Por favor verifique su conexión y vuelva a intentarlo."
   }
 }

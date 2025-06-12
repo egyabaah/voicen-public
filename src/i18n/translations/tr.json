@@ -105,7 +105,15 @@
     "log_out": "Çıkış Yap",
     "delete_account": "Hesabı Sil",
     "auto_start_reading": "Belgeyi otomatik olarak okumaya başla",
-    "modal_signout_loading_text": "Çıkış yapılıyor..."
+    "modal_signout_loading_text": "Çıkış yapılıyor...",
+    "sign_out_failed_title": "Çıkış Başarısız Oldu",
+    "sign_out_failed_message": "Çıkış yapılamadı",
+    "modal_deleting_account_text": "Hesap Siliniyor...",
+    "delete_account_failed_message": "Hesap silinemedi. Lütfen daha sonra tekrar deneyin.",
+    "modal_restoring_purchases_text": "Satın Alımlar Geri Yükleniyor...",
+    "no_active_subscriptions_found": "Aktif abonelik bulunamadı.",
+    "purchases_restored_successfully": "Satın alımlar başarıyla geri yüklendi.",
+    "restore_purchases_failed": "Satın alımlar geri yüklenemedi. Lütfen daha sonra tekrar deneyin."
   },
   "bottom_tab": {
     "label_home": "Ev",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Notu Düzenle",
     "title_label": "Başlık",
     "add_text_input_add_title_placeholder": "Metin başlığını girin",
+    "add_url_label": "Web sayfası url'si",
+    "add_web_page_add_url_placeholder": "URL'yi girin veya yapıştırın",
     "edit_note_note_title_placeholder_text": "Not başlığını girin",
     "edit_note_note_description_label": "Not",
     "edit_note_note_description_placeholder_text": "Not girin",
@@ -139,7 +149,7 @@
   "download": {
     "progress_bs_downloading_text": "İndiriliyor",
     "progress_bs_uploading_text": "Yükleme",
-    "progress_bs_waiting_prefix_text": "Beklemek",
+    "progress_bs_waiting_prefix_text": "Beklemek için",
     "progress_bs_waiting_download_text": "indirmek",
     "progress_bs_waiting_upload_text": "yüklemek"
   },
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Gerekli Alan",
     "add_text_input_dialog_error_message": "Devam etmek için lütfen bir başlık girin.",
+    "add_web_page_dialog_error_message": "Devam etmek için lütfen bir URL girin.",
     "input_text_dialog_error_title": "Gerekli Giriş",
     "input_text_dialog_error_message": "Devam etmeden önce lütfen bir miktar metin girin.",
-    "add_document_error": "Seçilen belge eklenemedi. Lütfen tekrar deneyin."
+    "add_document_error": "Seçilen belge eklenemedi. Lütfen tekrar deneyin.",
+    "add_web_link_error_message": "Web sayfası işlenemedi. Lütfen tekrar deneyin.",
+    "settings_delete_warning_message": "Hesabınızı silmek istediğinizden emin misiniz?\nNot: Bu işlem geri alınamaz."
   },
   "general": {
     "continue_text": "Devam etmek",
+    "listen_text": "Dinlemek",
     "error_text": "Hata",
     "success_text": "Başarı",
     "attention_text": "Dikkat",
     "warning_text": "Uyarı",
     "last_modified_text": "Son değiştirilme tarihi",
-    "created_at_text": "Oluşturuldu"
+    "created_at_text": "Oluşturuldu",
+    "cancel_text": "İptal etmek",
+    "sorry_text": "Üzgünüm",
+    "ok_text": "Tamam"
+  },
+  "scan": {
+    "title": "Belgeyi Tara",
+    "subtitle": "Fotoğraf çekin veya galeriden seçin",
+    "no_camera_permission": "Belgeleri taramak için kamera izni gereklidir",
+    "capture_error": "Görüntü yakalanamadı. Lütfen tekrar deneyin.",
+    "pick_error": "Resim seçilemedi. Lütfen tekrar deneyin.",
+    "no_images": "Lütfen işleme başlamadan önce en az bir resim ekleyin",
+    "processing": "Görseller hazırlanıyor...",
+    "process_error": "Görüntüler işlenemedi. Lütfen tekrar deneyin."
+  },
+  "tts": {
+    "subscription_premium_required": "Bu sese erişebilmek için premium aboneliğe ihtiyacınız var. Aksi takdirde lütfen çevrimdışı seslere geçin.",
+    "coins_insufficient": "Premium seslerimizi kullanmaya devam etmek için lütfen premiume abone olun. Aksi takdirde lütfen çevrimdışı seslere geçin.",
+    "characters_insufficient": "Bu ay için kullanılabilir karakterlerinizin tamamını kullandınız. Lütfen destek ekibiyle iletişime geçin.",
+    "invalid_voice_model": "Bilinmeyen ses modeli sağlandı.",
+    "text_empty": "Metin girişi boş olamaz.",
+    "generation_failed": "Konuşmanın oluşturulmasında bir sorun oluştu. Lütfen daha sonra tekrar deneyin.",
+    "token_reduction_failed": "Jeton azaltımı başarısız oldu. Lütfen destek ekibiyle iletişime geçin.",
+    "unknown_error": "Bilinmeyen bir hata oluştu. Lütfen tekrar deneyin.",
+    "no_internet_connection": "İnternet bağlantısı yok. Lütfen bağlantınızı kontrol edip tekrar deneyin."
   }
 }

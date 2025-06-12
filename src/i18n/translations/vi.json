@@ -105,7 +105,15 @@
     "log_out": "Đăng xuất",
     "delete_account": "Xóa tài khoản",
     "auto_start_reading": "Bắt đầu đọc tài liệu tự động",
-    "modal_signout_loading_text": "Đang đăng xuất..."
+    "modal_signout_loading_text": "Đang đăng xuất...",
+    "sign_out_failed_title": "Đăng xuất không thành công",
+    "sign_out_failed_message": "Không thể đăng xuất",
+    "modal_deleting_account_text": "Đang xóa tài khoản...",
+    "delete_account_failed_message": "Không xóa được tài khoản. Vui lòng thử lại sau.",
+    "modal_restoring_purchases_text": "Đang khôi phục giao dịch mua...",
+    "no_active_subscriptions_found": "Không tìm thấy đăng ký nào đang hoạt động.",
+    "purchases_restored_successfully": "Đã khôi phục giao dịch mua thành công.",
+    "restore_purchases_failed": "Không khôi phục được giao dịch mua. Vui lòng thử lại sau."
   },
   "bottom_tab": {
     "label_home": "Trang chủ",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "Chỉnh sửa Ghi chú",
     "title_label": "Tiêu đề",
     "add_text_input_add_title_placeholder": "Nhập tiêu đề văn bản",
+    "add_url_label": "URL trang web",
+    "add_web_page_add_url_placeholder": "Nhập hoặc dán url",
     "edit_note_note_title_placeholder_text": "Nhập tiêu đề ghi chú",
     "edit_note_note_description_label": "Ghi chú",
     "edit_note_note_description_placeholder_text": "Nhập ghi chú",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "Trường bắt buộc",
     "add_text_input_dialog_error_message": "Vui lòng nhập tiêu đề để tiếp tục.",
+    "add_web_page_dialog_error_message": "Vui lòng nhập url để tiếp tục.",
     "input_text_dialog_error_title": "Đầu vào bắt buộc",
     "input_text_dialog_error_message": "Vui lòng nhập văn bản trước khi tiếp tục.",
-    "add_document_error": "Không thêm được tài liệu đã chọn. Vui lòng thử lại."
+    "add_document_error": "Không thêm được tài liệu đã chọn. Vui lòng thử lại.",
+    "add_web_link_error_message": "Không xử lý được trang web. Vui lòng thử lại.",
+    "settings_delete_warning_message": "Bạn có chắc chắn muốn xóa tài khoản của mình không?\nLưu ý: Hành động này là không thể đảo ngược."
   },
   "general": {
     "continue_text": "Tiếp tục",
+    "listen_text": "Nghe",
     "error_text": "Lỗi",
     "success_text": "Thành công",
     "attention_text": "Chú ý",
     "warning_text": "Cảnh báo",
     "last_modified_text": "Lần sửa đổi cuối cùng",
-    "created_at_text": "Được tạo ra tại"
+    "created_at_text": "Được tạo ra tại",
+    "cancel_text": "Hủy bỏ",
+    "sorry_text": "Lấy làm tiếc",
+    "ok_text": "Được rồi"
+  },
+  "scan": {
+    "title": "Quét tài liệu",
+    "subtitle": "Chụp ảnh hoặc chọn từ thư viện",
+    "no_camera_permission": "Cần phải có quyền sử dụng máy ảnh để quét tài liệu",
+    "capture_error": "Không chụp được ảnh. Vui lòng thử lại.",
+    "pick_error": "Không chọn được hình ảnh. Vui lòng thử lại.",
+    "no_images": "Vui lòng thêm ít nhất một hình ảnh trước khi xử lý",
+    "processing": "Đang chuẩn bị hình ảnh...",
+    "process_error": "Không xử lý được hình ảnh. Vui lòng thử lại."
+  },
+  "tts": {
+    "subscription_premium_required": "Bạn cần đăng ký cao cấp để truy cập giọng nói này. Nếu không, vui lòng chuyển sang giọng nói ngoại tuyến.",
+    "coins_insufficient": "Vui lòng đăng ký gói cao cấp để tiếp tục sử dụng giọng nói cao cấp của chúng tôi. Nếu không, vui lòng chuyển sang giọng nói ngoại tuyến.",
+    "characters_insufficient": "Bạn đã sử dụng hết số ký tự có sẵn trong tháng này. Vui lòng liên hệ bộ phận hỗ trợ.",
+    "invalid_voice_model": "Đã cung cấp mẫu giọng nói không xác định.",
+    "text_empty": "Nội dung nhập văn bản không được để trống.",
+    "generation_failed": "Đã xảy ra sự cố khi tạo bài phát biểu. Vui lòng thử lại sau.",
+    "token_reduction_failed": "Giảm mã thông báo không thành công. Vui lòng liên hệ bộ phận hỗ trợ.",
+    "unknown_error": "Đã xảy ra lỗi không xác định. Vui lòng thử lại.",
+    "no_internet_connection": "Không có kết nối Internet. Vui lòng kiểm tra kết nối của bạn và thử lại."
   }
 }

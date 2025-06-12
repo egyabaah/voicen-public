@@ -105,7 +105,15 @@
     "log_out": "ออกจากระบบ",
     "delete_account": "ลบบัญชี",
     "auto_start_reading": "เริ่มอ่านเอกสารโดยอัตโนมัติ",
-    "modal_signout_loading_text": "กำลังออกจากระบบ..."
+    "modal_signout_loading_text": "กำลังออกจากระบบ...",
+    "sign_out_failed_title": "การออกจากระบบล้มเหลว",
+    "sign_out_failed_message": "ไม่สามารถออกจากระบบได้",
+    "modal_deleting_account_text": "กำลังลบบัญชี...",
+    "delete_account_failed_message": "ไม่สามารถลบบัญชีได้ โปรดลองอีกครั้งในภายหลัง",
+    "modal_restoring_purchases_text": "การคืนค่าการซื้อ...",
+    "no_active_subscriptions_found": "ไม่พบการสมัครสมาชิกที่ใช้งานอยู่",
+    "purchases_restored_successfully": "การกู้คืนการซื้อสำเร็จแล้ว",
+    "restore_purchases_failed": "ไม่สามารถคืนค่าการซื้อได้ โปรดลองอีกครั้งในภายหลัง"
   },
   "bottom_tab": {
     "label_home": "บ้าน",
@@ -126,6 +134,8 @@
     "edit_note_label_text": "แก้ไขหมายเหตุ",
     "title_label": "ชื่อ",
     "add_text_input_add_title_placeholder": "กรอกหัวเรื่องข้อความ",
+    "add_url_label": "URL ของเว็บเพจ",
+    "add_web_page_add_url_placeholder": "ป้อนหรือวาง URL",
     "edit_note_note_title_placeholder_text": "กรอกหัวเรื่องหมายเหตุ",
     "edit_note_note_description_label": "บันทึก",
     "edit_note_note_description_placeholder_text": "ป้อนหมายเหตุ",
@@ -149,17 +159,45 @@
   "alert": {
     "add_text_input_dialog_error_title": "ช่องที่จำเป็น",
     "add_text_input_dialog_error_message": "กรุณาใส่ชื่อเรื่องเพื่อดำเนินการต่อ",
+    "add_web_page_dialog_error_message": "กรุณาใส่ URL เพื่อดำเนินการต่อ",
     "input_text_dialog_error_title": "ข้อมูลที่จำเป็น",
     "input_text_dialog_error_message": "กรุณากรอกข้อความก่อนดำเนินการต่อ",
-    "add_document_error": "ไม่สามารถเพิ่มเอกสารที่เลือกได้ กรุณาลองอีกครั้ง."
+    "add_document_error": "ไม่สามารถเพิ่มเอกสารที่เลือกได้ กรุณาลองอีกครั้ง.",
+    "add_web_link_error_message": "ไม่สามารถประมวลผลหน้าเว็บได้ กรุณาลองอีกครั้ง.",
+    "settings_delete_warning_message": "คุณแน่ใจว่าต้องการลบบัญชีของคุณหรือไม่?\nหมายเหตุ: การกระทำนี้ไม่สามารถย้อนกลับได้"
   },
   "general": {
     "continue_text": "ดำเนินการต่อ",
+    "listen_text": "ฟัง",
     "error_text": "ข้อผิดพลาด",
     "success_text": "ความสำเร็จ",
     "attention_text": "ความสนใจ",
     "warning_text": "คำเตือน",
     "last_modified_text": "ปรับปรุงล่าสุด",
-    "created_at_text": "สร้างขึ้นเมื่อ"
+    "created_at_text": "สร้างขึ้นเมื่อ",
+    "cancel_text": "ยกเลิก",
+    "sorry_text": "ขอโทษ",
+    "ok_text": "ตกลง"
+  },
+  "scan": {
+    "title": "สแกนเอกสาร",
+    "subtitle": "ถ่ายภาพหรือเลือกจากแกลเลอรี่",
+    "no_camera_permission": "ต้องได้รับอนุญาตจากกล้องจึงจะสแกนเอกสารได้",
+    "capture_error": "ไม่สามารถจับภาพได้ กรุณาลองอีกครั้ง.",
+    "pick_error": "ไม่สามารถเลือกภาพได้ กรุณาลองอีกครั้ง.",
+    "no_images": "กรุณาเพิ่มรูปภาพอย่างน้อยหนึ่งภาพก่อนดำเนินการ",
+    "processing": "กำลังเตรียมภาพ...",
+    "process_error": "ไม่สามารถประมวลผลภาพได้ กรุณาลองอีกครั้ง."
+  },
+  "tts": {
+    "subscription_premium_required": "คุณต้องสมัครสมาชิกแบบพรีเมียมเพื่อเข้าถึงเสียงนี้ มิฉะนั้นกรุณาเปลี่ยนไปใช้เสียงออฟไลน์",
+    "coins_insufficient": "กรุณาสมัครใช้แบบพรีเมียมเพื่อใช้เสียงพรีเมียมของเราต่อไป มิฉะนั้นกรุณาเปลี่ยนไปใช้เสียงออฟไลน์",
+    "characters_insufficient": "คุณได้ใช้ตัวละครทั้งหมดที่มีสำหรับเดือนนี้แล้ว กรุณาติดต่อฝ่ายสนับสนุน.",
+    "invalid_voice_model": "ให้รูปแบบเสียงที่ไม่ทราบแน่ชัด",
+    "text_empty": "การป้อนข้อความไม่สามารถว่างเปล่าได้",
+    "generation_failed": "มีปัญหาในการสร้างคำพูด โปรดลองอีกครั้งในภายหลัง",
+    "token_reduction_failed": "การลดโทเค็นล้มเหลว กรุณาติดต่อฝ่ายสนับสนุน.",
+    "unknown_error": "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ กรุณาลองอีกครั้ง.",
+    "no_internet_connection": "ไม่มีการเชื่อมต่ออินเตอร์เน็ต โปรดตรวจสอบการเชื่อมต่อของคุณแล้วลองอีกครั้ง"
   }
 }
