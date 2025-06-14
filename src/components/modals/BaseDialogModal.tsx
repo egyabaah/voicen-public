@@ -15,7 +15,7 @@ export default function BaseDialogModal({visible, changeVisibility, children, di
     }
     const insets = useSafeAreaInsets();
     return (
-        <View style={{display: "contents"}}>
+        <View style={styles.outerContainer}>
             <Modal
                 visible={visible}
                 animationType="fade"
@@ -44,6 +44,12 @@ export default function BaseDialogModal({visible, changeVisibility, children, di
 }
 
 const styles = StyleSheet.create({
+    outerContainer:{
+        display: "contents",
+        // backgroundColor: "transparent",
+        // width: "100%",
+        // height: "100%"
+    },
     container: {
         backgroundColor: "#00000099",
         width: "100%",

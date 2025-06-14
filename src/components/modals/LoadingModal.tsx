@@ -1,6 +1,6 @@
 import React from "react";
 import { TLoadingModalProps } from "@/src/types/props";
-import { ActivityIndicator, Modal, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Modal, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PressableIcon from "../buttons/PressableIcon";
 import Colors from "../ui/colors";
@@ -13,9 +13,11 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
         changeVisibility(false);
     }
 
+    const { height, width } = useWindowDimensions();
+
     const insets = useSafeAreaInsets()
     return(
-        <View style={{display: "contents"}}>
+        <View style={styles.outerContainer}>
 
             <Modal
                 visible={visible}
@@ -26,7 +28,7 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
                 animationType="fade"
                 transparent={true}
             >
-                <View style={[styles.mainView]}>
+                <View style={[styles.mainView, {height, width}]}>
                     {!disableClosePressable && (
                         <Animated.View 
                             style={[styles.closeView, 
@@ -52,14 +54,20 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
 }
 
 const styles = StyleSheet.create({
-    mainView:{
-        flex:1, 
+    outerContainer: {
+        display: "contents",
+    },
+    mainView: {
+        // flex:1, 
         justifyContent: "center", 
         backgroundColor: Colors.general.white,
+        // width: 400,
+        // height: 500,
+        // position: "absolute",
         // borderColor: "red",
         // borderWidth: 2
     },
-    closeView:{
+    closeView: {
         position: "absolute", 
         right: 20, 
         top: 0,
