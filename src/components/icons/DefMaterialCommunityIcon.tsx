@@ -1,6 +1,5 @@
 import React from "react";
-import MaterialCommunityIcons from "react-native-vector-icons/MaterialCommunityIcons";
-import FontAwesome6 from "react-native-vector-icons/FontAwesome6";
+import { MaterialCommunityIcons, FontAwesome6 } from "@expo/vector-icons";
 import Colors from "../ui/colors";
 import { ColorValue, Platform, StyleProp, TextStyle, ViewStyle } from "react-native";
 
@@ -12,7 +11,14 @@ type TIconProps ={
     size?: number | undefined
 }
 
-export default function MaterialCommunityIcon(props: TIconProps): React.JSX.Element {
+type TMaterialCommunityIconProps ={
+    name: keyof typeof MaterialCommunityIcons.glyphMap,
+    iosName?: keyof typeof MaterialCommunityIcons.glyphMap | undefined,
+    iconColor?: ColorValue,
+    style?: StyleProp<TextStyle>,
+    size?: number | undefined
+}
+export default function MaterialCommunityIcon(props: TMaterialCommunityIconProps): React.JSX.Element {
     return (
         // <F
         <MaterialCommunityIcons

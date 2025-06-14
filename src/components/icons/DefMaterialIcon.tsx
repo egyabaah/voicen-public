@@ -1,13 +1,13 @@
 import React from "react";
-import MaterialIcons from "react-native-vector-icons/MaterialIcons";
+import { MaterialIcons } from "@expo/vector-icons";
 import Colors from "../ui/colors";
 import { ColorValue, Platform, StyleProp, TextStyle, ViewStyle } from "react-native";
 
 type TMaterialIconProps ={
-    name: string,
-    iosName?: string | undefined,
-    iconColor?: number | ColorValue | undefined,
-    style?: StyleProp<ViewStyle>,
+    name: keyof typeof MaterialIcons.glyphMap,
+    iosName?: keyof typeof MaterialIcons.glyphMap | undefined,
+    iconColor?: ColorValue,
+    style?: StyleProp<TextStyle>,
     size?: number | undefined
 }
 

@@ -1,7 +1,4 @@
 import { SheetSize, TrueSheet } from "@lodev09/react-native-true-sheet";
-import { BottomTabHeaderProps, BottomTabScreenProps } from "@react-navigation/bottom-tabs";
-import { LabelPosition } from '@react-navigation/bottom-tabs/lib/typescript/src/types';
-import { NativeStackHeaderProps } from "@react-navigation/native-stack"; // Add this line
 import { Session, User } from "@supabase/supabase-js";
 import { ReactNode } from "react";
 import { ColorValue, DimensionValue, FlexAlignType, GestureResponderEvent, Insets, StyleProp, TextInput, ViewStyle, TextStyle } from "react-native";
@@ -18,6 +15,7 @@ import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layou
 import { VoiceFilters } from "./Enums";
 import { PressableEvent } from "react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps";
 import { WebViewErrorEvent, WebViewNavigation, WebViewNavigationEvent, WebViewProgressEvent, WebViewSource } from "react-native-webview/lib/WebViewTypes";
+import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
 
 export type TAddOptionItemCardProps = {
     title: string,
@@ -147,14 +145,14 @@ export type TFileListItemCard = {
     iconName? : string
 }
 
-export type TMainHeaderProps = BottomTabHeaderProps & {
+export type TMainHeaderProps = {
     shouldShowSearchMenu?: boolean,
     shouldShowSearchBar?: boolean,
     shouldShowSearchIcon?: boolean,
     title?: string
     
 }
-export type TStackHeaderProps = NativeStackHeaderProps & {
+export type TStackHeaderProps = {
     shouldShowSearchMenu?: boolean,
     shouldShowSearchBar?: boolean,
     shouldShowSearchIcon?: boolean,
@@ -198,11 +196,6 @@ export type TRootBottomTabParamList = {
     Text: undefined
 }
 
-export type THomeBottomTabProps = BottomTabScreenProps<TRootBottomTabParamList, "Home">
-export type TAddBottomTabProps = BottomTabScreenProps<TRootBottomTabParamList, "Add">
-export type TLibraryBottomTabProps = BottomTabScreenProps<TRootBottomTabParamList, "Library">
-export type TNotesBottomTabProps = BottomTabScreenProps<TRootBottomTabParamList, "Notes">
-
 export type THeaderRightProps = {
     shouldShowSearchIcon?: boolean,
     shouldShowSearchMenu?: boolean,
@@ -210,7 +203,7 @@ export type THeaderRightProps = {
 }
 
 export type TSearchIconProps = {
-    style?: StyleProp<ViewStyle>
+    style?: StyleProp<TextStyle>
 }
 
 export type THeaderTitleProps = {
@@ -221,13 +214,16 @@ export type TDefaultFABProps = {
     title: string,
     style?: StyleProp<ViewStyle>
 }
+
+export type TIconNameType = 
+    | { materialCommunity: true; iconName: keyof typeof MaterialCommunityIcons.glyphMap }
+    | { materialCommunity?: undefined; iconName: keyof typeof MaterialIcons.glyphMap }
+
 export type TPressableIconProps = {
-    iconName: string,
     iconSize?: number,
     iconColor: ColorValue,
-    iconStyle?: StyleProp<ViewStyle>,
+    iconStyle?: StyleProp<TextStyle>,
     iconComponent?: React.JSX.Element,
-    materialCommunity?: true,
     pressableStyle?: StyleProp<ViewStyle>,
     hitSlop?: number | Insets | null | undefined
     rippleColor?: ColorValue,
@@ -236,7 +232,7 @@ export type TPressableIconProps = {
     rippleDuration?: number,
     shouldUseRNGestureHandler?: boolean,
     disabled?: boolean
-}
+} & TIconNameType
 
 export type TNoteItemCardProps = {
     title: string,
@@ -256,7 +252,6 @@ export type TTabLabelProps = {
     focused: boolean, 
     color: string, 
     label: string
-    position: LabelPosition,
     children: string
     // children: string
 }
@@ -349,16 +344,14 @@ export type TBottomSheetButtonProps = {
     isActive?: boolean,
     height?: DimensionValue,
     paddingHorizontal?: DimensionValue,
-    paddingVertical?: DimensionValue,
-    iconName?: string,
+    paddingVertical?: DimensionValue
     iconColor?: ColorValue,
     iconSize?: number,
-    iconStyle?: StyleProp<ViewStyle>,
-    materialCommunity?: boolean,
+    iconStyle?: StyleProp<TextStyle>,
     rippleDuration?: number,
     rippleColor?: ColorValue,
 
-}
+} & TIconNameType
 
 export type TIntroTextProps = {
     title: string,
