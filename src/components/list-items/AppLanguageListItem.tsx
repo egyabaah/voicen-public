@@ -8,19 +8,21 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import RippleEffectView from "../utils/RippleEffectView";
 import { Pressable } from "react-native-gesture-handler";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import Animated from "react-native-reanimated";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
 export default function AppLanguageListItem(props : TAppLanguageListItemProps): React.JSX.Element {
-    const [isPressedIn, setIsPressedIn] = useState(false);
-
-
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        setIsPressedIn(true);
-        // pText
+        onPressInAnimation();
+        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        setIsPressedIn(false);
+        onPressOutAnimation();
+        // setIsPressedIn(false);
     }
     function handlePress(){
         // router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
@@ -28,40 +30,53 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
     }
     
     return (
-        <Pressable 
-            style={[styles.listItemPressable,  
-                // {transform: [{translateX: translateXAnim}]}
-                // {marginHorizontal: 5, borderRadius: props.borderCorners? 12 : 0}
-            ]} 
-            onPressIn={handlePressIn} 
-            onPressOut={handlePressOut}
-            onPress={props.onPress}
-            // entering={SlideInRight}
+        <Animated.View
+            style={[
+                styles.container,
+                pressableAnimatedStyle
+            ]}
         >
-            {/* {props.isFirstItem ? null : <Divider/>} */}
-            <RippleEffectView isPressedIn={isPressedIn} />
-            <View style={styles.listItemView}>
-                {/* <MemoizedFileIcon 
-                    iconName={props.iconName || "account"} 
-                    iconType={props.iconType || "FA6"}
-                /> */}
-                <View style={styles.imageView}>
-                    <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
-                </View>
-                <View style={styles.textView}>
-                    <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? Colors.light.titleText : Colors.light.subtitleText}]} numberOfLines={1}>{props.name}</Text>
-                </View>
+            <Pressable 
+                style={[
+                    styles.pressable, 
+                    // {transform: [{translateX: translateXAnim}]}
+                    // {marginHorizontal: 5, borderRadius: props.borderCorners? 12 : 0}
+                ]} 
+                onPressIn={handlePressIn} 
+                onPressOut={handlePressOut}
+                onPress={props.onPress}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+                // entering={SlideInRight}
+            >
+                <View style={styles.listItemView}>
+                    {/* <MemoizedFileIcon 
+                        iconName={props.iconName || "account"} 
+                        iconType={props.iconType || "FA6"}
+                    /> */}
+                    <View style={styles.imageView}>
+                        <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
+                    </View>
+                    <View style={styles.textView}>
+                        <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? Colors.light.titleText : Colors.light.subtitleText}]} numberOfLines={1}>{props.name}</Text>
+                    </View>
 
-            </View>
-        </Pressable>
+                </View>
+            </Pressable>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    listItemPressable: {
+    container: {
         width: "100%",
         height: 56,
         backgroundColor: Colors.general.white,
+    },
+    pressable: {
+        width: "100%",
+        height: "100%",
         // borderBottomColor: Colors.general.listBottomDivider,
         // borderBottomWidth: 0.5
     },
