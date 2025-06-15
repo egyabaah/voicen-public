@@ -16,9 +16,11 @@ import { useMMKV, useMMKVNumber, useMMKVString } from "react-native-mmkv";
 import storage from "@/src/data/rnmmkv/storage";
 import { eventEmitter } from "../utils/EventEmitter";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
     const { t } = useTranslation();
+    const insets = useSafeAreaInsets();
     // const sheetRef = useRef<TrueSheet>(null);
     // const sheetRef = useRef<BottomSheetModal>(null)
     const speedSliderRef = useRef<TSliderRef>(null)
@@ -97,7 +99,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
             shouldUseScrollView={true} 
-            snapPoints={[370]}
+            snapPoints={[(390 + Math.max(insets.bottom, 20))]}
             topComponent={TopComponent}
             backgroundColor={"white"}
         >

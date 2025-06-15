@@ -8,11 +8,13 @@ import PressableIcon from "../buttons/PressableIcon";
 import React from "react";
 import Animated from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const AnimatedTrueSheet = Animated.createAnimatedComponent(TrueSheet)
 export default function TrueBottomSheetView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints, backgroundColor, topComponent, onPresent, onDismiss}: TBaseTrueBottomSheetProps) : React.JSX.Element  {
     const scrollViewRef = useRef<ScrollView>(null)
     const [isFullscreen, setIsFullscreen] = useState(false);
+    const insets = useSafeAreaInsets();
 
     // Present the sheet ✅
     const present = async () => {
@@ -52,7 +54,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
     return (
             <TrueSheet
                 ref={sheetRef}
-                sizes={snapPoints ?? ['medium', 'large']}
+                sizes={snapPoints ?? ['70%', 'large']}
                 cornerRadius={28}
                 scrollRef={scrollViewRef}
                 style={[style,]}
@@ -68,8 +70,9 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                         height: "100%", 
                         overflow: "hidden",
                         backgroundColor: Colors.general.white,
-                        borderTopLeftRadius: 28,
-                        borderTopRightRadius: 28,
+                        borderTopLeftRadius: 12,
+                        borderTopRightRadius: 12,
+                        paddingBottom: Math.max(insets.bottom, 20)
                     }}>
 
                     {shouldUseScrollView? 
@@ -92,9 +95,9 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                 <View style={{
                                     paddingTop: isFullscreen ? Margins.zero : Margins.xl,
                                     justifyContent: "center",
-                                    borderBottomWidth: 0.333333333,
-                                    borderBottomColor: Colors.general.listBottomDivider,
                                     backgroundColor: Colors.general.white,
+                                    borderBottomWidth: 1,
+                                    borderBottomColor: Colors.general.inactiveBorder,
                                     // borderTopLeftRadius: 28,
                                     // borderTopRightRadius: 28,
                                     // overflow: "hidden"
@@ -109,6 +112,8 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                     backgroundColor: backgroundColor ?? Colors.light.primaryBackground,
                                     width: "100%",
                                     overflow: "hidden",
+                                    borderBottomColor: Colors.general.inactiveBorder,
+                                    borderBottomWidth: 1
                                 }}
                                 contentContainerStyle={{
                                     justifyContent: "center",

@@ -157,8 +157,22 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                     // style={{flex: 1, paddingBottom: 40}}
                     // nestedScrollEnabled
                 >
+                    {
+                        !isSheetPresented && (
+                            <View
+                                style={{
+                                    width: "100%",
+                                    height: "100%",
+                                    backgroundColor: Colors.general.white,
+                                    justifyContent: "center"
+                                }}
+                            >
+                                <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
+                            </View>
+                    )
+                    }
                     <View style={styles.languagesView}>
-                        <LegendList 
+                        {isSheetPresented && (<LegendList 
                             estimatedItemSize={90}
                             data={isSheetPresented ? languagesData : []}
                             renderItem={RenderLanguageCard}
@@ -167,14 +181,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                             // onBlankArea={}
                             recycleItems
                             extraData={filter}
-                        />
-                        {
-                            // isSheetPresented ?
-                            // <></>
-                            // // <BufferingSpinner/>
-                            // :
-                            !isSheetPresented && <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
-                        }
+                            drawDistance={100}
+                        />)}
+                        
                     </View>
                 </Animated.ScrollView>
         </TrueBottomSheetView>
