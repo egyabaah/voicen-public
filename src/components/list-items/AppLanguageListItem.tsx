@@ -1,15 +1,14 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
+import { StyleSheet, Text, View, Pressable } from "react-native";
 import { TAppLanguageListItemProps } from "../../types/props";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
-import RippleEffectView from "../utils/RippleEffectView";
-import { Pressable } from "react-native-gesture-handler";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import Animated from "react-native-reanimated";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -29,6 +28,18 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
         // console.log("Pressed")
     }
     
+    function handleLongPress() {
+
+    }
+    const tapGesture = Gesture.Tap()
+    .numberOfTaps(1)
+    .maxDuration(500)
+    .runOnJS(true)
+    .onStart(() => {
+        // console.log("Tapped
+        props.onPress && props.onPress();
+        
+    })
     return (
         <Animated.View
             style={[
@@ -38,9 +49,7 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
         >
             <Pressable 
                 style={[
-                    styles.pressable, 
-                    // {transform: [{translateX: translateXAnim}]}
-                    // {marginHorizontal: 5, borderRadius: props.borderCorners? 12 : 0}
+                    styles.pressable,
                 ]} 
                 onPressIn={handlePressIn} 
                 onPressOut={handlePressOut}
@@ -48,21 +57,26 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
                 android_ripple={{
                     color: Colors.general.rippleColor
                 }}
+                // in
+                // onLongPress={handleLongPress}
+                // pressRetentionOffset={{top: 30, left: 10, right: 10, bottom: 30}}
                 // entering={SlideInRight}
             >
-                <View style={styles.listItemView}>
-                    {/* <MemoizedFileIcon 
-                        iconName={props.iconName || "account"} 
-                        iconType={props.iconType || "FA6"}
-                    /> */}
-                    <View style={styles.imageView}>
-                        <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
-                    </View>
-                    <View style={styles.textView}>
-                        <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? Colors.light.titleText : Colors.light.subtitleText}]} numberOfLines={1}>{props.name}</Text>
-                    </View>
+                <GestureDetector gesture={tapGesture}>
+                    <View style={styles.listItemView}>
+                        {/* <MemoizedFileIcon 
+                            iconName={props.iconName || "account"} 
+                            iconType={props.iconType || "FA6"}
+                        /> */}
+                        <View style={styles.imageView}>
+                            <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
+                        </View>
+                        <View style={styles.textView}>
+                            <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? Colors.light.titleText : Colors.light.subtitleText}]} numberOfLines={1}>{props.name}</Text>
+                        </View>
 
-                </View>
+                    </View>
+                </GestureDetector>
             </Pressable>
         </Animated.View>
     )
@@ -88,6 +102,8 @@ const styles = StyleSheet.create({
         // marginRight: 10,
         // marginLeft: 20,
         justifyContent: "center",
+        width: "100%",
+        height: "100%",
         // backgroundColor: "red"
     },
     imageView: {

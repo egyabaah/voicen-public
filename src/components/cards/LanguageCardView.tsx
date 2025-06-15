@@ -12,14 +12,28 @@ import storage from "@/src/data/rnmmkv/storage";
 import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { useMMKVString } from "react-native-mmkv";
 import { PlaybackService } from "@/src/services/playback/PlaybackService";
-import { Pressable } from "react-native-gesture-handler";
+import { Gesture, GestureDetector, Pressable } from "react-native-gesture-handler";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
-import { langToLoc } from "../others/langToLoc";
+import Animated from "react-native-reanimated";
+import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 
 
 
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
+    const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
+    // const [isPressedIn, setIsPressedIn] = useState(false);
+    function handlePressIn(){
+        // console.log("Pressed In");
+        onPressInAnimation();
+        // setIsPressedIn(true);
+    }
+    function handlePressOut(){
+        // console.log("Pressed Out");
+        onPressOutAnimation();
+        // setIsPressedIn(false);
+    }
+
     const cursor = useRef(0);
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
@@ -106,52 +120,78 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         // console.log("TOGGLER PRESSED")
         setIsExpanded((prevState) => !prevState);
     }, []);
+
+    const tapGesture = Gesture.Tap()
+    .numberOfTaps(1)
+    .maxDuration(500)
+    .runOnJS(true)
+    .onStart(() => {
+        // console.log("Tapped
+        toggleExpand();
+        
+    })
+    
     return (
 
-        <View
-            style={styles.mainView}
+        <Animated.View
+            style={[
+                styles.container,
+                pressableAnimatedStyle
+            ]}
         >
 
-            <Pressable style={[
-                // styles.mainView,
-                {
-                    minHeight: isExpanded ? Math.min(6, props.data.length) * 70 : 70
-                }
-            ]}
-                onPress={toggleExpand}
-            >
-                <View style={[
-                    styles.titleView,
+            <Pressable 
+                style={[
+                    styles.pressable,
                     {
-                        flex: isExpanded ? undefined : 1,
-                        paddingTop: isExpanded ? 10 : 0,
+                        minHeight: isExpanded ? Math.min(6, props.data.length) * 70 : 70
                     }
-                ]}>
-                    <Text style={[styles.title, { maxWidth: "80%" }]} numberOfLines={1}>{`${props.title} - ${props.cc!}`}</Text>
+                ]}
+                onPress={toggleExpand}
+                onPressIn={handlePressIn}
+                onPressOut={handlePressOut}
+                android_ripple={{
+                    color: Colors.general.rippleColor
+                }}
+            >
+                <GestureDetector gesture={tapGesture}>
                     <View style={[
-                        styles.imageView,
-                        {
-                            borderWidth: 1
-                        }
-                    ]}
-                    >
-                        {MemoizedSquareSvg}
+                        styles.contentContainer
+                    ]}>
+                        <View style={[
+                            styles.titleView,
+                            {
+                                flex: isExpanded ? undefined : 1,
+                                paddingTop: isExpanded ? 10 : 0,
+                            }
+                        ]}>
+                            <Text style={[styles.title, { maxWidth: "80%" }]} numberOfLines={1}>{`${props.title} - ${props.cc!}`}</Text>
+                            <View style={[
+                                styles.imageView,
+                                {
+                                    borderWidth: 1
+                                }
+                            ]}
+                            >
+                                {MemoizedSquareSvg}
+                            </View>
+                            <MaterialIcon
+                                name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
+                                iconColor={Colors.light.subtitleText}
+                                size={25}
+                                style={[styles.icon]}
+                            />
+                        </View>
+                        {isExpanded && MemoizedVoicesList}
                     </View>
-                    <MaterialIcon
-                        name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
-                        iconColor={Colors.light.subtitleText}
-                        size={25}
-                        style={[styles.icon]}
-                    />
-                </View>
-                {isExpanded && MemoizedVoicesList}
+                </GestureDetector>
             </Pressable>
-        </View>
+        </Animated.View>
     )
 }
 
 const styles = StyleSheet.create({
-    mainView: {
+    container: {
         marginVertical: Margins.l,
         marginHorizontal: Margins.l,
         borderRadius: 12,
@@ -160,6 +200,14 @@ const styles = StyleSheet.create({
         justifyContent: "center",
 
 
+    },
+    pressable: {
+        width: "100%",
+        height: "100%"
+    },
+    contentContainer: {
+        width: "100%",
+        height: "100%"
     },
     titleView: {
         paddingHorizontal: 10,

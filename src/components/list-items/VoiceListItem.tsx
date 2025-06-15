@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import Colors from "../ui/colors";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, StyleSheet, Pressable } from "react-native";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
 import GeneralStyles from "../ui/styles/generalStyles";
@@ -8,7 +8,7 @@ import Divider from "../utils/Divider";
 import { TVoiceListItemProps } from "../../types/props";
 import Animated, { SlideInRight } from "react-native-reanimated";
 import { useUser } from "../contexts/UserContext";
-import { Pressable } from "react-native-gesture-handler";
+import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 
 
@@ -28,6 +28,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     }
 
     async function handlePress(){
+
         // console.log("Here is pressed")
         if (isStandard && props.voiceInfo.premium) {
             await presentPaywall();
@@ -39,6 +40,16 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
         }
         props.onPress?.({...props.voiceInfo, name: props.voiceInfo.name ?? props.name})
     }
+
+    const tapGesture = Gesture.Tap()
+    .numberOfTaps(1)
+    .maxDuration(500)
+    .runOnJS(true)
+    .onStart(() => {
+        // console.log("Tapped
+        handlePress();
+        
+    })
 
     return (
         <Animated.View
@@ -60,35 +71,41 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                     color: Colors.general.rippleColor
                 }}
             >
-                <View style={styles.listItemView}>
-                    <View style={[
-                            styles.imageView,
-                            {
-                                borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
-                                borderWidth: 2
-                            }
-                        ]}
+                <GestureDetector gesture={tapGesture}>
+                    <View
+                        style={styles.gestureView}
                     >
-                        {props.SvgFlag}
-                    </View>
-                    <View style={styles.textView}>
-                        <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
-                        <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.defaultLocale?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
-                    </View>
+                        <View style={styles.listItemView}>
+                            <View style={[
+                                    styles.imageView,
+                                    {
+                                        borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
+                                        borderWidth: 2
+                                    }
+                                ]}
+                            >
+                                {props.SvgFlag}
+                            </View>
+                            <View style={styles.textView}>
+                                <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.voiceInfo.name ?? props.name}</Text>
+                                <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{props.voiceInfo.defaultLocale?.split("-")[1] || props.cc}{props.voiceInfo.gender ? ` • ${props.voiceInfo.gender}`: ""}{props.voiceInfo.offline ? ` • Offline` : ""}{props.voiceInfo.premium ? ` • Premium` : ""} </Text>
+                            </View>
 
-                    {props.isSelected &&
-                        (<View style={styles.checkBoxView}>
-                            <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
-                        </View> )
-                    }
-                    {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
-                        <View style={styles.checkBoxView}>
-                            <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
-                        </View>) 
-                    }
+                            {props.isSelected &&
+                                (<View style={styles.checkBoxView}>
+                                    <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
+                                </View> )
+                            }
+                            {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
+                                <View style={styles.checkBoxView}>
+                                    <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
+                                </View>) 
+                            }
 
-                </View>
-                {props.isLastItem ? null : <Divider/>}
+                        </View>
+                        {props.isLastItem ? null : <Divider/>}
+                    </View>
+                </GestureDetector>
             </Pressable>
 
             {/* </GestureDetector> */}
@@ -109,6 +126,10 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         alignItems: "center",
 
+    },
+    gestureView: {
+        width: "100%",
+        height: "100%"
     },
     listItemView: {
         flexDirection: "row",
