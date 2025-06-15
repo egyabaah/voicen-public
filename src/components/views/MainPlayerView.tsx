@@ -358,13 +358,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                     <View style={styles.centerView}>
 
                         <ReadingSpeedPressable onPress={showSpeedPitchBS} />
-
-                        <PressableIcon
-                            iconName="replay-5"
-                            iconSize={35}
-                            iconColor={Colors.light.primaryColor}
-                            onPress={seekPrevious}
-                        />
+                        <View style={styles.playerSmallButton}>
+                            <PressableIcon
+                                iconName="replay-5"
+                                iconSize={35}
+                                iconColor={Colors.light.primaryColor}
+                                onPress={seekPrevious}
+                            />
+                        </View>
                         {/* <View style={styles.container}> */}
                         <View>
                             {/* {isBuffering && (
@@ -380,12 +381,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                                 onPress={startPlayer}
                             />
                         </View>
-                        <PressableIcon
-                            iconName="forward-5"
-                            iconSize={35}
-                            iconColor={Colors.light.primaryColor}
-                            onPress={seekForward}
-                        />
+                        <View style={styles.playerSmallButton}>
+                            <PressableIcon
+                                iconName="forward-5"
+                                iconSize={35}
+                                iconColor={Colors.light.primaryColor}
+                                onPress={seekForward}
+                            />
+                        </View>
                         <CurrentVoicePressable onPress={showLanguageBS} />
 
                     </View>
@@ -437,6 +440,11 @@ const styles = StyleSheet.create({
         marginHorizontal: 20,
         zIndex: 2
     },
+    playerSmallButton: {
+        height: 35,
+        justifyContent: "center",
+        marginVertical: "auto"
+    },
     centerView: {
         flexDirection: "row",
         // alignItems: "center",
@@ -473,7 +481,7 @@ const styles = StyleSheet.create({
         // marginVertical: "auto",
         // backgroundColor: "red",
         marginBottom: "auto",
-        height: 50
+        height: 60
     },
     container: {
         // justifyContent: 'center',

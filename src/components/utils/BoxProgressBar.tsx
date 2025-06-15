@@ -9,7 +9,7 @@ import WordCountManager from "@/src/services/duration/WordCountManager";
 import { computeReadingDuration, formatTimestamp } from "@/src/services/duration/utils";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { TProgressBarProps } from "@/src/types/props";
-import { StyleSheet, View } from "react-native";
+import { StyleSheet, View, Text } from "react-native";
 import { useMMKVNumber } from "react-native-mmkv";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 import { State, usePlaybackState } from "@weights-ai/react-native-track-player";
@@ -225,25 +225,32 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
             <View style={styles.progressBackground}>
                 <Animated.View style={[styles.progressView, animatedProgressStyle]}></Animated.View>
             </View>
-            {shouldShowTimer && (<View style={styles.timerContainer}>
-
-                <AnimatedTextInput
-                    text={currentTimeStampValueAnim}
-                    numberOfLines={1}
-                    style={[GeneralStyles.titleText, styles.textInput]}
-                    // textAlign="right"
-                    textAlignVertical="bottom"
-                    
-                />
-                <AnimatedTextInput
-                    text={totalTimeStampValueAnim}
-                    numberOfLines={1}
-                    style={[GeneralStyles.titleText, styles.textInput, {marginLeft: "auto"}]}
-                    // textAlign="right"
-                    textAlignVertical="bottom"
-                    
-                />
-            </View>)}
+            {shouldShowTimer && (
+                <View style={styles.timerContainer}>
+                    <View style={styles.leftView}>
+                        <AnimatedTextInput
+                            text={currentTimeStampValueAnim}
+                            numberOfLines={1}
+                            style={[GeneralStyles.titleText, styles.textInput]}
+                            // textAlign="right"
+                            textAlignVertical="bottom"
+                            
+                        />
+                    </View>
+                    <View
+                        style={styles.rightView}
+                    >
+                        <AnimatedTextInput
+                            text={totalTimeStampValueAnim}
+                            numberOfLines={1}
+                            style={[GeneralStyles.titleText, styles.textInput]}
+                            // textAlign="right"
+                            textAlignVertical="bottom"
+                            
+                        />
+                    </View>
+                </View>
+            )}
         </Animated.View>
     )
 }
@@ -276,12 +283,34 @@ const styles = StyleSheet.create({
     },
     timerContainer: {
         flexDirection: "row",
-        marginTop: 2
+        // backgroundColor: "green",
+        paddingTop: 2,
+        justifyContent: "center"
+        // marginTop: 2
     },
     textInput: {
-        fontSize: 15,
-        textAlignVertical: "bottom",
-        marginTop: "auto",
-        lineHeight: 15
+        fontSize: 13,
+        textAlignVertical: "center",
+        paddingVertical: 0,
+        flexGrow: 1,
+        color: "black"
+        // marginTop: "auto",
+        // lineHeight: 15
+    },
+    leftView: {
+        marginRight: "auto"
+    },
+    rightView: {
+        marginLeft: "auto"
     }
+    // textInput: {
+    //     // margin: "auto", 
+    //     flexGrow: 1, 
+    //     // height: "100%", 
+    //     color: "black",
+    //     textAlign: "center",
+    //     fontSize: 20,
+    //     textAlignVertical: "center",
+    //     paddingVertical: 0
+    // },
 })

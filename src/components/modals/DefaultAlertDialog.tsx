@@ -66,7 +66,8 @@ export default function DefaultAlertDialog({
                         marginTop={0}
                         marginBottom={0}
                         alignSelf={!cancelText ? "center" : undefined}
-                        width={cancelText? 120: 150}
+                        width={cancelText? 120: "100%"}
+                        // min
                     />
                 </View>
             </Pressable>

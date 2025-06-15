@@ -69,7 +69,8 @@ const styles = StyleSheet.create({
         padding: 0,
     },
     pressable: {
-        
+        height: "100%",
+        width: "100%",
         justifyContent: "flex-end",
         alignItems: "center"
     },

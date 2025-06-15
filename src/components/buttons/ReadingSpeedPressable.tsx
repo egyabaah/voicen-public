@@ -36,7 +36,9 @@ export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableP
                     color: Colors.general.rippleColor
                 }}
             >
-                <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
+                <View style={{marginHorizontal: "auto"}}>
+                    <MaterialIcon name={"speed"} iconColor={Colors.light.primaryColor} size={40}/>
+                </View>
                 <View style={styles.textView}>
                     <Text 
                         style={[GeneralStyles.subtitleText, styles.labelText]} 
@@ -60,7 +62,8 @@ const styles = StyleSheet.create({
         width: "100%",
         height: "100%",
         justifyContent: "center",
-        alignItems: "center"
+        alignItems: "center",
+        alignContent: "center"
     },
     speedText: {
         textAlign: "center",
