@@ -50,7 +50,7 @@
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "appleTeamId": "YOUR_APPLE_TEAM_ID",
       "runtimeVersion": "0.2.3",
-      "buildNumber": "2"
+      "buildNumber": "7"
     },
     "android": {
       "adaptiveIcon": {

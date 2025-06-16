@@ -9,38 +9,81 @@ import { setupTrackPlayer } from "./trackPlayerPlaybackService"
 import VoiceStore from "../VoiceStore"
 // import PDF_STRING from "@/src/components/pdf/viewer/pdf_source/pdf/build";
 
-export async function initializePlayers() {
-    if (storage.getString(PDF_VIEWER_VERSION_STORAGE_KEY) !== PDF_VERSION){
-        await initializeAndDecryptPdf();
-        storage.set(PDF_VIEWER_VERSION_STORAGE_KEY, PDF_VERSION);
+async function createVoiceStore() {
+    let voices: TTTSVoiceModel[] = [];
+    try {
+        voices = await Tts.voices();
+    } catch (error) {
+        console.log("IPCVS00:", error)
     }
+    console.log("VOICES LENGTH: ", voices);
+    addVoices(voices || []);
+    storage.set(INITIAL_SPEED_STORAGE_KEY, DEFAULT_SPEED);
+    storage.set(INITIAL_PITCH_STORAGE_KEY, DEFAULT_PITCH);
+    storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, true);
+    console.log("Initialized TTS.......")
+}
 
-    // Initialize track player
-    await setupTrackPlayer();
+export async function initializePlayers() {
+    try {
 
-    Tts.getInitStatus().then(async ()=>{
-        if (Platform.OS === "android"){
-            await Tts.setDefaultEngine("com.google.android.tts");
+        if (storage.getString(PDF_VIEWER_VERSION_STORAGE_KEY) !== PDF_VERSION){
+            await initializeAndDecryptPdf();
+            storage.set(PDF_VIEWER_VERSION_STORAGE_KEY, PDF_VERSION);
         }
+    
+        // Initialize track player
+        await setupTrackPlayer();
+        try {
+            const isTtsInitialized = await Tts.getInitStatus();
+            console.log("TTS loaded")
+            if (Platform.OS === "android"){
+                await Tts.setDefaultEngine("com.google.android.tts");
+            }
+        } catch(error) {
+            console.log("IPTTSE00: ", error)
+        }
+
         // New version of voices available
-        if (!storage.contains(ALL_VOICES_STORAGE_KEY) || storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION){
+        if (!storage.contains(ALL_VOICES_STORAGE_KEY) || (storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION)){
             storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, false);
+            await createVoiceStore();
             // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
             // storage.delete(ALL_VOICES_STORAGE_KEY)
         }
-        if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
-            const voices = await Tts.voices();
-            addVoices(voices);
-            storage.set(INITIAL_SPEED_STORAGE_KEY, DEFAULT_SPEED);
-            storage.set(INITIAL_PITCH_STORAGE_KEY, DEFAULT_PITCH);
-            storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, true);
-            // console.log("Initialized TTS.......")
-            // await Tts.setDucking(true)
-            // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
-        } 
+        // if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
+            
+        //     // await Tts.setDucking(true)
+        //     // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+        // } 
         // Initialize VoiceStore with existing voices
         VoiceStore.getInstance().loadVoices();
-    });
+    
+        // Tts.getInitStatus().then(async ()=>{
+        //     console.log("TTS loaded")
+        //     try {
+                
+        //         // New version of voices available
+        //         if (!storage.contains(ALL_VOICES_STORAGE_KEY) || (storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION)){
+        //             storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, false);
+        //             await createVoiceStore();
+        //             // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+        //             // storage.delete(ALL_VOICES_STORAGE_KEY)
+        //         }
+        //         // if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
+                    
+        //         //     // await Tts.setDucking(true)
+        //         //     // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
+        //         // } 
+        //         // Initialize VoiceStore with existing voices
+        //         VoiceStore.getInstance().loadVoices();
+        //     } catch (error) {
+        //         console.error(error)
+        //     }
+        // });
+    } catch (error) {
+        console.error(error)
+    }
 }
 
 export default async function initializePlayersAsync(){

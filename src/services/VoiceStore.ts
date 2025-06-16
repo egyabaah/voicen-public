@@ -16,10 +16,13 @@ class VoiceStore {
     }
 
     public loadVoices(): Record<string, TVoiceObject[]> {
+        console.log("LOADING VOICES......");
         if (!this.sortedFinalVoices) {
             const storedVoices = storage.getString(ALL_VOICES_STORAGE_KEY);
-            this.sortedFinalVoices = storedVoices ? JSON.parse(storedVoices) : {};
+            // console.log(storedVoices);
+            this.sortedFinalVoices = storedVoices ? JSON.parse(storedVoices) as Record<string, TVoiceObject[]>  : {};
         }
+        console.log(Object.keys(this.sortedFinalVoices).length);
         return this.sortedFinalVoices || {};
     }
 
