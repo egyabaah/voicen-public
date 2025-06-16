@@ -1,4 +1,4 @@
-import { createTable, schemaMigrations } from "@nozbe/watermelondb/Schema/migrations";
+import { addColumns, createTable, schemaMigrations } from "@nozbe/watermelondb/Schema/migrations";
 import { TableNames } from "../enums/TableNames";
 
 export default schemaMigrations({
@@ -12,6 +12,12 @@ export default schemaMigrations({
                         { name: "language_code", type: "string" },
                         { name: "voice_id", type: "string", isOptional: true },
                         { name: "locale", type: "string", isOptional: true },
+                    ]
+                }),
+                addColumns({
+                    table: TableNames.BOOKS,
+                    columns: [
+                        { name: "source_type", type: "string", isOptional: true }
                     ]
                 })
             ]

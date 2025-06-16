@@ -12,6 +12,7 @@ import VoiceStore from "../VoiceStore"
 async function createVoiceStore() {
     let voices: TTTSVoiceModel[] = [];
     try {
+        throw new Error("Test error")
         voices = await Tts.voices();
     } catch (error) {
         console.log("IPCVS00:", error)
