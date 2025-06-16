@@ -10,6 +10,7 @@ import { hasUnsyncedChanges } from '@nozbe/watermelondb/sync';
 import { Alert } from 'react-native';
 import { isSyncInProgress } from '@/src/data/wmdb/sync';
 import FileService from '@/src/services/io/FileService';
+import { router } from 'expo-router';
 
 // Define the initial state for the auth slice
 // const initialState = {
@@ -92,7 +93,11 @@ export const signOut = createAsyncThunk(
             });
 
             // 5. Delete all local files and cache
-            await FileService.clearLocalFiles();
+            try {
+              await FileService.clearLocalFiles();
+            } catch (error) {
+              console.error("SO001:", error);
+            }
 
             // 6. Clear storage
             // storage.clearAll();
@@ -109,6 +114,8 @@ export const signOut = createAsyncThunk(
                 // Even if Supabase signOut fails, force sign out locally
             }
             await forceSignOut();
+            router.dismissAll();
+            // router.reload();
             
             return true;
         } catch (error: any) {
