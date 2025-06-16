@@ -93,7 +93,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
                     data={languagesData}
                     renderItem={RenderAppLanguageListItem}
                     nestedScrollEnabled={true}
-                    contentContainerStyle={{paddingBottom: 250, backgroundColor: "white"}}
+                    contentContainerStyle={{backgroundColor: "white"}}
                     recycleItems
                     extraData={selectedLanguage}
                     // onBlankArea={}

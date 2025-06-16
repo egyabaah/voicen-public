@@ -85,7 +85,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         >
             <ScrollView 
                 style={styles.menuView} 
-                contentContainerStyle={{paddingBottom: 50}} 
+                contentContainerStyle={{paddingBottom: 20}} 
             >
                 {/* <DownloadSheetView/> */}
                 <LegendList
@@ -105,6 +105,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
 const styles = StyleSheet.create({
     menuView: {
         height: "100%",
+        width: "100%"
     },
     closePressable: {
         position: "absolute",

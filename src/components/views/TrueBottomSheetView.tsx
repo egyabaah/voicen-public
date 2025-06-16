@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { SizeChangeEvent, TrueSheet } from "@lodev09/react-native-true-sheet";
+import { PresentEvent, SizeChangeEvent, TrueSheet } from "@lodev09/react-native-true-sheet";
 import { ScrollView, StyleSheet, View } from "react-native";
 import { TBaseTrueBottomSheetProps } from "../../types/props";
 import Colors from "../ui/colors";
@@ -15,6 +15,7 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
     const scrollViewRef = useRef<ScrollView>(null)
     const [isFullscreen, setIsFullscreen] = useState(false);
     const insets = useSafeAreaInsets();
+    const [height, setHeight] =  useState(0);
 
     // Present the sheet ✅
     const present = async () => {
@@ -29,11 +30,13 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
         console.log('Bye bye 👋')
     }
 
-    const handlePresent = () => {
+    const handlePresent = (event: PresentEvent) => {
+        setHeight(event.nativeEvent.value)
         onPresent?.();
     }
 
     async function handleSizeChange(size: SizeChangeEvent) {
+        setHeight(size.nativeEvent.value);
         // Add close Button to fullscreen
         if (size.nativeEvent.index ===  1) {
             setIsFullscreen(true);
@@ -55,20 +58,23 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
             <TrueSheet
                 ref={sheetRef}
                 sizes={snapPoints ?? ['70%', 'large']}
-                cornerRadius={28}
+                cornerRadius={12}
                 scrollRef={scrollViewRef}
-                style={[style,]}
+                style={[style]}
+                contentContainerStyle={{width: "100%", height: height}}
                 backgroundColor={backgroundColor ? backgroundColor : Colors.light.primaryBackground}
                 onSizeChange={handleSizeChange}
                 onDismiss={handleDismiss}
                 onPresent={handlePresent}
                 edgeToEdge={true}
             >
-                <GestureHandlerRootView style={{ flexGrow: 1, overflow: "hidden" }}>
+                <GestureHandlerRootView style={{ flex: 1, overflow: "hidden"}}>
                     <View style={{
                         width: "100%", 
+                        // height: height,
                         height: "100%", 
                         overflow: "hidden",
+                        // flex: 1,
                         backgroundColor: Colors.general.white,
                         borderTopLeftRadius: 12,
                         borderTopRightRadius: 12,
@@ -83,7 +89,8 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                 >
                                     <PressableIcon 
                                         iconName={"close"} 
-                                        iconSize={20} iconColor={"black"} 
+                                        iconSize={20}
+                                        iconColor={"black"} 
                                         pressableStyle={styles.closePressable}
                                         onPress={dismissModal}
                                         hitSlop={20}
@@ -111,6 +118,8 @@ export default function TrueBottomSheetView({children, shouldUseScrollView, styl
                                 style={{
                                     backgroundColor: backgroundColor ?? Colors.light.primaryBackground,
                                     width: "100%",
+                                    // height: height,
+                                    height: "100%",
                                     overflow: "hidden",
                                     borderBottomColor: Colors.general.inactiveBorder,
                                     borderBottomWidth: 1

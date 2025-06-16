@@ -1,5 +1,5 @@
-import React, { useMemo, useState } from "react";
-import { ActivityIndicator, StyleSheet, View } from "react-native";
+import React, { useEffect, useMemo, useState } from "react";
+import { ActivityIndicator, StyleSheet, View, Text } from "react-native";
 import Colors from "../ui/colors";
 import { TBaseTrueBottomSheetProps} from "../../types/props";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
@@ -12,6 +12,8 @@ import { Margins } from "../ui/styles/styles";
 import { VoiceFilters } from "@/src/types/Enums";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 import VoiceStore from "@/src/services/VoiceStore";
+import { ScrollView } from "react-native-gesture-handler";
+import GeneralStyles from "../ui/styles/generalStyles";
 
 
 
@@ -22,6 +24,8 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     const [isSheetPresented, setIsSheetPresented] = useState(false);
 
     const [filter, setFilter] = useState<VoiceFilters>(VoiceFilters.PREMIUM);
+
+    const [isLoading, setIsLoading] = useState(true);
     
     const sortedFinalVoices = useMemo(()=> {
         return VoiceStore.getInstance().loadVoices();
@@ -67,6 +71,10 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         return Object.keys(filteredSortedFinalVoices);
     }, [filteredSortedFinalVoices, filter]);
 
+    useEffect(() => {
+        setIsLoading(false);
+    }, [languagesData])
+
     
     // const filteredLanguagesData = useMemo(() => {
     //     // switch (filter) {
@@ -92,8 +100,13 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setIsSheetPresented(false);
     }
     
-    const handleFilterChange = (filter: VoiceFilters) => {
-        setFilter(filter);
+    const handleFilterChange = (newFilter: VoiceFilters) => {
+        // No need to rerender since filter is the same
+        if (newFilter === filter) {
+            return;
+        }
+        setIsLoading(true);
+        setFilter(newFilter);
     }
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
@@ -152,13 +165,14 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             onDismiss={handleDismiss}
             style={{overflow: "hidden"}}
         >
-                <Animated.ScrollView
-                    onScroll={handleScroll}
-                    // style={{flex: 1, paddingBottom: 40}}
+                <ScrollView
+                    // onScroll={handleScroll}
+                    style={{width: "100%", height: "100%"}}
+                    contentContainerStyle={{width: "100%", height: "100%"}}
                     // nestedScrollEnabled
                 >
                     {
-                        !isSheetPresented && (
+                        (!isSheetPresented || isLoading) && (
                             <View
                                 style={{
                                     width: "100%",
@@ -167,25 +181,33 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                                     justifyContent: "center"
                                 }}
                             >
-                                <ActivityIndicator size="large" color={Colors.light.primaryColor} style={{marginBottom: "auto"}}/>
+                                <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
                             </View>
-                    )
+                        )
                     }
                     <View style={styles.languagesView}>
-                        {isSheetPresented && (<LegendList 
-                            estimatedItemSize={90}
-                            data={isSheetPresented ? languagesData : []}
-                            renderItem={RenderLanguageCard}
-                            nestedScrollEnabled={true}
-                            contentContainerStyle={{paddingBottom: 100}}
-                            // onBlankArea={}
-                            recycleItems
-                            extraData={filter}
-                            drawDistance={100}
-                        />)}
+                        {languagesData.length  < 1 && !isLoading && (
+                            <View style={styles.noVoicesView}>
+                                <Text style={[styles.noVoicesText, GeneralStyles.titleText]}>No {filter} voices available for your device</Text>
+                            </View>
+                        )}
+                        {(isSheetPresented && !isLoading && languagesData.length > 1) && (
+                            <LegendList 
+                                estimatedItemSize={90}
+                                data={isSheetPresented ? languagesData : []}
+                                renderItem={RenderLanguageCard}
+                                nestedScrollEnabled={true}
+                                style={{height: "100%", width: "100%"}}
+                                contentContainerStyle={{paddingBottom: 20}}
+                                // onBlankArea={}
+                                recycleItems
+                                extraData={filter}
+                                // drawDistance={100}
+                        />
+                        )}
                         
                     </View>
-                </Animated.ScrollView>
+                </ScrollView>
         </TrueBottomSheetView>
     )
 }
@@ -194,10 +216,19 @@ const styles = StyleSheet.create({
     languagesView: {
         backgroundColor: Colors.light.primaryBackground,
         // paddingBottom: 20,
-        minHeight: 200,
-        // width: "100%",
-        // height: "100%",
-        // flex: 1
+        // minHeight: 200,
+        width: "100%",
+        height: "100%",
+    },
+    noVoicesView: {
+        width: "100%", 
+        height: "100%", 
+        justifyContent: "center"
+    },
+    noVoicesText: {
+        paddingHorizontal: 20,
+        textAlignVertical: "center", 
+        textAlign: "center",
     },
     closePressable: {
         position: "absolute",

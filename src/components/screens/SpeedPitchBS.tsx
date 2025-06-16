@@ -105,7 +105,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         >
             <View style={styles.container}>
                 {/* <View style={styles.leftView}> */}
-                <View style={{alignItems: "center", marginRight: "auto"}}>
+                <View style={styles.leftView}>
                     <Slider 
                         isVertical={true} 
                         sliderLength={250} 
@@ -120,7 +120,14 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         initialValue={initialSpeed}
                         ref={speedSliderRef}
                     />
-                    <Text style={[GeneralStyles.titleText, GeneralStyles.centerAlignedText, {width: 70}]}>{t("sliders.speed_label")}</Text>
+                    <Text 
+                        style={[
+                            GeneralStyles.titleText, 
+                            GeneralStyles.centerAlignedText, 
+                            {width: 70}
+                        ]}
+                        numberOfLines={1}
+                    >{t("sliders.speed_label")}</Text>
                 </View>
 
                 <View style={styles.centerView}>
@@ -141,7 +148,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                     /> 
                 </View>
 
-                <View style={{alignItems: "center", marginLeft: "auto"}}>
+                <View style={styles.rightView}>
 
                     <Slider 
                         isVertical={true} 
@@ -178,11 +185,12 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         // alignItems: "center",
         width: "100%",
-        height: 350,
+        height: "100%",
+        // height: 350,
         flexDirection: "row",
         alignSelf: "center",
         // paddingBottom: 80,
-        paddingVertical: Margins.xl
+        paddingVertical: Margins.xl,
         // marginVertical: "auto",
         // marginTop: -20,
         // backgroundColor: "red",
@@ -194,18 +202,17 @@ const styles = StyleSheet.create({
     },
     leftView: {
         marginRight: "auto",
-        // justifyContent: "center",
-        // alignItems: "center",
+        justifyContent: "center",
+        alignItems: "center",
         // marginVertical: "auto",
     },
     rightView: {
         marginLeft: "auto",
-        // marginVertical: "auto",
-        // alignItems: "center",
-
+        alignItems: "center", 
+        justifyContent: "center",
     },
     centerView: {
-        marginRight: "auto",
+        marginHorizontal: "auto",
         marginTop: "auto",
         marginBottom: "auto"
     },
