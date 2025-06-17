@@ -139,6 +139,11 @@
         "country_code": "US",
         "language_local_name": "English"
     },
+    "en-ZA": {
+        "language_name": "English",
+        "country_code": "ZA",
+        "language_local_name": "English"
+    },
     "et-EE": {
         "language_name": "Estonian",
         "country_code": "EE",
