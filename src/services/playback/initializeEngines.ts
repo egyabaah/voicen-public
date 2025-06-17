@@ -12,17 +12,18 @@ import VoiceStore from "../VoiceStore"
 async function createVoiceStore() {
     let voices: TTTSVoiceModel[] = [];
     try {
-        throw new Error("Test error")
+        // throw new Error("Test error")
         voices = await Tts.voices();
     } catch (error) {
         console.log("IPCVS00:", error)
     }
-    console.log("VOICES LENGTH: ", voices);
+    // console.log("VOICES LENGTH: ", voices);
+    // Alert.alert("LOCAL VOICES LEN: ", "" + voices.length)
     addVoices(voices || []);
     storage.set(INITIAL_SPEED_STORAGE_KEY, DEFAULT_SPEED);
     storage.set(INITIAL_PITCH_STORAGE_KEY, DEFAULT_PITCH);
     storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, true);
-    console.log("Initialized TTS.......")
+    // console.log("Initialized TTS.......")
 }
 
 export async function initializePlayers() {
@@ -32,13 +33,19 @@ export async function initializePlayers() {
             await initializeAndDecryptPdf();
             storage.set(PDF_VIEWER_VERSION_STORAGE_KEY, PDF_VERSION);
         }
-    
-        // Initialize track player
-        await setupTrackPlayer();
+
         try {
+            // Initialize track player
+            await setupTrackPlayer();
+
+        } catch (error) {
+            console.log("IPSPE00: ", error)
+        }
+        try {
+            // Initialize Tts
             const isTtsInitialized = await Tts.getInitStatus();
-            console.log("TTS loaded")
-            if (Platform.OS === "android"){
+            // console.log("TTS loaded")
+            if (isTtsInitialized && Platform.OS === "android"){
                 await Tts.setDefaultEngine("com.google.android.tts");
             }
         } catch(error) {
