@@ -30,13 +30,7 @@ export default function AppLayout() {
 
     const NavigateToHomeBackButton = () => {
         return <HeaderBackButton onPress={()=>{
-            console.log("Back pressed")
-            // router.replace(Routes.HOME)
-            if (router.canGoBack()) {
-                router.back();
-            } else {
                 router.replace(Routes.HOME);
-            }
         }}/>
     }
 
