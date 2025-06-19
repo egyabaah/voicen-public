@@ -13,6 +13,7 @@ export const MIN_SPEED = 0.1;
 export const MIN_PITCH = 0.5;
 export const DEFAULT_WPM = 180; // Word per minute
 export const DEFAULT_WPS = 3; // Word per second
+export const IS_IOS = Platform.OS === "ios";
 
 export const silentTrack: AddTrack = {
     url: require("../../assets/audio/raw.mp3"), // Load media from the network
