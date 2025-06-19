@@ -31,11 +31,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
 
     const [sheetHeight, setSheetHeight] = useState(0);
 
-    const insets = useSafeAreaInsets();
+    // const insets = useSafeAreaInsets();
 
-    const bottomPadding = Math.max(insets.bottom, 20);
+    // const bottomPadding = Math.max(insets.bottom, 20);
 
-    const { height: windowHeight } = useWindowDimensions();
+    // const { height: windowHeight } = useWindowDimensions();
     
     const sortedFinalVoices = useMemo(()=> {
         return VoiceStore.getInstance().loadVoices();
@@ -118,17 +118,17 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setIsLoading(true);
         setFilter(newFilter);
     }
-    const handleSheetHeightChange = (height: number) => {
-        let newHeight = 0;
-        if (sheetHeight <= 0) {
-            if (isNaN(height) || height < bottomPadding) {
-                newHeight = windowHeight * 0.7;
-            } else {
-                newHeight = height;
-            }
-        }
-        setSheetHeight(newHeight - bottomPadding);
-    }
+    // const handleSheetHeightChange = (height: number) => {
+    //     let newHeight = 0;
+    //     if (sheetHeight <= 0) {
+    //         if (isNaN(height) || height < bottomPadding) {
+    //             newHeight = windowHeight * 0.7;
+    //         } else {
+    //             newHeight = height;
+    //         }
+    //     }
+    //     setSheetHeight(newHeight - bottomPadding);
+    // }
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
@@ -184,13 +184,13 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             backgroundColor={"white"}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
-            onHeightChange={handleSheetHeightChange}
+            // onHeightChange={handleSheetHeightChange}
             style={{overflow: "hidden"}}
         >
                     <ScrollView
                         // onScroll={handleScroll}
-                        style={{width: "100%", height: "100%"}}
-                        contentContainerStyle={{width: "100%", height: "100%", minHeight: isIos ? sheetHeight - 131 : undefined}}
+                        style={{width: "100%", height: "100%", marginTop: isIos ? 131 : undefined}}
+                        contentContainerStyle={{width: "100%", height: "100%"}}
                         // nestedScrollEnabled
                     >
                         {
@@ -220,7 +220,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                                     renderItem={RenderLanguageCard}
                                     nestedScrollEnabled={true}
                                     style={{height: "100%", width: "100%"}}
-                                    contentContainerStyle={{paddingBottom: 20}}
+                                    contentContainerStyle={{paddingBottom: 20, paddingTop: isIos ? 20 : undefined}}
                                     // onBlankArea={}
                                     recycleItems
                                     extraData={filter}
