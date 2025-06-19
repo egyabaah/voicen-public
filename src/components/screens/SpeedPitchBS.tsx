@@ -181,16 +181,17 @@ const styles = StyleSheet.create({
     container: {
         // paddingTop: 0,
         paddingHorizontal: 10,
-        // flexGrow: 1,
+        flexGrow: 1,
         justifyContent: "center",
         // alignItems: "center",
         width: "100%",
-        height: "100%",
-        // height: 350,
+        // height: "100%",
+        // height: 390,
         flexDirection: "row",
         alignSelf: "center",
         // paddingBottom: 80,
         paddingVertical: Margins.xl,
+        // backgroundColor: "indigo"
         // marginVertical: "auto",
         // marginTop: -20,
         // backgroundColor: "red",
@@ -198,7 +199,7 @@ const styles = StyleSheet.create({
         // height: 400
     },
     keyboardAvoidingView: {
-        flex: 1 
+        flexGrow: 1 
     },
     leftView: {
         marginRight: "auto",
