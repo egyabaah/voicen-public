@@ -6,7 +6,7 @@ import { ScrollView, StyleSheet, Text, View } from "react-native";
 import { useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { TBaseTrueBottomSheetProps, TDownloadQueueItem } from "../../types/props";
 import DownloadProgressItemCard from "../cards/DownloadItemCard";
-import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY } from "../others/constants";
+import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, IS_IOS } from "../others/constants";
 import Colors from "../ui/colors";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
@@ -84,7 +84,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
             // snapPoints={[300]}
         >
             <ScrollView 
-                style={styles.menuView} 
+                style={[styles.menuView]} 
                 contentContainerStyle={{paddingBottom: 20}} 
             >
                 {/* <DownloadSheetView/> */}
@@ -95,6 +95,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
                     estimatedItemSize={50}
                     recycleItems
                     extraData={currentTransferProgress}
+                    contentContainerStyle={{paddingBottom: IS_IOS ? 20 : undefined}}
                     // keyExtractor={item => `${item.type}-${item.id}`}
                 />
             </ScrollView>
@@ -105,7 +106,8 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
 const styles = StyleSheet.create({
     menuView: {
         height: "100%",
-        width: "100%"
+        width: "100%",
+        marginTop: IS_IOS ? 30 : undefined
     },
     closePressable: {
         position: "absolute",

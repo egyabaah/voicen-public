@@ -15,9 +15,7 @@ import VoiceStore from "@/src/services/VoiceStore";
 import { ScrollView } from "react-native-gesture-handler";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-
-
-const isIos = Platform.OS === "ios";
+import { IS_IOS } from "../others/constants";
 
 
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
@@ -189,7 +187,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         >
                     <ScrollView
                         // onScroll={handleScroll}
-                        style={{width: "100%", height: "100%", marginTop: isIos ? 131 : undefined}}
+                        style={{width: "100%", height: "100%", marginTop: IS_IOS ? 131 : undefined}}
                         contentContainerStyle={{width: "100%", height: "100%"}}
                         // nestedScrollEnabled
                     >
@@ -220,7 +218,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                                     renderItem={RenderLanguageCard}
                                     nestedScrollEnabled={true}
                                     style={{height: "100%", width: "100%"}}
-                                    contentContainerStyle={{paddingBottom: 20, paddingTop: isIos ? 20 : undefined}}
+                                    contentContainerStyle={{paddingBottom: 20, paddingTop: IS_IOS ? 20 : undefined}}
                                     // onBlankArea={}
                                     recycleItems
                                     extraData={filter}

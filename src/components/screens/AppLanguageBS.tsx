@@ -13,6 +13,7 @@ import GeneralStyles from "../ui/styles/generalStyles";
 import { useMMKV, useMMKVString } from "react-native-mmkv";
 import { useTranslation } from "react-i18next";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+import { IS_IOS } from "../others/constants";
 
 
 export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
@@ -86,14 +87,14 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
             onDismiss={handleDismiss}
         >
             <ScrollView 
-                style={styles.languagesView}
+                style={[styles.languagesView, {marginTop: IS_IOS ? 30 : undefined}]}
             >
                 <LegendList
                     estimatedItemSize={56}
                     data={languagesData}
                     renderItem={RenderAppLanguageListItem}
                     nestedScrollEnabled={true}
-                    contentContainerStyle={{backgroundColor: "white"}}
+                    contentContainerStyle={{backgroundColor: "white", paddingVertical: IS_IOS ? 20 : undefined}}
                     recycleItems
                     extraData={selectedLanguage}
                     // onBlankArea={}
