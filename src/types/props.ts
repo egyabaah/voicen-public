@@ -380,6 +380,7 @@ export type TBaseTrueBottomSheetProps = {
     backgroundColor?: ColorValue,
     onPresent?: ()=>void,
     onDismiss?: ()=>void,
+    onHeightChange?: (height: number)=>void
 };
 
 export type TBaseDocumentViewerProps = {

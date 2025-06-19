@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
-import { ActivityIndicator, StyleSheet, View, Text } from "react-native";
+import { ActivityIndicator, StyleSheet, View, Text, Platform } from "react-native";
 import Colors from "../ui/colors";
 import { TBaseTrueBottomSheetProps} from "../../types/props";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
@@ -16,6 +16,7 @@ import { ScrollView } from "react-native-gesture-handler";
 import GeneralStyles from "../ui/styles/generalStyles";
 
 
+const isIos = Platform.OS === "ios";
 
 
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
@@ -26,6 +27,8 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     const [filter, setFilter] = useState<VoiceFilters>(VoiceFilters.PREMIUM);
 
     const [isLoading, setIsLoading] = useState(true);
+
+    const [sheetHeight, setSheetHeight] = useState(0);
     
     const sortedFinalVoices = useMemo(()=> {
         return VoiceStore.getInstance().loadVoices();
@@ -108,6 +111,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setIsLoading(true);
         setFilter(newFilter);
     }
+    const handleSheetHeightChange = (height: number) => {
+        if (sheetHeight <= 0) {
+            setSheetHeight(height);
+        }
+    }
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
@@ -163,51 +171,52 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             backgroundColor={"white"}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
+            onHeightChange={handleSheetHeightChange}
             style={{overflow: "hidden"}}
         >
-                <ScrollView
-                    // onScroll={handleScroll}
-                    style={{width: "100%", height: "100%"}}
-                    contentContainerStyle={{width: "100%", height: "100%"}}
-                    // nestedScrollEnabled
-                >
-                    {
-                        (!isSheetPresented || isLoading) && (
-                            <View
-                                style={{
-                                    width: "100%",
-                                    height: "100%",
-                                    backgroundColor: Colors.general.white,
-                                    justifyContent: "center"
-                                }}
-                            >
-                                <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
-                            </View>
-                        )
-                    }
-                    <View style={styles.languagesView}>
-                        {languagesData.length  < 1 && !isLoading && (
-                            <View style={styles.noVoicesView}>
-                                <Text style={[styles.noVoicesText, GeneralStyles.titleText]}>No {filter} voices available for your device</Text>
-                            </View>
-                        )}
-                        {(isSheetPresented && !isLoading && languagesData.length > 1) && (
-                            <LegendList 
-                                estimatedItemSize={90}
-                                data={isSheetPresented ? languagesData : []}
-                                renderItem={RenderLanguageCard}
-                                nestedScrollEnabled={true}
-                                style={{height: "100%", width: "100%"}}
-                                contentContainerStyle={{paddingBottom: 20}}
-                                // onBlankArea={}
-                                recycleItems
-                                extraData={filter}
-                                // drawDistance={100}
-                        />
-                        )}
-                        
-                    </View>
-                </ScrollView>
+                    <ScrollView
+                        // onScroll={handleScroll}
+                        style={{width: "100%", height: "100%"}}
+                        contentContainerStyle={{width: "100%", height: "100%", minHeight: isIos ? sheetHeight - 131 : undefined}}
+                        // nestedScrollEnabled
+                    >
+                        {
+                            (!isSheetPresented || isLoading) && (
+                                <View
+                                    style={{
+                                        width: "100%",
+                                        height: "100%",
+                                        backgroundColor: Colors.general.white,
+                                        justifyContent: "center"
+                                    }}
+                                >
+                                    <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
+                                </View>
+                            )
+                        }
+                        <View style={styles.languagesView}>
+                            {languagesData.length  < 1 && !isLoading && (
+                                <View style={styles.noVoicesView}>
+                                    <Text style={[styles.noVoicesText, GeneralStyles.titleText]}>No {filter} voices available for your device</Text>
+                                </View>
+                            )}
+                            {(isSheetPresented && !isLoading && languagesData.length > 1) && (
+                                <LegendList 
+                                    estimatedItemSize={90}
+                                    data={isSheetPresented ? languagesData : []}
+                                    renderItem={RenderLanguageCard}
+                                    nestedScrollEnabled={true}
+                                    style={{height: "100%", width: "100%"}}
+                                    contentContainerStyle={{paddingBottom: 20}}
+                                    // onBlankArea={}
+                                    recycleItems
+                                    extraData={filter}
+                                    // drawDistance={100}
+                            />
+                            )}
+                            
+                        </View>
+                    </ScrollView>
         </TrueBottomSheetView>
     )
 }
