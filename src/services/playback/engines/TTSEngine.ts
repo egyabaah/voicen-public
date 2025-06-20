@@ -208,10 +208,11 @@ export class TTSEngine extends PlaybackEngineBase {
         if (this.voiceId) {
             await Tts.setDefaultVoice(this.voiceId);
         }
-        const normalizedRate = normalizeTtsRate(ttsRate!);
+
+        const normalizedRate = normalizeTtsRate(!ttsRate ||isNaN(ttsRate) ? 1.0 : ttsRate!);
         const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
         await Tts.setDefaultRate(clampedRate);
-        await Tts.setDefaultPitch(ttsPitch!);
+        await Tts.setDefaultPitch(!ttsPitch || isNaN(ttsPitch) ? 1.0 : ttsPitch!);
         // console.log(`RATE: ${ttsRate}, PITCH: ${ttsPitch}`)
         // let initialSentences = this.textService.fetchSentenceBatch(0, 0);
         // console.log("SENTENCES: ", initialSentences)

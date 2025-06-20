@@ -371,7 +371,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
 
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
         const rate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) || 1.0;
-        await TrackPlayer.setRate(rate);
+        await TrackPlayer.setRate(isNaN(rate) || !rate ? 1.0 : rate!);
         if (this.voiceId) {
         }
         // console.log(`VOICE ID: ${this.voiceId}`);

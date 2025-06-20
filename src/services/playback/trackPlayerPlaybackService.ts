@@ -1,4 +1,4 @@
-import TrackPlayer, { AppKilledPlaybackBehavior, Capability, Event } from "@weights-ai/react-native-track-player";
+import TrackPlayer, { AndroidAudioContentType, AppKilledPlaybackBehavior, Capability, Event, IOSCategory, IOSCategoryMode, IOSCategoryOptions } from "@weights-ai/react-native-track-player";
 import { PlaybackService } from "./PlaybackService";
 
 export const TrackPlayerPlaybackService = async function (){
@@ -44,11 +44,23 @@ export const TrackPlayerPlaybackService = async function (){
     // TrackPlayer.addEventListener(Event.PlaybackState, (event: PlaybackEvent)=>{})
 }
 
+let isPlayerSetup = false;
+
 // export const DefaultAudioServiceBehaviour = AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification;
 export async function setupTrackPlayer(){
     try {
-        
-        await TrackPlayer.setupPlayer();
+        if (isPlayerSetup) return;
+        await TrackPlayer.setupPlayer({
+            autoHandleInterruptions: true,
+            androidAudioContentType: AndroidAudioContentType.Speech,
+            iosCategory: IOSCategory.Playback,
+            iosCategoryOptions: [
+                IOSCategoryOptions.DuckOthers, 
+                IOSCategoryOptions.AllowAirPlay, 
+                IOSCategoryOptions.AllowBluetoothA2DP, 
+                IOSCategoryOptions.AllowBluetoothA2DP
+            ]
+        });
         // const nm = await TrackPlayer.getPlaybackState()
         // console.log(`######################################\n${nm}\n##############################################################`)
         await TrackPlayer.updateOptions({
@@ -95,6 +107,7 @@ export async function setupTrackPlayer(){
             // nextIcon: require('./next-icon.png'),
             // icon: require('./notification-icon.png')
         });
+        isPlayerSetup = true;
     } catch (error) {
         console.log(error)
     }

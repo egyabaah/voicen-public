@@ -1,4 +1,4 @@
-import { ALL_VOICES_STORAGE_KEY, DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, PDF_VERSION, PDF_VIEWER_VERSION_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "@/src/components/others/constants"
+import { ALL_VOICES_STORAGE_KEY, DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_STORAGE_INITIALIZED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, PDF_VERSION, PDF_VIEWER_VERSION_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "@/src/components/others/constants"
 import addVoices from "@/src/components/utils/addVoices"
 import { initializeAndDecryptPdf } from "@/src/components/utils/initializeAndDecryptPdf"
 import storage from "@/src/data/rnmmkv/storage"
@@ -30,6 +30,7 @@ export async function initializePlayers() {
     try {
 
         if (storage.getString(PDF_VIEWER_VERSION_STORAGE_KEY) !== PDF_VERSION){
+            storage.delete(IS_STORAGE_INITIALIZED_STORAGE_KEY);
             await initializeAndDecryptPdf();
             storage.set(PDF_VIEWER_VERSION_STORAGE_KEY, PDF_VERSION);
         }
@@ -90,7 +91,7 @@ export async function initializePlayers() {
         //     }
         // });
     } catch (error) {
-        console.error(error)
+        console.error("IPPE00: ", error)
     }
 }
 
