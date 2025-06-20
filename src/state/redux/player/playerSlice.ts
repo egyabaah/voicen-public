@@ -52,6 +52,7 @@ const playerSlice = createSlice({
     finishInitialization: (state) => {
       state.isInitializing = false;
     },
+    resetPlayerState: () => initialState
   },
 });
 
@@ -61,6 +62,7 @@ export const {
   setTtsInitialized,
   setInitializationError,
   finishInitialization,
+  resetPlayerState
 } = playerSlice.actions;
 
 export default playerSlice.reducer; 
