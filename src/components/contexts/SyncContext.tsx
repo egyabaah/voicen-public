@@ -70,8 +70,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     // const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
     // const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
-    const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
-    const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
+    // const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
+    // const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
     const isConnected = useNetInfo().isConnected;
 
 
@@ -136,7 +136,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     function onProgress(progress: number) {
-        setCurrentTransferProgress(progress);
+        storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, progress);
+        // setCurrentTransferProgress(progress);
     }
 
     // Queue operations
@@ -203,8 +204,9 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 const book = await BookService.getBookById(fileId);
                 if (book && user){
 
-                    setCurrentTransferId(fileId);
-                    setCurrentTransferProgress(0);
+                    storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
+                    storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
+                    // setCurrentTransferProgress(0);
                     await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id, onProgress);
                     // setIdsToBeUploaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful upload
@@ -242,8 +244,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 if (book && user){
                     // console.log(book)
 
-                    setCurrentTransferId(fileId);
-                    setCurrentTransferProgress(0);
+                    // setCurrentTransferId(fileId);
+                    storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
+                    // setCurrentTransferProgress(0);
+                    storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
                     if (!book.remoteUrl) {
                         const errorMessage = `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`
                         showAlert({

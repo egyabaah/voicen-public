@@ -56,7 +56,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         try {
             if (session && !isRCInitialized) {
                 const userId = session.user.id;
-                Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
+                // Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
                 // Purchases.setLogLevel(LOG_LEVEL.DEBUG);
     
                 if (Platform.OS === 'ios') {
