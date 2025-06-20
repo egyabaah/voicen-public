@@ -2,7 +2,7 @@ import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native
 import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect,  } from 'react';
+import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SystemBars } from "react-native-edge-to-edge";
@@ -26,6 +26,7 @@ import { useNetInfo } from '@react-native-community/netinfo';
 import { ModalProvider } from '../components/contexts/ModalContext';
 import { SafeAreaProvider, useSafeArea } from '../components/contexts/SafeAreaContext';
 import { initializeTrackPlayer } from '../state/redux/player/playerSlice';
+import { initI18n } from '@/src/i18n';
 
 
 
@@ -125,15 +126,31 @@ function RootLayout() {
     "Poppins-Regular": require('../assets/fonts/Poppins-Regular.ttf'),
     "Poppins-Light": require('../assets/fonts/Poppins-Light.ttf'),
   });
+  const [i18nReady, setI18nReady] = useState(false);
+
+    // Ensure i18n is initialized
+    useEffect(() => {
+      const ensureI18nReady = async () => {
+        try {
+          await initI18n();
+          setI18nReady(true);
+        } catch (error) {
+          console.error('Failed to initialize i18n:', error);
+          setI18nReady(true); // Still set to true to avoid blocking the app
+        }
+      };
+      ensureI18nReady();
+    }, []);
+  
 
   
   useEffect(() => {
-    if (loaded) {
+    if (loaded && i18nReady) {
       SplashScreen.hideAsync();
       initializeStorage();
       // initializePlayersAsync();
     }
-  }, [loaded]);
+  }, [loaded, i18nReady]);
 
   
 
@@ -150,7 +167,7 @@ function RootLayout() {
     };
   }, []);
   
-  if (!loaded) {
+  if (!loaded || !i18nReady) {
     return null;
   }
 
