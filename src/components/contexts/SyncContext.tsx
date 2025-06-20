@@ -19,6 +19,7 @@ import storage from "@/src/data/rnmmkv/storage";
 import { TDownloadQueueItem } from "@/src/types/props";
 import { Alert } from "react-native";
 import { useModal } from "./ModalContext";
+import { selectIsResettingDatabase } from "@/src/state/redux/auth/authSlice";
 
 type TSyncProviderValue = {
     isSyncing: boolean;
@@ -27,6 +28,7 @@ type TSyncProviderValue = {
     sync: () => Promise<void>;
     enqueueFileUpload: (fileId: string) => Promise<void>;
     enqueueFileDownload: (fileId: string) => Promise<void>;
+    isResettingDatabase: boolean;
     // queueFileUpload: (fileId: string) => void;
 }
 const SyncContext = createContext<TSyncProviderValue>({ 
@@ -35,7 +37,8 @@ const SyncContext = createContext<TSyncProviderValue>({
     enqueueFileUpload: (fileId: string) => Promise.resolve(),
     enqueueFileDownload: (fileId: string) => Promise.resolve(),
     idsToBeDownloaded: [],
-    idsToBeUploaded: []
+    idsToBeUploaded: [],
+    isResettingDatabase: false
     // queueFileUpload: () => {} 
 });
 function useSync() {
@@ -67,6 +70,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         return [];
     });
     const isSyncing1Ref = useRef(false);
+    const isResettingDatabase = useSelector(selectIsResettingDatabase);
 
     // const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
     // const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
@@ -77,6 +81,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     async function _sync() {
         try {
+            if (isResettingDatabase) return;
             // console.log("CALLING SYNC................")
             await syncDB(); // Perform the actual sync
             await processFileUploads();
@@ -410,7 +415,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         idsToBeUploaded,
         sync,
         enqueueFileDownload,
-        enqueueFileUpload
+        enqueueFileUpload,
+        isResettingDatabase
     };
 
     return <SyncContext.Provider value={value}>{children}</SyncContext.Provider>;

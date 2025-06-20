@@ -3,12 +3,14 @@ import { Q, Model } from '@nozbe/watermelondb';
 import { useDatabase } from '@nozbe/watermelondb/react';
 import { useSubscription } from 'observable-hooks';
 import { TableNames } from '../data/wmdb/enums/TableNames';
-
+import { useSelector } from 'react-redux';
+import { selectIsResettingDatabase } from '@/src/state/redux/auth/authSlice';
 
 const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Clause[] = []): T[] => {
   const database = useDatabase();
   const [data, setData] = useState<T[]>([]);
   const isInitialRef = useRef(true);
+  const isResettingDatabase = useSelector(selectIsResettingDatabase);
 
   const memoizedQuery = useMemo(() => query, [JSON.stringify(query)]);
 
@@ -17,6 +19,10 @@ const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Claus
   }, [database, tableName, memoizedQuery]);
 
   useEffect(() => {
+    if (isResettingDatabase) {
+      setData([]);
+      return;
+    }
     const subscription = observableQuery.subscribe((records) => {
       setData(records);
       isInitialRef.current = true;
@@ -42,7 +48,7 @@ const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Claus
     });
 
     return () => subscription.unsubscribe();
-  }, [observableQuery]);
+  }, [observableQuery, isResettingDatabase]);
 
   return data;
 };

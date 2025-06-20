@@ -2,6 +2,8 @@ import { Model } from "@nozbe/watermelondb";
 import { useDatabase } from "@nozbe/watermelondb/react";
 import { useState, useEffect } from "react";
 import { TableNames } from "../data/wmdb/enums/TableNames";
+import { useSelector } from 'react-redux';
+import { selectIsResettingDatabase } from '@/src/state/redux/auth/authSlice';
 
 export const useDatabaseItem = <T extends Model>(
     tableName: TableNames,
@@ -9,9 +11,10 @@ export const useDatabaseItem = <T extends Model>(
 ): T | null => {
     const database = useDatabase();
     const [data, setData] = useState<T | null>(null);
+    const isResettingDatabase = useSelector(selectIsResettingDatabase);
 
     useEffect(() => {
-        if (!itemId) {
+        if (!itemId || isResettingDatabase) {
             setData(null);
             return;
         }
@@ -47,7 +50,7 @@ export const useDatabaseItem = <T extends Model>(
             if (subscription) subscription.unsubscribe();
         };
 
-    }, [database, tableName, itemId]);
+    }, [database, tableName, itemId, isResettingDatabase]);
 
     return data;
 };

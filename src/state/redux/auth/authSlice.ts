@@ -13,6 +13,7 @@ import FileService from '@/src/services/io/FileService';
 import { router } from 'expo-router';
 import storage from '@/src/data/rnmmkv/storage';
 import { resetPlayerState } from '@/src/state/redux/player/playerSlice';
+import { RootState } from '@/src/state/redux/store';
 
 // Define the initial state for the auth slice
 // const initialState = {
@@ -21,11 +22,12 @@ import { resetPlayerState } from '@/src/state/redux/player/playerSlice';
 //   initialized: false,
 //   isLoading: false,
 // };
-const initialState: AuthProps = {
+const initialState: AuthProps & { isResettingDatabase: boolean } = {
   user: null,
   session: null,
   initialized: false,
   isLoading: false,
+  isResettingDatabase: false,
 }
 
 // Async thunk for signing in
@@ -108,12 +110,17 @@ export const signOut = createAsyncThunk(
               console.error("SO003:", error);
             }
 
+            // 8. Redirect to login screen
+            router.dismissAll();
+            router.replace("/");
+
             try {
               // 6. Reset database first (while we still have auth)
+              dispatch(setIsResettingDatabase(true));
               await database.write(async () => {
                   await database.unsafeResetDatabase();
               });
-
+              dispatch(setIsResettingDatabase(false));
             } catch (error) {
               console.log("SO002:", error);
             }
@@ -132,12 +139,6 @@ export const signOut = createAsyncThunk(
 
             // storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, '')
             // storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, '')
-
-            
-
-            // 8. Redirect to login screen
-            router.dismissAll();
-            router.replace("/");
             
             return true;
         } catch (error: any) {
@@ -160,6 +161,9 @@ const authSlice = createSlice({
       state.session = action.payload.session;
       state.initialized = true;
       state.isLoading = false;
+    },
+    setIsResettingDatabase: (state, action: PayloadAction<boolean>) => {
+      state.isResettingDatabase = action.payload;
     },
   },
   extraReducers: (builder) => {
@@ -192,5 +196,6 @@ const authSlice = createSlice({
   },
 });
 
-export const { setAuthState } = authSlice.actions;
+export const { setAuthState, setIsResettingDatabase } = authSlice.actions;
+export const selectIsResettingDatabase = (state: RootState) => state.auth.isResettingDatabase;
 export default authSlice.reducer;
