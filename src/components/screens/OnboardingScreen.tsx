@@ -5,7 +5,7 @@ import { Image } from 'expo-image';
 import { router } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, View } from "react-native";
+import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
 import Colors from "../ui/colors";
@@ -19,6 +19,8 @@ export default function OnboardingScreen(): React.JSX.Element {
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const [isLoading, setIsLoading] = useState(false);
+
+    const { width } = useWindowDimensions();
 
     function navigateToLoginScreen(){
         // navigation.navigate("Login")
@@ -75,14 +77,19 @@ export default function OnboardingScreen(): React.JSX.Element {
                 styles.scrollContent,
                 {
                     // paddingTop:  30,
-                    paddingBottom: 30,
-                    paddingHorizontal: 10
+                    paddingVertical: 10,
+                    // paddingHorizontal: 10
                 }
             ]}
         >
             <Text style={styles.title}>{t("onboarding.welcome_label")}</Text>
-            <Image source={require("../../assets/images/onb21.png")} style={styles.image}/>
-            <Text style={[GeneralStyles.subtitleText, styles.subtitleText]}>{t("onboarding.subtitle_label")}</Text>
+            <View style={styles.imageView}>
+                <Image
+                    source={require("../../assets/images/onb21.png")}
+                    style={styles.image}
+                />
+            </View>
+            <Text style={[GeneralStyles.subtitleText, styles.subtitleText, {paddingHorizontal: 10}]}>{t("onboarding.subtitle_label")}</Text>
             <View style={styles.ctaButtonsView}>
                 <PrimaryButton 
                     labelText={t("auth.login_label")} 
@@ -136,10 +143,15 @@ const styles = StyleSheet.create({
         // marginBottom: 30
         marginBottom: Margins.l
     },
-    image: {
+    imageView: {
         width: "100%",
-        height: 310,
-        marginVertical: 0
+        paddingHorizontal: 5
+    },
+    image: {
+        width: '100%',
+        aspectRatio: 1.105, // 1406 / 1272
+        alignSelf: 'center',
+        resizeMode: 'contain', // or 'cover' if you want cropping
 
     },
     subtitleText: {
