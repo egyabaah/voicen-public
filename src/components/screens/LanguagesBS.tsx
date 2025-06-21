@@ -81,7 +81,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
 
     useEffect(() => {
         setIsLoading(false);
-    }, [languagesData])
+    }, [])
 
     
     // const filteredLanguagesData = useMemo(() => {
@@ -115,6 +115,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         }
         setIsLoading(true);
         setFilter(newFilter);
+        setTimeout(() => setIsLoading(false), 200);
     }
     // const handleSheetHeightChange = (height: number) => {
     //     let newHeight = 0;

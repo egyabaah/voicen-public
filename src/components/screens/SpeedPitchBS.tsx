@@ -6,7 +6,7 @@ import Slider from "../slider/Slider";
 import GeneralStyles from "../ui/styles/generalStyles";
 import { useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
-import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, MAX_PITCH, MAX_SPEED, MIN_PITCH, MIN_SPEED } from "../others/constants";
+import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_IOS, MAX_PITCH, MAX_SPEED, MIN_PITCH, MIN_SPEED } from "../others/constants";
 import { TBaseTrueBottomSheetProps,  TSliderRef } from "../../types/props";
 import SliderAnimatedTextView from "../slider/components/SliderTextView";
 import { pitch_slider_label, pitch_slider_text_view_label, speed_slider_label, speed_slider_text_view_label } from "../others/strings";
@@ -185,7 +185,7 @@ const styles = StyleSheet.create({
         justifyContent: "center",
         // alignItems: "center",
         width: "100%",
-        // height: "100%",
+        height: IS_IOS? 390 : "100%",
         // height: 390,
         flexDirection: "row",
         alignSelf: "center",
