@@ -118,8 +118,8 @@ export default function InputTextScreen(): React.JSX.Element {
     return (
         <KeyboardAvoidingView
             style={styles.mainView}
-            contentContainerStyle={[styles.scrollContentContainer, { height: isKeyboardVisible ? height  : "100%" }]}
-            // keyboardShouldPersistTaps="handled"
+            behavior="translate-with-padding"
+            keyboardVerticalOffset={80}
         >
             <View style={styles.contentContainer}>
                 <TextInput
