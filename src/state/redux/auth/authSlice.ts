@@ -10,10 +10,11 @@ import { hasUnsyncedChanges } from '@nozbe/watermelondb/sync';
 import { Alert } from 'react-native';
 import { isSyncInProgress } from '@/src/data/wmdb/sync';
 import FileService from '@/src/services/io/FileService';
-import { router } from 'expo-router';
+import { router, useNavigation } from 'expo-router';
 import storage from '@/src/data/rnmmkv/storage';
 import { resetPlayerState } from '@/src/state/redux/player/playerSlice';
-import { RootState } from '@/src/state/redux/store';
+import { RootState } from '@/src/state/redux/store';import delay from '@/src/components/utils/delay';
+;
 
 // Define the initial state for the auth slice
 // const initialState = {
@@ -29,6 +30,8 @@ const initialState: AuthProps & { isResettingDatabase: boolean } = {
   isLoading: false,
   isResettingDatabase: false,
 }
+
+
 
 // Async thunk for signing in
 export const signIn = createAsyncThunk('auth/signIn', async (credentials: { email: string, password: string }) => {
@@ -111,13 +114,16 @@ export const signOut = createAsyncThunk(
             }
 
             // 8. Redirect to login screen
-            router.dismissAll();
+            router.dismissTo("/auth");
             router.replace("/");
+            // location.reload();
 
             try {
               // 6. Reset database first (while we still have auth)
               dispatch(setIsResettingDatabase(true));
+              await delay(3000)
               await database.write(async () => {
+                  console.log("Resetting database...");
                   await database.unsafeResetDatabase();
               });
               dispatch(setIsResettingDatabase(false));

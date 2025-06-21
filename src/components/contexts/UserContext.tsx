@@ -12,6 +12,7 @@ import { useSelector } from "react-redux";
 import { TCoinsObj, TSubscriptionResult } from "@/src/types/types";
 import { database } from "@/src/data/wmdb/database";
 import { storeCachedPremium, storeCoinsObj, storeUserSub } from "../utils/savedInLocalStorage";
+import { selectIsResettingDatabase } from "@/src/state/redux/auth/authSlice";
 
 type UserContextType = {
     isPremium: boolean;
@@ -23,27 +24,28 @@ type UserContextType = {
     presentPaywall: () => Promise<void>;
 };
 
-
-
-const UserContext = createContext<UserContextType>({
+const defaultState: UserContextType = {
     isPremium: false,
     isNew: false,
     isStandard: false,
     totalCoins: 0,
-    fetchPremiumStatus: async () => Promise.resolve(false),
-    fetchTotalCoins: async() => Promise.resolve(),
-    presentPaywall: () => Promise.resolve()
-});
+    fetchPremiumStatus: () => Promise.resolve(false),
+    fetchTotalCoins: () => Promise.resolve(),
+    presentPaywall: () => Promise.resolve(),
+};
+
+const UserContext = createContext<UserContextType>(defaultState);
 
 export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     const session = useSelector((state: RootState) => state.auth.session);
-    const cachedPremiumRef = useRef<boolean | undefined>();
-    const sbUserSubObjRef = useRef<TSubscriptionResult | undefined>();
-    const coinsObjRef = useRef<TCoinsObj | undefined>();
+    const isResettingDatabase = useSelector(selectIsResettingDatabase);
+    const cachedPremiumRef = useRef<boolean | undefined>(undefined);
+    const sbUserSubObjRef = useRef<TSubscriptionResult | undefined>(undefined);
+    const coinsObjRef = useRef<TCoinsObj | undefined>(undefined);
     const isLocalDataFetchedRef = useRef<boolean>(false);
     const [isRCInitialized, setRCInitialized] = useState<boolean>(false);
-    const [isPremium, setIsPremium] = useState<boolean>(cachedPremiumRef.current ?? false);
-    const [isNew, setIsNew] = useState<boolean>(sbUserSubObjRef.current?.st === "n" ? true : false);
+    const [isPremium, setIsPremium] = useState<boolean>(false);
+    const [isNew, setIsNew] = useState<boolean>(false);
     const [totalCoins, setTotalCoins] = useState<number>(0);
     const [shouldShowAds, setShouldShowAds] = useState(false);
 
@@ -211,6 +213,12 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
 
     const fetchData = async () => {
+        if (isResettingDatabase) {
+            setIsPremium(false);
+            setIsNew(false);
+            setTotalCoins(0);
+            return;
+        }
         try {
             const premiumStatus = await database.localStorage.get<boolean>(USER_PREMIUM_STATUS_STORAGE_KEY);
             // console.log("PREMIUM STAT", premiumStatus);
@@ -235,25 +243,20 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     };
     useEffect(() => {
-    
-        fetchData();
-    }, []);
+        if (!isResettingDatabase) {
+            fetchData();
+        }
+    }, [isResettingDatabase]);
 
     useEffect(() => {
-        // console.log("IS_NEW: ", sbUserSubObj);
-        // console.log("IS_NEW: ", isNew);
-        // console.log("IS_PREMIUM: ", isPremium);
+        if (isResettingDatabase) return;
+
         initializeRC();
         if (isLocalDataFetchedRef.current) {
             fetchPremiumStatus();
             fetchTotalCoins();
         }
-
-        return ()=> {
-
-        }
-    }, [isConnected]);
-    // }, [isConnected, session]);
+    }, [isConnected, isResettingDatabase, session]);
 
     // useEffect(() => {
     //     fetchTotalCoins();
@@ -275,9 +278,5 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 };
 
 export const useUser = () => {
-    const context = useContext(UserContext);
-    if (!context) {
-        throw new Error("useUser must be used within a UserProvider");
-    }
-    return context;
+    return useContext(UserContext);
 };

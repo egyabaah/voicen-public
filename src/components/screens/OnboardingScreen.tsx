@@ -2,7 +2,7 @@ import { supabase } from "@/src/services/supabase/supabase";
 import { Routes } from "@/src/types/Enums";
 import { TSubscriptionResult } from "@/src/types/types";
 import { Image } from 'expo-image';
-import { router } from "expo-router";
+import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
@@ -21,6 +21,26 @@ export default function OnboardingScreen(): React.JSX.Element {
     const [isLoading, setIsLoading] = useState(false);
 
     const { width } = useWindowDimensions();
+
+    const { shouldReload } = useLocalSearchParams(); 
+
+    const navigation = useNavigation();
+    function clearHistory() {
+        const state = navigation.getState();
+        navigation.reset({
+            ...state,
+            routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
+        });
+        console.log(state.routes.length);
+        const shouldReloadM = Array.isArray(shouldReload) ? shouldReload[0] : shouldReload;
+        if (shouldReloadM) {
+            location.reload();
+        }
+    }
+    useEffect(() => {
+        console.log("ONBOARDING SCREEN");
+        clearHistory();
+    }, []);
 
     function navigateToLoginScreen(){
         // navigation.navigate("Login")

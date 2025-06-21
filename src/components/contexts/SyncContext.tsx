@@ -348,9 +348,14 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 // debounce to avoid syncing in the middle of related actions
                 debounceTime(3000),
             )
-            .subscribe(async () => await sync());
+            .subscribe(async () => {
+                if (!isResettingDatabase) {
+                    await sync();
+                }
+            });
         return () => subscription.unsubscribe();
     }, []);
+
 
     useEffect(() => {
         // Trigger sync on network reachability
