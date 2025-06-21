@@ -51,16 +51,12 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
                 style={[
                     styles.pressable,
                 ]} 
-                onPressIn={handlePressIn} 
+                // onPressIn={handlePressIn} 
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
                     color: Colors.general.rippleColor
                 }}
-                // in
-                // onLongPress={handleLongPress}
-                // pressRetentionOffset={{top: 30, left: 10, right: 10, bottom: 30}}
-                // entering={SlideInRight}
             >
                 <GestureDetector gesture={tapGesture}>
                     <View style={styles.listItemView}>

@@ -64,7 +64,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
         >
             <Pressable
                 style={styles.pressable}
-                onPress={handlePress}
+                // onPress={handlePress}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{

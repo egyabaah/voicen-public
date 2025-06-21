@@ -147,7 +147,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                         minHeight: isExpanded ? Math.min(6, props.data.length) * 70 : 70
                     }
                 ]}
-                onPress={toggleExpand}
+                // onPress={toggleExpand}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{
@@ -218,6 +218,7 @@ const styles = StyleSheet.create({
         fontSize: 20,
         color: Colors.light.subtitleText,
         textAlignVertical: "center",
+        marginVertical: "auto"
     },
     icon: {
         marginLeft: "auto",
@@ -231,6 +232,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         overflow: "hidden",
         alignSelf: "center",
-        borderColor: Colors.light.subtitleText
+        borderColor: Colors.light.subtitleText,
     }
 })
