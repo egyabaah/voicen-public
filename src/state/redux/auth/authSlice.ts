@@ -99,6 +99,7 @@ export const signOut = createAsyncThunk(
               await FileService.clearLocalFiles();
             } catch (error) {
               console.error("SO001:", error);
+              throw error;
             }
 
             // 5. Finally, sign out from Supabase
@@ -111,24 +112,25 @@ export const signOut = createAsyncThunk(
               await forceSignOut();
             } catch (error) {
               console.error("SO003:", error);
+              throw error;
             }
 
             // 8. Redirect to login screen
-            router.dismissTo("/auth");
-            router.replace("/");
+            router.dismissTo({pathname: "/auth", params: {shouldReload: "true"}});
             // location.reload();
 
             try {
               // 6. Reset database first (while we still have auth)
               dispatch(setIsResettingDatabase(true));
-              await delay(3000)
               await database.write(async () => {
-                  console.log("Resetting database...");
+                  // console.log("Resetting database...");
                   await database.unsafeResetDatabase();
               });
               dispatch(setIsResettingDatabase(false));
             } catch (error) {
+              dispatch(setIsResettingDatabase(false));
               console.log("SO002:", error);
+              throw error;
             }
 
             try {

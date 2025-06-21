@@ -200,10 +200,27 @@ const FileService = {
     clearLocalFiles: async() => {
         try {
             // Clear documents directory
-            const files = await RNFS.readDir(RNFS.DocumentDirectoryPath);
-            await Promise.all(
-                files.map(file => RNFS.unlink(file.path))
-            );
+            // const files = await RNFS.readDir(RNFS.DocumentDirectoryPath);
+            // await Promise.all(
+            //     files.map(file => RNFS.unlink(file.path))
+            // );
+
+            // Delete audio and files directory : 
+            // Deleting all files in document directory on iOS also deletes db and mmkv files too.
+            const directoriesToDelete = [
+                await FileService.getAudioFilesDir(),
+                await FileService.ensureFilesDirectoryExists()
+            ]
+    
+            for (const dir of directoriesToDelete) {
+                try {
+                    if (await RNFS.exists(dir)) {
+                        await RNFS.unlink(dir);
+                    }
+                } catch (error) {
+                    console.error(`Failed to delete directory ${dir}:`, error);
+                }
+            }
     
             // Clear cache directory
             const cacheFiles = await RNFS.readDir(RNFS.CachesDirectoryPath);

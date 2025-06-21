@@ -31,14 +31,14 @@ export default function OnboardingScreen(): React.JSX.Element {
             ...state,
             routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
         });
-        console.log(state.routes.length);
+        // console.log(state.routes.length);
         const shouldReloadM = Array.isArray(shouldReload) ? shouldReload[0] : shouldReload;
         if (shouldReloadM) {
             location.reload();
         }
     }
     useEffect(() => {
-        console.log("ONBOARDING SCREEN");
+        // console.log("ONBOARDING SCREEN");
         clearHistory();
     }, []);
 
@@ -107,6 +107,7 @@ export default function OnboardingScreen(): React.JSX.Element {
                 <Image
                     source={require("../../assets/images/onb21.png")}
                     style={styles.image}
+                    contentFit="contain"
                 />
             </View>
             <Text style={[GeneralStyles.subtitleText, styles.subtitleText, {paddingHorizontal: 10}]}>{t("onboarding.subtitle_label")}</Text>
@@ -171,7 +172,7 @@ const styles = StyleSheet.create({
         width: '100%',
         aspectRatio: 1.105, // 1406 / 1272
         alignSelf: 'center',
-        resizeMode: 'contain', // or 'cover' if you want cropping
+        // resizeMode: 'contain', // or 'cover' if you want cropping
 
     },
     subtitleText: {
