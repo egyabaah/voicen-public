@@ -41,8 +41,8 @@
     "progress_label": "完全的："
   },
   "onboarding": {
-    "welcome_label": "欢迎来到 Voicen",
-    "subtitle_label": "了解 Voicen 如何为您的文本赋予声音。随时随地聆听，改变您体验文档的方式。立即注册，让您的文字焕然一新！"
+    "welcome_label": "欢迎来到 Voicen AI",
+    "subtitle_label": "了解 Voicen AI 如何为您的文本赋予声音。随时随地聆听，改变您体验文档的方式。立即注册，让您的文字焕然一新！"
   },
   "auth": {
     "login_label": "登录",

@@ -41,8 +41,8 @@
     "progress_label": "완전한:"
   },
   "onboarding": {
-    "welcome_label": "Voicen에 오신 것을 환영합니다",
-    "subtitle_label": "Voicen이 텍스트에 음성을 부여하는 방법을 알아보세요. 이동 중에도 음성을 들으며 문서를 경험하는 방식을 바꿔보세요. 지금 가입하고 텍스트를 생생하게 전달하세요!"
+    "welcome_label": "Voicen AI에 오신 것을 환영합니다",
+    "subtitle_label": "Voicen AI이 텍스트에 음성을 부여하는 방법을 알아보세요. 이동 중에도 음성을 들으며 문서를 경험하는 방식을 바꿔보세요. 지금 가입하고 텍스트를 생생하게 전달하세요!"
   },
   "auth": {
     "login_label": "로그인",
@@ -99,7 +99,7 @@
     "privacy_policy": "개인정보 보호정책",
     "language": "언어",
     "share": "공유 보이스엔",
-    "rate": "평가 Voicen",
+    "rate": "평가 Voicen AI",
     "contact_us": "문의하기",
     "restore_purchase": "구매 복원",
     "log_out": "로그아웃",

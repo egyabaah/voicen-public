@@ -41,8 +41,8 @@
     "progress_label": "Tamamlanmış:"
   },
   "onboarding": {
-    "welcome_label": "Voicen'a Hoş Geldiniz",
-    "subtitle_label": "Voicen'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
+    "welcome_label": "Voicen AI'a Hoş Geldiniz",
+    "subtitle_label": "Voicen AI'in metninize nasıl ses verdiğini keşfedin. Hareket halindeyken dinleyerek belgeleri deneyimleme şeklinizi dönüştürün. Hemen kaydolun ve metninizi canlandırın!"
   },
   "auth": {
     "login_label": "Giriş yapmak",

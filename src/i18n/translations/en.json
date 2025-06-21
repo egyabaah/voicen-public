@@ -41,8 +41,8 @@
     "progress_label": "Completed:"
   },
   "onboarding": {
-    "welcome_label": "Welcome to Voicen",
-    "subtitle_label": "Discover how Voicen gives voice to your text. Transform the way you experience documents by listening on the go. Sign up now and bring your text to life!"
+    "welcome_label": "Welcome to Voicen AI",
+    "subtitle_label": "Discover how Voicen AI gives voice to your text. Transform the way you experience documents by listening on the go. Sign up now and bring your text to life!"
   },
   "auth": {
     "login_label": "Login",
@@ -98,8 +98,8 @@
     "terms_of_service": "Terms of Service",
     "privacy_policy": "Privacy Policy",
     "language": "Language",
-    "share": "Share Voicen",
-    "rate": "Rate Voicen",
+    "share": "Share Voicen AI",
+    "rate": "Rate Voicen AI",
     "contact_us": "Contact Us",
     "restore_purchase": "Restore Purchase",
     "log_out": "Log Out",

@@ -41,8 +41,8 @@
     "progress_label": "Concluído:"
   },
   "onboarding": {
-    "welcome_label": "Bem-vindo ao Voicen",
-    "subtitle_label": "Descubra como o Voicen dá voz ao seu texto. Transforme a maneira como você lida com documentos ouvindo-os em qualquer lugar. Cadastre-se agora e dê vida ao seu texto!"
+    "welcome_label": "Bem-vindo ao Voicen AI",
+    "subtitle_label": "Descubra como o Voicen AI dá voz ao seu texto. Transforme a maneira como você lida com documentos ouvindo-os em qualquer lugar. Cadastre-se agora e dê vida ao seu texto!"
   },
   "auth": {
     "login_label": "Conecte-se",
@@ -98,7 +98,7 @@
     "terms_of_service": "Termos de Serviço",
     "privacy_policy": "política de Privacidade",
     "language": "Linguagem",
-    "share": "Compartilhar Voicen",
+    "share": "Compartilhar Voicen AI",
     "rate": "Avalie a voz",
     "contact_us": "Contate-nos",
     "restore_purchase": "Restaurar Compra",

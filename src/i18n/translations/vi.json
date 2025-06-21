@@ -41,8 +41,8 @@
     "progress_label": "Hoàn thành:"
   },
   "onboarding": {
-    "welcome_label": "Chào mừng đến với Voicen",
-    "subtitle_label": "Khám phá cách Voicen thêm giọng nói vào văn bản của bạn. Biến đổi cách bạn trải nghiệm tài liệu bằng cách lắng nghe khi đang di chuyển. Đăng ký ngay và biến văn bản của bạn thành hiện thực!"
+    "welcome_label": "Chào mừng đến với Voicen AI",
+    "subtitle_label": "Khám phá cách Voicen AI thêm giọng nói vào văn bản của bạn. Biến đổi cách bạn trải nghiệm tài liệu bằng cách lắng nghe khi đang di chuyển. Đăng ký ngay và biến văn bản của bạn thành hiện thực!"
   },
   "auth": {
     "login_label": "Đăng nhập",
@@ -98,7 +98,7 @@
     "terms_of_service": "Điều khoản dịch vụ",
     "privacy_policy": "Chính sách bảo mật",
     "language": "Ngôn ngữ",
-    "share": "Chia sẻ Voicen",
+    "share": "Chia sẻ Voicen AI",
     "rate": "Đánh giá Giọng nói",
     "contact_us": "Liên hệ với chúng tôi",
     "restore_purchase": "Khôi phục mua hàng",

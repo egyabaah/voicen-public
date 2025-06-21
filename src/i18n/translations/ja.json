@@ -41,8 +41,8 @@
     "progress_label": "完了:"
   },
   "onboarding": {
-    "welcome_label": "Voicen へようこそ",
-    "subtitle_label": "Voicen がテキストに音声を与える仕組みをご覧ください。外出先で音声を聴くことで、ドキュメントの体験が変わります。今すぐ登録して、あなたの文章に命を吹き込みましょう！"
+    "welcome_label": "Voicen AI へようこそ",
+    "subtitle_label": "Voicen AI がテキストに音声を与える仕組みをご覧ください。外出先で音声を聴くことで、ドキュメントの体験が変わります。今すぐ登録して、あなたの文章に命を吹き込みましょう！"
   },
   "auth": {
     "login_label": "ログイン",
@@ -99,7 +99,7 @@
     "privacy_policy": "プライバシーポリシー",
     "language": "言語",
     "share": "シェアボイスン",
-    "rate": "Voicen を評価する",
+    "rate": "Voicen AI を評価する",
     "contact_us": "お問い合わせ",
     "restore_purchase": "購入を復元",
     "log_out": "ログアウト",

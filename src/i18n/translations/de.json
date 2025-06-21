@@ -41,8 +41,8 @@
     "progress_label": "Vollendet:"
   },
   "onboarding": {
-    "welcome_label": "Willkommen bei Voicen",
-    "subtitle_label": "Entdecken Sie, wie Voicen Ihrem Text eine Stimme verleiht. Erleben Sie Dokumente ganz neu, indem Sie sie unterwegs anhören. Melden Sie sich jetzt an und erwecken Sie Ihren Text zum Leben!"
+    "welcome_label": "Willkommen bei Voicen AI",
+    "subtitle_label": "Entdecken Sie, wie Voicen AI Ihrem Text eine Stimme verleiht. Erleben Sie Dokumente ganz neu, indem Sie sie unterwegs anhören. Melden Sie sich jetzt an und erwecken Sie Ihren Text zum Leben!"
   },
   "auth": {
     "login_label": "Login",
@@ -98,8 +98,8 @@
     "terms_of_service": "Servicebedingungen",
     "privacy_policy": "Datenschutzrichtlinie",
     "language": "Sprache",
-    "share": "Voicen teilen",
-    "rate": "Bewerten Sie Voicen",
+    "share": "Voicen AI teilen",
+    "rate": "Bewerten Sie Voicen AI",
     "contact_us": "Kontaktieren Sie uns",
     "restore_purchase": "Kauf wiederherstellen",
     "log_out": "Abmelden",

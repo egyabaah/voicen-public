@@ -41,8 +41,8 @@
     "progress_label": "Selesai:"
   },
   "onboarding": {
-    "welcome_label": "Selamat datang di Voicen",
-    "subtitle_label": "Temukan bagaimana Voicen memberikan suara pada teks Anda. Ubah cara Anda menikmati dokumen dengan mendengarkannya saat bepergian. Daftar sekarang dan hidupkan teks Anda!"
+    "welcome_label": "Selamat datang di Voicen AI",
+    "subtitle_label": "Temukan bagaimana Voicen AI memberikan suara pada teks Anda. Ubah cara Anda menikmati dokumen dengan mendengarkannya saat bepergian. Daftar sekarang dan hidupkan teks Anda!"
   },
   "auth": {
     "login_label": "Login",
@@ -99,7 +99,7 @@
     "privacy_policy": "Kebijakan Privasi",
     "language": "Bahasa",
     "share": "Bagikan Suara",
-    "rate": "Nilai Voicen",
+    "rate": "Nilai Voicen AI",
     "contact_us": "Hubungi kami",
     "restore_purchase": "Pulihkan Pembelian",
     "log_out": "Keluar",

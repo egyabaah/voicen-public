@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Voicen",
+    "name": "Voicen AI",
     "slug": "voicen",
     "version": "0.2.3",
     "orientation": "portrait",
@@ -50,7 +50,7 @@
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "appleTeamId": "YOUR_APPLE_TEAM_ID",
       "runtimeVersion": "0.2.3",
-      "buildNumber": "7"
+      "buildNumber": "8"
     },
     "android": {
       "adaptiveIcon": {
