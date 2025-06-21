@@ -40,7 +40,7 @@ export default function UnAuthenticatedLayout() {
         // console.log("SESSION: ", session);
         if (session) {
             // restoreSession();
-            router.replace(Routes.HOME)
+            router.replace({pathname: Routes.HOME})
         }
     }, [session])
     async function getSession() {
@@ -65,14 +65,41 @@ export default function UnAuthenticatedLayout() {
         }
     }, [])
     return (
-    <View style={{ flex: 1, paddingTop: insets.top, }}>
+    <View style={{ flex: 1, }}>
         <Stack
-            screenOptions={{ headerShown: false }}
+            screenOptions={{ 
+                headerShown: false,
+                animation: "slide_from_right"
+            }}
         >
-            <Stack.Screen name="index" />
-            <Stack.Screen name="sign-in" />
-            <Stack.Screen name="sign-up" />
-            <Stack.Screen name="forgot-password" />
+            <Stack.Screen 
+                name="index"
+                options={{headerShown: false}} 
+            />
+            <Stack.Screen 
+                name="sign-in" 
+                options={{
+                    headerShown: true,
+                    headerTitle: "", 
+                    headerBackTitle: "Back",
+                }}
+            />
+            <Stack.Screen 
+                name="sign-up" 
+                options={{
+                    headerShown: true,
+                    headerTitle: "", 
+                    headerBackTitle: "Back",
+                }}
+            />
+            <Stack.Screen 
+                name="forgot-password" 
+                options={{
+                    headerShown: true,
+                    headerTitle: "", 
+                    headerBackTitle: "Back",
+                }}
+            />
         </Stack>
     </View>
     );

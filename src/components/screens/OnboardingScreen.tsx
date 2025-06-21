@@ -5,7 +5,7 @@ import { Image } from 'expo-image';
 import { router, useLocalSearchParams, useNavigation } from "expo-router";
 import React, { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ActivityIndicator, Alert, ScrollView, StyleSheet, Text, useWindowDimensions, View } from "react-native";
+import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
 import Colors from "../ui/colors";
@@ -14,13 +14,14 @@ import { FontStyles, Margins } from "../ui/styles/styles";
 import { getDeviceId } from "../utils/getDeviceId";
 import { storeUserSub } from "../utils/savedInLocalStorage";
 import { useModal } from "../contexts/ModalContext";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function OnboardingScreen(): React.JSX.Element {
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const [isLoading, setIsLoading] = useState(false);
 
-    const { width } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
 
     const { shouldReload } = useLocalSearchParams(); 
 
@@ -92,6 +93,9 @@ export default function OnboardingScreen(): React.JSX.Element {
         <ScrollView 
             style={[
                 styles.scrollView,
+                {
+                    paddingTop: insets.top
+                }
             ]}
             contentContainerStyle={[
                 styles.scrollContent,
