@@ -45,11 +45,14 @@ export default function AppLayout() {
                         <SyncProvider>
                             <Stack 
                                 initialRouteName="(tabs)"
-                                // screenOptions={{ headerShown: false }}
+                                screenOptions={{ animation: "slide_from_right" }}
                             >
                                 <Stack.Screen 
                                     name="(tabs)" 
-                                    options={{ headerShown: false }} 
+                                    options={{ 
+                                        headerShown: false,
+                                        animation: "slide_from_left"
+                                    }} 
                                 />
                                 <Stack.Screen 
                                     name="document/[id]" 

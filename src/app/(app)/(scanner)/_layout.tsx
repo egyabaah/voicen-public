@@ -9,7 +9,8 @@ export default function ScannerLayout() {
         <Stack
             screenOptions={{
                 contentStyle: { backgroundColor: "black", height: "100%" },
-                headerShown: false
+                headerShown: false,
+                animation: "slide_from_right"
             }}
             initialRouteName="camera"
         >
