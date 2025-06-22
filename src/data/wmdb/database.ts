@@ -43,6 +43,11 @@ export const renameExistingDatabase = async () => {
     
                 const exists = await RNFS.exists(oldPath)
                 if (exists) {
+                    // Check if destination exists and remove it to avoid duplicate error
+                    const destExists = await RNFS.exists(newPath);
+                    if (destExists) {
+                        await RNFS.unlink(newPath);
+                    }
                     await RNFS.moveFile(oldPath, newPath)
                     console.log(`Renamed: ${file.old} ➜ ${file.new}`)
                     if (file.isMain) {
