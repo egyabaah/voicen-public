@@ -160,10 +160,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             if (newList.length > 0) {
                 if (type === 'upload'){
                     storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                    await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
+                    // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
                 } else {
                     storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                    await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
+                    // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
                 }
             }
         } catch (error) {
@@ -180,10 +180,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         });
         if (type === 'upload'){
             storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
+            // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
         } else {
             storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
+            // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
 
         }
     };
@@ -297,16 +297,22 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     //     }
     // }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
 
-    async function fetchDataFromLocalStorage(){
-        const storedIdsToBeUploaded = await database.localStorage.get<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY);
-        // console.log("STORED USSK: ", storedIdsToBeUploaded);
-        if (storedIdsToBeUploaded) {
-            setIdsToBeUploaded(storedIdsToBeUploaded);
+    async function fetchDataFromLocalStorage() {
+        try {
+            const uploadedStr = storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY);
+            if (uploadedStr) {
+                setIdsToBeUploaded(JSON.parse(uploadedStr) as TDownloadQueueItem[]);
+            }
+        } catch (e) {
+            console.warn('Failed to parse uploaded queue from MMKV:', e);
         }
-        const storedIdsToBeDownloaded = await database.localStorage.get<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY);
-        // console.log("STORED USSK: ", storedIdsToBeDownloaded);
-        if (storedIdsToBeDownloaded) {
-            setIdsToBeDownloaded(storedIdsToBeDownloaded);
+        try {
+            const downloadedStr = storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY);
+            if (downloadedStr) {
+                setIdsToBeDownloaded(JSON.parse(downloadedStr) as TDownloadQueueItem[]);
+            }
+        } catch (e) {
+            console.warn('Failed to parse downloaded queue from MMKV:', e);
         }
     }
 

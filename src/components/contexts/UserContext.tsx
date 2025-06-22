@@ -220,20 +220,17 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             return;
         }
         try {
-            const premiumStatus = await database.localStorage.get<boolean>(USER_PREMIUM_STATUS_STORAGE_KEY);
-            // console.log("PREMIUM STAT", premiumStatus);
+            const premiumStatus = storage.getBoolean(USER_PREMIUM_STATUS_STORAGE_KEY);
             cachedPremiumRef.current = premiumStatus || false;
 
-            const storedValue = await database.localStorage.get<TSubscriptionResult>(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
-            // console.log("STORED USSK: ", storedValue);
-            if (storedValue) {
-                sbUserSubObjRef.current = storedValue;
+            const storedValueStr = storage.getString(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
+            if (storedValueStr) {
+                sbUserSubObjRef.current = JSON.parse(storedValueStr) as TSubscriptionResult;
             }
 
-            const storedCoinObj = await database.localStorage.get<TCoinsObj>(USER_COINS_STORAGE_KEY);
-            // console.log("STORED USSK: ", storedCoinObj);
-            if (storedCoinObj) {
-                coinsObjRef.current = storedCoinObj;
+            const storedCoinObjStr = storage.getString(USER_COINS_STORAGE_KEY);
+            if (storedCoinObjStr) {
+                coinsObjRef.current = JSON.parse(storedCoinObjStr) as TCoinsObj;
             }
             await fetchPremiumStatus();
             await fetchTotalCoins();

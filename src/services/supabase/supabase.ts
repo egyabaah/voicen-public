@@ -16,7 +16,7 @@ export const supabaseMMKVStorageConfig = {
         supabaseStorage.set(key, data)
         // console.log("JUST: ", supabaseStorage.getString(key))
         // setting a value
-        await database.localStorage.set<string>(key, data);
+        // await database.localStorage.set<string>(key, data);
         return new Promise((resolve, reject)=>{
             resolve()
         })
@@ -26,13 +26,13 @@ export const supabaseMMKVStorageConfig = {
         // return supabaseStorage.getString(key) ?? null
         let result;
         result = supabaseStorage.getString(key);
-        if (!result) {
-            const locStore = await database.localStorage.get<string>(key);
-            if (locStore){
-                supabaseStorage.set(key, locStore);
-                result = locStore;
-            }
-        }
+        // if (!result) {
+        //     const locStore = await database.localStorage.get<string>(key);
+        //     if (locStore){
+        //         supabaseStorage.set(key, locStore);
+        //         result = locStore;
+        //     }
+        // }
         // result = result || await database.localStorage.get<string>(key);
         // result !== void ? result : null;
         // return result  ? result : null;
@@ -45,7 +45,7 @@ export const supabaseMMKVStorageConfig = {
         // console.log("removingITEM: ", supabaseStorage.getAllKeys()); 
         // supabaseStorage.delete(key)
         supabaseStorage.set(key, "");
-        await database.localStorage.remove(key);
+        // await database.localStorage.remove(key);
         return new Promise((resolve, reject)=>{
             resolve()
         })
