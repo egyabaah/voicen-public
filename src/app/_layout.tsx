@@ -27,6 +27,7 @@ import { ModalProvider } from '../components/contexts/ModalContext';
 import { SafeAreaProvider, useSafeArea } from '../components/contexts/SafeAreaContext';
 import { initializeTrackPlayer } from '../state/redux/player/playerSlice';
 import { initI18n } from '@/src/i18n';
+import { renameExistingDatabase } from '../data/wmdb/database';
 
 
 
@@ -133,6 +134,7 @@ function RootLayout() {
       const ensureI18nReady = async () => {
         try {
           await initI18n();
+          await renameExistingDatabase();
           setI18nReady(true);
         } catch (error) {
           console.error('Failed to initialize i18n:', error);
