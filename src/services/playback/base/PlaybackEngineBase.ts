@@ -156,7 +156,7 @@ export default abstract class PlaybackEngineBase {
     async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
         // console.log("HERE");
         // console.log(event);
-        // await this.stop();
+        await this.stop();
         await this._handleSentenceClicked(event);
         await this.play();
     }
