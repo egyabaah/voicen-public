@@ -306,4 +306,43 @@ const FileService = {
     }
 };
 
+/**
+ * Enforces a storage limit (in bytes) on the audio files directory by deleting least recently used files using RNFS only.
+ * Removes at least 10 MB per cleanup if over the limit.
+ * @param maxBytes Maximum allowed bytes (default: 50 MB)
+ * @param minBytesToFree Minimum bytes to free per cleanup (default: 10 MB)
+ */
+export async function enforceAudioStorageLimit(maxBytes: number = 50 * 1024 * 1024, minBytesToFree: number = 10 * 1024 * 1024) {
+    const audioDir = `${RNFS.DocumentDirectoryPath}/audio/`;
+    const exists = await RNFS.exists(audioDir);
+    if (!exists) return;
+    const files: RNFS.ReadDirResItemT[] = await RNFS.readDir(audioDir);
+    const audioFiles = files.filter(f =>
+        f.isFile() && (f.path.endsWith('.ogg') || f.path.endsWith('.caf'))
+    );
+    let totalSize = audioFiles.reduce((sum, f) => sum + (f.size || 0), 0);
+    console.log("TOTAL SIZE: ", totalSize)
+    if (totalSize <= maxBytes) return;
+    // Sort by last modified (oldest first)
+    const sorted = audioFiles.sort((a, b) => (a.mtime?.getTime() || 0) - (b.mtime?.getTime() || 0));
+    let idx = 0;
+    let bytesFreed = 0;
+    while ((totalSize > maxBytes || bytesFreed < minBytesToFree) && idx < sorted.length) {
+        const audioFile = sorted[idx];
+        try {
+            await RNFS.unlink(audioFile.path);
+            bytesFreed += audioFile.size || 0;
+            totalSize -= audioFile.size || 0;
+            // Also delete matching .json file
+            const jsonPath = audioFile.path.replace(/\.(ogg|caf)$/i, '.json');
+            if (await RNFS.exists(jsonPath)) {
+                await RNFS.unlink(jsonPath);
+            }
+        } catch (e) {
+            // Ignore errors, continue
+        }
+        idx++;
+    }
+}
+
 export default FileService;

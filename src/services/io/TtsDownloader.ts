@@ -1,10 +1,11 @@
-import { B64_ENCODING, DOCUMENTS_BUCKET, SUPABASE_STORAGE_URL, TTS_BUCKET } from "@/src/components/others/constants";
+import { AUDIO_CACHE_MAX_BYTES, AUDIO_CACHE_MIN_FREE_BYTES, B64_ENCODING, DOCUMENTS_BUCKET, SUPABASE_STORAGE_URL, TTS_BUCKET } from "@/src/components/others/constants";
 import { writeFile } from "@dr.pogodin/react-native-fs";
 import supabaseApi from "../api/axios";
 import FileService from "./FileService";
 import axios, { CancelTokenSource } from 'axios';
 import { Platform } from "react-native";
 import { convertOggToCaf, convertOggToM4a } from "../ffmpeg/AudioProcessor";
+import { enforceAudioStorageLimit } from './FileService';
 
 type DownloadOptions = {
   onProgress?: (progress: number) => void;
@@ -39,11 +40,11 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
       const { data } = await supabaseApi.get(downloadUrl, {
         responseType: isJson ? 'json' : 'blob',
         cancelToken: cancelToken?.token,
-        onDownloadProgress(progressEvent) {
-          if (onProgress && progressEvent.progress) {
-            onProgress(progressEvent.progress);
-          }
-        },
+        // onDownloadProgress(progressEvent) {
+        //   if (onProgress && progressEvent.progress) {
+        //     onProgress(progressEvent.progress);
+        //   }
+        // },
       });
 
       // console.log("DATA: ", data)
@@ -59,8 +60,9 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
           reader.onload = () => resolve(reader.result as string);
           reader.onerror = reject;
           reader.readAsDataURL(blob);
-        });
-
+        });        
+        // Enforce storage limit after successful audio download
+        await enforceAudioStorageLimit(AUDIO_CACHE_MAX_BYTES, AUDIO_CACHE_MIN_FREE_BYTES);
         const base64Content = base64Data.split(',')[1];
         await writeFile(localPath, base64Content, B64_ENCODING);
         // console.log("Downloaded file:", localPath);
