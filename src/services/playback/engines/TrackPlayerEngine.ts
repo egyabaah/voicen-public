@@ -287,9 +287,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // console.log("Local Path: ", localAudioPath)
                 const track: Track = {
                     url: `file://${localAudioPath}`, // Ensure correct format for local files
-                    title: 'Voicen',
-                    artist: 'Voicen App',
-                    album: 'Voicen App',
+                    title: 'Voicen AI',
+                    artist: 'Voicen AI App',
+                    album: 'Voicen AI App',
                     artwork: require('../../../assets/images/icon.png'),
                 };
     

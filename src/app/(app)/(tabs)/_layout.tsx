@@ -51,7 +51,7 @@ export default function TabLayout() {
                 return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
             },
             // header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
-            header: (props)=>{return <MainHeader {...props} title='Voicen'/>},
+            header: (props)=>{return <MainHeader {...props} title='Voicen AI'/>},
             headerStyle: {
                 // height: 56,
             },

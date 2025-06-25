@@ -17,9 +17,9 @@ export const IS_IOS = Platform.OS === "ios";
 
 export const silentTrack: AddTrack = {
     url: require("../../assets/audio/raw.mp3"), // Load media from the network
-    title: 'Voicen',
-    artist: 'Voicen App',
-    album: 'Voicen App',
+    title: 'Voicen AI',
+    artist: 'Voicen AI App',
+    album: 'Voicen AI App',
     // genre: 'Progressive House, Electro House',
     // date: '2014-05-20T07:00:00+00:00', // RFC 3339
     // artwork: 'http://example.com/cover.png', // Load artwork from the network
@@ -27,15 +27,17 @@ export const silentTrack: AddTrack = {
     // duration: 40002, // Duration in seconds,
     
 }
+
+export const PERIOD_AUDIO_URL = Platform.OS === 'ios'
+  ? require('../../assets/audio/period.caf')
+  : require('../../assets/audio/period.ogg');
+
 export const periodTrack: AddTrack = {
-    // url:  require('../../assets/audio/period.ogg'),
-    url: Platform.OS === 'ios'
-      ? require('../../assets/audio/period.caf')
-      : require('../../assets/audio/period.ogg'),
-    title: 'Voicen',
-    artist: 'Voicen App',
-    album: 'Voicen App',
-    artwork: require('../../assets/images/icon.png'),
+    url: PERIOD_AUDIO_URL,
+    title: 'Voicen AI',
+    artist: 'Voicen AI App',
+    album: 'Voicen AI App',
+    artwork: require("../../assets/images/icon.png"),
   };
 
 export const DEFAULT_WEBVIEW_ACTION_PREFIX = "vcnact¬:";
