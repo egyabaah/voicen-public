@@ -30,16 +30,15 @@ import { useAd } from "../contexts/AdContext";
 import AddNoteModal from "../modals/AddNoteModal";
 import { ALL_VOICES_STORAGE_KEY, DEFAULT_NOTE_BACKGROUND_COLOR, DEFAULT_VOICE_LANGUAGE_CODE, DEFAULT_VOICE_LOCAL, SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { langToLoc } from "../others/langToLoc";
-import { SupportedLanguages } from "../others/languages";
 import delay from "../utils/delay";
 import { eventEmitter } from "../utils/EventEmitter";
 import { useModal } from "../contexts/ModalContext";
-import { use } from "i18next";
-import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
 import { useUser } from "../contexts/UserContext";
 import VoiceStore from "@/src/services/VoiceStore";
-import VoicePreference from "@/src/data/wmdb/models/VoicePreference";
-
+import { useSelector } from "react-redux";
+import { CustomPlayBackState } from "@/src/types/Enums";
+import { RootState } from "@/src/state/redux/store";
+import { selectAndSetVoiceForBook } from "../utils/selectAndSetVoiceForBook";
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
     const {t} = useTranslation();
@@ -49,8 +48,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
     const { setModalVisible } = props;
     const playbackState = usePlaybackState();
-    const isPlaying = playbackState.state === State.Playing;
-    const isBuffering = playbackState.state === State.Buffering;
+    const appPlaybackState = useSelector((state: RootState) => state.player.appPlaybackState);
+    const isPlaying = appPlaybackState === CustomPlayBackState.PLAYING;
+    const isBuffering = appPlaybackState === CustomPlayBackState.PLAYING && playbackState.state === State.Stopped;
     const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
     const textServiceRef = useRef(ServiceManager.getService("TextService"));
     const [note, setNote] = useState<Note>();
@@ -115,75 +115,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             // console.log("LANGUAGE: ", lang);
         }
         try {
-            const book = await BookService.getBookById(props.bookId);
-        
-            // Get language code (e.g., "en", "fr") or default
-            let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE_CODE;
-        
-            // Get locale code (e.g., "en-US", "fr-FR") or fallback to default
-            let langLocCode = langToLoc[lang]?.loc;
-            if (!langLocCode || !(langLocCode in sortedFinalVoices)) {
-                lang = DEFAULT_VOICE_LANGUAGE_CODE;
-                langLocCode = langToLoc[lang]?.loc || DEFAULT_VOICE_LOCAL;
-            }
-        
-            // Get display title
-            let title = SupportedLanguages[langLocCode]?.language_name;
-            if (!title) {
-                lang = DEFAULT_VOICE_LANGUAGE_CODE;
-                langLocCode = DEFAULT_VOICE_LOCAL;
-                title = SupportedLanguages[langLocCode]?.language_name || "English";
-            }
-        
-            const voiceId = langToLoc[lang]?.rawId;
-            let voicePreference: VoicePreference | null = null;
-            try {
-                voicePreference = await VoicePreferenceService.getVoicePreferenceById(voiceId);
-            } catch (error) {
-                // console.log("HPC: ", error)
-            }
-            
-            let cc = SupportedLanguages[langLocCode]?.country_code || "US";
-            let voiceWasSet = false;
-        
-            if (voicePreference?.locale) {
-                langLocCode = voicePreference.locale;
-                cc = SupportedLanguages[langLocCode]?.country_code || cc;
-        
-                const preferredVoice = sortedFinalVoices[langLocCode]?.find(v => v.id === voicePreference.voice);
-                if (preferredVoice) {
-                    if (isStandard && preferredVoice.premium) {
-                        await presentPaywall();
-                    }
-                    
-                    storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
-                        ...preferredVoice, language: title, cc, locale: langLocCode 
-                    }));
-                    // console.log("Stored preferred voice:", storage.getString(SELECTED_VOICE_STORAGE_KEY));
-                    await playbackServiceRef.current.setVoice(preferredVoice.id);
-                    if (!isStandard || !preferredVoice.premium) {
-                        voiceWasSet = true;
-                    }
-                }
-            }
-        
-            // Only run fallback if preferred voice was not set
-            if (!voiceWasSet) {
-                let fallbackVoice = sortedFinalVoices[langLocCode]?.[0];
-                if (isStandard) {
-                    fallbackVoice = sortedFinalVoices[langLocCode]?.at(-1)!;
-                }
-        
-                if (fallbackVoice) {
-                    storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
-                        ...fallbackVoice, language: title, cc 
-                    }));
-                    await playbackServiceRef.current.setVoice(fallbackVoice.id);
-                } else {
-                    console.warn(`No voice found for language: ${lang}`);
-                }
-            }
-        
+            await selectAndSetVoiceForBook({
+                bookId: props.bookId,
+                isStandard,
+                presentPaywall,
+                playbackServiceRef
+            });
         } catch (error) {
             console.error("Error handling book and voice selection:", error);
         } finally {
@@ -250,8 +187,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         }
     }, [loadingModalVisible, shouldShowLoadingModal])
 
-    const speedPitchSheetRef = useRef<TrueSheet>(null);
-    const languageSheetRef = useRef<TrueSheet>(null);
+    const speedPitchSheetRef = useRef<TrueSheet>(null!);
+    const languageSheetRef = useRef<TrueSheet>(null!);
 
     function dismissBottomSheetModal() {
         speedPitchSheetRef.current?.dismiss();
@@ -368,9 +305,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                         </View>
                         {/* <View style={styles.container}> */}
                         <View>
-                            {/* {isBuffering && (
+                            {isBuffering && (
                                 MemoizedBufferingSpinner
-                            )} */}
+                            )}
 
                             <PressableIcon
                                 // pressableStyle={styles.playPressable}

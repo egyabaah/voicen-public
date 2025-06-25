@@ -19,9 +19,12 @@ import Colors from "../ui/colors"
 import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
-import { TCurrentlySelectedVoiceObject } from "@/src/types/types"
 import { useSync } from "../contexts/SyncContext"
 import { useUser } from "../contexts/UserContext"
+import { useSelector } from "react-redux"
+import { CustomPlayBackState } from "@/src/types/Enums"
+import { RootState } from "@/src/state/redux/store"
+import { selectAndSetVoiceForBook } from "../utils/selectAndSetVoiceForBook"
 
 type TPlayerContentProps = {
     title: string
@@ -107,8 +110,9 @@ export default function MiniPlayerView() : React.JSX.Element {
     // const [currentBook, setCurrentBook] = useState<Book>(null);
     const currentBook = useDatabaseItem<Book>(TableNames.BOOKS, currentBookId || "");
     const playbackState = usePlaybackState();
-    const isPlaying = playbackState.state === State.Playing;
-    const isBuffering = playbackState.state === State.Buffering;
+    const appPlaybackState = useSelector((state: RootState) => state.player.appPlaybackState);
+    const isPlaying = appPlaybackState === CustomPlayBackState.PLAYING;
+    const isBuffering = appPlaybackState === CustomPlayBackState.PLAYING && playbackState.state !== State.Playing;
     const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
@@ -158,33 +162,20 @@ export default function MiniPlayerView() : React.JSX.Element {
             goToDocument();
             return;
         }
-        let currentBookVoiceId = playbackServiceRef.current.getCurrentVoice();
-        if (!currentBookVoiceId){
-            const storedVoice = storage.getString(SELECTED_VOICE_STORAGE_KEY);
-            // Parse the stored voice from MMKV
-            const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
-            if (isStandard && selectedVoice?.premium) {
-                await presentPaywall();
-            }
-            if (selectedVoice && (!isStandard || !selectedVoice.premium)) {
-                // voiceWasSet = true;
-                currentBookVoiceId = selectedVoice?.id || "";
-            }
+        const currentBookVoiceId = playbackServiceRef.current.getCurrentVoice();
+        if (!currentBookVoiceId) {
+            // Use shared voice selection utility
+            await selectAndSetVoiceForBook({
+                bookId: currentBook.id,
+                isStandard,
+                presentPaywall,
+                playbackServiceRef,
+            });
         }
-        
-        if (!currentBookVoiceId){
-            goToDocument();
-            return;
-        }
-
-        await playbackServiceRef.current.setVoice(currentBookVoiceId);
-
         // TODO: Handle if file does not exist
-        
         // console.log("DONE SETTING BOOKID: ..................");
         // console.log("STARTING PLAYER")
         await playbackServiceRef.current.play();
-        
     }
 
     function goToDocument(){
