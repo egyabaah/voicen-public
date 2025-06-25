@@ -8,6 +8,7 @@ import PlaybackEngineBase from '../base/PlaybackEngineBase';
 import { PlaybackStatus } from '../interface/IPlaybackEngine';
 import normalizeTtsRate from '@/src/components/utils/normalizeTtsRate';
 import storage from '@/src/data/rnmmkv/storage';
+import { CustomPlayBackState } from '@/src/types/Enums';
 
 
 
@@ -237,6 +238,7 @@ export class TTSEngine extends PlaybackEngineBase {
         // Tts.speak(this.text);
         // Tts.pause();
         await TrackPlayer.play();
+        this.setAppPlaybackState(CustomPlayBackState.PLAYING);
     }
 
     
@@ -249,6 +251,7 @@ export class TTSEngine extends PlaybackEngineBase {
         await super.handleSentenceFinished();
         this.utteranceMarkers.clear();
         this.position = 0;
+        this.setAppPlaybackState(CustomPlayBackState.PAUSED);
     }
 
     async stop(): Promise<void> {
@@ -260,6 +263,7 @@ export class TTSEngine extends PlaybackEngineBase {
         await TrackPlayer.stop();
         this.utteranceMarkers.clear();
         this.position = 0;
+        this.setAppPlaybackState(CustomPlayBackState.STOPPED);
         // Tts.s
     }
 

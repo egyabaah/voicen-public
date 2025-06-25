@@ -10,6 +10,7 @@ import { INITIAL_SPEED_STORAGE_KEY } from '../../../components/others/constants'
 import FileService from '../../io/FileService';
 import { CloudTTSDownloaderService } from '../helpers/CloudTTSDownloader';
 import Queue from '@/src/data-structures/Queue';
+import { CustomPlayBackState } from '@/src/types/Enums';
 
 
 export class TrackPlayerEngine extends PlaybackEngineBase {
@@ -24,6 +25,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     private lastHandledTrackUrl: null | string = null;
     private lastHandledIndex: null | number = null;
     private cloudTTSDownloader: CloudTTSDownloaderService = CloudTTSDownloaderService.getInstance();
+    private stopped: boolean = false;
 
     // --- Queue State ---
     // Queue for sentence details waiting for TTS generation and adding to TrackPlayer
@@ -223,7 +225,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 await this.processSentence(sentenceDetail);
                 this.sentenceProcessingQueue.dequeue();
                 // Check stop condition before processing next item
-                if (!this.isPlaying) {
+                if (!this.isPlaying && !this.stopped) {
                     // console.log("Player is stopped.");
                     // const playbackState = await TrackPlayer.getPlaybackState();
                     // console.log("PLaybackk state: ", playbackState.state)
@@ -233,7 +235,6 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                     await TrackPlayer.skipToNext()
                     // const currentIndex = await TrackPlayer.getActiveTrackIndex();
                     // console.log("Player started", "Queue:", queue.length, "Current Index:", currentIndex);
-                    
                 }
             } catch (error) {
                 // console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
@@ -386,6 +387,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         await TrackPlayer.reset();
         await TrackPlayer.stop()
         await TrackPlayer.setRepeatMode(RepeatMode.Off)
+
+        this.stopped = false;
         // await TrackPlayer.add(silentTrack);
         // await TrackPlayer.setRepeatMode(RepeatMode.Track);
         // Reset TrackPlayer and add initial silent track
@@ -404,6 +407,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // await this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
         // this.isPlaying = true;
         await TrackPlayer.play();
+        this.setAppPlaybackState(CustomPlayBackState.PLAYING);
         // const queue = await TrackPlayer.getQueue();
         // console.log(queue);
         
@@ -411,8 +415,10 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
 
     async pause(): Promise<void> {
         this.isPlaying = false;
+        this.stopped = true;
         await TrackPlayer.pause();
         await this.stop()
+        this.setAppPlaybackState(CustomPlayBackState.PAUSED);
         // await super.handleSentenceFinished();
         // this.utteranceMarkers.clear();
         // this.position = 0;
@@ -420,6 +426,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
 
     async stop(): Promise<void> {
         this.isPlaying = false;
+        this.stopped = true;
         await super.handleSentenceFinished();
         await TrackPlayer.stop();
         await TrackPlayer.reset();
@@ -430,6 +437,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         this.lastHandledIndex  = null;
         this.lastHandledTrackUrl = null;
         this.position = 0;
+        this.setAppPlaybackState(CustomPlayBackState.STOPPED);
     }
 
     async seek(position: number): Promise<void> {

@@ -7,6 +7,9 @@ import { TextService } from "../../text/textService";
 import WebViewService from "../../webview/webviewService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import NetInfo, { NetInfoState, NetInfoSubscription } from '@react-native-community/netinfo';
+import { store } from '@/src/state/redux/store';
+import { setAppPlaybackState } from '@/src/state/redux/player/playerSlice';
+import { CustomPlayBackState } from '@/src/types/Enums';
 
 
 export default abstract class PlaybackEngineBase {
@@ -207,6 +210,10 @@ export default abstract class PlaybackEngineBase {
     abstract setPitch(value: number): Promise<void>;
     abstract setVoice(voiceId: string): Promise<void>;
     // abstract getVoice(voiceId: string): string | null;
+
+    protected setAppPlaybackState(state: CustomPlayBackState) {
+        store.dispatch(setAppPlaybackState(state));
+    }
 }
 
 export interface PlaybackStatus {

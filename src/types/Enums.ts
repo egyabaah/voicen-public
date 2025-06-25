@@ -12,7 +12,8 @@ export enum AuthFieldNames {
 export enum CustomPlayBackState {
     PLAYING = "playing",
     PAUSED = "pause",
-    BUFFERING = "buffering"
+    BUFFERING = "buffering",
+    STOPPED = "stopped"
 }
 
 export enum Routes {

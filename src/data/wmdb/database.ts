@@ -54,7 +54,7 @@ export const renameExistingDatabase = async () => {
                         wasRenamed = true
                     }
                 } else {
-                    // console.log(`Not found (skipped): ${file.old}`)
+                    console.log(`Not found (skipped): ${file.old}`)
                 }
             }
             secStorage.set(DATABASE_NAME_STORAGE_KEY, DATABASE_NAME);
