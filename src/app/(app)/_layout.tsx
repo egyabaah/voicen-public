@@ -30,7 +30,8 @@ export default function AppLayout() {
 
     const NavigateToHomeBackButton = () => {
         return <HeaderBackButton onPress={()=>{
-                router.replace(Routes.HOME);
+                // router.replace(Routes.HOME);
+                router.dismissTo(Routes.HOME);
         }}/>
     }
 
