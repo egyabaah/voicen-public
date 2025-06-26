@@ -11,7 +11,7 @@ import { RootState } from "@/src/state/redux/store";
 import { useSelector } from "react-redux";
 import { TCoinsObj, TSubscriptionResult } from "@/src/types/types";
 import { database } from "@/src/data/wmdb/database";
-import { storeCachedPremium, storeCoinsObj, storeUserSub } from "../utils/savedInLocalStorage";
+import { storeCachedPremium, storeCoinsObj, storeUserSub, getCachedPremium, getUserSub, getCoinsObj } from "../utils/savedInLocalStorage";
 import { selectIsResettingDatabase } from "@/src/state/redux/auth/authSlice";
 
 type UserContextType = {
@@ -220,18 +220,20 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             return;
         }
         try {
-            const premiumStatus = storage.getBoolean(USER_PREMIUM_STATUS_STORAGE_KEY);
-            cachedPremiumRef.current = premiumStatus || false;
+            // Use new helper functions to get values from MMKV first, then database
+            const premiumStatus = await getCachedPremium();
+            cachedPremiumRef.current = premiumStatus ?? false;
 
-            const storedValueStr = storage.getString(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY);
-            if (storedValueStr) {
-                sbUserSubObjRef.current = JSON.parse(storedValueStr) as TSubscriptionResult;
+            const userSub = await getUserSub();
+            if (userSub) {
+                sbUserSubObjRef.current = userSub;
             }
 
-            const storedCoinObjStr = storage.getString(USER_COINS_STORAGE_KEY);
-            if (storedCoinObjStr) {
-                coinsObjRef.current = JSON.parse(storedCoinObjStr) as TCoinsObj;
+            const coinsObj = await getCoinsObj();
+            if (coinsObj) {
+                coinsObjRef.current = coinsObj;
             }
+            
             await fetchPremiumStatus();
             await fetchTotalCoins();
             isLocalDataFetchedRef.current = true;
