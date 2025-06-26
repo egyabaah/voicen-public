@@ -310,7 +310,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             )}
 
                             <PressableIcon
-                                // pressableStyle={styles.playPressable}
+                                pressableStyle={styles.playPressable}
                                 iconName={isPlaying || isBuffering ? "pause-circle" : "play-circle"}
                                 // iconName={true ? "pause-circle" : "play-circle"}
                                 iconColor={Colors.light.primaryColor}
@@ -374,7 +374,7 @@ const styles = StyleSheet.create({
         // elevation: 8
     },
     playPressable: {
-        marginHorizontal: 20,
+        // marginHorizontal: 20,
         zIndex: 2
     },
     playerSmallButton: {
