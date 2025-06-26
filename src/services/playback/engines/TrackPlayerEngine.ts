@@ -2,7 +2,7 @@ import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUp
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
 import { TProgressEvent, TSentenceDetail, TSentenceLocation, TTTSError, TWordBoundary } from '../../../types/types';
-import { periodTrack, silentTrack } from '../../../components/others/constants';
+import { periodTrack, silentTrack, TTS_DEFAULT_ERROR_DISPLAY_KEY } from '../../../components/others/constants';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
 import { PlaybackStatus } from '../interface/IPlaybackEngine';
 import storage from '@/src/data/rnmmkv/storage';
@@ -308,10 +308,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // console.log("Added sentence to utterance markers", utteranceMarker);
         } catch (error: any) {
             // console.log("Error: ", error)
-            if (error.errorDisplayKey) {
-                eventEmitter.emit(EventEmitterEvents.TTS_ERROR, error.errorDisplayKey);
-                await this.stop();
-            }
+            const errorDisplayKey = error.errorDisplayKey || TTS_DEFAULT_ERROR_DISPLAY_KEY
+            eventEmitter.emit(EventEmitterEvents.TTS_ERROR, errorDisplayKey);
+            await this.stop();
             throw error; // Re-throw to be caught by startSentenceQueueProcessing
         }
     }

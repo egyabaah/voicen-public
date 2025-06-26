@@ -111,3 +111,4 @@ export const DATABASE_NAME = "voicen_ai";
 export const DATABASE_NAME_STORAGE_KEY = "dbname";
 export const AUDIO_CACHE_MAX_BYTES = 50 * 1024 * 1024; // 50 MB
 export const AUDIO_CACHE_MIN_FREE_BYTES = 5 * 1024 * 1024; // 5 MB
+export const TTS_DEFAULT_ERROR_DISPLAY_KEY = "tts.no_internet_connection";
