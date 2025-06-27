@@ -1,7 +1,7 @@
 import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUpdatedEvent, PlaybackState, RepeatMode, State, Track } from '@weights-ai/react-native-track-player';
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
-import { TProgressEvent, TSentenceDetail, TSentenceLocation, TTTSError, TWordBoundary } from '../../../types/types';
+import { TProgressEvent, TSentenceDetail, TSentenceLocation, TTTSError, TUtteranceMarker, TWordBoundary } from '../../../types/types';
 import { periodTrack, silentTrack, TTS_DEFAULT_ERROR_DISPLAY_KEY } from '../../../components/others/constants';
 import PlaybackEngineBase from '../base/PlaybackEngineBase';
 import { PlaybackStatus } from '../interface/IPlaybackEngine';
@@ -280,7 +280,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // console.log(sentenceDetail);
                 // For TrackPlayer, we'll handle the actual playback in the play method
                 const localAudioPath = await this.cloudTTSDownloader.generateTTS(
-                    {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-GB'}, 
+                    {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'}, 
                     {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
                 );
     
@@ -320,13 +320,20 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     /** Handles TTS generation and adds the track to TrackPlayer */
     protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail) {
         try {
-            // if (!sentenceDetail || !sentenceDetail.sentence) {
-            //     console.warn("Skipping processSentence for empty detail.");
-            //     return;
-            // }
-
             if (sentenceDetail.sentence || sentenceDetail.pageIndex === Infinity) {
                 this.sentenceProcessingQueue.enqueue(sentenceDetail);
+                // Define utteranceMarker before using it
+                const utteranceMarker: TUtteranceMarker = {
+                    sentenceIndex: sentenceDetail.sentenceIndex,
+                    pageIndex: sentenceDetail.pageIndex,
+                    utteranceId: "",
+                    sentence: sentenceDetail.sentence,
+                };
+                // Prefetch TTS in the background (do not await)
+                this.cloudTTSDownloader.enqueueSingleTTSGeneration(
+                    {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
+                    {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
+                );
                 this.startSentenceQueueProcessing();
             }
         } catch (e) {
@@ -378,14 +385,16 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
 
         const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(
             this.currentUtteranceMarker.pageIndex,
-            this.currentUtteranceMarker.sentenceIndex
+            this.currentUtteranceMarker.sentenceIndex,
+            5
         );
 
         // await this.stop();
         this.reset();
         await TrackPlayer.reset();
-        await TrackPlayer.stop()
-        await TrackPlayer.setRepeatMode(RepeatMode.Off)
+        await TrackPlayer.stop();
+        await TrackPlayer.setRepeatMode(RepeatMode.Off);
+        this.cloudTTSDownloader.resetTTSState();
 
         this.stopped = false;
         // await TrackPlayer.add(silentTrack);
@@ -431,6 +440,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         await TrackPlayer.reset();
         this.sentenceProcessingQueue.clear();
         this.utteranceMarkers.clear();
+        this.cloudTTSDownloader.resetTTSState();
         this.currentWordBoundaries = [];
         this.currentWordBoundary = null;
         this.lastHandledIndex  = null;

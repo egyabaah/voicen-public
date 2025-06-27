@@ -175,9 +175,9 @@ export default abstract class PlaybackEngineBase {
         // console.log("UPDATING: ", this.bookId)
         await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex, lastReadAt: new Date(Date.now()) });
     }
-    async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0) {
+    async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0, batchSize?: number) {
         // console.log("PAGE INDEX: ", pageIndex)
-        let initialSentences = await this.textService.fetchSentenceBatch(pageIndex, startSentenceIndex);
+        let initialSentences = await this.textService.fetchSentenceBatch(pageIndex, startSentenceIndex, batchSize);
         // console.log("SENTENCES: ", initialSentences)
         return initialSentences;
     }

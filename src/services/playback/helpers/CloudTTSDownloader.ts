@@ -9,8 +9,28 @@ import { TTS_DEFAULT_ERROR_DISPLAY_KEY } from '@/src/components/others/constants
 // Type for timeout IDs (adjust if necessary for your environment)
 type TimeoutId = number | NodeJS.Timeout;
 
+type TTSQueueItem = {
+    options: TGenerateCloudTTSOptions;
+    position: TGenerateCloudTTSPosition;
+    resolve: (info: { channelName: string, expectedFilename: string }) => void;
+    reject: (err: any) => void;
+};
+// Enums for TTS state status and type
+export enum TTSSentenceStatus {
+    Pending = 'pending',
+    Generating = 'generating',
+    Ready = 'ready',
+    Failed = 'failed',
+}
+
+export enum TTSSentenceType {
+    Async = 'async',
+    Sync = 'sync',
+}
+
 const MAX_RETRIES = 3;
 const BASE_DELAY = 1000; // 1 second base delay
+
 
 export class CloudTTSDownloaderService {
     static instance: CloudTTSDownloaderService | null = null;
@@ -40,6 +60,13 @@ export class CloudTTSDownloaderService {
     private readonly TOTAL_ASYNC_TTS_TIMEOUT_MS = 40000; // Total timeout of 40 seconds
     private readonly TIMEOUT_LOOP_BASE_DELAY_MS = 2000; // 2 seconds
 
+    // --- TTS Generation Queue ---
+    private ttsGenerationQueue: TTSQueueItem[] = [];
+    private isProcessingTTSQueue = false;
+    private readonly TTS_BATCH_SIZE = 2;
+    // Map to track TTS state for each sentence (by expected filename)
+    private ttsStateMap = new Map<string, { channelName: string, expectedFilename: string, status: TTSSentenceStatus, type: TTSSentenceType }>();
+    private channelNameToTTSStateKey = new Map<string, string>();
 
     private constructor() {}
 
@@ -71,6 +98,7 @@ export class CloudTTSDownloaderService {
     private getChannelNameFromFilename(filename: string): string {
         // Assuming filename is ID.extension (e.g., abcdef.ogg)
         return filename.substring(0, filename.lastIndexOf('.')) || filename;
+        // return filename.split('.')[0];
     }
 
     private generateTtsPath(position: TGenerateCloudTTSPosition, channelName: string): string {
@@ -121,6 +149,7 @@ export class CloudTTSDownloaderService {
     /** Centralized cleanup logic. */
     private cleanupPendingState(filename: string): void {
         const channelName = this.getChannelNameFromFilename(filename);
+        
 
         // Clear overall timeout timer
         const timerId = this.overallTimeoutTimers.get(filename);
@@ -143,6 +172,12 @@ export class CloudTTSDownloaderService {
 
         // Clear timeout loop retry count
         this.timeoutLoopRetryCounts.delete(filename);
+        const ttsStateKey = this.channelNameToTTSStateKey.get(channelName);
+
+        if (ttsStateKey) {
+            this.ttsStateMap.delete(ttsStateKey);
+            this.channelNameToTTSStateKey.delete(channelName);
+        }
 
         // console.log(`Cleaned up pending state for ${filename}.`);
     }
@@ -644,8 +679,59 @@ export class CloudTTSDownloaderService {
             // --- ---
 
             try {
-                const { result, errorDisplayKey } = await this.generateTTSWithRetry(body, position);
+                const result = {detail: ""};
+                const key = this._getTTSStateKey(body, position);
+                const ttsState = this.ttsStateMap.get(key);
+                let shouldGenerate = true;
+                if (ttsState && ttsState.status === TTSSentenceStatus.Ready) {
+                    // console.log(`Cloud TTS already pregenerated: ${ttsState.expectedFilename}`);
+                    result.detail = ttsState.type === TTSSentenceType.Sync ? ttsState.expectedFilename : ttsState.channelName;
+                    shouldGenerate = false;
+                } 
+                else if (ttsState && ttsState.status === TTSSentenceStatus.Generating){
+                    // I need best practice and performant logic here
+                    // Wait for the state to become ready (polling)
+                    // console.log("Generating...");
+                    const poll = (retries = 20): Promise<void> => {
+                        return new Promise((resolve, reject) => {
+                            const check = async (remaining: number) => {
+                                // console.log("Polling......", remaining);
+                                if (remaining <= 0) return resolve();
+                                const current = this.ttsStateMap.get(key);
+                                if (current && current.status === TTSSentenceStatus.Ready) {
+                                    // console.log(`Cloud TTS generated: ${current.expectedFilename}, ${current.channelName}`);
+                                    result.detail = current.type === TTSSentenceType.Sync ? current.expectedFilename : current.channelName;
+                                    shouldGenerate = false;
+                                    return resolve();
+                                } else if (current && current.status === TTSSentenceStatus.Failed) {
+                                    // console.log(`Cloud TTS generation failed: ${current}`);
+                                    return reject(new Error('TTS generation failed'));
+                                }
+                                setTimeout(() => check(remaining - 1), 400);
+                            };
+                            check(retries);
+                        });
+                    };
+                    try {
+                        await poll();
+                    } catch (error) {
+                        console.error("Error during polling:", error);
+                    }
+                    // console.log("Done Generating...");
+                    if (!result.detail) shouldGenerate = true;
+                } 
+                if (shouldGenerate || !result.detail) {
+                    // console.log("Now generating from supabase...");           
+                    const { result: supabaseResult, errorDisplayKey } = await this.generateTTSWithRetry(body, position);
+                    if (errorDisplayKey) {
+                        throw new Error(errorDisplayKey);
+                    }
+                    // console.log(`Cloud TTS generated: ${supabaseResult.detail}`);
+                    result.detail = supabaseResult.detail;
+                    this.ttsStateMap.delete(key);
+                }
 
+                // console.log(`TTS generated: ${result.detail}`);
                 // --- Sync Case ---
                 if (result.detail.endsWith(".ogg")) {
                     const remotePath = result.detail;
@@ -726,4 +812,111 @@ export class CloudTTSDownloaderService {
         }
     }  
 
+    /**
+     * Enqueue multiple sentences for TTS generation. Returns an array of promises for each sentence.
+     */
+    public enqueueTTSGeneration(sentences: { options: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition }[]): Promise<{ channelName: string, expectedFilename: string }>[] {
+        return sentences.map(({ options, position }) => {
+            return new Promise((resolve, reject) => {
+                this.ttsGenerationQueue.push({ options, position, resolve, reject });
+                this.processTTSQueue();
+            });
+        });
+    }
+
+    /**
+     * Process the TTS generation queue in batches.
+     */
+    private async processTTSQueue() {
+        if (this.isProcessingTTSQueue) return;
+        this.isProcessingTTSQueue = true;
+
+        while (this.ttsGenerationQueue.length > 0) {
+            const batch = this.ttsGenerationQueue.splice(0, this.TTS_BATCH_SIZE);
+            await Promise.all(batch.map(async (item) => {
+                try {
+                    const key = this._getTTSStateKey(item.options, item.position);
+                    // console.log("Pregenerating audio............:", key)
+                    if (this.ttsStateMap.has(key) && this.ttsStateMap.get(key)?.status === TTSSentenceStatus.Ready) {
+                        const state = this.ttsStateMap.get(key)!;
+                        item.resolve({ channelName: state.channelName, expectedFilename: state.expectedFilename });
+                        return;
+                    }
+                    if (StorageService.getInstance().isSentenceAudioSaved(item.position.bookId, item.options.voiceModel, item.position.marker.pageIndex, item.position.marker.sentenceIndex)) {
+                        const audioFilePath = StorageService.getInstance().getSentenceAudioFilePath(item.position.bookId, item.options.voiceModel, item.position.marker.pageIndex, item.position.marker.sentenceIndex);
+                        const jsonFilePath = audioFilePath?.replace(/\.(ogg|m4a|caf)$/, ".json");;
+                        if (audioFilePath && jsonFilePath && await FileService.exists(audioFilePath) && await FileService.exists(jsonFilePath)) {
+                            // console.log(`Cache hit before generation for sentence ${position.marker.sentenceIndex}. Using local path.`);
+                            item.resolve({ channelName: '', expectedFilename: '' });
+                        }
+                    }
+                    this.ttsStateMap.set(key, { channelName: '', expectedFilename: '', status: TTSSentenceStatus.Generating, type: TTSSentenceType.Async });
+
+                    const { result } = await this.generateTTSWithRetry(item.options, item.position);
+                    let type: TTSSentenceType;
+                    let channelName: string;
+                    let expectedFilename: string;
+                    if (result.detail.endsWith('.ogg')) {
+                        // Synchronous: result.detail is the full storage path; We dont need channel name if path is provided;
+                        channelName = result.detail.substring(result.detail.lastIndexOf('/') + 1, result.detail.lastIndexOf('.'));
+                        expectedFilename = result.detail; // full path
+                        type = TTSSentenceType.Sync;
+                    } else {
+                        // Async: result.detail is the hash
+                        channelName = result.detail;
+                        expectedFilename = `public/${item.options.voiceModel}/audio/${channelName}.ogg`;
+                        type = TTSSentenceType.Async;
+                    }
+                    this.ttsStateMap.set(key, { channelName, expectedFilename, status: TTSSentenceStatus.Ready, type });
+                    this.channelNameToTTSStateKey.set(channelName, key);
+                    item.resolve({ channelName, expectedFilename });
+                } catch (err) {
+                    // console.error("Error during TTS generation:", err);
+                    const key = this._getTTSStateKey(item.options, item.position);
+                    this.ttsStateMap.set(key, { channelName: '', expectedFilename: '', status: TTSSentenceStatus.Failed, type: TTSSentenceType.Async });
+                    item.reject(err);
+                }
+            }));
+        }
+        this.isProcessingTTSQueue = false;
+    }
+
+    /**
+     * Helper to generate a unique key for a sentence's TTS state (by bookId, voiceModel, pageIndex, sentenceIndex).
+     */
+    private _getTTSStateKey(options: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition): string {
+        return `${position.bookId}_${options.voiceModel}_${position.marker.pageIndex}_${position.marker.sentenceIndex}`;
+    }
+
+    /**
+     * Get the TTS state for a sentence, if available.
+     */
+    public getTTSState(options: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition) {
+        const key = this._getTTSStateKey(options, position);
+        return this.ttsStateMap.get(key);
+    }
+
+    /**
+     * Clear TTS state for a sentence (after playback, or if no longer needed).
+     */
+    public clearTTSState(options: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition) {
+        const key = this._getTTSStateKey(options, position);
+        this.ttsStateMap.delete(key);
+    }
+    public resetTTSState() {
+        this.ttsStateMap.clear();
+        this.ttsGenerationQueue = [];
+        this.isProcessingTTSQueue = false;
+    }
+
+    /**
+     * Enqueue a single sentence for TTS generation. Returns a promise for that sentence.
+     * This function is non-blocking and can be used for background prefetching.
+     */
+    public enqueueSingleTTSGeneration(
+        options: TGenerateCloudTTSOptions,
+        position: TGenerateCloudTTSPosition
+    ): Promise<{ channelName: string, expectedFilename: string }> {
+        return this.enqueueTTSGeneration([{ options, position }])[0];
+    }
 } // End Class
