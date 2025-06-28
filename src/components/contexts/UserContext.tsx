@@ -60,11 +60,13 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 const userId = session.user.id;
                 // Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
                 // Purchases.setLogLevel(LOG_LEVEL.DEBUG);
-    
+                if (!userId) return;
                 if (Platform.OS === 'ios') {
                     Purchases.configure({apiKey: REVENUECAT_APPLE_API_KEY, appUserID: userId});
+                    Purchases.logIn(userId);
                 } else if (Platform.OS === 'android') {
                     Purchases.configure({apiKey: REVENUECAT_GOOGLE_API_KEY, appUserID: userId});
+                    Purchases.logIn(userId);
                 }
                 // const customer = await Purchases.getCustomerInfo();
                 // console.log("USER: ", customer);
