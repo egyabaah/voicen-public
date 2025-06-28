@@ -2,7 +2,7 @@ import { AUDIO_CACHE_MAX_BYTES, AUDIO_CACHE_MIN_FREE_BYTES, B64_ENCODING, DOCUME
 import { writeFile } from "@dr.pogodin/react-native-fs";
 import supabaseApi from "../api/axios";
 import FileService from "./FileService";
-import axios, { CancelTokenSource } from 'axios';
+import axios, { CancelTokenSource, AxiosError } from 'axios';
 import { Platform } from "react-native";
 import { convertOggToCaf, convertOggToM4a } from "../ffmpeg/AudioProcessor";
 import { enforceAudioStorageLimit } from './FileService';
@@ -80,6 +80,11 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
 
       if (++attempts > retries) {
         console.error(`Download failed after ${retries} retries:`, err);
+        if (err instanceof AxiosError) {
+          const errorMessage =  `Axios Download failed: ${err.response?.status} ${err.response?.statusText}: ${err.response?.data}, ${remoteFilepath}` || err.message ; 
+          // console.error(`Axios Download failed:`, err.toJSON());
+          throw new Error(errorMessage)
+        }
         throw err;
       }
 

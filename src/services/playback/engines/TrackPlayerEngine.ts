@@ -377,47 +377,53 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     // }
 
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
-        const rate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) || 1.0;
-        await TrackPlayer.setRate(isNaN(rate) || !rate ? 1.0 : rate!);
-        if (this.voiceId) {
+        try {
+
+            const rate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) || 1.0;
+            await TrackPlayer.setRate(isNaN(rate) || !rate ? 1.0 : rate!);
+            if (this.voiceId) {
+            }
+            // console.log(`VOICE ID: ${this.voiceId}`);
+    
+            const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(
+                this.currentUtteranceMarker.pageIndex,
+                this.currentUtteranceMarker.sentenceIndex,
+                5
+            );
+    
+            // await this.stop();
+            this.reset();
+            await TrackPlayer.reset();
+            await TrackPlayer.stop();
+            await TrackPlayer.setRepeatMode(RepeatMode.Off);
+            this.cloudTTSDownloader.resetTTSState();
+    
+            this.stopped = false;
+            // await TrackPlayer.add(silentTrack);
+            // await TrackPlayer.setRepeatMode(RepeatMode.Track);
+            // Reset TrackPlayer and add initial silent track
+    
+            // Add initial sentences to the processing queue
+            if (sentencesToRead && sentencesToRead.length > 0) {
+                sentencesToRead.forEach(s => this.addSentenceToUtteranceMarkers(s));
+                // console.log(`Enqueued ${sentencesToRead.length} initial sentences.`);
+            } 
+            // console.log(sentencesToRead);
+    
+            // Start processing the queue in the background
+            // this.startSentenceQueueProcessing();
+    
+            
+            // await this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
+            // this.isPlaying = true;
+            await TrackPlayer.play();
+            this.setAppPlaybackState(CustomPlayBackState.PLAYING);
+            // const queue = await TrackPlayer.getQueue();
+            // console.log(queue);
+        } catch (e) {
+            console.log("Player Error", e);
+            // throw e;
         }
-        // console.log(`VOICE ID: ${this.voiceId}`);
-
-        const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(
-            this.currentUtteranceMarker.pageIndex,
-            this.currentUtteranceMarker.sentenceIndex,
-            5
-        );
-
-        // await this.stop();
-        this.reset();
-        await TrackPlayer.reset();
-        await TrackPlayer.stop();
-        await TrackPlayer.setRepeatMode(RepeatMode.Off);
-        this.cloudTTSDownloader.resetTTSState();
-
-        this.stopped = false;
-        // await TrackPlayer.add(silentTrack);
-        // await TrackPlayer.setRepeatMode(RepeatMode.Track);
-        // Reset TrackPlayer and add initial silent track
-
-        // Add initial sentences to the processing queue
-        if (sentencesToRead && sentencesToRead.length > 0) {
-            sentencesToRead.forEach(s => this.addSentenceToUtteranceMarkers(s));
-            // console.log(`Enqueued ${sentencesToRead.length} initial sentences.`);
-        } 
-        // console.log(sentencesToRead);
-
-        // Start processing the queue in the background
-        // this.startSentenceQueueProcessing();
-
-        
-        // await this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
-        // this.isPlaying = true;
-        await TrackPlayer.play();
-        this.setAppPlaybackState(CustomPlayBackState.PLAYING);
-        // const queue = await TrackPlayer.getQueue();
-        // console.log(queue);
         
     }
 

@@ -128,7 +128,7 @@ export class CloudTTSDownloaderService {
 
     /** Handles failure for async TTS (timeout or errors). */
     private handleDownloadFailure(error: any, filename: string, errorDisplayKey: string = TTS_DEFAULT_ERROR_DISPLAY_KEY): void {
-        // console.error(`Async TTS processing failed for ${filename}:`, error);
+        console.error(`Async TTS processing failed for ${filename}:`, error);
         const rejecter = this.pendingRejects.get(filename);
         const resolver = this.pendingResolves.get(filename); // Needed for cleanup
         const ttsError: TTTSError = {
@@ -323,14 +323,20 @@ export class CloudTTSDownloaderService {
             { event: 'tts-generated' },
             async (event) => {
                 // Check if the promise is still pending before processing
-                 if (!this.pendingResolves.has(associatedFilename) && !this.pendingRejects.has(associatedFilename)) {
+                if (!this.pendingResolves.has(associatedFilename) && !this.pendingRejects.has(associatedFilename)) {
                     //  console.log(`Realtime event for ${associatedFilename} received, but promise already settled. Ignoring.`);
-                     return;
-                 }
+                    return;
+                }
 
-                if (!event.payload || !event.payload.path) {
+                if (!event.payload || (!event.payload.path && !event.payload.error)) {
                     console.warn(`Received TTS update broadcast for ${channelName} with invalid payload:`, event);
+                    this.handleDownloadFailure(new Error(`Received TTS update broadcast for ${channelName} with invalid payload.`), associatedFilename);
                     return; // Ignore malformed events
+                }
+                if (event.payload.error) {
+                    console.warn(`Received TTS update broadcast for ${channelName} with error:`, event.payload.error);
+                    this.handleDownloadFailure(new Error(event.payload.error), associatedFilename, "Server error, failed to generate TTS. Please contact support with code: 213");
+                    return;
                 }
 
                 const receivedPath = event.payload.path;
@@ -437,10 +443,10 @@ export class CloudTTSDownloaderService {
                     );
                 }
             } else if (status === 'CLOSED') {
-                 console.log(`Subscription closed for ${channelName}.`);
-                 // Usually closed as part of cleanup, but log if unexpected.
-                 this.channels.delete(channelName); // Ensure ref is removed
-                 // Do not reject here if it was closed *after* success/failure handled.
+                console.log(`Subscription closed for ${channelName}.`);
+                // Usually closed as part of cleanup, but log if unexpected.
+                this.channels.delete(channelName); // Ensure ref is removed
+                // Do not reject here if it was closed *after* success/failure handled.
             }
         });
     }
@@ -470,6 +476,7 @@ export class CloudTTSDownloaderService {
     // ensuring generateTTS sets up pendingResolves/Rejects before calling subscribeToTTSChannel)
 
     public async downloadTTS(remoteFilepath: string): Promise<string | undefined> {
+        console.log(`Download already in progress for: ${remoteFilepath}. Waiting...`);
         // --- Improved Concurrency Check ---
         if (this.ongoingDownloads.has(remoteFilepath)) {
             // console.log(`Download already in progress for: ${remoteFilepath}. Waiting...`);
@@ -612,7 +619,7 @@ export class CloudTTSDownloaderService {
                             return this.retry(body, position, retryCount);
                         }
                         const ttsError: TTTSError = {
-                            error: new Error("CGTSEFE01: " + JSON.stringify(errorMessage)),
+                            error: new Error("CGTSEFE02: " + JSON.stringify(errorMessage)),
                             errorDisplayKey: "tts.unknown_error"
                         };
                         throw ttsError;
@@ -731,7 +738,7 @@ export class CloudTTSDownloaderService {
                     this.ttsStateMap.delete(key);
                 }
 
-                // console.log(`TTS generated: ${result.detail}`);
+                console.log(`TTS generated: ${result.detail}`);
                 // --- Sync Case ---
                 if (result.detail.endsWith(".ogg")) {
                     const remotePath = result.detail;
@@ -758,6 +765,7 @@ export class CloudTTSDownloaderService {
                     }).catch(err => {
                         // Failure is handled when downloadTTS rejects the promise we set above
                         console.error(`Immediate download failed for ${actualFilename}: ${err}`);
+                        this.handleDownloadFailure(new Error("Immediate download failed, downloadTTS rejected."), actualFilename);
                     });
 
                 // --- Async Case ---
@@ -848,6 +856,7 @@ export class CloudTTSDownloaderService {
                         if (audioFilePath && jsonFilePath && await FileService.exists(audioFilePath) && await FileService.exists(jsonFilePath)) {
                             // console.log(`Cache hit before generation for sentence ${position.marker.sentenceIndex}. Using local path.`);
                             item.resolve({ channelName: '', expectedFilename: '' });
+                            return;
                         }
                     }
                     this.ttsStateMap.set(key, { channelName: '', expectedFilename: '', status: TTSSentenceStatus.Generating, type: TTSSentenceType.Async });
