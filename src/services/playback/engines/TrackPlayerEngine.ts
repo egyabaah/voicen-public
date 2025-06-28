@@ -208,7 +208,6 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // console.log("Starting sentence queue processing...");
 
         while (!this.sentenceProcessingQueue.isEmpty()) {
-             
             // if (!this.isPlaying && !this.sentenceProcessingQueue.isEmpty()) {
             //     console.log("Queue processing paused because player is stopped.");
             //     // Keep isProcessingSentenceQueue = true, will resume on next play()
@@ -236,13 +235,22 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                     // const currentIndex = await TrackPlayer.getActiveTrackIndex();
                     // console.log("Player started", "Queue:", queue.length, "Current Index:", currentIndex);
                 }
-            } catch (error) {
+            } catch (error: any) {
                 // console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
-                this.sentenceProcessingQueue.clear()
+                // console.log("Error: ", error)
+                // Only stop and emit error if at the last index and shouldStopOnError is true
+                const queue = await TrackPlayer.getQueue();
+                const currentIndex = await TrackPlayer.getActiveTrackIndex();
+                const isLastAudio = currentIndex === queue.length - 1;
+                if (isLastAudio || currentIndex === undefined) {
+                    const errorDisplayKey = error.errorDisplayKey || TTS_DEFAULT_ERROR_DISPLAY_KEY
+                    eventEmitter.emit(EventEmitterEvents.TTS_ERROR, errorDisplayKey);
+                    await this.stop();
+                    this.sentenceProcessingQueue.clear()
+                }
+                // Break since playing of next sentence in track player will always add new sentence
+                // Then restart the queue processing
                 break;
-                // this.sentenceProcessingQueue.clear();
-                // Decide how to handle errors: skip sentence, stop playback, etc.
-                // For now, just log and continue processing the queue.
             }
         }
 
@@ -307,10 +315,6 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // console.log(`Added track to TrackPlayer for sentence: ${utteranceMarker.sentenceIndex}`);
                 // console.log("Added sentence to utterance markers", utteranceMarker);
         } catch (error: any) {
-            // console.log("Error: ", error)
-            const errorDisplayKey = error.errorDisplayKey || TTS_DEFAULT_ERROR_DISPLAY_KEY
-            eventEmitter.emit(EventEmitterEvents.TTS_ERROR, errorDisplayKey);
-            await this.stop();
             throw error; // Re-throw to be caught by startSentenceQueueProcessing
         }
     }
