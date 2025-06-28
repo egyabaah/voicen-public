@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "Você precisa de uma assinatura premium para acessar esta voz. Caso contrário, mude para vozes offline.",
-    "coins_insufficient": "Assine o Premiume para continuar usando nossas vozes premium. Caso contrário, mude para vozes offline.",
+    "coins_insufficient": "Assine o Premium para continuar usando nossas vozes premium. Caso contrário, mude para vozes offline.",
     "characters_insufficient": "Você usou todos os personagens disponíveis para este mês. Entre em contato com o suporte.",
     "invalid_voice_model": "Modelo de voz desconhecido fornecido.",
     "text_empty": "A entrada de texto não pode estar vazia.",

@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "Sie benötigen ein Premium-Abonnement, um auf diese Stimme zuzugreifen. Andernfalls wechseln Sie bitte zu Offline-Stimmen.",
-    "coins_insufficient": "Bitte abonnieren Sie Premiume, um unsere Premium-Stimmen weiterhin nutzen zu können. Andernfalls wechseln Sie bitte zu Offline-Stimmen.",
+    "coins_insufficient": "Bitte abonnieren Sie Premium, um unsere Premium-Stimmen weiterhin nutzen zu können. Andernfalls wechseln Sie bitte zu Offline-Stimmen.",
     "characters_insufficient": "Sie haben alle für diesen Monat verfügbaren Zeichen verwendet. Bitte wenden Sie sich an den Support.",
     "invalid_voice_model": "Unbekanntes Sprachmodell bereitgestellt.",
     "text_empty": "Die Texteingabe darf nicht leer sein.",

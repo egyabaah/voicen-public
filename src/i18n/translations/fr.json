@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "Vous avez besoin d'un abonnement premium pour accéder à cette voix. Sinon, veuillez passer aux voix hors ligne.",
-    "coins_insufficient": "Veuillez vous abonner à Premiume pour continuer à utiliser nos voix premium. Sinon, veuillez passer aux voix hors ligne.",
+    "coins_insufficient": "Veuillez vous abonner à Premium pour continuer à utiliser nos voix premium. Sinon, veuillez passer aux voix hors ligne.",
     "characters_insufficient": "Vous avez utilisé tous vos personnages disponibles pour ce mois. Veuillez contacter le support.",
     "invalid_voice_model": "Modèle de voix inconnu fourni.",
     "text_empty": "La saisie de texte ne peut pas être vide.",

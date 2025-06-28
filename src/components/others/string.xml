@@ -152,7 +152,7 @@
     <!-- TTS (Text-to-Speech) Error Messages -->
     <string name="tts_subscription_premium_required">You need a premium subscription to access this voice. Otherwise, please switch to offline voices.</string>
     <!-- <string name="tts_coins_insufficient">You're out of TTS coins. Please subscribe or wait for renewal.</string> -->
-    <string name="tts_coins_insufficient">Please subscribe to premiume to continue using our premium voices. Otherwise, please switch to offline voices.</string>
+    <string name="tts_coins_insufficient">Please subscribe to premium to continue using our premium voices. Otherwise, please switch to offline voices.</string>
     <!-- <string name="tts_characters_insufficient">Not enough character quota left. Consider upgrading your plan.</string> -->
     <string name="tts_characters_insufficient">You have used all your available characters for this month. Please contact support.</string>
     <string name="tts_invalid_voice_model">Unknown voice model provided.</string>

@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "You need a premium subscription to access this voice. Otherwise, please switch to offline voices.",
-    "coins_insufficient": "Please subscribe to premiume to continue using our premium voices. Otherwise, please switch to offline voices.",
+    "coins_insufficient": "Please subscribe to premium to continue using our premium voices. Otherwise, please switch to offline voices.",
     "characters_insufficient": "You have used all your available characters for this month. Please contact support.",
     "invalid_voice_model": "Unknown voice model provided.",
     "text_empty": "Text input cannot be empty.",

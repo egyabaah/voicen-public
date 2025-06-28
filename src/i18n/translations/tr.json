@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "Bu sese erişebilmek için premium aboneliğe ihtiyacınız var. Aksi takdirde lütfen çevrimdışı seslere geçin.",
-    "coins_insufficient": "Premium seslerimizi kullanmaya devam etmek için lütfen premiume abone olun. Aksi takdirde lütfen çevrimdışı seslere geçin.",
+    "coins_insufficient": "Premium seslerimizi kullanmaya devam etmek için lütfen premium abone olun. Aksi takdirde lütfen çevrimdışı seslere geçin.",
     "characters_insufficient": "Bu ay için kullanılabilir karakterlerinizin tamamını kullandınız. Lütfen destek ekibiyle iletişime geçin.",
     "invalid_voice_model": "Bilinmeyen ses modeli sağlandı.",
     "text_empty": "Metin girişi boş olamaz.",

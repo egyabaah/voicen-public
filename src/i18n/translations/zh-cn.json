@@ -191,7 +191,7 @@
   },
   "tts": {
     "subscription_premium_required": "您需要高级订阅才能访问此声音。否则，请切换到离线语音。",
-    "coins_insufficient": "请订阅 premiume 以继续使用我们的优质声音。否则，请切换到离线语音。",
+    "coins_insufficient": "请订阅 premium 以继续使用我们的优质声音。否则，请切换到离线语音。",
     "characters_insufficient": "您已使用本月所有可用的角色。请联系支持人员。",
     "invalid_voice_model": "提供的语音模型未知。",
     "text_empty": "文本输入不能为空。",
