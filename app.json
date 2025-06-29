@@ -50,7 +50,7 @@
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "appleTeamId": "YOUR_APPLE_TEAM_ID",
       "runtimeVersion": "0.5.0",
-      "buildNumber": "20"
+      "buildNumber": "24"
     },
     "android": {
       "adaptiveIcon": {
@@ -105,7 +105,7 @@
       "package": "com.manny.voicen",
       "googleServicesFile": "./firebase/google-services.json",
       "runtimeVersion": "0.5.0",
-      "versionCode": 48
+      "versionCode": 49
     },
     "web": {
       "bundler": "metro",
@@ -279,7 +279,14 @@
             "text/plain"
           ]
         }
-      ], 
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Allow $(PRODUCT_NAME) to access your photos to read them out.",
+          "cameraPermission": "Allow $(PRODUCT_NAME) to access your camera to scan documents."
+        }
+      ],
       [
         "./plugins/camera/with-optional-camera"
       ]
