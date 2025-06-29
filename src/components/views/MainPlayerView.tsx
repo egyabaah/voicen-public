@@ -50,7 +50,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const playbackState = usePlaybackState();
     const appPlaybackState = useSelector((state: RootState) => state.player.appPlaybackState);
     const isPlaying = appPlaybackState === CustomPlayBackState.PLAYING;
-    const isBuffering = appPlaybackState === CustomPlayBackState.PLAYING && playbackState.state === State.Stopped;
+    const isBuffering = (appPlaybackState === CustomPlayBackState.PLAYING && playbackState.state === State.Stopped) || appPlaybackState === CustomPlayBackState.BUFFERING;
     const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
     const textServiceRef = useRef(ServiceManager.getService("TextService"));
     const [note, setNote] = useState<Note>();

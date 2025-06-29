@@ -113,9 +113,13 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     private async handlePlaybackState(state: PlaybackState) {
         // console.log("PLAYBACK STATE:", state);
         if (state.state === State.Playing || state.state === State.Buffering || state.state === State.Loading || state.state === State.Ready){
-            this.isPlaying = true;
+            if (!this.isPlaying) {
+                this.isPlaying = true;
+                this.setAppPlaybackState(CustomPlayBackState.PLAYING);
+            }
         }  else if (state.state === State.Ended) {
             this.isPlaying = false;
+            this.setAppPlaybackState(CustomPlayBackState.BUFFERING);
             // await this.stop();
             // await TrackPlayer.reset();
             // await TrackPlayer.setPlayWhenReady(true);
