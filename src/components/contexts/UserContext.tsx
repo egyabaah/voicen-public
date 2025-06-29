@@ -48,7 +48,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [isNew, setIsNew] = useState<boolean>(false);
     const [totalCoins, setTotalCoins] = useState<number>(0);
     const [shouldShowAds, setShouldShowAds] = useState(false);
-
+    const isRCInitializingRef = useRef(false);
     // console.log("IS_NEW: ", sbUserSubObj);
     // console.log("IS_NEW: ", isNew);
     // console.log("IS_PREMIUM: ", isPremium);
@@ -56,24 +56,31 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const isConnected = useNetInfo().isConnected;
     const initializeRC = async () => {
         try {
+            if (isRCInitializingRef.current) return;
+            // console.log("InitializeRC called")
             if (session && !isRCInitialized) {
+                isRCInitializingRef.current = true;
+                // console.log("Initializig RC")
                 const userId = session.user.id;
                 // Purchases.setLogLevel(LOG_LEVEL.VERBOSE);
                 // Purchases.setLogLevel(LOG_LEVEL.DEBUG);
                 if (!userId) return;
                 if (Platform.OS === 'ios') {
                     Purchases.configure({apiKey: REVENUECAT_APPLE_API_KEY, appUserID: userId});
-                    Purchases.logIn(userId);
+                    await Purchases.logIn(userId);
                 } else if (Platform.OS === 'android') {
                     Purchases.configure({apiKey: REVENUECAT_GOOGLE_API_KEY, appUserID: userId});
-                    Purchases.logIn(userId);
+                    await Purchases.logIn(userId);
                 }
                 // const customer = await Purchases.getCustomerInfo();
                 // console.log("USER: ", customer);
                 setRCInitialized(true);
             }
         } catch (error) {
+            console.error(error)
             setRCInitialized(false);
+        } finally {
+            isRCInitializingRef.current = false;
         }
     }
 
@@ -85,20 +92,25 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
             // console.log("HERE IN GHANA")
 
+            // await Purchases.getOfferings()
             const { entitlements } = await Purchases.getCustomerInfo();
-            let isPremium: boolean = Object.keys(entitlements.active).includes("Premium");
+            // console.log(entitlements)
+            let premiumStatus: boolean = Object.keys(entitlements.active).includes("Premium");
             // secStorage.set(USER_PREMIUM_STATUS_STORAGE_KEY, isPremium);
-            await storeCachedPremium(isPremium);
+            setIsPremium(premiumStatus);
+            await storeCachedPremium(premiumStatus);
 
             // console.log(entitlements);
 
     
-            if (isPremium) {
+            if (premiumStatus) {
                 // return true;
-                cachedPremiumRef.current = isPremium;
-                setIsPremium(isPremium);
+                // console.log("Found premium status: ", premiumStatus)
+                cachedPremiumRef.current = premiumStatus;
+                setIsPremium(premiumStatus);
                 
                 ssa = false;
+                return premiumStatus
             } else {
                 // Fallback to backend check for "new" users
                 // const {data: sessionData} = await supabase.auth.getSession();
@@ -155,7 +167,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
             
             // setPremiumStatusObj({ isPremium: data.isPremium });
-            return isPremium;
+            return premiumStatus;
         } catch {
             // Fetch cached value;
             // setIsPremium(cachedPremiumRef || false);
@@ -169,7 +181,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
             }
             setIsNew(cachedIsNew);
             // set
-            return false;
+            // return false;
         } finally {
             setShouldShowAds(ssa);
             return ssa;
@@ -204,6 +216,7 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
         try{
             // console.log("customer", customer);
             
+            // await fetchPremiumStatus();
             await presentPaywallIfNeeded();
             await fetchPremiumStatus();
             // await presentPaywall();
@@ -215,49 +228,53 @@ export const UserProvider: React.FC<{ children: React.ReactNode }> = ({ children
     
 
     const fetchData = async () => {
-        if (isResettingDatabase) {
-            setIsPremium(false);
-            setIsNew(false);
-            setTotalCoins(0);
-            return;
-        }
         try {
             // Use new helper functions to get values from MMKV first, then database
-            const premiumStatus = await getCachedPremium();
-            cachedPremiumRef.current = premiumStatus ?? false;
-
-            const userSub = await getUserSub();
-            if (userSub) {
-                sbUserSubObjRef.current = userSub;
+            if (!isLocalDataFetchedRef.current) {
+                // console.log("Loading from db")
+                const premiumStatus = await getCachedPremium();
+                cachedPremiumRef.current = premiumStatus ?? false;
+    
+                const userSub = await getUserSub();
+                if (userSub) {
+                    sbUserSubObjRef.current = userSub;
+                }
+    
+                const coinsObj = await getCoinsObj();
+                if (coinsObj) {
+                    coinsObjRef.current = coinsObj;
+                }
+                isLocalDataFetchedRef.current = true;
             }
-
-            const coinsObj = await getCoinsObj();
-            if (coinsObj) {
-                coinsObjRef.current = coinsObj;
-            }
-            
             await fetchPremiumStatus();
             await fetchTotalCoins();
-            isLocalDataFetchedRef.current = true;
         } catch (error) {
             console.error("Error fetching from database:", error);
         }
     };
     useEffect(() => {
-        if (!isResettingDatabase) {
-            fetchData();
-        }
-    }, [isResettingDatabase]);
-
-    useEffect(() => {
         if (isResettingDatabase) return;
 
-        initializeRC();
-        if (isLocalDataFetchedRef.current) {
-            fetchPremiumStatus();
-            fetchTotalCoins();
-        }
+        const initializeAndFetch = async () => {
+            await initializeRC();
+            await fetchData();
+        };
+
+        initializeAndFetch();
     }, [isConnected, isResettingDatabase, session]);
+
+    // useEffect(()=>{
+    //     console.log("Premium: ", isPremium);
+    //     console.log("Is New: ", isNew);
+    //     console.log("SSA:", shouldShowAds)
+    // }, [isPremium])
+
+    // useEffect(() => {
+    //     if (!isResettingDatabase) {
+    //         fetchData();
+    //     }
+    // }, [isResettingDatabase]);
+
 
     // useEffect(() => {
     //     fetchTotalCoins();

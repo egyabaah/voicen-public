@@ -32,6 +32,7 @@ export async function presentPaywallIfNeeded() {
         const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywallIfNeeded({
             requiredEntitlementIdentifier: "Premium"
         });
+        await Purchases.getCustomerInfo();
     
         // console.log(paywallResult)
     

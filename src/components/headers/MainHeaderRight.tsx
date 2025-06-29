@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import Colors from '../ui/colors';
 import SearchCircleIcon from '../icons/SearchCircleIcon';
@@ -16,6 +16,10 @@ export default function MainHeaderRight(
     const [isSearchIconPressedIn, setIsSearchIconPressedIn] = useState(false);
     const [isPremiumIconPressedIn, setIsPremiumIconPressedIn] = useState(false);
     const [isAccountIconPressedIn, setIsAccountIconPressedIn] = useState(false);
+
+    useEffect(()=>{
+        // console.log("IS Premium: ", isPremium)
+    }, [isPremium])
 
     function handlePressIn(set: React.Dispatch<React.SetStateAction<boolean>>) {
         set(true);
