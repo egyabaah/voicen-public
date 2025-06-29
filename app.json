@@ -2,7 +2,7 @@
   "expo": {
     "name": "Voicen AI",
     "slug": "voicen",
-    "version": "0.3.0",
+    "version": "0.5.0",
     "orientation": "portrait",
     "icon": "./src/assets/images/icon.png",
     "scheme": "vcn",
@@ -49,8 +49,8 @@
       "bundleIdentifier": "com.manny.voicen",
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "appleTeamId": "YOUR_APPLE_TEAM_ID",
-      "runtimeVersion": "0.3.0",
-      "buildNumber": "8"
+      "runtimeVersion": "0.5.0",
+      "buildNumber": "20"
     },
     "android": {
       "adaptiveIcon": {
@@ -104,7 +104,8 @@
       ],
       "package": "com.manny.voicen",
       "googleServicesFile": "./firebase/google-services.json",
-      "runtimeVersion": "0.3.0"
+      "runtimeVersion": "0.5.0",
+      "versionCode": 47
     },
     "web": {
       "bundler": "metro",
