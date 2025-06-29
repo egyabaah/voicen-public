@@ -40,6 +40,7 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
       const { data } = await supabaseApi.get(downloadUrl, {
         responseType: isJson ? 'json' : 'blob',
         cancelToken: cancelToken?.token,
+        timeout: 20000,
         // onDownloadProgress(progressEvent) {
         //   if (onProgress && progressEvent.progress) {
         //     onProgress(progressEvent.progress);

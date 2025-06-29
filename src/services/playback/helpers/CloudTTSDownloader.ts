@@ -549,72 +549,107 @@ export class CloudTTSDownloaderService {
 
     private async generateTTSWithRetry(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition, retryCount: number = 0): Promise<{ result: TGenerateCloudTTSResult, errorDisplayKey?: string }> {
         try {
-            const { data: functionData, error: errorData } = await supabase.functions.invoke<TGenerateCloudTTSResult>('generate-tts', {
-                body: body
-            });
-
-            if (errorData) {
-                // console.error("Supabase function invocation error:", errorData);
-                if (errorData instanceof FunctionsHttpError) {
-                    const errorMessage = await errorData.context.json();
-                    // console.log("Error Data: ", errorMessage.code);
-                    // console.warn("Function HTTP Error:", errorMessage);
-                    
-                    // Check if this is a known error that shouldn't be retried
-                    const errorDisplayKey = this.handleTtsError(errorMessage.details || "");
-                    if (errorDisplayKey) {
-                        // console.log("Error display: ", errorDisplayKey)
-                        const ttsError: TTTSError = {
-                            error: new Error("CGTSEFE01: " + JSON.stringify(errorMessage)),
-                            errorDisplayKey
-                        };
-                        throw ttsError;
-                    } else {
-                        // If we get here, it's an unknown error and we should retry if possible
-                        if (retryCount < MAX_RETRIES) {
-                            return this.retry(body, position, retryCount);
-                        }
-                        const ttsError: TTTSError = {
-                            error: new Error("CGTSEFE02: " + JSON.stringify(errorMessage)),
-                            errorDisplayKey: "tts.unknown_error"
-                        };
-                        throw ttsError;
-                    }
-                    
-                } else {
-                    // console.log("Error Data: ", errorData);
-                    // For non-HTTP errors, retry if possible
-                    if (retryCount < MAX_RETRIES) {
-                        return this.retry(body, position, retryCount);
-                    }
-                    const ttsError: TTTSError = {
-                        error: new Error("Unknown error occurred during TTS generation: " + errorData.message),
-                        errorDisplayKey: "tts.no_internet_connection"
-                    };
-                    throw ttsError;
+            // Use axios with timeout for better control over network requests
+            
+            const response = await supabaseApi.post(
+                `/functions/v1/generate-tts`,
+                body,
+                {
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    timeout: 20000, // 10 second timeout
                 }
-            }
+            );
+
+            const functionData = response.data;
 
             if (!functionData || !functionData.detail) {
                 // For invalid response, retry if possible
                 if (retryCount < MAX_RETRIES) {
                     return this.retry(body, position, retryCount);
                 }
-                const ttsError: TTTSError = {
+                        const ttsError: TTTSError = {
                     error: new Error("No detail received from TTS generation function."),
                     errorDisplayKey: "tts.no_internet_connection"
-                };
-                throw ttsError;
+                        };
+                        throw ttsError;
             }
 
             return { result: functionData };
-        } catch (error) {
-            // If we've exhausted retries or hit a known error, propagate the error
-            // if (retryCount >= MAX_RETRIES || (error instanceof Error && error.message.startsWith("CGTSEFE01"))) {
-                throw error;
+        } catch (error: any) {
+            // if (isAxiosError(error)){
+            //     console.log(error.toJSON());
             // }
-            // For unexpected errors, retry if possible
-            // return this.retry(body, position, retryCount);
+            // Handle axios timeout errors
+            if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+                console.warn(`TTS generation timed out for sentence ${position.marker.sentenceIndex}:`, error.message);
+                        if (retryCount < MAX_RETRIES) {
+                    console.log(`Retrying TTS generation after timeout`);
+                            return this.retry(body, position, retryCount);
+                } else {
+                    const ttsError: TTTSError = {
+                        error: new Error(`TTS generation failed after ${MAX_RETRIES} retries due to network timeout`),
+                        errorDisplayKey: "tts.no_internet_connection"
+                    };
+                    throw ttsError;
+                }
+            }
+
+            // Handle network errors (no internet, connection refused, etc.)
+            if (error.code === 'ENOTFOUND' || error.code === 'ECONNREFUSED' || error.code === 'NETWORK_ERROR') {
+                console.warn(`Network error for sentence ${position.marker.sentenceIndex}:`, error.message);
+                if (retryCount < MAX_RETRIES) {
+                    console.log(`Retrying TTS generation after network error`);
+                    return this.retry(body, position, retryCount);
+                } else {
+                        const ttsError: TTTSError = {
+                        error: new Error(`TTS generation failed after ${MAX_RETRIES} retries - network error`),
+                        errorDisplayKey: "tts.no_internet_connection"
+                        };
+                        throw ttsError;
+                }
+            }
+
+            // Handle HTTP errors (4xx, 5xx)
+            if (error.response) {
+                const status = error.response.status;
+                const errorData = error.response.data;
+                
+                // console.log(`HTTP Error ${status}:`, errorData);
+                
+                // Check if this is a known error that shouldn't be retried
+                const errorDisplayKey = this.handleTtsError(errorData?.details || errorData?.message || "");
+                if (errorDisplayKey) {
+                    const ttsError: TTTSError = {
+                        error: new Error(`HTTP ${status}: ${JSON.stringify(errorData)}`),
+                        errorDisplayKey
+                    };
+                    throw ttsError;
+                } else {
+                    // If we get here, it's an unknown HTTP error and we should retry if possible
+                    if (retryCount < MAX_RETRIES) {
+                        return this.retry(body, position, retryCount);
+                    }
+                    const ttsError: TTTSError = {
+                        error: new Error(`HTTP ${status}: ${JSON.stringify(errorData)}`),
+                        errorDisplayKey: "tts.unknown_error"
+                    };
+                    throw ttsError;
+                }
+            }
+
+            // For any other unexpected errors, retry if possible
+            console.error("Unexpected error during TTS generation:", error);
+                if (retryCount < MAX_RETRIES) {
+                    return this.retry(body, position, retryCount);
+                }
+            
+                const ttsError: TTTSError = {
+                error: new Error(`Unexpected error: ${error.message || error}`),
+                    errorDisplayKey: "tts.no_internet_connection"
+                };
+                throw ttsError;
         }
     }
 
@@ -657,17 +692,27 @@ export class CloudTTSDownloaderService {
                     // console.log("Generating...");
                     const poll = (retries = 20): Promise<void> => {
                         return new Promise((resolve, reject) => {
+                            // Add timeout to prevent infinite polling
+                            const pollTimeout = setTimeout(() => {
+                                reject(new Error('Polling timeout - TTS generation taking too long'));
+                            }, 20000); // 20 second timeout for polling
+
                             const check = async (remaining: number) => {
                                 // console.log("Polling......", remaining);
-                                if (remaining <= 0) return resolve();
+                                if (remaining <= 0) {
+                                    clearTimeout(pollTimeout);
+                                    return resolve();
+                                }
                                 const current = this.ttsStateMap.get(key);
                                 if (current && current.status === TTSSentenceStatus.Ready) {
                                     // console.log(`Cloud TTS generated: ${current.expectedFilename}, ${current.channelName}`);
+                                    clearTimeout(pollTimeout);
                                     result.detail = current.type === TTSSentenceType.Sync ? current.expectedFilename : current.channelName;
                                     shouldGenerate = false;
                                     return resolve();
                                 } else if (current && current.status === TTSSentenceStatus.Failed) {
-                                    // console.log(`Cloud TTS generation failed: ${current}`);
+                                    console.log(`Cloud TTS generation failed: ${current}`);
+                                    clearTimeout(pollTimeout);
                                     return reject(new Error('TTS generation failed'));
                                 }
                                 setTimeout(() => check(remaining - 1), 400);
@@ -679,6 +724,14 @@ export class CloudTTSDownloaderService {
                         await poll();
                     } catch (error) {
                         console.error("Error during polling:", error);
+                        // If polling times out, we should retry the generation
+                        if (error instanceof Error && error.message.includes('timeout')) {
+                            console.warn(`Polling timeout for sentence ${position.marker.sentenceIndex}, will retry generation`);
+                            shouldGenerate = true;
+                        } else {
+                            // For other polling errors, also retry
+                            shouldGenerate = true;
+                        }
                     }
                     // console.log("Done Generating...");
                     if (!result.detail) shouldGenerate = true;

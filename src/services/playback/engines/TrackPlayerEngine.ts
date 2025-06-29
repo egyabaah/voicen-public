@@ -237,20 +237,25 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 }
             } catch (error: any) {
                 // console.error(`Error processing sentence ${sentenceDetail.sentenceIndex}:`, error);
-                // console.log("Error: ", error)
                 // Only stop and emit error if at the last index and shouldStopOnError is true
                 const queue = await TrackPlayer.getQueue();
                 const currentIndex = await TrackPlayer.getActiveTrackIndex();
-                const isLastAudio = currentIndex === queue.length - 1;
+                const isLastAudio = !currentIndex || currentIndex >= queue.length - 2;
+                // console.log("QUEUE: ", queue.length, "CurrentIdex: ", currentIndex)
                 if (isLastAudio || currentIndex === undefined) {
+                    // console.log("Error: ", error);
                     const errorDisplayKey = error.errorDisplayKey || TTS_DEFAULT_ERROR_DISPLAY_KEY
                     eventEmitter.emit(EventEmitterEvents.TTS_ERROR, errorDisplayKey);
                     await this.stop();
                     this.sentenceProcessingQueue.clear()
+                    this.isProcessingSentenceQueue = false;
+                    return;
                 }
                 // Break since playing of next sentence in track player will always add new sentence
                 // Then restart the queue processing
-                break;
+                // break;
+                this.isProcessingSentenceQueue = false;
+                    return;
             }
         }
 
@@ -333,11 +338,15 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                     utteranceId: "",
                     sentence: sentenceDetail.sentence,
                 };
-                // Prefetch TTS in the background (do not await)
-                this.cloudTTSDownloader.enqueueSingleTTSGeneration(
-                    {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
-                    {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
-                );
+                try {
+                    // Prefetch TTS in the background (do not await)
+                    this.cloudTTSDownloader.enqueueSingleTTSGeneration(
+                        {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
+                        {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
+                    );
+                } catch (err) {
+                    console.log("Prefetching error: ", err)
+                }
                 this.startSentenceQueueProcessing();
             }
         } catch (e) {
@@ -448,7 +457,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         await super.handleSentenceFinished();
         await TrackPlayer.stop();
         await TrackPlayer.reset();
+        this.isProcessingSentenceQueue = false;
         this.sentenceProcessingQueue.clear();
+        this.isProcessingSentenceQueue = false;
         this.utteranceMarkers.clear();
         this.cloudTTSDownloader.resetTTSState();
         this.currentWordBoundaries = [];
