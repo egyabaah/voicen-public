@@ -105,7 +105,7 @@
       "package": "com.manny.voicen",
       "googleServicesFile": "./firebase/google-services.json",
       "runtimeVersion": "0.5.0",
-      "versionCode": 47
+      "versionCode": 48
     },
     "web": {
       "bundler": "metro",
@@ -279,6 +279,9 @@
             "text/plain"
           ]
         }
+      ], 
+      [
+        "./plugins/camera/with-optional-camera"
       ]
     ],
     "experiments": {
