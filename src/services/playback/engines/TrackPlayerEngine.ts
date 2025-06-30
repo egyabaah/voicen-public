@@ -104,7 +104,14 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
             this.currentWordEnd = -1;
             this.currentWordBoundary = null;
             this.currentUtteranceId = this.currentUtteranceMarker.utteranceId;
-            this.fetchNextSentence();
+            do { 
+                try {
+                    await this.fetchNextSentence();
+                } catch (error) {
+                    console.error("Error fetching next sentence:", error);
+                    break;
+                }
+            } while (this.utteranceMarkers.getCount() + this.sentenceProcessingQueue.getCount() < this.prefetchThreshold)
             // console.log("Current Utterance ID:", this.currentUtteranceId);
             return;
         }
@@ -405,7 +412,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
             const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(
                 this.currentUtteranceMarker.pageIndex,
                 this.currentUtteranceMarker.sentenceIndex,
-                5
+                this.prefetchThreshold
             );
     
             // await this.stop();
