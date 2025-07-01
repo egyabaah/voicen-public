@@ -296,9 +296,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 }
                 // console.log("Adding..................");
                 // if (utteranceMarker.pageIndex) {
-                if (utteranceMarker.utteranceId === "" || utteranceMarker.pageIndex === Infinity) {
+                if (utteranceMarker.utteranceId === "" || utteranceMarker.pageIndex === Infinity || !utteranceMarker.sentence) {
                     // console.log("Infinity reached..............................", utteranceMarker);
-                    await TrackPlayer.add([periodTrack]);
+                    await TrackPlayer.add([periodTrack, periodTrack]);
                     return;
                 }
                 // console.log(sentenceDetail);
@@ -349,14 +349,17 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                     utteranceId: "",
                     sentence: sentenceDetail.sentence,
                 };
-                try {
-                    // Prefetch TTS in the background (do not await)
-                    this.cloudTTSDownloader.enqueueSingleTTSGeneration(
-                        {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
-                        {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
-                    );
-                } catch (err) {
-                    console.log("Prefetching error: ", err)
+                if (sentenceDetail.sentence) {
+                    try {
+                        // Prefetch TTS in the background (do not await)
+                        // console.log("Prefetching...............", sentenceDetail.sentence)
+                        this.cloudTTSDownloader.enqueueSingleTTSGeneration(
+                            {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
+                            {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
+                        );
+                    } catch (err) {
+                        console.log("Prefetching error: ", err)
+                    }
                 }
                 this.startSentenceQueueProcessing();
             }
