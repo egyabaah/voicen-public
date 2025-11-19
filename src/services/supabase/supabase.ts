@@ -11,7 +11,7 @@ const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 export const supabaseMMKVStorageConfig = {
     setItem: async (key: string, data: string) => {
         // console.log("settingsITEM: ", key, JSON.stringify(data)); 
-        // supabaseStorage.delete(key);
+        // supabaseStorage.remove(key);
         // supabaseStorage.set(key, JSON.stringify(data))
         supabaseStorage.set(key, data)
         // console.log("JUST: ", supabaseStorage.getString(key))
@@ -43,7 +43,7 @@ export const supabaseMMKVStorageConfig = {
     removeItem: async (key: string) => {
         // console.log("removingITEM: ", key); 
         // console.log("removingITEM: ", supabaseStorage.getAllKeys()); 
-        // supabaseStorage.delete(key)
+        // supabaseStorage.remove(key)
         supabaseStorage.set(key, "");
         // await database.localStorage.remove(key);
         return new Promise((resolve, reject)=>{

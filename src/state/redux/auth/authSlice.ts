@@ -137,7 +137,7 @@ export const signOut = createAsyncThunk(
               // 7. Clear storage
               const storageKeys = storage.getAllKeys();
               for (const key of storageKeys) {
-                storage.delete(key);
+                storage.remove(key);
               }
               storage.set("resetted", '');
             } catch (error) {

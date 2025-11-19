@@ -12,9 +12,6 @@
       "resizeMode": "contain",
       "backgroundColor": "#245F96"
     },
-    "install": {
-      "exclude": []
-    },
     "ios": {
       "supportsTablet": true,
       "infoPlist": {
@@ -50,7 +47,7 @@
       "googleServicesFile": "./firebase/GoogleService-Info.plist",
       "appleTeamId": "YOUR_APPLE_TEAM_ID",
       "runtimeVersion": "0.5.0",
-      "buildNumber": "24"
+      "buildNumber": "29"
     },
     "android": {
       "adaptiveIcon": {
@@ -58,10 +55,6 @@
         "backgroundColor": "#245F96"
       },
       "permissions": [
-        "INTERNET",
-        "WRITE_EXTERNAL_STORAGE",
-        "READ_EXTERNAL_STORAGE",
-        "com.google.android.gms.permission.AD_ID",
         "INTERNET",
         "WRITE_EXTERNAL_STORAGE",
         "READ_EXTERNAL_STORAGE",
@@ -105,7 +98,7 @@
       "package": "com.manny.voicen",
       "googleServicesFile": "./firebase/google-services.json",
       "runtimeVersion": "0.5.0",
-      "versionCode": 49
+      "versionCode": 53
     },
     "web": {
       "bundler": "metro",
@@ -289,7 +282,9 @@
       ],
       [
         "./plugins/camera/with-optional-camera"
-      ]
+      ],
+      "expo-font",
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

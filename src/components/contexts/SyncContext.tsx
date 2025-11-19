@@ -228,8 +228,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 console.error('Upload exception:', error);
                 // Re-queue failed uploads
             } finally {
-                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                // storage.remove(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                // storage.remove(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
                 storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
                 storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }
@@ -274,8 +274,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 console.error('Download exception:', error);
                 // Re-queue failed uploads
             } finally {
-                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
+                // storage.remove(CURRENT_TRANSFER_ID_STORAGE_KEY);
+                // storage.remove(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
                 storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
                 storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }

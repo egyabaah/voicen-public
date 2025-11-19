@@ -78,7 +78,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     function handleRateChange(value: number) {
         // consolo
         // setInitialSpeed(value);
-        // storage.delete(INITIAL_SPEED_STORAGE_KEY)
+        // storage.remove(INITIAL_SPEED_STORAGE_KEY)
         storage.set(INITIAL_SPEED_STORAGE_KEY, value)
         playbackService.setRate(value);
         eventEmitter.emit(EventEmitterEvents.SPEED_CHANGED);

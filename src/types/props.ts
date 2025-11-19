@@ -307,7 +307,7 @@ export type TFormTextInputProps = {
     inputMode?: "email" | "text",
     enterKeyHint?: "enter" | "done" | "next" | "search" | "send",
     onSubmitEditing?: (()=>void),
-    textInputRef : React.RefObject<TextInput>,
+    textInputRef : React.RefObject<TextInput | null>,
     nativeID?: string
 }
 
