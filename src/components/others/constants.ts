@@ -1,6 +1,6 @@
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
 import { NotesColors } from "../ui/colors";
-import { AddTrack } from "@weights-ai/react-native-track-player";
+import { AddTrack } from "react-native-track-player";
 import { Platform } from "react-native";
 
 export const DEFAULT_NOTE_BACKGROUND_COLOR = NotesColors.yellow;

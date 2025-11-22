@@ -12,7 +12,7 @@ import { TProgressBarProps } from "@/src/types/props";
 import { StyleSheet, View, Text } from "react-native";
 import { useMMKVNumber } from "react-native-mmkv";
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-import { State, usePlaybackState } from "@weights-ai/react-native-track-player";
+import { State, usePlaybackState } from "react-native-track-player";
 import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { INITIAL_SPEED_STORAGE_KEY } from "../others/constants";
 import Colors from "../ui/colors";

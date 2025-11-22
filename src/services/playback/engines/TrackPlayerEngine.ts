@@ -1,4 +1,4 @@
-import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUpdatedEvent, PlaybackState, RepeatMode, State, Track } from '@weights-ai/react-native-track-player';
+import TrackPlayer, { Event, PlaybackActiveTrackChangedEvent, PlaybackProgressUpdatedEvent, PlaybackState, RepeatMode, State, Track } from 'react-native-track-player';
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
 import { TProgressEvent, TSentenceDetail, TSentenceLocation, TTTSError, TUtteranceMarker, TWordBoundary } from '../../../types/types';

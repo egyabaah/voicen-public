@@ -1,6 +1,6 @@
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
-import TrackPlayer, { RepeatMode } from '@weights-ai/react-native-track-player';
+import TrackPlayer, { RepeatMode } from 'react-native-track-player';
 import Tts, { TtsEvent } from 'react-native-tts';
 import { INITIAL_SPEED_STORAGE_KEY, INITIAL_PITCH_STORAGE_KEY, silentTrack } from '../../../components/others/constants';
 import { TProgressEvent, TSentenceDetail, TSentenceLocation } from '../../../types/types';
