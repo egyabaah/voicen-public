@@ -17,12 +17,12 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
     const isFocused = useIsFocused();
     const [animationKey, setAnimationKey] = useState(0);
 
-    useEffect(() => {
-        if (isFocused) {
-        // Force remount of Animated.View to retrigger entering animation
-        setAnimationKey(prev => prev + 1);
-        }
-    }, [isFocused]);
+    // Retrigger entering animation only when screen becomes focused.
+    // useEffect(() => {
+    //     if (isFocused) {
+    //         setAnimationKey(prev => prev + 1);
+    //     }
+    // }, [isFocused]);
     function handlePressIn(){
         onPressInAnimation();
         // setIsPressedIn(true);
