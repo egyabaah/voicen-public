@@ -58,7 +58,7 @@ const styles = StyleSheet.create({
         display: "contents",
     },
     mainView: {
-        // flex:1, 
+        flex: 1, 
         justifyContent: "center", 
         backgroundColor: Colors.general.white,
         // width: 400,

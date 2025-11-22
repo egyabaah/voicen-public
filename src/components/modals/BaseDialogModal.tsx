@@ -24,6 +24,7 @@ export default function BaseDialogModal({visible, changeVisibility, children, di
             >
                 <Pressable
                     onPress={dismissModalOnOutsidePress ? dismissModal : undefined}
+                    style={{flex: 1}}
                 >
 
                     <KeyboardAwareScrollView
@@ -53,6 +54,7 @@ const styles = StyleSheet.create({
     container: {
         backgroundColor: "#00000099",
         width: "100%",
+        height: "100%",
     },
     mainView: {
         backgroundColor: Colors.general.white, 
