@@ -72,7 +72,7 @@ export async function selectAndSetVoiceForBook({
             storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({ 
                 ...fallbackVoice, language: title, cc 
             }));
-            await VoicePreferenceService.createVoicePreference({language: title, locale: langLocCode, voice: fallbackVoice.id});
+            await VoicePreferenceService.createVoicePreference({language: lang, locale: langLocCode, voice: fallbackVoice.id});
             await playbackServiceRef.current.setVoice(fallbackVoice.id);
         } else {
             console.warn(`No voice found for language: ${lang}`);
