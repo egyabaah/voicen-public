@@ -144,7 +144,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
     async function displayAd() {
         await delay(500);
-        await showInterstitialAd();
+        // await showInterstitialAd();
         await delay(500);
         // console.log("FUNCTION DONE");
         setShouldShowloadingModal(false);
