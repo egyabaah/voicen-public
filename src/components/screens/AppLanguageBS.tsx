@@ -23,7 +23,7 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
 
     async function setLanguage(language: string) {
         await i18n.changeLanguage(language);
-        MMKV.remove("user_language");
+        MMKV.delete("user_language");
         setSelectedLanguage(language);
         sheetRef.current?.dismiss();
         // MMKV.set('user_language', language);

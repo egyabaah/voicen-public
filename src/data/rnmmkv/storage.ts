@@ -1,17 +1,17 @@
-import { createMMKV } from "react-native-mmkv";
+import { MMKV } from "react-native-mmkv";
 
-export const supabaseStorage = createMMKV({ 
+export const supabaseStorage = new MMKV({ 
     id: 'sbstorage',
     encryptionKey: 'REDACTED_MMKV_KEY' 
 })
 
 /** Secured storage for app sensitive code */
-export const secStorage = createMMKV({ 
+export const secStorage = new MMKV({ 
     id: 'secstorage',
     encryptionKey: 'REDACTED_MMKV_KEY' 
 })
 
-const storage = createMMKV({ 
+const storage = new MMKV({ 
     id: 'general',
     // encryptionKey: 'REDACTED_MMKV_KEY' 
 })

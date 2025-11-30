@@ -100,10 +100,10 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     // console.log(sortedFinalVoices);
 
     // TODO: Add result to mmkv after deleting old key
-    // storage.remove(TTS_OFFLINE_VOICES_STORAGE_KEY);
+    // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
     // storage.set(TTS_OFFLINE_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
-    // storage.remove(ALL_VOICES_STORAGE_KEY);
-    // storage.remove(VOICES_VERSION_STORAGE_KEY)
+    // storage.delete(ALL_VOICES_STORAGE_KEY);
+    // storage.delete(VOICES_VERSION_STORAGE_KEY)
     storage.set(ALL_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
     storage.set(VOICES_VERSION_STORAGE_KEY, VOICES_VERSION)
 }

@@ -30,7 +30,7 @@ export async function initializePlayers() {
     try {
 
         if (storage.getString(PDF_VIEWER_VERSION_STORAGE_KEY) !== PDF_VERSION){
-            storage.remove(IS_STORAGE_INITIALIZED_STORAGE_KEY);
+            storage.delete(IS_STORAGE_INITIALIZED_STORAGE_KEY);
             await initializeAndDecryptPdf();
             storage.set(PDF_VIEWER_VERSION_STORAGE_KEY, PDF_VERSION);
         }
@@ -57,8 +57,8 @@ export async function initializePlayers() {
         if (!storage.contains(ALL_VOICES_STORAGE_KEY) || (storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION)){
             storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, false);
             await createVoiceStore();
-            // storage.remove(TTS_OFFLINE_VOICES_STORAGE_KEY);
-            // storage.remove(ALL_VOICES_STORAGE_KEY)
+            // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+            // storage.delete(ALL_VOICES_STORAGE_KEY)
         }
         // if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
             
@@ -76,8 +76,8 @@ export async function initializePlayers() {
         //         if (!storage.contains(ALL_VOICES_STORAGE_KEY) || (storage.getString(VOICES_VERSION_STORAGE_KEY) !== VOICES_VERSION)){
         //             storage.set(IS_TTS_INITIALIZED_STORAGE_KEY, false);
         //             await createVoiceStore();
-        //             // storage.remove(TTS_OFFLINE_VOICES_STORAGE_KEY);
-        //             // storage.remove(ALL_VOICES_STORAGE_KEY)
+        //             // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
+        //             // storage.delete(ALL_VOICES_STORAGE_KEY)
         //         }
         //         // if (!storage.getBoolean(IS_TTS_INITIALIZED_STORAGE_KEY) || !storage.contains(ALL_VOICES_STORAGE_KEY)) {
                     

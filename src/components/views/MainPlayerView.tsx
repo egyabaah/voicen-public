@@ -137,7 +137,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         // } 
         // const cc = SupportedLanguages[lang].country_code;
         // const voiceInfo = sortedFinalVoices[lang][0];
-        // storage.remove(SELECTED_VOICE_STORAGE_KEY);
+        // storage.delete(SELECTED_VOICE_STORAGE_KEY);
         // storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
         // await playbackServiceRef.current.setTTSVoice(voiceInfo.id);
         // changeLoadingModalVisible(false); 
