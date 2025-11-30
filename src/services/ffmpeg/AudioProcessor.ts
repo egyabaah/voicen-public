@@ -1,8 +1,15 @@
 // /src/services/FFmpegHelper.ts
-import { FFmpegKit } from 'ffmpeg-kit-react-native';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import FileService from '../io/FileService';
+import { Platform } from 'react-native';
 
+async function execFFmpeg(command: string) {
+  if (Platform.OS !== 'ios') {
+    throw new Error('FFmpegKit is only available on iOS in this app');
+  }
+  const { FFmpegKit } = await import('ffmpeg-kit-react-native');
+  return FFmpegKit.execute(command);
+}
 
 /**
  * Generates a silent audio file.
@@ -17,7 +24,7 @@ export const generateEmptyAudio = async (durationInSeconds: number, outputPath: 
     // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
     const command = `-y -f lavfi -t ${durationInSeconds} -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 32k ${path}`;
     
-    const session = await FFmpegKit.execute(command);
+    const session = await execFFmpeg(command);
     const result = await session.getReturnCode();
 
     // Check the return code for success
@@ -47,7 +54,7 @@ export const convertOggToCaf = async (iP: string): Promise<string> => {
     // const command = `-y -i ${inputPath} -c:a copy -vbr off ${outputPath}`;
     const command = `-y -i ${inputPath} -c:a libopus -ar 48000 -ac 1 -b:a 32k -vbr off ${outputPath}`;
     
-    const session = await FFmpegKit.execute(command);
+    const session = await execFFmpeg(command);
     const result = await session.getReturnCode();
 
     // Check the return code for success
@@ -75,7 +82,7 @@ export const convertOggToM4a = async (iP: string): Promise<string> => {
     // const command = `-y -i ${inputPath} -ac 1 -ar 48000 -c:a aac -b:a 64k ${outputPath}`;
     const command = `-y -i ${inputPath} -c:a aac -b:a 64k -ac 1 -ar 4800 ${outputPath}`;
     
-    const session = await FFmpegKit.execute(command);
+    const session = await execFFmpeg(command);
     const result = await session.getReturnCode();
 
     if (result.isValueSuccess()) {
