@@ -1,19 +1,19 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useColorScheme as useSystemColorScheme } from 'react-native';
-import Colors from '@/src/components/ui/colors';
+import Colors, { TColorObject } from '@/src/components/ui/colors';
 import storage from '@/src/data/rnmmkv/storage';
 import { ThemeMode } from '@/src/types/Enums';
+import { THEME_STORAGE_KEY } from '../components/others/constants';
 
 type ThemeContextType = {
   mode: ThemeMode;
-  setMode: (mode: ThemeMode) => void;
+  setMode: (mode: ThemeMode, shouldSave?: boolean) => void;
   toggle: () => void;
-  colors: any;
+  colors: TColorObject;
   clearPreference: () => void;
 };
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-const THEME_STORAGE_KEY = 'app_theme_preference';
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const system = useSystemColorScheme();
@@ -25,9 +25,11 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   });
 
   // Persist mode changes to storage
-  const setMode = useCallback((newMode: ThemeMode) => {
+  const setMode = useCallback((newMode: ThemeMode, shouldSave: boolean = true) => {
     setModeState(newMode);
-    storage.set(THEME_STORAGE_KEY, newMode);
+    if (shouldSave) {
+      storage.set(THEME_STORAGE_KEY, newMode);
+    }
   }, []);
 
   const toggle = useCallback(() => {

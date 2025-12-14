@@ -12,7 +12,7 @@ import { TIconTypes, TVoiceObject } from "./types";
 import { WebViewMessageEvent } from "react-native-webview";
 import { BookFields } from "../data/wmdb/enums/ModelFields";
 import { ReanimatedKeyframe } from "react-native-reanimated/lib/typescript/layoutReanimation/animationBuilder/Keyframe";
-import { VoiceFilters } from "./Enums";
+import { ThemeMode, VoiceFilters } from "./Enums";
 import { PressableEvent } from "react-native-gesture-handler/lib/typescript/components/Pressable/PressableProps";
 import { WebViewErrorEvent, WebViewNavigation, WebViewNavigationEvent, WebViewProgressEvent, WebViewSource } from "react-native-webview/lib/WebViewTypes";
 import { MaterialIcons, MaterialCommunityIcons } from "@expo/vector-icons";
@@ -25,6 +25,17 @@ export type TAddOptionItemCardProps = {
     onPress?: ()=>void,
     noImageBackground?: boolean
 }
+export type TThemeItemCardProps = {
+    title: string,
+    subtitle?: string,
+    iconName?: keyof typeof MaterialCommunityIcons.glyphMap,
+    position: number,
+    onPress?: ()=>void,
+    noImageBackground?: boolean,
+    backgroundColor?: ColorValue,
+    active?: boolean
+}
+export type TThemeOption = { labelKey: string; value: ThemeMode, iconName: keyof typeof MaterialCommunityIcons.glyphMap };
 export type TDownloadProgressItemCardProps = {
     bookId: string,
     type: "download" | "upload",

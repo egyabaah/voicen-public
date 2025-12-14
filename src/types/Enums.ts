@@ -44,5 +44,6 @@ export enum VoiceFilters {
 
 export enum ThemeMode {
     LIGHT = "light",
-    DARK = "dark"
+    DARK = "dark",
+    SYSTEM = "system"
 }

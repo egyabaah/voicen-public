@@ -16,7 +16,7 @@ export function ThemedNavigationWrapper({ children }: Props) {
   const { mode } = useTheme();
   return (
     <ThemeProvider value={mode === ThemeMode.DARK ? DarkTheme : DefaultTheme}>
-        <SystemBars style={{ navigationBar: "dark", statusBar: "light" }} />
+        <SystemBars style={mode !== ThemeMode.DARK ? "dark" : "light"} />
         {children}
     </ThemeProvider>
   );

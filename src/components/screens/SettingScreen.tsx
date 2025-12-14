@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useCallback, useRef, useState } from "react";
 import { TrueSheet } from "@lodev09/react-native-true-sheet";
 import AppLanguageBottomSheetView from "./AppLanguageBS";
+import ThemeBottomSheetView from "./ThemeBottomSheetView";
 import { useMMKVString } from "react-native-mmkv";
 import { useMMKV } from "react-native-mmkv";
 import { SupportedAppLanguages } from "@/src/i18n/languages";
@@ -28,9 +29,12 @@ import { useFocusEffect } from "expo-router";
 import { useUser } from "../contexts/UserContext";
 import * as Application from 'expo-application';
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
+import { ThemeMode } from "@/src/types/Enums";
 
 export default function SettingScreen(): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
+    const { colors, mode: currentThemeMode } = useTheme();
     const { t } = useTranslation();
     const { showLoading, showAlert, hideLoading} = useModal();
     const { isPremium, presentPaywall } = useUser()
@@ -44,8 +48,16 @@ export default function SettingScreen(): React.JSX.Element {
     const loadingModalTextRef = useRef<string>("");
 
     const [showLanguageSheet, setShowLanguageSheet] = useState(false);
+    const [showThemeSheet, setShowThemeSheet] = useState(false);
     const appLanguageBSRef = useRef<TrueSheet>(null);
+    const themeBSRef = useRef<TrueSheet>(null);
     const dispatch = useDispatch<AppDispatch>();
+
+    const themeLabel = currentThemeMode === ThemeMode.DARK
+        ? t("settings.theme_dark")
+        : currentThemeMode === ThemeMode.LIGHT
+            ? t("settings.theme_light")
+            : t("settings.theme_system");
 
     useFocusEffect(
         // Callback should be wrapped in `React.useCallback` to avoid running the effect too often.
@@ -53,6 +65,7 @@ export default function SettingScreen(): React.JSX.Element {
           // Invoked whenever the route is focused.
         //   console.log("Hello, I'm focused!");
             setShowLanguageSheet(true);
+            setShowThemeSheet(true);
         
             // Return function is invoked whenever the route gets out of focus.
             return () => {
@@ -278,6 +291,14 @@ export default function SettingScreen(): React.JSX.Element {
                         iconType="MaterialIcons"
                         onPress={handleLanguage}
                     />
+                    <SettingListItem 
+                        name={t("settings.theme")}
+                        dropDownLabel={themeLabel}
+                        iconName="palette-outline"
+                        onPress={() => {
+                            themeBSRef.current?.present();
+                        }}
+                    />
                 </SettingsGroupView>
                 <SettingsGroupView 
                     title={t("settings.group.about_title")} 
@@ -335,6 +356,11 @@ export default function SettingScreen(): React.JSX.Element {
                 {showLanguageSheet && (<AppLanguageBottomSheetView
                     sheetRef={appLanguageBSRef}
                 />)}
+                {showThemeSheet && (
+                    <ThemeBottomSheetView
+                        sheetRef={themeBSRef}
+                    />
+                )}
             </ScrollView>
 
         // </SafeAreaView>
