@@ -1,18 +1,23 @@
 import React, { useState } from "react";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { View, Text, StyleSheet, Pressable } from "react-native";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import Divider from "../utils/Divider";
 import { TVoiceListItemProps } from "../../types/props";
 import Animated, { SlideInRight } from "react-native-reanimated";
 import { useUser } from "../contexts/UserContext";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { isPremium, isStandard, presentPaywall, totalCoins } = useUser();
     const [isPressedIn, setIsPressedIn] = useState(false);
     
@@ -68,7 +73,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <GestureDetector gesture={tapGesture}>
@@ -79,7 +84,7 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
                             <View style={[
                                     styles.imageView,
                                     {
-                                        borderColor: isPressedIn || props.isSelected ? Colors.light.primaryColor : Colors.light.primaryBackground,
+                                        borderColor: isPressedIn || props.isSelected ? colors.primaryColor : colors.primaryBackground,
                                         borderWidth: 2
                                     }
                                 ]}
@@ -93,12 +98,12 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
 
                             {props.isSelected &&
                                 (<View style={styles.checkBoxView}>
-                                    <MaterialCommunityIcon name="checkbox-marked" iconColor={Colors.light.primaryColor}/>
+                                    <MaterialCommunityIcon name="checkbox-marked" iconColor={colors.primaryColor}/>
                                 </View> )
                             }
                             {!props.isSelected && props.voiceInfo.premium && !isPremium  && (
                                 <View style={styles.checkBoxView}>
-                                    <MaterialCommunityIcon name="crown-circle" iconColor={Colors.light.primaryColor}/>
+                                    <MaterialCommunityIcon name="crown-circle" iconColor={colors.primaryColor}/>
                                 </View>) 
                             }
 
@@ -113,12 +118,12 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     outerContainer: {
         width: "100%",
         height: 70,
-        backgroundColor: Colors.general.white,
-        borderBottomColor: Colors.general.listBottomDivider
+        backgroundColor: colors.cardBackground,
+        borderBottomColor: colors.listBottomDivider
     },
     pressable: {
         height: "100%",

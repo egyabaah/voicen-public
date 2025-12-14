@@ -1,11 +1,13 @@
 import React from "react";
 import { View, TouchableOpacity, StyleSheet } from "react-native";
 import { ColorSwatchProps } from "@/src/types/props";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 
 
 const ColorSwatch: React.FC<ColorSwatchProps> = ({ colors, onSelect, selectedColor }) => {
+    const styles = useThemedStyles(makeStyles);
     return (
         <View style={styles.swatchContainer}>
             {Object.entries(colors).map(([colorName, colorValue]) => (
@@ -24,7 +26,7 @@ const ColorSwatch: React.FC<ColorSwatchProps> = ({ colors, onSelect, selectedCol
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     swatchContainer: {
         flexDirection: "row",
         flexWrap: "wrap",
@@ -40,7 +42,7 @@ const styles = StyleSheet.create({
         borderColor: "transparent",
     },
     selectedSwatch: {
-        borderColor: Colors.light.primaryColor,
+        borderColor: colors.primaryColor,
         borderWidth: 3,
     }
 });

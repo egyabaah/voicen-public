@@ -1,17 +1,22 @@
 import React, { useState } from "react";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { View, Text,  StyleSheet, Pressable } from "react-native";
 import {TNoteItemCardProps} from "../../types/props";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from "../others/constants";
 import { Margins } from "../ui/styles/styles";
 import Animated, { SlideInRight } from "react-native-reanimated";
 import { router } from "expo-router";
 import { Routes } from "@/src/types/Enums";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -46,7 +51,7 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
                 onPressOut={handlePressOut}
                 onPress={handlePress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={styles.listItemView}>
@@ -66,7 +71,7 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         height: 100,
         marginVertical: Margins.m,

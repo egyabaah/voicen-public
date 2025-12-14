@@ -6,12 +6,14 @@ import Carousel, {
   Pagination,
 } from "react-native-reanimated-carousel";
 import HomeBanner from "../cards/banner";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { TBannerDetail } from "../../types/bannerDetail";
 import { more_banner_subtitle, more_banner_title, new_features_banner_subtitle, new_features_banner_title, special_offer_banner_subtitle, special_offer_banner_title, upgrade_banner_subtitle, upgrade_banner_title } from "../others/strings";
 import { Margins } from "../ui/styles/styles";
 import delay from "../utils/delay";
 import { useTranslation } from "react-i18next";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 
@@ -26,6 +28,7 @@ import { useTranslation } from "react-i18next";
 
 
 function ParallaxBanner() {
+  const { colors } = useTheme();
   const { t } = useTranslation();
   const banners: TBannerDetail[] = [
       {
@@ -141,7 +144,7 @@ function ParallaxBanner() {
         activeDotStyle={{
           borderRadius: 100,
           overflow: "hidden",
-          backgroundColor: Colors.general.white
+          backgroundColor: colors.cardBackground
         }}
         containerStyle={[
           isVertical

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, Text, Pressable, TextInput, Platform, Animated } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
@@ -15,6 +17,8 @@ type TSearchBarProps = {
 }
 const isIOS = Platform.OS === "ios"
 export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const {t} = useTranslation();
     const textInputRef = useRef<TextInput>(null)
     function focusOnTextInput(){
@@ -50,7 +54,7 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
             entering={props.shouldAnimate ? SlideInRight : undefined}
         >
             <View style={styles.searchIconView}>
-                <MaterialCommunityIcon name="magnify" iconColor={"black"}/>
+                <MaterialCommunityIcon name="magnify" iconColor={colors.normalIcon}/>
                 {/* <Text style={{color: "#777777"}}>Enter Text here</Text> */}
                 <TextInput
                     ref={textInputRef}
@@ -72,14 +76,14 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         width: 220,
         height: 44,
-        backgroundColor: Colors.light.searchBackground,
+        backgroundColor: colors.searchBackground,
         borderRadius: isIOS ? 12 :  50,
         marginLeft: Margins.xl,
-        borderColor: Colors.light.primaryColor,
+        borderColor: colors.primaryColor,
         // borderWidth: 1,
         flexDirection: "row",
         alignItems: "center",
@@ -102,10 +106,12 @@ const styles = StyleSheet.create({
     textInput: {
         // width: "100%"
         flex: 1,
-        paddingRight: 20
+        paddingRight: 20,
+        color: colors.titleText
     },
     placeholder: {
         fontFamily: FontStyles.placeholder.fontName,
         fontSize: FontStyles.placeholder.fontSize,
+        color: colors.searchPlaceholderText
     },
 })

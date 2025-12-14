@@ -2,30 +2,31 @@ import React, { memo } from 'react';
 import { View, StyleSheet } from 'react-native';
 import { SvgXml } from 'react-native-svg'; // Assuming you're using SvgXml from react-native-svg
 import MaterialCommunityIcon, { FA6Icon } from '../icons/DefMaterialCommunityIcon';
-import Colors from '../ui/colors';
+import Colors, { TColorObject } from '../ui/colors';
 import { Margins } from '../ui/styles/styles';
 import { TMemoizedFileIconProps } from '@/src/types/props';
 import { TIconTypes } from '@/src/types/types';
 import MaterialIcon from '../icons/DefMaterialIcon';
 import { ImageBackground } from 'expo-image';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
 
 
 // Icon cache to store pre-rendered icons
 const iconCache: { [key: string]: JSX.Element } = {};
 
 // Function to generate or retrieve cached icons
-const getCachedIcon = (iconName: string, iconType: TIconTypes, iconSize?: number) => {
+const getCachedIcon = (iconName: string, iconType: TIconTypes, iconSize?: number, primaryColor?: string) => {
   if (!iconCache[`${iconName}_${iconSize}`]) {
     // Example SVG generation (replace with your actual SVG content)
     switch (iconType) {
         case "FA6":
-            iconCache[`${iconName}_${iconSize}`] = <FA6Icon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <FA6Icon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         case "MaterialCommunityIcons":
-            iconCache[`${iconName}_${iconSize}`] = <MaterialCommunityIcon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialCommunityIcon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         case "MaterialIcons":
-            iconCache[`${iconName}_${iconSize}`] = <MaterialIcon name={iconName} size={iconSize ?? 30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialIcon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         default:
             break;
@@ -36,6 +37,7 @@ const getCachedIcon = (iconName: string, iconType: TIconTypes, iconSize?: number
 
 // Memoized component
 const MemoizedFileIcon = memo(({ iconName, iconType, iconSize }: TMemoizedFileIconProps) => {
+  const styles = useThemedStyles(makeStyles);
   return (
     <ImageBackground
       contentFit="fill"
@@ -50,7 +52,7 @@ const MemoizedFileIcon = memo(({ iconName, iconType, iconSize }: TMemoizedFileIc
   );
 });
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     imageView: {
         width: 65,
         height: 65,

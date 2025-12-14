@@ -7,7 +7,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Platform, StyleSheet, View } from "react-native";
 import WebView, { WebViewMessageEvent } from "react-native-webview";
 import { BATCH_SIZE, INITIAL_BATCH_SIZE, MAX_PAGES } from "../others/constants";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { eventEmitter } from "../utils/EventEmitter";
 import { txtViewerHtml } from "../utils/htmlStrings";
 import { txtViewerScript } from "../utils/webviewScripts";
@@ -16,6 +16,8 @@ import MainPlayerView from "../views/MainPlayerView";
 import PageManager from "@/src/services/processors/document/commons/PageManager";
 import { debounce } from "lodash";
 import { generateRange } from "../utils/rangeGenerator";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 function sanitizeHTML(input: string) {
@@ -39,6 +41,8 @@ function sanitizeHTML(input: string) {
 }
 
 export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentViewerProps): React.JSX.Element {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   /** Data exclusive of current value */
   const chunkEndOffset = useRef(0);
   /** Data inclusive of current value */
@@ -414,7 +418,7 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
 
   return (
     <View style={styles.mainView}>
-      {showTopIndicator && <ActivityIndicator size="large" color={Colors.light.primaryColor}/>}
+      {showTopIndicator && <ActivityIndicator size="large" color={colors.primaryColor}/>}
       <View style={{flex: 1}}>
         <CustomWebView
               source={{html: txtViewerHtml, baseUrl: baseUrl}}
@@ -427,7 +431,7 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
       </View>
       {showBottomIndicator && <ActivityIndicator 
         size="large" 
-        color={Colors.light.primaryColor} 
+        color={colors.primaryColor} 
         style={{position: "absolute", bottom: 120, left: 0, right: 0}}
         />
       }
@@ -441,14 +445,14 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
   )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
   mainView: {
-    // backgroundColor: Colors.general.white,
+    // backgroundColor: colors.white,
     flex: 1,
     // paddingHorizontal: 10,
     height: "100%",
     width: "100%",
-    borderTopColor: Colors.general.inactiveBorder,
+    borderTopColor: colors.inactiveBorder,
     borderTopWidth: 1, 
     elevation: -8
   },

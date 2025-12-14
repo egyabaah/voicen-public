@@ -4,11 +4,15 @@ import { Pressable as RNGHPressable } from 'react-native-gesture-handler'
 import { TPressableIconProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 import Animated from "react-native-reanimated";
 
 export default function PressableIcon(props: TPressableIconProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
 
     function handlePressIn(){
@@ -29,7 +33,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
                     hitSlop={props.hitSlop}
                     disabled={props.disabled}
                     android_ripple={{
-                        color: props.rippleColor || Colors.general.rippleColor
+                        color: props.rippleColor || colors.rippleColor
                     }}
                 >
                     {props.iconComponent??
@@ -51,7 +55,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
                     disabled={props.disabled}
                     hitSlop={props.hitSlop}
                     android_ripple={{
-                        color: props.rippleColor || Colors.general.rippleColor
+                        color: props.rippleColor || colors.rippleColor
                     }}
                 >
                     {props.iconComponent??
@@ -69,7 +73,7 @@ export default function PressableIcon(props: TPressableIconProps) : React.JSX.El
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     defaultPressable: {
         height: "100%",
         width: "100%",

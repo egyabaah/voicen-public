@@ -7,16 +7,21 @@ import { useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { TBaseTrueBottomSheetProps, TDownloadQueueItem } from "../../types/props";
 import DownloadProgressItemCard from "../cards/DownloadItemCard";
 import { CURRENT_TRANSFER_ID_STORAGE_KEY, CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, IS_IOS } from "../others/constants";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import { useSync } from "../contexts/SyncContext";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 
 export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrueBottomSheetProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t, i18n } = useTranslation();
 
     
@@ -38,7 +43,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         return(
             <View style={styles.topView}>
                 {/* <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text> */}
-                <Text style={[GeneralStyles.titleText, {marginLeft: Margins.xl, color: Colors.light.subtitleText}]}>{"DOWNLOADS/UPLOADS".toUpperCase()}</Text>
+                <Text style={[GeneralStyles.titleText, {marginLeft: Margins.xl, color: colors.subtitleText}]}>{"DOWNLOADS/UPLOADS".toUpperCase()}</Text>
             </View>
         );
     }, [])
@@ -77,7 +82,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
             shouldUseScrollView={true} 
             // stickyHeaderIndices={[1]}
             topComponent={TopComponents}
-            backgroundColor={"white"}
+            backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
             snapPoints={["medium", "large"]}
@@ -103,7 +108,7 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     menuView: {
         height: "100%",
         width: "100%",

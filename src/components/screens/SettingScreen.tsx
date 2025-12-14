@@ -1,6 +1,6 @@
 import { Alert, Platform, StyleSheet, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import SettingListItem from "../list-items/SettingListItem";
 import { FontStyles } from "../ui/styles/styles";
 import { Margins } from "../ui/styles/styles";
@@ -27,8 +27,10 @@ import { shareOptions } from "../utils/setttingsScreenUtils";
 import { useFocusEffect } from "expo-router";
 import { useUser } from "../contexts/UserContext";
 import * as Application from 'expo-application';
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
-export default function SettingScreen() : React.JSX.Element {
+export default function SettingScreen(): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const { t } = useTranslation();
     const { showLoading, showAlert, hideLoading} = useModal();
     const { isPremium, presentPaywall } = useUser()
@@ -339,9 +341,9 @@ export default function SettingScreen() : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         flex: 1
     },
     mainView: {
@@ -358,6 +360,6 @@ const styles = StyleSheet.create({
         marginLeft: Margins.xl,
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.subtitleText
+        color: colors.subtitleText
     },
 })

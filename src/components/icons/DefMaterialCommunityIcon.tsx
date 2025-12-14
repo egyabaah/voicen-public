@@ -1,7 +1,8 @@
 import React from "react";
 import { MaterialCommunityIcons, FontAwesome6 } from "@expo/vector-icons";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { ColorValue, Platform, StyleProp, TextStyle, ViewStyle } from "react-native";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 type TIconProps ={
     name: string,
@@ -19,11 +20,11 @@ type TMaterialCommunityIconProps ={
     size?: number | undefined
 }
 export default function MaterialCommunityIcon(props: TMaterialCommunityIconProps): React.JSX.Element {
+    const { colors } = useTheme();
     return (
-        // <F
         <MaterialCommunityIcons
             name={Platform.OS === 'ios' ? (props.iosName ? props.iosName : props.name) : props.name}
-            color={props.iconColor ? props.iconColor : Colors.general.white}
+            color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
             // solid={props.light ? false : true}
@@ -32,11 +33,12 @@ export default function MaterialCommunityIcon(props: TMaterialCommunityIconProps
 }
 
 export function FA6Icon(props: TIconProps): React.JSX.Element {
+    const { colors } = useTheme();
     return (
         // <F
         <FontAwesome6
             name={Platform.OS === 'ios' ? (props.iosName ? props.iosName : props.name) : props.name}
-            color={props.iconColor ? props.iconColor : Colors.general.white}
+            color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
             // solid={props.light ? false : true}

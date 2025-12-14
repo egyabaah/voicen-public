@@ -41,3 +41,8 @@ export enum VoiceFilters {
     PREMIUM = "premium",
     FREE = "free"
 }
+
+export enum ThemeMode {
+    LIGHT = "light",
+    DARK = "dark"
+}

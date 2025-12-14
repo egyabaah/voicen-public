@@ -2,13 +2,15 @@ import React, { useEffect, useRef, useState } from "react";
 import { FlashList } from "@shopify/flash-list";
 import { StyleSheet, View } from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import SingleItemCard from "../cards/SingleItemCard";
 import { TLibraryListProps } from "@/src/types/props";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
-export default function LibraryList({data, ListHeaderComponent}: TLibraryListProps) :  React.JSX.Element {    
+export default function LibraryList({data, ListHeaderComponent}: TLibraryListProps) :  React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);        
     return(
         
         <View style={styles.mainView}>
@@ -25,7 +27,7 @@ export default function LibraryList({data, ListHeaderComponent}: TLibraryListPro
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         // paddingVertical: 10,
         // margin: 10,

@@ -1,7 +1,7 @@
 import React from "react";
 import { Pressable, StyleSheet, View, Text } from "react-native";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import Colors, { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { TMainPlayerCustomPressableProps } from "../../types/props";
 import FlagSvg from "../utils/FlagSvg";
 import { useTranslation } from "react-i18next";
@@ -10,9 +10,14 @@ import { useMMKVString } from "react-native-mmkv";
 import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import { TCurrentlySelectedVoiceObject } from "@/src/types/types";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 import Animated from "react-native-reanimated";
 
 export default function CurrentVoicePressable(props: TMainPlayerCustomPressableProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
@@ -43,7 +48,7 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
                 style={styles.pressable} 
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={styles.contentContainer}>
@@ -60,7 +65,7 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         height: 60,
         width: 60,
@@ -79,7 +84,7 @@ const styles = StyleSheet.create({
         width: 35,
         borderRadius: 40,
         overflow: "hidden",
-        borderColor: Colors.light.primaryColor,
+        borderColor: colors.primaryColor,
         borderWidth: 3,
         // marginTop: 1
         // padding: 0

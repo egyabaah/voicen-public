@@ -3,8 +3,10 @@ import { StyleSheet, Text, View, Pressable } from "react-native";
 import { TAppLanguageListItemProps } from "../../types/props";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from '@/src/contexts/ThemeContext';
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import Animated from "react-native-reanimated";
@@ -12,7 +14,11 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
-export default function AppLanguageListItem(props : TAppLanguageListItemProps): React.JSX.Element {
+export default function AppLanguageListItem(props: TAppLanguageListItemProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
+    
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -55,7 +61,7 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <GestureDetector gesture={tapGesture}>
@@ -65,10 +71,10 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
                             iconType={props.iconType || "FA6"}
                         /> */}
                         <View style={styles.imageView}>
-                            <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={props.isChecked ? colors.titleText : colors.iconInactiveTint}/>
                         </View>
                         <View style={styles.textView}>
-                            <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? Colors.light.titleText : Colors.light.subtitleText}]} numberOfLines={1}>{props.name}</Text>
+                            <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.isChecked ? colors.titleText : colors.subtitleText}]} numberOfLines={1}>{props.name}</Text>
                         </View>
 
                     </View>
@@ -78,11 +84,11 @@ export default function AppLanguageListItem(props : TAppLanguageListItemProps): 
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: "100%",
         height: 56,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
     },
     pressable: {
         width: "100%",

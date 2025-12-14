@@ -8,15 +8,20 @@ import { useTranslation } from "react-i18next";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import SecondaryButton from "../buttons/SecondaryButton";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { getDeviceId } from "../utils/getDeviceId";
 import { storeUserSub } from "../utils/savedInLocalStorage";
 import { useModal } from "../contexts/ModalContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function OnboardingScreen(): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const [isLoading, setIsLoading] = useState(false);
@@ -132,7 +137,7 @@ export default function OnboardingScreen(): React.JSX.Element {
             <View style={[styles.ctaButtonsView, {marginTop: 0, flexDirection: "column"}]}>
                 <Text style={[GeneralStyles.titleText, {marginVertical: Margins.l}]}>OR</Text>
                 {isLoading && (
-                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                    <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}
                 <SecondaryButton 
                     // labelText={"Continue as Guest"} 
@@ -147,12 +152,12 @@ export default function OnboardingScreen(): React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
         flex: 1,
         // paddingTop: 30,
         // padding: 10,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.primaryBackground,
     },
     scrollContent: {
         // justifyContent: "center",
@@ -162,7 +167,7 @@ const styles = StyleSheet.create({
     },
     title: {
         fontSize: FontStyles.onboardingHeader.fontSize,
-        color: Colors.light.primaryColor,
+        color: colors.primaryColor,
         fontFamily: FontStyles.header.fontName,
         textAlign: "center",
         // marginBottom: 30

@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
 // import { Animated, StyleSheet } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { TRippleViewProps } from "../../types/props";
 import Animated, { cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { StyleSheet } from "react-native";
 
 // export default function RippleEffectView(props: TRippleViewProps) : React.JSX.Element {
 const RippleEffectView = React.memo((props: TRippleViewProps) => {
+    const styles = useThemedStyles(makeStyles);
     // const [rippleViewWidth] = useState(new Animated.Value(0))
     // const [rippleViewBorderRadius] = useState(new Animated.Value(1))
     const rippleViewWidth = useSharedValue(0);
@@ -94,12 +96,12 @@ const RippleEffectView = React.memo((props: TRippleViewProps) => {
     )
 })
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         position: "absolute",
         // width: "100%",
         height: "100%",
-        backgroundColor: Colors.general.rippleColor,
+        backgroundColor: colors.rippleColor,
         // opacity: 0.1,
         alignSelf: "center"
     }

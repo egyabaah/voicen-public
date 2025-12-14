@@ -5,18 +5,23 @@ import { ActivityIndicator, ListRenderItem, StyleSheet, View, Text, ScrollView }
 import { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useSharedValue } from "react-native-reanimated";
 import { TBaseTrueBottomSheetProps } from "../../types/props";
 import AppLanguageListItem from "../list-items/AppLanguageListItem";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import { FlatList } from "react-native-gesture-handler";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { useMMKV, useMMKVString } from "react-native-mmkv";
 import { useTranslation } from "react-i18next";
 import MenuListItem from "../list-items/MenuListItem";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 
 export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t, i18n } = useTranslation();
 
     
@@ -61,7 +66,7 @@ export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomShee
             shouldUseScrollView={true} 
             // stickyHeaderIndices={[1]}
             topComponent={TopComponents}
-            backgroundColor={"white"}
+            backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
             snapPoints={["medium"]}
@@ -98,15 +103,14 @@ export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomShee
                         name={"Delete"}
                         // onPress={async () => await setLanguage(item)}
                         iconName="trash-can-outline"
-                        color={Colors.light.danger}
+                        color={colors.danger}
                     />
-                    
             </ScrollView>
         </TrueBottomSheetView>
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     menuView: {
         // backgroundColor: Colors.light.primaryBackground,
         // paddingBottom: 200,
@@ -121,7 +125,7 @@ const styles = StyleSheet.create({
         top: 10,
     },
     topComponentMainView: {
-        paddingTop: 20
+        paddingTop: Margins.l
     },
     topMenuView: {
         marginBottom: Margins.l

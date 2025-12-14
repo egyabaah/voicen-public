@@ -1,13 +1,15 @@
 import React, { useState } from "react";
 import { StyleSheet, View, Text } from "react-native";
 import { TStackHeaderProps } from "../../types/props";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import HeaderTitle from "./HeaderTitle";
 import MainHeaderRight from "./MainHeaderRight";
 import SearchBar from "./SearchBar";
 import PressableIcon from "../buttons/PressableIcon";
 
 export default function StackHeader(props: TStackHeaderProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const [shouldShowSearchMenu, setShowSearchMenu] = useState(props.shouldShowSearchMenu);
     function onPressSearchIcon(){
         setShowSearchMenu(!shouldShowSearchMenu)
@@ -36,14 +38,14 @@ export default function StackHeader(props: TStackHeaderProps) : React.JSX.Elemen
     )
 } 
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         // height: 56,
         width: "100%",
-        backgroundColor: Colors.light.bottomTabHeaderColor,
+        backgroundColor: colors.bottomTabHeaderColor,
         // borderBottomWidth: 0.3333333333333333333,
         elevation: 8,
-        borderTopColor: Colors.general.bottomTabHeaderBorderBottom,
+        borderTopColor: colors.bottomTabHeaderBorderBottom,
         // flexDirection: "row",
         // alignItems: "center",
         // flex: 1

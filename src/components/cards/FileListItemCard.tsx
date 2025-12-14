@@ -1,17 +1,22 @@
 import React, { useState } from "react";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Pressable, View, Text, TouchableHighlight, StyleSheet } from "react-native";
 import RippleEffectView from "../utils/RippleEffectView";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
 export default function FileListItemCard(): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const [isPressedIn, setIsPressedIn] = useState(false);
 
     function handlePressIn(){
@@ -26,7 +31,7 @@ export default function FileListItemCard(): React.JSX.Element {
             <View style={styles.listItemView}>
                 <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                     <View style={styles.iconView}>
-                        <FA6Icon name={"file-pdf"}  size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                        <FA6Icon name={"file-pdf"}  size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                     </View>
                 </ImageBackground>
                 {/* <View style={styles.imageView}></View> */}
@@ -39,10 +44,10 @@ export default function FileListItemCard(): React.JSX.Element {
                 <Pressable style={styles.morePressable}>
                     <TouchableHighlight 
                         onPress={()=>{}}
-                        underlayColor={Colors.general.rippleColor}
+                        underlayColor={colors.rippleColor}
                         style={styles.moreTouchableHighlight}
                     >
-                        <MaterialCommunityIcon name="dots-vertical" iconColor={Colors.general.black}/>
+                        <MaterialCommunityIcon name="dots-vertical" iconColor={colors.titleText}/>
                     </TouchableHighlight>
                 </Pressable>
             </View>
@@ -51,10 +56,10 @@ export default function FileListItemCard(): React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     listItemPressable: {
         height: 80,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         alignSelf: "center",
         marginVertical: Margins.m,
         borderRadius: 12,

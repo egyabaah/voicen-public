@@ -2,8 +2,10 @@ import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import { TMenuListItemProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from '@/src/contexts/ThemeContext';
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import Animated from "react-native-reanimated";
@@ -11,7 +13,10 @@ import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
-export default function MenuListItem(props : TMenuListItemProps): React.JSX.Element {
+export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -43,7 +48,7 @@ export default function MenuListItem(props : TMenuListItemProps): React.JSX.Elem
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={styles.listItemView}>
@@ -53,13 +58,13 @@ export default function MenuListItem(props : TMenuListItemProps): React.JSX.Elem
                     /> */}
                     <View style={styles.imageView}>
                         {props.iconType === "MaterialIcons" ?
-                            <MaterialIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? Colors.light.iconInactiveTint}/>
+                            <MaterialIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
                             :
-                            <MaterialCommunityIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? Colors.light.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
                         }
                     </View>
                     <View style={styles.textView}>
-                        <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.color ?? Colors.light.titleText}]} numberOfLines={1}>{props.name}</Text>
+                        <Text style={[GeneralStyles.titleText, styles.titleText, {color: props.color ?? colors.titleText}]} numberOfLines={1}>{props.name}</Text>
                     </View>
 
                 </View>
@@ -68,11 +73,11 @@ export default function MenuListItem(props : TMenuListItemProps): React.JSX.Elem
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: "100%",
         height: 56,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
     },
     pressable: {
         width: "100%",

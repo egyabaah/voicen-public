@@ -1,6 +1,8 @@
 import { Text, type TextProps, StyleSheet } from 'react-native';
 
 import { useThemeColor } from '@/src/hooks/useThemeColor';
+import { TColorObject } from './ui/colors';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
 
 export type ThemedTextProps = TextProps & {
   lightColor?: string;
@@ -15,6 +17,7 @@ export function ThemedText({
   type = 'default',
   ...rest
 }: ThemedTextProps) {
+  const styles = useThemedStyles(makeStyles);
   const color = useThemeColor({ light: lightColor, dark: darkColor }, 'text');
 
   return (
@@ -33,7 +36,7 @@ export function ThemedText({
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
   default: {
     fontSize: 16,
     lineHeight: 24,
@@ -55,6 +58,6 @@ const styles = StyleSheet.create({
   link: {
     lineHeight: 30,
     fontSize: 16,
-    color: '#0a7ea4',
+    color: colors.link || '#0a7ea4',
   },
 });

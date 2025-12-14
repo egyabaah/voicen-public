@@ -1,6 +1,6 @@
 import { ColorValue } from "react-native";
 
-type TColorObject = {
+export type TColorObject = {
     primaryText: ColorValue,
     activeTabIconBackground: ColorValue,
     mainText: ColorValue,
@@ -19,6 +19,15 @@ type TColorObject = {
     subtitleText: ColorValue,
     iconInactiveTint: ColorValue,
     danger: ColorValue,
+    cardBackground: ColorValue,
+    listBottomDivider: ColorValue,
+    normalIcon: ColorValue,
+    inactiveBorder: ColorValue,
+    rippleColor: ColorValue,
+    primaryButtonText: ColorValue,
+    loadingModalBackground: ColorValue,
+    gold: ColorValue,
+    mainHeader: ColorValue,
 };
 export type TNotesColorObject = {
     pink: ColorValue,
@@ -86,7 +95,7 @@ const Colors : TColorModeObject = {
         titleText: "#333333",
         subtitleText: "#666666",
         iconInactiveTint: "#7C7C7C",
-        danger: "red"
+        danger: "red",
         // primaryText: "red",
         // // background: "",
         // mainText: "",
@@ -100,26 +109,44 @@ const Colors : TColorModeObject = {
         // background: "#d7ffd7",
         // searchBackground: "#F6F5F3",
         // mainBackground: "honeydew",
+        cardBackground: "#FFFFFF",
+        listBottomDivider: "#C8C7CC",
+        normalIcon: "#000000",
+        inactiveBorder: "#e0e0e0",
+        rippleColor: "#599ad740",
+        primaryButtonText: "#FFFFFF",
+        loadingModalBackground:"#FFFFFF",
+        gold: "#EFBF04",
+        mainHeader: "#FFFFFF",
     },
     dark: {
-        primaryText: "red",
-        activeTabIconBackground: "",
-        mainText: "",
-        secondaryText: "",
-        primaryBackground: "#F0F8FF",
-        bottomTabHeaderColor: "#000000",
-        primaryColor: "#008080",
-        accentColor: "#20B2AA",
-        searchBackground: "#F6F5F3",
-        secondaryBackground: "honeydew",
-        inactiveTabLabel: "",
-        activeTabLabel: "",
-        searchPlaceHolderText: "#777777",
-        searchText: "#333333",
-        titleText: "#333333",
-        subtitleText: "#666666",
-        iconInactiveTint: "#7C7C7C",
-        danger: "red"
+        primaryText: "#FBFBFB", // hsl(0, 0%, 98.5%)
+        activeTabIconBackground: "#444444", // hsl(0, 0%, 26.9%)
+        mainText: "#FBFBFB", // hsl(0, 0%, 98.5%)
+        secondaryText: "#B5B5B5", // hsl(0, 0%, 70.8%)
+        primaryBackground: "#252525", // hsl(0, 0%, 14.5%)
+        bottomTabHeaderColor: "#0F0F0F", // hsl(0, 3%, 6%)
+        primaryColor: "#245F96", // keeping your primary
+        accentColor: "#3c6ea1", // keeping your accent
+        searchBackground: "#343434", // hsl(0, 0%, 20.5%)
+        secondaryBackground: "#444444", // hsl(0, 0%, 26.9%)
+        inactiveTabLabel: "#B5B5B5", // hsl(0, 0%, 70.8%)
+        activeTabLabel: "#FBFBFB", // hsl(0, 0%, 98.5%)
+        searchPlaceHolderText: "#B5B5B5", // hsl(0, 0%, 70.8%)
+        searchText: "#FBFBFB", // hsl(0, 0%, 98.5%)
+        titleText: "#FBFBFB", // hsl(0, 0%, 98.5%)
+        subtitleText: "#B5B5B5", // hsl(0, 0%, 70.8%)
+        iconInactiveTint: "#8E8E8E", // hsl(0, 0%, 55.6%)
+        danger: "#FF6B6B", // hsl(22, 100%, 70%)
+        cardBackground: "#343434", // hsl(0, 0%, 20.5%),
+        listBottomDivider: "#C8C7CC", // hsl(0, 0%, 22.7%)
+        normalIcon: "#FFFFFF", // hsl(0, 0%, 100%) 
+        inactiveBorder: "#3d3d3d", // hsl(0, 0%, 23.5%)
+        rippleColor: "#599ad740",
+        primaryButtonText: "#FFFFFF",
+        loadingModalBackground:"#252525",
+        gold: "#EFBF04",
+        mainHeader: "#343434",
 
     },
     general: {

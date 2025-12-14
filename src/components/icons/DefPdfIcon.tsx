@@ -1,9 +1,11 @@
 import React from "react";
 import { StyleSheet, View } from "react-native";
 import { FA6Icon } from "./DefMaterialCommunityIcon";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 type TPDFIconProps = {
     width?: number,
@@ -12,16 +14,18 @@ type TPDFIconProps = {
 
 }
 export default function PdfIcon(props: TPDFIconProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     return (
         <ImageBackground contentFit="fill" source={require("../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={[styles.image,]}>
             <View style={styles.iconView}>
-                <FA6Icon name={"file-pdf"}  size={props.iconSize} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                <FA6Icon name={"file-pdf"}  size={props.iconSize} style={styles.documentIcon} iconColor={colors.primaryColor}/>
             </View>
         </ImageBackground>
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     documentIcon: {
         // backgroundColor: "green",
         // alignSelf: "center",

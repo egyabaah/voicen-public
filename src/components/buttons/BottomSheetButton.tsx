@@ -1,15 +1,19 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { TBottomSheetButtonProps} from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import { Pressable } from "react-native-gesture-handler";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 import Animated from "react-native-reanimated";
 
 export default function BottomSheetButton(props: TBottomSheetButtonProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -28,8 +32,8 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                     width: props.width??100,
                     marginTop: props.marginTop ?? Margins.xl,
                     marginBottom: props.marginBottom ?? Margins.xl,
-                    borderColor: props.isActive? props.activeBorderColor ?? Colors.light.accentColor : (props.borderColor ?? Colors.light.primaryBackground),
-                    backgroundColor: props.isActive ? Colors.light.accentColor : Colors.general.white,
+                    borderColor: props.isActive? props.activeBorderColor ?? colors.accentColor : (props.borderColor ?? colors.primaryBackground),
+                    backgroundColor: props.isActive ? colors.accentColor : colors.cardBackground,
                     marginLeft: props.marginLeft ?? 0,
                     marginRight: props.marginRight ?? 0,
 
@@ -46,7 +50,7 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                 ]}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={[
@@ -55,7 +59,7 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
                     <Text style={[
                         styles.buttonText,
                         {
-                            color: props.isActive? Colors.general.white : Colors.light.subtitleText
+                            color: props.isActive? Colors.general.white : colors.subtitleText
                         },
                     ]}>{props.labelText}</Text>
                     {props.iconName?
@@ -73,16 +77,16 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         // width: 150,
         height: 40,
         borderRadius: 20,
-        // backgroundColor: Colors.light.primaryColor,
+        // backgroundColor: colors.primaryColor,
         marginVertical: Margins.xl,
-        // borderColor: Colors.light.primaryColor,
+        // borderColor: colors.primaryColor,
         borderWidth: 1,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         // elevation: 1,
         overflow: "hidden",
         alignItems: "center",

@@ -1,11 +1,13 @@
 import React from "react";
 import { SafeAreaView, StyleSheet, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import SquareCardGrid from "../grid/SquareCardGrid";
 import CreateLibraryFAB from "../buttons/CreateLibraryFAB";
 import LibraryList from "../utils/CreateLibraryList";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function LibraryScreen() : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     
     return (
         <View style={styles.safeAreaView}>
@@ -24,10 +26,10 @@ export default function LibraryScreen() : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     safeAreaView: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         // paddingBottom: 40
     },
     header: {

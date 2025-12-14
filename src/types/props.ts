@@ -258,8 +258,8 @@ export type TTabLabelProps = {
 
 export type TTabIconProps = {
     focused: boolean, 
-    activeName: string, 
-    inactiveName: string
+    activeName: keyof typeof MaterialCommunityIcons.glyphMap, 
+    inactiveName: keyof typeof MaterialCommunityIcons.glyphMap
 }
 
 export type TReadAlongTextProps = {
@@ -420,7 +420,8 @@ export type TCustomWebViewProps = {
 }
 
 export type TDocumentViewerProps = TBaseDocumentViewerProps & {
-    pageCount: number
+    pageCount: number;
+    isPdf?: boolean;
 }
 
 export type TDefBottomSheetProps = {

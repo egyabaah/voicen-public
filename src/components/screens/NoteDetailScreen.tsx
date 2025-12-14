@@ -8,15 +8,20 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { DEFAULT_NOTE_BACKGROUND_COLOR } from '../others/constants';
-import Colors from '../ui/colors';
+import { TColorObject } from '../ui/colors';
 import { FontStyles, Margins } from '../ui/styles/styles';
 import { formatDate } from '../utils/displayUtils';
-import GeneralStyles from '../ui/styles/generalStyles';
+import { useGeneralStyles } from '../ui/styles/generalStyles';
 import { Stack, useNavigation } from 'expo-router';
 import AddNoteModal from '../modals/AddNoteModal';
 import PressableIcon from '../buttons/PressableIcon';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const note = useDatabaseItem<Note>(TableNames.NOTES, noteId);
     const book = useDatabaseItem<Book>(TableNames.BOOKS, note?.[NoteFields.BOOK]?.id || "");
@@ -31,7 +36,7 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
                     <PressableIcon
                         iconName="square-edit-outline"
                         iconSize={24}
-                        iconColor={Colors.general.black}
+                        iconColor={colors.titleText}
                         onPress={handleOnHeaderRightPress}
                         hitSlop={10}
                         pressableStyle={{ marginRight: Margins.m, }}
@@ -111,10 +116,10 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     contentContainer: {
         flex: 1,
@@ -131,7 +136,7 @@ const styles = StyleSheet.create({
         fontSize: 24,
         fontWeight: 'bold',
         // marginBottom: Margins.m,
-        color: Colors.light.primaryColor,
+        color: colors.primaryColor,
         fontFamily: FontStyles.title.fontName,
         marginBottom: 0
     },
@@ -146,7 +151,7 @@ const styles = StyleSheet.create({
         fontSize: 16,
         lineHeight: 24,
         // color: Colors.light.primaryText,
-        color: Colors.general.black,
+        color: colors.titleText,
         // marginBottom: Margins.xl,
         fontFamily: FontStyles.noteInput.fontName
 

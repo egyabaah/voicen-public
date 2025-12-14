@@ -15,7 +15,7 @@ import PressableIcon from "../buttons/PressableIcon"
 import { useSheet } from "../contexts/DefBottomSheetContext"
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon"
 import { CURRENT_BOOK_ID_STORAGE_KEY, FileIconNames, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, SELECTED_VOICE_STORAGE_KEY } from "../others/constants"
-import Colors from "../ui/colors"
+import Colors, { TColorObject } from "../ui/colors"
 import { FontStyles, Margins } from "../ui/styles/styles"
 import BoxProgressBar from "../utils/BoxProgressBar"
 import MemoizedFileIcon from "../utils/MemoizedFileIcon"
@@ -25,6 +25,8 @@ import { useSelector } from "react-redux"
 import { CustomPlayBackState } from "@/src/types/Enums"
 import { RootState } from "@/src/state/redux/store"
 import { selectAndSetVoiceForBook } from "../utils/selectAndSetVoiceForBook"
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 type TPlayerContentProps = {
     title: string
@@ -45,6 +47,8 @@ function PlayerContent({
     bookId 
 }: TPlayerContentProps) {
     const iconName = FileIconNames[fileType];
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     
     return (
         <Pressable onPress={onPress} style={styles.miniPlayerPressable}>
@@ -65,7 +69,7 @@ function PlayerContent({
                         <PressableIcon 
                             iconName={isPlaying ? "pause" : "play"} 
                             iconSize={30} 
-                            iconColor={Colors.general.black} 
+                            iconColor={colors.normalIcon} 
                             onPress={onPlayPress}
                             rippleDuration={0}
                             materialCommunity={true}
@@ -81,6 +85,7 @@ function PlayerContent({
 
 // First, extract the download button into a separate component
 function DownloadButton({ onPress }: { onPress: () => void }) {
+    const styles = useThemedStyles(makeStyles);
     return (
         <Pressable
             style={styles.downloadPressable}
@@ -95,7 +100,8 @@ function DownloadButton({ onPress }: { onPress: () => void }) {
     );
 }
 
-export default function MiniPlayerView() : React.JSX.Element {
+export default function MiniPlayerView(): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const { isStandard, presentPaywall } = useUser();
 
     // const fileType = SupportedMimeTypes.PDF
@@ -205,7 +211,7 @@ export default function MiniPlayerView() : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         position: "absolute",
         bottom: 56,
@@ -215,24 +221,24 @@ const styles = StyleSheet.create({
     downloadPressable: {
         marginRight: Margins.xl,
         marginLeft: "auto",
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         height: 40,
         width: 40,
         justifyContent: "center",
         alignItems: "center",
         borderRadius: 20,
         borderWidth: 2,
-        borderColor: Colors.light.primaryBackground,
+        borderColor: colors.primaryBackground,
         elevation: 5,
     },
     miniPlayerPressable: {
         width: "100%",
         height: 50,
-        backgroundColor: "white",
+        backgroundColor: colors.cardBackground,
         
         marginTop: Margins.m,
         borderTopWidth: 0.7,
-        borderTopColor: Colors.general.listBottomDivider,
+        borderTopColor: colors.listBottomDivider,
         paddingHorizontal: 10,
         paddingVertical: 2
 
@@ -256,7 +262,8 @@ const styles = StyleSheet.create({
     },
     title: {
         fontFamily: FontStyles.title.fontName,
-        fontSize: FontStyles.title.fontSize
+        fontSize: FontStyles.title.fontSize,
+        color: colors.titleText,
     },
     titleView: {
         marginHorizontal: Margins.l,

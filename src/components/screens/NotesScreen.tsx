@@ -1,10 +1,12 @@
 import React, { useEffect } from "react";
 import { StyleSheet, View} from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import NotesList from "../utils/NotesList";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 
 export default function NotesScreen() : React.JSX.Element{
+    const styles = useThemedStyles(makeStyles);
     useEffect(() => {
 
     }, [])
@@ -20,12 +22,12 @@ export default function NotesScreen() : React.JSX.Element{
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground
+        backgroundColor: colors.primaryBackground
     },
     safeAreaView: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground
+        backgroundColor: colors.primaryBackground
     },
 })

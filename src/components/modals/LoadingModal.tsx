@@ -3,10 +3,14 @@ import { TLoadingModalProps } from "@/src/types/props";
 import { ActivityIndicator, Modal, StyleSheet, Text, useWindowDimensions, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import PressableIcon from "../buttons/PressableIcon";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import Animated from "react-native-reanimated";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function LoadingModal({visible, changeVisibility, onDismissModal, disableClosePressable, loadingText}: TLoadingModalProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     // const [visible, setVisible] = useState<boolean>(true)
     function dismissModal(){
         onDismissModal?.();
@@ -37,14 +41,14 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
                             <PressableIcon 
                                 iconName={"close"} 
                                 iconSize={30} 
-                                iconColor={"black"} 
+                                iconColor={colors.normalIcon} 
                                 onPress={dismissModal}
                                 hitSlop={20}
                             />
                         </Animated.View>
                     )}
                     <View style={styles.loadingContainer}>
-                        <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
+                        <ActivityIndicator size={"large"} color={colors.primaryColor}/>
                         <Text style={styles.loadingText}>{loadingText}</Text>
                     </View>
                 </View>
@@ -53,14 +57,14 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     outerContainer: {
         display: "contents",
     },
     mainView: {
         flex: 1, 
         justifyContent: "center", 
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.loadingModalBackground,
         // width: 400,
         // height: 500,
         // position: "absolute",
@@ -78,7 +82,7 @@ const styles = StyleSheet.create({
     },
     loadingText: {
         fontSize: 16,
-        color: Colors.light.primaryColor,
+        color: colors.primaryColor,
         textAlign: 'center',
     }
 })

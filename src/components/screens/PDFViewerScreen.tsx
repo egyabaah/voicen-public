@@ -3,25 +3,32 @@ import * as RNFS from '@dr.pogodin/react-native-fs';
 import { secStorage } from "@/src/data/rnmmkv/storage";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
-import { Platform, StyleSheet, View } from "react-native";
+import { Platform, StyleSheet, View, Pressable, Text } from "react-native";
 import { toByteArray } from "react-native-quick-base64";
 import WebView, { WebViewMessageEvent, WebViewNavigation } from "react-native-webview";
 import ServiceManager from "../../services/ServiceManager";
 import { handleMessageEvent } from "../../services/webview/webviewMessageHandler";
 import { TDocumentViewerProps, TMainPlayerRef } from "../../types/props";
 import { PDF_TEXT_STORAGE_KEY } from "../others/constants";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { eventEmitter } from "../utils/EventEmitter";
 import { pdfViewerScript } from "../utils/webviewScripts";
 import CustomWebView from "../views/DefaultWebview";
+import TxtViewerScreen from "./TxtViewerWebScreen";
 import MainPlayerView from "../views/MainPlayerView";
-import { router } from "expo-router";
+import { router, useNavigation } from "expo-router";
+import PressableIcon from "../buttons/PressableIcon";
+import { Margins } from "../ui/styles/styles";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 // import { encryptHtml } from "../utils/encryption/encryptString";
 
 
 
 
 export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TDocumentViewerProps) : React.JSX.Element{
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     
     // console.log(uri)
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
@@ -161,10 +168,10 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         flex: 1, 
-        borderTopColor: Colors.general.inactiveBorder,
+        borderTopColor: colors.inactiveBorder,
         borderTopWidth: 1, 
         elevation: -8
     },
@@ -172,5 +179,40 @@ const styles = StyleSheet.create({
         marginTop: 110,
         // backgroundColor: "transparent", 
         width: "100%" 
+    },
+    pdfContainerVisible: {
+        flex: 1,
+    },
+    pdfContainerHidden: {
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        width: 1,
+        height: 1,
+        opacity: 0,
+        zIndex: -1,
+    },
+    textOverlayContainer: {
+        ...Platform.select({
+            ios: { flex: 1 },
+            android: { flex: 1 }
+        })
+    },
+    toggleContainer: {
+        position: 'absolute',
+        top: 10,
+        right: 10,
+        zIndex: 20
+    },
+    toggleButton: {
+        backgroundColor: colors.primaryColor,
+        paddingVertical: 6,
+        paddingHorizontal: 12,
+        borderRadius: 16
+    },
+    toggleText: {
+        color: colors.white,
+        fontSize: 12,
+        fontWeight: '600'
     }
 })

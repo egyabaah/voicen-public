@@ -1,10 +1,12 @@
 import React, { useRef } from 'react';
 import { View, StyleSheet, Dimensions } from 'react-native';
 import { Image } from 'expo-image';
-import Colors from '../../ui/colors';
+import { TColorObject } from '../../ui/colors';
 import Carousel, { ICarouselInstance } from 'react-native-reanimated-carousel';
 import { PreviewParallaxViewProps } from '../../../types/props';
 import CustomPagination from './CustomPagination';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 const { width: PAGE_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 const CAROUSEL_HEIGHT = SCREEN_HEIGHT * 0.7; // 70% of screen height
@@ -18,6 +20,8 @@ const PreviewParallaxView: React.FC<PreviewParallaxViewProps> = ({
     onRemoveImage,
     progress
 }) => {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const ref = useRef<ICarouselInstance>(null);
 
     const onPressPagination = (index: number) => {
@@ -75,7 +79,7 @@ const PreviewParallaxView: React.FC<PreviewParallaxViewProps> = ({
                     activeDotStyle={{
                         borderRadius: 100,
                         overflow: "hidden",
-                        backgroundColor: Colors.light.primaryColor
+                        backgroundColor: colors.primaryColor
                     }}
                     containerStyle={styles.pagination}
                     horizontal={true}
@@ -86,11 +90,11 @@ const PreviewParallaxView: React.FC<PreviewParallaxViewProps> = ({
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
         // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
     },
     carouselContainer: {
         flex: 1,
@@ -110,9 +114,9 @@ const styles = StyleSheet.create({
     },
     bottomSection: {
         // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         borderTopWidth: 1,
-        borderTopColor: Colors.general.inactiveBorder,
+        borderTopColor: colors.inactiveBorder,
         paddingVertical: 10,
     },
     pagination: {
@@ -126,7 +130,7 @@ const styles = StyleSheet.create({
         paddingVertical: 15,
         paddingHorizontal: 20,
         borderTopWidth: 1,
-        borderTopColor: Colors.general.inactiveBorder,
+        borderTopColor: colors.inactiveBorder,
     },
     controlButton: {
         padding: 10,

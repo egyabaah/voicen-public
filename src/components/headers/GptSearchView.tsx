@@ -10,6 +10,8 @@ import {
     ActivityIndicator,
 } from 'react-native';
 import { Margins } from '../ui/styles/styles';
+import { TColorObject } from '../ui/colors';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
 
 // Type definitions
 type SearchResult = {
@@ -34,6 +36,7 @@ const fetchSearchResults = (query: string): Promise<SearchResult[]> => {
 };
 
 const SearchView: React.FC<SearchViewProps> = ({ onSelectResult }) => {
+    const styles = useThemedStyles(makeStyles);
     const [query, setQuery] = useState<string>('');
     const [showSuggestions, setShowSuggestions] = useState<boolean>(false);
     const [searchResults, setSearchResults] = useState<SearchResult[]>([]);
@@ -96,16 +99,16 @@ const SearchView: React.FC<SearchViewProps> = ({ onSelectResult }) => {
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
         padding: 10,
-        backgroundColor: '#F6F5F3',
+        backgroundColor: colors.backgroundColor,
     },
     searchContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.white,
         borderRadius: 8,
         padding: 10,
         elevation: 2,
@@ -117,18 +120,18 @@ const styles = StyleSheet.create({
     textInput: {
         flex: 1,
         fontSize: 16,
-        color: '#333333',
+        color: colors.text,
     },
     clearButton: {
         marginLeft: Margins.l,
     },
     clearButtonText: {
         fontSize: 18,
-        color: '#777777',
+        color: colors.subtitleText,
     },
     resultsList: {
         marginTop: Margins.l,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: colors.white,
         borderRadius: 8,
         elevation: 2,
         shadowColor: '#000',
@@ -139,11 +142,11 @@ const styles = StyleSheet.create({
     resultItem: {
         padding: 10,
         borderBottomWidth: 1,
-        borderBottomColor: '#E0E0E0',
+        borderBottomColor: colors.listBottomDivider,
     },
     resultText: {
         fontSize: 16,
-        color: '#333333',
+        color: colors.text,
     },
     loader: {
         marginTop: Margins.xl,

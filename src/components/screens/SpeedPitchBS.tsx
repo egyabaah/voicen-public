@@ -1,9 +1,9 @@
 import React, { useMemo, useRef, useState } from "react";
 import { SafeAreaView, StyleSheet, Text, View } from "react-native";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import Slider from "../slider/Slider";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { useSharedValue } from "react-native-reanimated";
 import { Margins } from "../ui/styles/styles";
 import { DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_IOS, MAX_PITCH, MAX_SPEED, MIN_PITCH, MIN_SPEED } from "../others/constants";
@@ -17,8 +17,13 @@ import storage from "@/src/data/rnmmkv/storage";
 import { eventEmitter } from "../utils/EventEmitter";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
     // const sheetRef = useRef<TrueSheet>(null);
@@ -101,7 +106,7 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
             shouldUseScrollView={true} 
             snapPoints={[(390 + Math.max(insets.bottom, 20))]}
             topComponent={TopComponent}
-            backgroundColor={"white"}
+            backgroundColor={colors.cardBackground}
         >
             <View style={styles.container}>
                 {/* <View style={styles.leftView}> */}
@@ -114,8 +119,8 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         onValueChange={handleRateChange} 
                         maxValue={MAX_SPEED}
                         minValue={MIN_SPEED}
-                        sliderTintColor={Colors.light.activeTabIconBackground}
-                        progressTintColor={Colors.light.primaryColor}
+                        sliderTintColor={colors.activeTabIconBackground}
+                        progressTintColor={colors.primaryColor}
                         text={speedText}
                         initialValue={initialSpeed}
                         ref={speedSliderRef}
@@ -157,8 +162,8 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
                         step={0.1} 
                         onValueChange={handlePitchChange} 
                         maxValue={MAX_PITCH}
-                        sliderTintColor={Colors.light.activeTabIconBackground}
-                        progressTintColor={Colors.light.primaryColor}
+                        sliderTintColor={colors.activeTabIconBackground}
+                        progressTintColor={colors.primaryColor}
                         text={pitchText}
                         initialValue={initialPitch}
                         textOffset={0.5}
@@ -172,9 +177,9 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         // backgroundColor: "transparent",
         // backgroundColor: "#dee4e9",
     },

@@ -1,11 +1,15 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { TButtonProps } from "../../types/props";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function TextButton(props: TButtonProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -44,7 +48,7 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
         >
                 <Text style={[
                     styles.buttonText,
-                    {color: isPressedIn ? props.textColor??Colors.light.primaryColor : props.textColor??Colors.general.black  }
+                    {color: isPressedIn ? props.textColor??colors.primaryColor : props.textColor??colors.titleText  }
 
                     ]}>{props.labelText}</Text>
             {/* </View> */}
@@ -52,7 +56,7 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         height: 40,
         borderRadius: 20,
@@ -63,16 +67,16 @@ const styles = StyleSheet.create({
     pressable: {
         // width: "100%",
         
-        // backgroundColor: Colors.light.primaryColor,
+        // backgroundColor: colors.primaryColor,
         justifyContent: "center",
-        // borderColor: Colors.light.primaryColor,
+        // borderColor: colors.primaryColor,
         // borderWidth: 1,
-        // backgroundColor: Colors.general.white,
+        // backgroundColor: colors.white,
         // elevation: 1,
         alignSelf: "center"
     },
     buttonText: {
-        color: Colors.general.black,
+        color: colors.titleText,
         textAlign: "center",
         textAlignVertical: "center",
         fontSize: FontStyles.textButton.fontSize,

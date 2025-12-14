@@ -1,14 +1,18 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet} from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
+import { useTheme } from '@/src/contexts/ThemeContext';
 import {TPressableIconProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
 import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -33,7 +37,7 @@ export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Elemen
                 style={[styles.pressable]}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <MaterialCommunityIcon name={props.iconName} iconColor={props.iconColor} size={props.iconSize} style={props.iconStyle}/>
@@ -42,12 +46,12 @@ export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Elemen
     )
 }
     
-    const styles = StyleSheet.create({
+    const makeStyles = (colors: TColorObject) => StyleSheet.create({
         container: {
             width: 40,
             height: 40,
             marginLeft: "auto",
-            backgroundColor: Colors.light.primaryColor,
+            backgroundColor: colors.primaryColor,
             margin: Margins.l,
             borderRadius: 12,
             overflow: "hidden",

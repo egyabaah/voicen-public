@@ -1,4 +1,3 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { useFonts } from 'expo-font';
 import { Slot } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -6,7 +5,8 @@ import { useEffect, useState } from 'react';
 import 'react-native-reanimated';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
 import { SystemBars } from "react-native-edge-to-edge";
-import { useColorScheme } from '@/src/hooks/useColorScheme';
+import { ThemeProvider as AppThemeProvider } from '@/src/contexts/ThemeContext';
+import { ThemedNavigationWrapper } from '@/src/components/navigation/ThemedNavigationWrapper';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { AppDispatch, RootState, store } from '@/src/state/redux/store';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -118,7 +118,6 @@ function AppContent() : React.JSX.Element {
 }
 
 function RootLayout() {
-  const colorScheme = useColorScheme();
   const [loaded] = useFonts({
     SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
     "Poppins-Bold": require('../assets/fonts/Poppins-Bold.ttf'),
@@ -182,14 +181,15 @@ function RootLayout() {
         }}
       >
         <KeyboardProvider>
-          <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-            <SystemBars style="auto" />
-            <SafeAreaProvider>
-              <ModalProvider>
-                <AppContent/>
-              </ModalProvider>
-            </SafeAreaProvider>
-          </ThemeProvider>
+          <AppThemeProvider>
+            <ThemedNavigationWrapper>
+              <SafeAreaProvider>
+                <ModalProvider>
+                  <AppContent/>
+                </ModalProvider>
+              </SafeAreaProvider>
+            </ThemedNavigationWrapper>
+          </AppThemeProvider>
         </KeyboardProvider>
       </ShareIntentProvider>
     </Provider>

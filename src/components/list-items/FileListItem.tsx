@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { Pressable, View, Text, StyleSheet} from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { TFileListItemProps } from "../../types/props";
 import ProgressBar from "../utils/ProgressBar";
 import Animated, { SlideInRight } from "react-native-reanimated";
@@ -16,6 +16,7 @@ import delay from "../utils/delay";
 import { useSheet } from "../contexts/DefBottomSheetContext";
 import { useTranslation } from "react-i18next";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
@@ -54,7 +55,8 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
         setShowProgressBar(true)
         // console.log("here")
     }
-    
+    const styles = useThemedStyles(makeStyles);
+    const GeneralStyles = useGeneralStyles();
 
     useEffect(()=>{
         // bringViewToScreen();
@@ -124,11 +126,11 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: "100%",
         height: 85,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
     },
     pressable: {
         width: "100%",

@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { StyleSheet, Text, Pressable } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { TDefaultFABProps as TExtendedFABProps } from "../../types/props";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import Animated from "react-native-reanimated";
 
 export default function ExtendedFAB(props: TExtendedFABProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -41,13 +43,13 @@ export default function ExtendedFAB(props: TExtendedFABProps) : React.JSX.Elemen
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: 180,
         height: 56,
         marginLeft: "auto",
         marginRight: "auto",
-        backgroundColor: Colors.light.primaryColor,
+        backgroundColor: colors.primaryColor,
         // padding: 16,
         borderRadius: 16,
         margin: Margins.l,

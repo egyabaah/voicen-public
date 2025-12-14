@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { ActivityIndicator, StyleSheet, View, Text, Platform, useWindowDimensions } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { TBaseTrueBottomSheetProps} from "../../types/props";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
 import LanguageCardView from "../cards/LanguageCardView";
@@ -13,12 +13,17 @@ import { VoiceFilters } from "@/src/types/Enums";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 import VoiceStore from "@/src/services/VoiceStore";
 import { ScrollView } from "react-native-gesture-handler";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { IS_IOS } from "../others/constants";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     
     // Is sheetPresented
     const [isSheetPresented, setIsSheetPresented] = useState(false);
@@ -180,7 +185,7 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             shouldUseScrollView={true} 
             stickyHeaderIndices={[1]}
             topComponent={TopComponents}
-            backgroundColor={"white"}
+            backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
             // onHeightChange={handleSheetHeightChange}
@@ -198,11 +203,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                                     style={{
                                         width: "100%",
                                         height: "100%",
-                                        backgroundColor: Colors.general.white,
+                                        backgroundColor: colors.cardBackground,
                                         justifyContent: "center"
                                     }}
                                 >
-                                    <ActivityIndicator size="large" color={Colors.light.primaryColor}/>
+                                    <ActivityIndicator size="large" color={colors.primaryColor}/>
                                 </View>
                             )
                         }
@@ -233,9 +238,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     languagesView: {
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         // paddingBottom: 20,
         // minHeight: 200,
         width: "100%",

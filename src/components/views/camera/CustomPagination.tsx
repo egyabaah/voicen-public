@@ -1,8 +1,10 @@
 import React from 'react';
 import { View, StyleSheet, ScrollView, ViewStyle } from 'react-native';
 import { SharedValue } from 'react-native-reanimated';
-import Colors from '../../ui/colors';
+import { TColorObject } from '../../ui/colors';
 import PaginationItem, { DotStyle } from './PaginationItem';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 interface CustomPaginationProps<T> {
     progress: SharedValue<number>;
@@ -17,6 +19,7 @@ interface CustomPaginationProps<T> {
 }
 
 const CustomPagination = <T extends {}>(props: CustomPaginationProps<T>) => {
+    const { colors } = useTheme();
     const {
         activeDotStyle,
         dotStyle,

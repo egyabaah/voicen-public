@@ -3,13 +3,18 @@ import { StyleSheet, Text, View } from "react-native";
 import AnimatedTextInput from "../../animated/AnimatedTextInput";
 import PressableIcon from "../../buttons/PressableIcon";
 import { Margins } from "../../ui/styles/styles";
-import Colors from "../../ui/colors";
-import GeneralStyles from "../../ui/styles/generalStyles";
+import { TColorObject } from "../../ui/colors";
+import { useGeneralStyles } from "../../ui/styles/generalStyles";
 import { TSliderAnimatedTextViewProps } from "../../../types/props";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 
 export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     return (
         <View style={{marginTop: props.marginTop??0}}>
             {/* SpeedTextBox */}
@@ -17,11 +22,11 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
             <View style={styles.speedButtonsContainer}>
                 <PressableIcon
                     iconName="remove"
-                    iconColor={Colors.light.primaryColor}
+                    iconColor={colors.primaryColor}
                     iconSize={30}
                     pressableStyle={styles.pressableIcon}
                     onPress={props.onMinusButtonPress}
-                    rippleColor={Colors.general.white}
+                    rippleColor={colors.cardBackground}
                     shouldUseRNGestureHandler={true}
                     
                     // materialCommunity={true}
@@ -35,11 +40,11 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
                 />
                 <PressableIcon
                     iconName="add"
-                    iconColor={Colors.light.primaryColor}
+                    iconColor={colors.primaryColor}
                     iconSize={30}
                     pressableStyle={styles.pressableIcon}
                     onPress={props.onAddButtonPress}
-                    rippleColor={Colors.general.white}
+                    rippleColor={colors.cardBackground}
                     shouldUseRNGestureHandler={true}
                 />
             </View>
@@ -47,28 +52,16 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
     )
 }
 
-const styles = StyleSheet.create({
-    scrollView: {
-        backgroundColor: Colors.general.white,
-        // backgroundColor: "transparent",
-        // backgroundColor: "#dee4e9",
-    },
-    container: {
-        // paddingTop: 50,
-        paddingHorizontal: 20,
-        flexGrow: 1,
-        // justifyContent: "center",
-        alignItems: "center",
-        width: "100%",
-        flexDirection: "row",
-        justifyContent: "space-between",
-    },
-    keyboardAvoidingView: {
-        flex: 1 
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
+    labelText: {
+        color: colors.subtitleText,
+        fontSize: 18,
+        textAlign: "center",
+        marginBottom: Margins.m
     },
     speedButtonsContainer: {
-        backgroundColor: Colors.general.white,
-        borderColor: Colors.general.listBottomDivider,
+        backgroundColor: colors.white,
+        borderColor: colors.listBottomDivider,
         borderWidth: 1,
         flexDirection: "row",
         height: 50,
@@ -77,22 +70,32 @@ const styles = StyleSheet.create({
         justifyContent: "center",
     },
     pressableIcon: {
-        width: 40,
-        "height": "100%"
+        borderRadius: 30,
+        width: 50,
+        height: 50,
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    scrollView: {
+        backgroundColor: colors.white,
+    },
+    container: {
+        paddingHorizontal: 20,
+        flexGrow: 1,
+        alignItems: "center",
+        width: "100%",
+        flexDirection: "row",
+        justifyContent: "space-between",
+    },
+    keyboardAvoidingView: {
+        flex: 1 
     },
     textInput: {
-        // margin: "auto", 
         flexGrow: 1, 
-        // height: "100%", 
-        color: "black",
+        color: colors.titleText,
         textAlign: "center",
         fontSize: 20,
         textAlignVertical: "center",
         paddingVertical: 0
-    },
-    labelText: {
-        fontSize: 18,
-        textAlign: "center",
-        marginBottom: Margins.m
     }
-})
+});

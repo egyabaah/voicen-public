@@ -3,7 +3,7 @@ import { View, StyleSheet, BackHandler } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useModal } from '../contexts/ModalContext';
 import { router } from 'expo-router';
-import Colors from '../ui/colors';
+import { TColorObject } from '../ui/colors';
 import { FontStyles } from '../ui/styles/styles';
 import CameraView from '../views/camera/CameraView';
 import { Routes } from '@/src/types/Enums';
@@ -14,8 +14,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { RootState } from '@/src/state/redux/store';
 import { setScannedImages, addScannedImage, clearScannedImages } from '@/src/state/redux/scanner/scannerSlice';
 import { ScannedImage } from '@/src/types/props';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 const ScannerScreen: React.FC = () => {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const { showLoading, hideLoading, showAlert } = useModal();
     const dispatch = useDispatch();
@@ -107,29 +111,29 @@ const ScannerScreen: React.FC = () => {
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     bottomControls: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
         padding: 20,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     previewToggle: {
         padding: 10,
     },
     processButton: {
-        backgroundColor: Colors.light.primaryColor,
+        backgroundColor: colors.primaryColor,
         padding: 15,
         borderRadius: 25,
     },
     text: {
         ...FontStyles.body,
-        color: Colors.light.primaryText,
+        color: colors.primaryText,
         textAlign: 'center',
         marginTop: 20,
     },

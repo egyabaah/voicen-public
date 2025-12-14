@@ -1,11 +1,13 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import { THomeCardSquareProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function MediumSquareCard(props: THomeCardSquareProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     return (
         <View style={styles.mainView}>
             <View style={[styles.topView, props.backgroundColor? {backgroundColor: props.backgroundColor}: null]}>
@@ -19,7 +21,7 @@ export default function MediumSquareCard(props: THomeCardSquareProps): React.JSX
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         // width: "33.33%",
         flex: 1,
@@ -27,7 +29,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderRadius: 10,
         overflow: "hidden",
-        borderColor: Colors.light.primaryBackground,
+        borderColor: colors.primaryBackground,
         backgroundColor: "red"
         // elevation: 2,
         // borderColor: "white"
@@ -45,18 +47,18 @@ const styles = StyleSheet.create({
     },
     bottomView: {
         flex: 1,
-        // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: "white",
+        // backgroundColor: colors.primaryBackground,
+        backgroundColor: colors.cardBackground,
         // borderBottomStartRadius: 11,
         // borderBottomEndRadius: 11,
         alignContent: "center",
         alignItems: "center",
-        // backgroundColor: Colors.light.primaryColor,
+        // backgroundColor: colors.primaryColor,
 
         // height: 50
     },
     titleText: {
-        color: Colors.light.primaryColor
+        color: colors.primaryColor
         // color: "white"
     }
 })

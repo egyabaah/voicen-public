@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, Alert, Dimensions, StyleSheet, TextInput } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
 import { AuthFieldNames, Routes } from "../../types/Enums";
@@ -12,8 +12,12 @@ import { supabase } from "@/src/services/supabase/supabase";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useModal } from "../contexts/ModalContext";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function LoginScreen () : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
@@ -160,7 +164,7 @@ export default function LoginScreen () : React.JSX.Element {
                 onPress={navigateToResetPassword}
                 marginTop={0}
                 alignSelf="flex-end"
-                textColor={Colors.light.primaryColor}
+                textColor={colors.primaryColor}
                 marginBottom={0}
                 disabled={isLoading}
             />
@@ -172,7 +176,7 @@ export default function LoginScreen () : React.JSX.Element {
                 textInputRef={confirmPasswordTextInputRef}
             /> */}
             {isLoading && (
-                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                    <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}
             <PrimaryButton 
                 labelText={t("auth.login_label")} 
@@ -190,9 +194,9 @@ export default function LoginScreen () : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.primaryBackground,
         flex: 1
 
     },

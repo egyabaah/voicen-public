@@ -3,7 +3,9 @@ import { useTranslation } from "react-i18next";
 import { Pressable, StyleSheet, Text, View } from "react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from '@/src/contexts/ThemeContext';
 import { FontStyles, Margins } from "../ui/styles/styles";
 import BaseDialogModal from "./BaseDialogModal";
 import { TAlertDialogProps } from "@/src/types/props";
@@ -20,6 +22,8 @@ export default function DefaultAlertDialog({
     onConfirm,
     onCancel
 }: TAlertDialogProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
 
     function handleConfirm() {
@@ -54,8 +58,8 @@ export default function DefaultAlertDialog({
                             marginTop={0}
                             marginRight={"auto"}
                             marginBottom={0}
-                            textColor={Colors.light.primaryColor}
-                            borderColor={Colors.light.primaryColor}
+                            textColor={colors.primaryColor}
+                            borderColor={colors.primaryColor}
                             width={120}
 
                         />
@@ -75,9 +79,9 @@ export default function DefaultAlertDialog({
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         width: 300,
         minHeight: 150,
         margin: "auto",
@@ -85,9 +89,9 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         padding: 24,
         borderRadius: 28,
-        borderColor: Colors.general.white,
+        borderColor: colors.cardBackground,
         elevation: 2,
-        shadowColor: Colors.general.white,
+        shadowColor: colors.cardBackground,
         justifyContent: "center"
     },
     content: {
@@ -97,14 +101,14 @@ const styles = StyleSheet.create({
     titleText: {
         fontFamily: FontStyles.title.fontName,
         fontSize: 16,
-        color: Colors.light.activeTabLabel,
+        color: colors.activeTabLabel,
         // marginBottom: 12,
     },
     messageText: {
         fontFamily: FontStyles.subtitle.fontName,
         fontSize: 16,
         // color: Colors.light.text,
-        color: Colors.light.mainText,
+        color: colors.mainText,
         // lineHeight: 22,
     },
     buttonsView: {
@@ -117,7 +121,7 @@ const styles = StyleSheet.create({
     },
     titleTextView: {
         borderBottomWidth: 1, 
-        borderBottomColor: Colors.light.primaryColor,
+        borderBottomColor: colors.primaryColor,
         marginBottom: Margins.l
     }
 });

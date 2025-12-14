@@ -2,9 +2,11 @@ import React from 'react';
 import { View, StyleSheet, TouchableOpacity, Text, ScrollView } from 'react-native';
 import { Image } from 'expo-image';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import Colors from '../../ui/colors';
+import Colors, { TColorObject } from '../../ui/colors';
 import { FontStyles } from '../../ui/styles/styles';
 import { PreviewViewProps } from '../../../types/props';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 const PreviewView: React.FC<PreviewViewProps> = ({
     scannedImages,
@@ -14,6 +16,8 @@ const PreviewView: React.FC<PreviewViewProps> = ({
     onCropImage,
     onRemoveImage,
 }) => {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     return (
         <View style={styles.container}>
             <ScrollView style={styles.previewContainer}>
@@ -46,15 +50,15 @@ const PreviewView: React.FC<PreviewViewProps> = ({
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     previewContainer: {
         flex: 1,
         // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
 
     },
     previewGrid: {

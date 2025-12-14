@@ -6,8 +6,11 @@ import { ActivityIndicator, ColorValue, Modal, Pressable, StyleSheet, Text, Text
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 import Colors, { NotesColors } from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { FontStyles } from "../ui/styles/styles";
 import ColorSwatch from "../views/ColorSwatch";
 import { useTranslation } from "react-i18next";
@@ -16,6 +19,9 @@ import BaseDialogModal from "./BaseDialogModal";
 
 
 export default function AddNoteModal({visible, changeVisibility, note, onDismissModal}: TAddNoteModalProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const GeneralStyles = useGeneralStyles();
+    const { colors } = useTheme();
     const {t} = useTranslation();
 
     // const [modalVisible, setModalVisible] = useState(true);
@@ -103,7 +109,7 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                             marginRight={"auto"}
                             // alignSelf="flex-end"
                             marginBottom={0}
-                            textColor={Colors.light.primaryColor}
+                            textColor={colors.primaryColor}
                         />
                         <PrimaryButton
                             labelText={t("modal.save_text")}
@@ -116,20 +122,20 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                 :
                 <View style={{width: "100%", height: "100%", justifyContent: "center"}}>
 
-                    <ActivityIndicator size={"large"} color={Colors.light.primaryColor}/>
+                    <ActivityIndicator size={"large"} color={colors.primaryColor}/>
                 </View>
             }
         </BaseDialogModal>
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         backgroundColor: "#00000099",
         width: "100%",
     },
     mainView: {
-        backgroundColor: Colors.general.white, 
+        backgroundColor: colors.cardBackground, 
         // minWidth: 300, 
         // width: "100%",
         // maxWidth: 500, 
@@ -140,9 +146,9 @@ const styles = StyleSheet.create({
         alignSelf: "center", 
         padding: 24,
         borderRadius: 28,
-        borderColor: Colors.general.white,
+        borderColor: colors.cardBackground,
         elevation: 2,
-        shadowColor: Colors.general.white,
+        shadowColor: colors.cardBackground,
         // flexGrow: 1,
     },
     titleText: {
@@ -154,12 +160,12 @@ const styles = StyleSheet.create({
     noteTitleText: {
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.activeTabLabel
+        color: colors.activeTabLabel
     },
     textInput: {
         // width: "100%",
         height: 50,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         borderRadius: 10,
         padding: 10,
         // flexShrink: 1,
@@ -179,9 +185,11 @@ const styles = StyleSheet.create({
     inputText: {
         fontFamily: FontStyles.inputText.fontName,
         fontSize: 15,
+        color: colors.titleText
     },
     placeholder: {
         fontFamily: FontStyles.placeholder.fontName,
         fontSize: FontStyles.placeholder.fontSize,
+        // color: colors.placeholderColor
     },
 })

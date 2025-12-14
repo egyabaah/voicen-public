@@ -1,19 +1,21 @@
 import React, { useMemo } from "react";
 import { StyleSheet, Text, View } from "react-native";
-import BottomSheetButton from "../buttons/BottomSheetButton";
-import Colors from "../ui/colors";
-import { SvgXml } from "react-native-svg";
-import { Flags } from "../others/flags";
+import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import PressableIcon from "../buttons/PressableIcon";
 import FlagSvg from "../utils/FlagSvg";
 import { SELECTED_VOICE_STORAGE_KEY } from "../others/constants";
 import storage from "@/src/data/rnmmkv/storage";
 import { TCurrentlySelectedVoiceObject, TVoiceObject } from "@/src/types/types";
 import { useMMKVString } from "react-native-mmkv";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function BSCurrentlySelectedVoice() : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
@@ -30,7 +32,7 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
                         <PressableIcon 
                             // pressableStyle={styles.playPressable}
                             iconName="play-circle"
-                            iconColor={Colors.light.primaryColor}
+                            iconColor={colors.primaryColor}
                             iconSize={30}
                         />
                         <View style={styles.imageView} >
@@ -48,11 +50,11 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     currentlyPlayingVoice: {
         flexDirection: "row", 
         alignItems: "center",
-        backgroundColor: Colors.light.secondaryBackground,
+        backgroundColor: colors.secondaryBackground,
         marginTop: "auto",
         paddingHorizontal: 20,
         height: 50,

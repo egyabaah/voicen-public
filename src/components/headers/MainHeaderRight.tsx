@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import Colors from '../ui/colors';
+import { TColorObject } from '../ui/colors';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 import SearchCircleIcon from '../icons/SearchCircleIcon';
 import { THeaderRightProps } from '../../types/props';
 import { Margins } from '../ui/styles/styles';
@@ -12,6 +14,9 @@ import { useUser } from '../contexts/UserContext';
 export default function MainHeaderRight(
     props: THeaderRightProps,
 ): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    
     const { isPremium, presentPaywall, fetchPremiumStatus, isNew } = useUser();
     const [isSearchIconPressedIn, setIsSearchIconPressedIn] = useState(false);
     const [isPremiumIconPressedIn, setIsPremiumIconPressedIn] = useState(false);
@@ -35,13 +40,14 @@ export default function MainHeaderRight(
         await presentPaywall();
         await fetchPremiumStatus();
     }
+
     return (
         <View style={styles.rightView}>
             {props.shouldShowSearchIcon && !props.shouldShowSearchMenu ? (
                 <PressableIcon 
                     iconName="search"
                     iconSize={30}
-                    iconColor={Colors.light.primaryColor}
+                    iconColor={colors.primaryColor}
                     iconComponent={<SearchCircleIcon />}
                     pressableStyle={styles.iconPressable}
                     onPress={props.onPressSearchIcon}
@@ -50,7 +56,7 @@ export default function MainHeaderRight(
             {!isPremium && (<PressableIcon 
                 iconName="crown-circle" 
                 // iconColor={Colors.light.primaryColor} 
-                iconColor={Colors.general.gold} 
+                iconColor={colors.gold} 
                 iconSize={30} 
                 materialCommunity={true}
                 pressableStyle={styles.iconPressable}
@@ -59,7 +65,7 @@ export default function MainHeaderRight(
             />)}
             <PressableIcon 
                 iconName="account-circle-outline" 
-                iconColor={Colors.light.primaryColor} 
+                iconColor={colors.primaryColor} 
                 iconSize={30} 
                 materialCommunity={true}
                 pressableStyle={styles.iconPressable}
@@ -71,7 +77,7 @@ export default function MainHeaderRight(
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     rightView: {
         // flex: "fl"
         // alignSelf: "flex-end"

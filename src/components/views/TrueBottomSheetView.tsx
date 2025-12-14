@@ -2,13 +2,15 @@ import { useRef, useState } from "react";
 import { PresentEvent, SizeChangeEvent, TrueSheet } from "@lodev09/react-native-true-sheet";
 import { Platform, ScrollView, StyleSheet, View } from "react-native";
 import { TBaseTrueBottomSheetProps } from "../../types/props";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PressableIcon from "../buttons/PressableIcon";
 import React from "react";
 import Animated from "react-native-reanimated";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 const AnimatedTrueSheet = Animated.createAnimatedComponent(TrueSheet)
 export default function TrueBottomSheetView({
@@ -24,6 +26,8 @@ export default function TrueBottomSheetView({
     onDismiss,
     onHeightChange
 }: TBaseTrueBottomSheetProps) : React.JSX.Element  {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const scrollViewRef = useRef<ScrollView>(null)
     const [isFullscreen, setIsFullscreen] = useState(false);
     const insets = useSafeAreaInsets();
@@ -84,7 +88,7 @@ export default function TrueBottomSheetView({
                     // backgroundColor: "pink",
                     // paddingBottom: bottomPadding
                 }}
-                backgroundColor={backgroundColor ? backgroundColor : Colors.light.primaryBackground}
+                backgroundColor={backgroundColor ? backgroundColor : colors.primaryBackground}
                 onSizeChange={handleSizeChange}
                 onDismiss={handleDismiss}
                 onPresent={handlePresent}
@@ -93,8 +97,8 @@ export default function TrueBottomSheetView({
                     
                     !isAndroid ? (<View style={{
                         height: bottomPadding, 
-                        backgroundColor: backgroundColor ? backgroundColor : Colors.light.primaryBackground,
-                        borderTopColor: Colors.general.inactiveBorder,
+                        backgroundColor: backgroundColor ? backgroundColor : colors.primaryBackground,
+                        borderTopColor: colors.inactiveBorder,
                         borderTopWidth: 1,
                     }}/>) : undefined
                 }
@@ -103,7 +107,7 @@ export default function TrueBottomSheetView({
                     <View style={{
                         width: "100%", 
                         height: "100%", 
-                        backgroundColor: backgroundColor ?? Colors.light.primaryBackground,
+                        backgroundColor: backgroundColor ?? colors.primaryBackground,
                         borderTopLeftRadius: 12,
                         borderTopRightRadius: 12,
                         // backgroundColor: "green",
@@ -136,9 +140,9 @@ export default function TrueBottomSheetView({
                                     <View style={{
                                         paddingTop: isFullscreen ? Margins.zero : Margins.xl,
                                         justifyContent: "center",
-                                        backgroundColor: Colors.general.white,
+                                        backgroundColor: colors.cardBackground,
                                         borderBottomWidth: 1,
-                                        borderBottomColor: Colors.general.inactiveBorder,
+                                        borderBottomColor: colors.inactiveBorder,
                                         zIndex: 4
                                     }}>
                                         {topComponent}
@@ -150,7 +154,7 @@ export default function TrueBottomSheetView({
                                 nestedScrollEnabled
                                 style={[
                                     {
-                                        backgroundColor: backgroundColor ?? Colors.light.primaryBackground,
+                                        backgroundColor: backgroundColor ?? colors.primaryBackground,
                                         width: "100%",
                                         flexGrow: 1,
                                         overflow: "hidden",
@@ -161,7 +165,7 @@ export default function TrueBottomSheetView({
                                         
                                     },
                                     isAndroid ? {
-                                        borderBottomColor: Colors.general.inactiveBorder,
+                                        borderBottomColor: colors.inactiveBorder,
                                         borderBottomWidth: 1,
                                     } : undefined
                                 ]}
@@ -187,7 +191,7 @@ export default function TrueBottomSheetView({
                                     <PressableIcon 
                                         iconName={"close"} 
                                         iconSize={20}
-                                        iconColor={"black"} 
+                                        iconColor={colors.normalIcon} 
                                         pressableStyle={styles.closePressable}
                                         onPress={dismissModal}
                                         hitSlop={20}
@@ -199,9 +203,9 @@ export default function TrueBottomSheetView({
                                 <View style={{
                                     paddingTop: isFullscreen ? Margins.zero : Margins.xl,
                                     justifyContent: "center",
-                                    backgroundColor: Colors.general.white,
+                                    backgroundColor: colors.cardBackground,
                                     borderBottomWidth: 1,
-                                    borderBottomColor: Colors.general.inactiveBorder,
+                                    borderBottomColor: colors.inactiveBorder,
                                     zIndex: 1
                                 }}>
                                     {topComponent}
@@ -222,12 +226,12 @@ export default function TrueBottomSheetView({
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     closeView: {
         // marginTop: 10,
         height: 40,
         width: "100%",
-        backgroundColor: "white",
+        backgroundColor: colors.cardBackground,
         zIndex: 4,
     },
     closePressable: {

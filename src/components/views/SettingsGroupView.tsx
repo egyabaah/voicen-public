@@ -2,11 +2,15 @@ import { View, Text, StyleSheet } from "react-native";
 import SettingListItem from "../list-items/SettingListItem";
 import { FontStyles } from "../ui/styles/styles";
 import { Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import Colors, { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { TSettingsGroupView } from "@/src/types/props";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+
 
 export default function SettingsGroupView({title, children}: TSettingsGroupView) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const GeneralStyles = useGeneralStyles();
     return (
         <View>
             <View style={styles.titleView}>
@@ -22,9 +26,9 @@ export default function SettingsGroupView({title, children}: TSettingsGroupView)
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     mainView: {
         flex: 1
@@ -40,14 +44,14 @@ const styles = StyleSheet.create({
         marginLeft: Margins.xl,
         fontFamily: FontStyles.subheader.fontName,
         fontSize: 12,
-        color: Colors.light.subtitleText
+        color: colors.subtitleText
     },
     listItemView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         marginHorizontal: Margins.m,
         overflow: "hidden",
         borderRadius: 12,
-        // borderBottomColor: Colors.general.listBottomDivider,
+        // borderBottomColor: colors.listBottomDivider,
         // borderBottomWidth: 0.5
     }
 })  

@@ -1,7 +1,8 @@
 import React from "react";
 import { MaterialIcons } from "@expo/vector-icons";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { ColorValue, Platform, StyleProp, TextStyle, ViewStyle } from "react-native";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 type TMaterialIconProps ={
     name: keyof typeof MaterialIcons.glyphMap,
@@ -12,11 +13,11 @@ type TMaterialIconProps ={
 }
 
 export default function MaterialIcon(props: TMaterialIconProps): React.JSX.Element {
+    const { colors } = useTheme();
     return (
-        // <F
         <MaterialIcons
             name={Platform.OS === 'ios' ? (props.iosName ? props.iosName : props.name) : props.name}
-            color={props.iconColor ? props.iconColor : Colors.general.white}
+            color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
             // solid={props.light ? false : true}

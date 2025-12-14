@@ -1,10 +1,10 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import HomeScreen2 from '../screens/home2';
+// import HomeScreen2 from '../screens/home2';s
 import HomeScreen from '../screens/HomeScreen';
 import MaterialIcon from '../icons/DefMaterialIcon';
 import MaterialCommunityIcon from '../icons/DefMaterialCommunityIcon';
 import MainHeader from '../headers/MainHeader';
-import Colors from '../ui/colors';
+import { TColorObject } from '../ui/colors';
 import { StyleSheet, Text, View } from 'react-native';
 // import TextScreen from '../screens/TextScreen';
 import AddScreen from '../screens/AddScreen';
@@ -14,6 +14,8 @@ import NotesScreen from '../screens/NotesScreen';
 import { add_screen_title, library_screen_title, notes_screen_title } from '../others/strings';
 import { Margins } from '../ui/styles/styles';
 import PDFViewerScreen from '../screens/PDFViewerScreen';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 
 
@@ -21,11 +23,12 @@ const Tab = createBottomTabNavigator<TRootBottomTabParamList>();
 
 
 function TabBarIcon (props: TTabIconProps){
+    const { colors } = useTheme();
     return (
         <View style={styles.iconView}>
             <MaterialCommunityIcon 
                 name={props.focused ? props.activeName : props.inactiveName || props.activeName} 
-                iconColor={props.focused? Colors.light.primaryColor : Colors.light.inactiveTabLabel}
+                iconColor={props.focused? colors.primaryColor : colors.inactiveTabLabel}
                 style={props.focused? styles.iconFocused : null}
                 size={24}
             />
@@ -33,21 +36,24 @@ function TabBarIcon (props: TTabIconProps){
     )
 }
 
-const TabBarLabel = (props: TTabLabelProps) => (
-    <Text style={{
-        // fontWeight: props.focused? "bold" : "normal",
-        fontFamily: props.focused ?  "Poppins-SemiBold" : "Poppins-Regular",
-        // fontFamily: "Poppins-SemiBold",
-        fontSize: props.focused ? 13 : 14,
-        color: props.focused ? Colors.light.activeTabLabel : Colors.light.inactiveTabLabel,
-        marginBottom: Margins.zero,
-        padding: 0
-        // color: props.focused ? "#111111" : "#8E8E8F"
-    }}>
-        {props.label}
-    </Text>
-    // 8E8E8F
-)
+const TabBarLabel = (props: TTabLabelProps) => {
+    const { colors } = useTheme();
+    return (
+        <Text style={{
+            // fontWeight: props.focused? "bold" : "normal",
+            fontFamily: props.focused ?  "Poppins-SemiBold" : "Poppins-Regular",
+            // fontFamily: "Poppins-SemiBold",
+            fontSize: props.focused ? 13 : 14,
+            color: props.focused ? colors.activeTabLabel : colors.inactiveTabLabel,
+            marginBottom: Margins.zero,
+            padding: 0
+            // color: props.focused ? "#111111" : "#8E8E8F"
+        }}>
+            {props.label}
+        </Text>
+        // 8E8E8F
+    )
+}
 
 export default function MainBottomTab(): React.JSX.Element {
     
@@ -102,7 +108,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Text"}))
                 }} 
             /> */}
-            <Tab.Screen 
+            {/* <Tab.Screen 
                 name="Text" 
                 component={PDFViewerScreen}
                 options={{
@@ -112,7 +118,7 @@ export default function MainBottomTab(): React.JSX.Element {
                     // tabBarIcon: (props) => {return <MaterialCommunityIcon name="text-box-outline" iconColor={"black"}/>},
                     tabBarLabel: (props) => (TabBarLabel({...props, label: "Text"}))
                 }} 
-            />
+            /> */}
             
             <Tab.Screen 
                 name="Library" 

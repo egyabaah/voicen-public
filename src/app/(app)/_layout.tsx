@@ -16,8 +16,12 @@ import { useSelector } from "react-redux";
 import { HeaderBackButton } from "@react-navigation/elements";
 import { UserProvider } from "@/src/components/contexts/UserContext";
 import TtsErrorAlertHandler from "@/src/components/utils/TtsErrorAlertHandler";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function AppLayout() {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const session = useSelector((state: RootState) => state.auth.session);
     // const { t } = useTranslation();
 
@@ -29,10 +33,12 @@ export default function AppLayout() {
 
 
     const NavigateToHomeBackButton = () => {
-        return <HeaderBackButton onPress={()=>{
-                // router.replace(Routes.HOME);
-                router.dismissTo(Routes.HOME);
-        }}/>
+        return <HeaderBackButton 
+                onPress={()=>{
+                        // router.replace(Routes.HOME);
+                        router.dismissTo(Routes.HOME);
+                }}
+                tintColor={colors.normalIcon} />
     }
 
 
@@ -46,7 +52,10 @@ export default function AppLayout() {
                         <SyncProvider>
                             <Stack 
                                 initialRouteName="(tabs)"
-                                screenOptions={{ animation: "slide_from_right" }}
+                                screenOptions={{ 
+                                    animation: "slide_from_right",
+                                    headerStyle: styles.headerStyle,
+                                }}
                             >
                                 <Stack.Screen 
                                     name="(tabs)" 
@@ -102,10 +111,10 @@ export default function AppLayout() {
                                         headerShown: true, 
                                         headerTitle: "Settings", 
                                         headerBackTitle: "Back",
-                                        headerStyle: {
-                                            // backgroundColor: "red",
+                                        // headerStyle: {
+                                        //     // backgroundColor: "red",
                                             
-                                        },
+                                        // },
                                         headerTitleStyle: {
                                             fontSize: 20,
                                             fontFamily: FontStyles.title.fontName,
@@ -125,7 +134,7 @@ export default function AppLayout() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     titleView: {
         marginLeft: Margins.xl,
         marginTop: "auto",
@@ -134,9 +143,13 @@ const styles = StyleSheet.create({
     titleText: {
         fontSize: 22,
         fontFamily: FontStyles.title.fontName,
-        color: Colors.light.primaryColor,
+        color: colors.primaryColor,
         textAlignVertical: "center",
         marginTop: "auto",
         marginBottom: "auto"
+    },
+    headerStyle: {
+        backgroundColor: colors.cardBackground,
+        // height: 56
     }
 })

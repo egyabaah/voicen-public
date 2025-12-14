@@ -1,17 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, View, Animated } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
-// import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-// import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { useIsFocused } from "@react-navigation/native";
 import { TProgressBarProps } from "@/src/types/props";
 import useDatabaseItem from "@/src/hooks/useDatabaseItem";
 import Book from "@/src/data/wmdb/models/Book";
 import { TableNames } from "@/src/data/wmdb/enums/TableNames";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     // const progressValue = useSharedValue(0)
     const progressValueAnim = useRef(new Animated.Value(0)).current;
     // const progressText = useSharedValue("0%")
@@ -84,10 +84,10 @@ export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Ele
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     progressBackground: {
         height: 4,
-        backgroundColor: Colors.light.activeTabIconBackground,
+        backgroundColor: colors.activeTabIconBackground,
         minWidth: "70%",
         borderRadius: 12,
         overflow: "hidden",
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     progressView: {
         // width: "0%",
         borderRadius: 12,
-        backgroundColor: Colors.light.primaryColor,
+        backgroundColor: colors.primaryColor,
         // backgroundColor: "honeydew",
         // position: "absolute",
         // top: 0,
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
     progressText: {
         marginLeft: Margins.m,
         fontFamily: FontStyles.subheader.fontName,
-        color: Colors.light.primaryColor,
+        color: colors.primaryColor,
         fontSize: FontStyles.subtitle.fontSize,
         padding: 0,
         // backgroundColor: "red",

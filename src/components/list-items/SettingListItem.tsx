@@ -3,15 +3,20 @@ import { Pressable, StyleSheet, Text, View } from "react-native";
 import { TSettingListItemProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import MaterialIcon from "../icons/DefMaterialIcon";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from '@/src/contexts/ThemeContext';
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 
-export default function SettingListItem(props : TSettingListItemProps): React.JSX.Element {
+export default function SettingListItem(props: TSettingListItemProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -36,32 +41,32 @@ export default function SettingListItem(props : TSettingListItemProps): React.JS
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 {/* {props.isFirstItem ? null : <Divider/>} */}
                 <View style={styles.listItemView}>
                     <View style={styles.imageView}>
                         { props.iconType === "MaterialIcons" ?
-                            <MaterialIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || Colors.light.iconInactiveTint}/>
+                            <MaterialIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
                             :
-                            <MaterialCommunityIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || Colors.light.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
                         }
                     </View>
                     <View style={styles.textView}>
-                        <Text style={[GeneralStyles.titleText, {color: props.color}]} numberOfLines={1}>{props.name}</Text>
+                        <Text style={[GeneralStyles.titleText, {color: props.color?? colors.titleText}]} numberOfLines={1}>{props.name}</Text>
                     </View>
 
                     <View style={styles.arrowView}>
 
                         {!props.dropDownLabel?
-                            <MaterialCommunityIcon name={"arrow-right"} size={25} style={styles.documentIcon} iconColor={Colors.light.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={"arrow-right"} size={25} style={styles.documentIcon} iconColor={colors.iconInactiveTint}/>
                         :
                             <>
                                 <Text style={[GeneralStyles.subtitleText]}>{props.dropDownLabel}</Text>
                                 <MaterialIcon
                                     name={"arrow-drop-down"}
-                                    iconColor={Colors.light.iconInactiveTint}
+                                    iconColor={colors.iconInactiveTint}
                                     size={25}
                                     style={[styles.documentIcon]}
                                 />
@@ -75,11 +80,11 @@ export default function SettingListItem(props : TSettingListItemProps): React.JS
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: "100%",
         height: 56,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         overflow: "hidden"
     },
     pressable: {

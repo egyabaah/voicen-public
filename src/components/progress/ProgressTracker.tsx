@@ -1,8 +1,10 @@
 import React from "react";
 import { View, Text, StyleSheet } from "react-native";
 import * as Progress from 'react-native-progress';
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import MaterialIcon from "../icons/DefMaterialIcon";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 interface ProgressTrackerProps {
     progress: number;
     status: 'idle' | 'loading' | 'success' | 'error';
@@ -23,6 +25,8 @@ export default function ProgressTracker ({
     onComplete,
     onError
 }: ProgressTrackerProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const getStatusIcon = () => {
         switch(status) {
             case 'loading': return 'sync';
@@ -44,7 +48,7 @@ export default function ProgressTracker ({
             <Progress.Bar 
                 progress={progress} 
                 width={60}
-                color={Colors.light.primaryColor as string}
+                color={colors.primaryColor as string}
                 animated={true}
             />
             {/* {showPercentage && (
@@ -56,7 +60,7 @@ export default function ProgressTracker ({
     )
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     progressContainer: {
 
     },

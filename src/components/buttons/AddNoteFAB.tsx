@@ -1,11 +1,13 @@
 import React from "react";
 import SmallFAB from "./SmallFAB";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { StyleSheet } from "react-native";
 import { Margins } from "../ui/styles/styles";
 import { TAddNoteFABProps } from "@/src/types/props";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function AddNoteFAB(props: TAddNoteFABProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     return(
         <SmallFAB 
             iconName="note-plus-outline" 
@@ -18,7 +20,7 @@ export default function AddNoteFAB(props: TAddNoteFABProps): React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     pressable: {
         marginBottom: Margins.l,
     }

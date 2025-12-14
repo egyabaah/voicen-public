@@ -6,13 +6,15 @@ import { useTranslation } from "react-i18next";
 import { Alert, Platform, ScrollView, StyleSheet, View } from "react-native";
 import SingleItemCard from "../cards/SingleItemCard";
 import { useSync } from "../contexts/SyncContext";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { createDefaultBook } from "../utils/bookUtils";
 import { useModal } from "../contexts/ModalContext";
 import AddWebPageDialog from "../modals/AddWebPageDialog";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 
 export default function AddScreen() : React.JSX.Element{
+  const styles = useThemedStyles(makeStyles);
   const { filePath } = useLocalSearchParams(); // Get filePath param
 
   const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
@@ -154,9 +156,9 @@ export default function AddScreen() : React.JSX.Element{
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     mainView: {
         flex: 1

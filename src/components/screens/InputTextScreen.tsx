@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { StyleSheet, View, TextInput, useWindowDimensions, Keyboard} from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PrimaryButton from "../buttons/PrimaryButton";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
@@ -12,8 +12,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { createDefaultBook } from "../utils/bookUtils";
 import { useSync } from "../contexts/SyncContext";
 import { useModal } from "../contexts/ModalContext";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function InputTextScreen(): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { initialText } = useLocalSearchParams(); // Get filePath param
 
     const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
@@ -151,10 +155,10 @@ export default function InputTextScreen(): React.JSX.Element {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         flex: 1,
-        backgroundColor: Colors.light.secondaryBackground
+        backgroundColor: colors.secondaryBackground
     },
     scrollContentContainer: {
         // flexGrow: 1, // Important for filling the screen
@@ -168,13 +172,14 @@ const styles = StyleSheet.create({
         paddingVertical: Margins.l,
         paddingHorizontal: 10,
         flex: 1,
+        color: colors.titleText,
     },
     buttonView: {
         marginTop: 'auto',
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         paddingHorizontal: 12,
         paddingVertical: 8,
-        borderTopColor: Colors.general.inactiveBorder,
+        borderTopColor: colors.inactiveBorder,
         borderTopWidth: 1,
         // marginBottom: Margins.l,
         // flex: 1

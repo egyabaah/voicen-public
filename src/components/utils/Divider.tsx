@@ -1,16 +1,18 @@
 import React from "react"
 import { View, StyleSheet } from "react-native"
-import Colors from "../ui/colors"
+import Colors, { TColorObject } from "../ui/colors"
+import { useThemedStyles } from "@/src/hooks/useThemedStyles"
 
 export default function Divider() : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     return (
         <View style={styles.divider}></View>
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     divider: {
-        borderBottomColor: Colors.light.primaryBackground,
+        borderBottomColor: colors.primaryBackground,
         borderBottomWidth: 2,
         width: "100%",
         // marginHorizontal: 10,

@@ -3,7 +3,7 @@ import { View, StyleSheet, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useModal } from '../contexts/ModalContext';
 import { router } from 'expo-router';
-import Colors from '../ui/colors';
+import { TColorObject } from '../ui/colors';
 import { ScannedImage, ScannedImageSource } from '../../types/props';
 import PreviewView from '../views/camera/PreviewView';
 import PreviewParallaxView from '../views/camera/PreviewParallaxView';
@@ -24,8 +24,12 @@ import { createDefaultBook } from '../utils/bookUtils';
 import FileService from "@/src/services/io/FileService";
 import { DocumentSourceType } from "@/src/types/mimeTypes";
 import { useSync } from '../contexts/SyncContext';
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 const ScannerPreviewScreen: React.FC = () => {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const { showLoading, hideLoading, showAlert } = useModal();
     const { enqueueFileUpload } = useSync();
@@ -70,11 +74,11 @@ const ScannerPreviewScreen: React.FC = () => {
                 path: image.uri,
                 mediaType: 'photo',
                 cropperToolbarTitle: t('scan.crop_image'),
-                cropperToolbarColor: Colors.general.white.toString(),
-                cropperTintColor: Colors.light.primaryColor.toString(),
+                cropperToolbarColor: colors.cardBackground.toString(),
+                cropperTintColor: colors.primaryColor.toString(),
                 // cropperStatusBarColor: Colors.general.white.toString(),
-                cropperActiveWidgetColor: Colors.light.primaryColor.toString(),
-                cropperToolbarWidgetColor: Colors.light.primaryColor.toString(),
+                cropperActiveWidgetColor: colors.primaryColor.toString(),
+                cropperToolbarWidgetColor: colors.primaryColor.toString(),
                 // hideBottomControls: true,
                 cropperCancelText: t('general.cancel_text'),
                 cropperChooseText: t('general.done_text'),
@@ -234,20 +238,20 @@ const ScannerPreviewScreen: React.FC = () => {
                         style={styles.controlButton}
                         onPress={handleCameraMode}
                     >
-                        <MaterialCommunityIcons name="image-plus" size={24} color={Colors.light.primaryColor} />
+                        <MaterialCommunityIcons name="image-plus" size={24} color={colors.primaryColor} />
                     </TouchableOpacity>
                     {!isGridView && (<>
                             <TouchableOpacity
                                 style={styles.controlButton}
                                 onPress={handleParallaxCrop}
                             >
-                                <MaterialCommunityIcons name="crop" size={24} color={Colors.light.primaryColor} />
+                                <MaterialCommunityIcons name="crop" size={24} color={colors.primaryColor} />
                             </TouchableOpacity>
                             <TouchableOpacity
                                 style={styles.controlButton}
                                 onPress={handleParallaxRemove}
                             >
-                                <MaterialCommunityIcons name="delete" size={24} color={Colors.light.primaryColor} />
+                                <MaterialCommunityIcons name="delete" size={24} color={colors.primaryColor} />
                             </TouchableOpacity>
                         </>
                     )}
@@ -258,7 +262,7 @@ const ScannerPreviewScreen: React.FC = () => {
                         <MaterialCommunityIcons 
                             name={isGridView ? "view-carousel" : "grid"} 
                             size={24} 
-                            color={Colors.light.primaryColor} 
+                            color={colors.primaryColor} 
                         />
                     </TouchableOpacity>
                 </View>
@@ -276,13 +280,13 @@ const ScannerPreviewScreen: React.FC = () => {
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
         // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.primaryBackground,
         borderTopWidth: 1,
-        borderTopColor: Colors.general.inactiveBorder,
+        borderTopColor: colors.inactiveBorder,
     },
     viewToggle: {
         position: 'absolute',
@@ -306,8 +310,8 @@ const styles = StyleSheet.create({
         padding: 20,
         paddingTop: 0,
         // backgroundColor: Colors.light.primaryBackground,
-        backgroundColor: Colors.general.white,
-        borderTopColor: Colors.general.inactiveBorder,
+        backgroundColor: colors.cardBackground,
+        borderTopColor: colors.inactiveBorder,
         borderTopWidth: 1,
     },
     controlBar: {
@@ -319,7 +323,7 @@ const styles = StyleSheet.create({
         // borderTopWidth: 1,
         // borderTopColor: Colors.general.inactiveBorder,
         borderBottomWidth: 1,
-        borderBottomColor: Colors.general.inactiveBorder,
+        borderBottomColor: colors.inactiveBorder,
     },
     controlButton: {
         padding: 10,

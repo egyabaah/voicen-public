@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { Alert, Dimensions, ImageBackground, KeyboardAvoidingView, Platform, SafeAreaView, ScrollView, StyleSheet, Text, TextInput } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import { AuthFieldNames } from "../../types/Enums";
 import IntroText from "../forms/IntroText";
@@ -10,8 +10,12 @@ import { supabase } from "@/src/services/supabase/supabase";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTranslation } from "react-i18next";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function ForgotPasswordScreen () : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const safeAreaInsets = useSafeAreaInsets();
     const [scrollViewHeight, setScrollViewHeight] = useState(Dimensions.get('window').height)
@@ -92,7 +96,7 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     imageContainer:{
         // width: "100%",
         // height: "100%"
@@ -106,7 +110,7 @@ const styles = StyleSheet.create({
         // bottom: 0
     },
     scrollView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.primaryBackground,
         // backgroundColor: "transparent",
         // backgroundColor: "#dee4e9",
         flex: 1

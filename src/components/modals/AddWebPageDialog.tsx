@@ -4,12 +4,16 @@ import { useTranslation } from "react-i18next";
 import { Alert, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
 import PrimaryButton from "../buttons/PrimaryButton";
 import TextButton from "../buttons/TextButton";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from '@/src/contexts/ThemeContext';
 import { FontStyles } from "../ui/styles/styles";
 import BaseDialogModal from "./BaseDialogModal";
 
 
 export default function AddWebPageDialog({visible, changeVisibility, onDismissModal, onOpen}: TAddWebPageDialogProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const {t} = useTranslation();
 
     // const [modalVisible, setModalVisible] = useState(true);
@@ -69,7 +73,7 @@ export default function AddWebPageDialog({visible, changeVisibility, onDismissMo
                         marginTop={0}
                         marginRight={"auto"}
                         marginBottom={0}
-                        textColor={Colors.light.primaryColor}
+                        textColor={colors.primaryColor}
                     />
                     <PrimaryButton
                         labelText={t("general.continue_text").toUpperCase()}
@@ -83,13 +87,13 @@ export default function AddWebPageDialog({visible, changeVisibility, onDismissMo
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         backgroundColor: "#00000099",
         width: "100%",
     },
     mainView: {
-        backgroundColor: Colors.general.white, 
+        backgroundColor: colors.cardBackground, 
         // minWidth: 300, 
         // width: "100%",
         // maxWidth: 500, 
@@ -100,9 +104,9 @@ const styles = StyleSheet.create({
         alignSelf: "center", 
         padding: 24,
         borderRadius: 28,
-        borderColor: Colors.general.white,
+        borderColor: colors.cardBackground,
         elevation: 2,
-        shadowColor: Colors.general.white,
+        shadowColor: colors.cardBackground,
         // flexGrow: 1,
     },
     title: {
@@ -111,12 +115,12 @@ const styles = StyleSheet.create({
     titleText: {
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.activeTabLabel
+        color: colors.activeTabLabel
     },
     textInput: {
         // width: "100%",
         height: 50,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         borderRadius: 10,
         padding: 10,
         // flexShrink: 1,
@@ -136,6 +140,7 @@ const styles = StyleSheet.create({
     inputText: {
         fontFamily: FontStyles.inputText.fontName,
         fontSize: 15,
+        color: colors.titleText
     },
     placeholder: {
         fontFamily: FontStyles.placeholder.fontName,

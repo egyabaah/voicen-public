@@ -8,13 +8,15 @@ import { FlashList } from "@shopify/flash-list";
 import React, { useCallback, useMemo, useRef, useState } from "react";
 import { StyleSheet, View } from "react-native";
 import NoteItemCard from "../cards/NoteItemCard";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { formatDate } from "./displayUtils";
 import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp/list";
 
 // const sampleData = [1, 2, 3, 4, 5, 6, 3, 5, 2, 2, 5]
 export default function NotesList() :  React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const allNotes = useDatabaseTable<Note>(TableNames.NOTES, [
         Q.where(NoteColumns.CREATED_AT, Q.notEq(null))
     ]);
@@ -67,7 +69,7 @@ export default function NotesList() :  React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     flashList: {
         // width: "100%",
     },
@@ -83,7 +85,7 @@ const styles = StyleSheet.create({
         marginLeft: Margins.xxl,
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.subtitleText
+        color: colors.subtitleText
     },
     moreTextPressable: {
         textAlign: "right",

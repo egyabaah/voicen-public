@@ -1,12 +1,16 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { TButtonProps } from "../../types/props";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import Animated from "react-native-reanimated";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function SecondaryButton(props: TButtonProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -39,7 +43,7 @@ export default function SecondaryButton(props: TButtonProps) : React.JSX.Element
                 disabled={props.disabled}
                 hitSlop={props.hitSlop}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={[
@@ -54,7 +58,7 @@ export default function SecondaryButton(props: TButtonProps) : React.JSX.Element
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: 150,
         height: 40,
@@ -62,17 +66,17 @@ const styles = StyleSheet.create({
         elevation: 1,
         overflow: "hidden",
         borderWidth: 1,
-        borderColor: Colors.light.primaryColor,
-        backgroundColor: Colors.general.white
+        borderColor: colors.primaryColor,
+        backgroundColor: colors.cardBackground
     },
     pressable: {
         width: "100%",
         height: "100%",
-        // backgroundColor: Colors.light.primaryColor,
+        // backgroundColor: colors.primaryColor,
         justifyContent: "center",
     },
     buttonText: {
-        color: Colors.general.black,
+        color: colors.titleText,
         textAlign: "center",
         textAlignVertical: "center",
         fontSize: FontStyles.button.fontSize,

@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Keyboard, useWindowDimensions, View, StyleSheet, TextInput, Pressable } from "react-native";
 import { KeyboardAwareScrollView, KeyboardAvoidingView } from "react-native-keyboard-controller";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import PrimaryButton from "../buttons/PrimaryButton";
 import { useTranslation } from "react-i18next";
@@ -25,10 +25,14 @@ import { createDefaultBook } from "../utils/bookUtils";
 import { router, useLocalSearchParams } from "expo-router";
 import { Routes } from "@/src/types/Enums";
 import { useSync } from "../contexts/SyncContext";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 const DEFAULT_URL = "https://google.com"
 
 export default function WebBrowserScreen() {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
     const { url: initialUrlParam } = useLocalSearchParams();
@@ -277,7 +281,7 @@ export default function WebBrowserScreen() {
                                 <PressableIcon
                                     iconName={"chevron-left"}
                                     iconSize={36}
-                                    iconColor={canGoBack ? "#333" : "#ccc"}
+                                    iconColor={canGoBack ? colors.titleText : colors.inactiveBorder}
                                     onPress={goBack}
                                     disabled={!canGoBack}
                                 />
@@ -286,7 +290,7 @@ export default function WebBrowserScreen() {
                                 <PressableIcon
                                     iconName={"chevron-right"}
                                     iconSize={36}
-                                    iconColor={canGoForward ? "#333" : "#ccc"}
+                                    iconColor={canGoForward ? colors.titleText : colors.inactiveBorder}
                                     onPress={goForward}
                                     disabled={!canGoForward}
                                 />
@@ -296,7 +300,7 @@ export default function WebBrowserScreen() {
                                 <PressableIcon
                                     iconName={loading ? "close" : "refresh"}
                                     iconSize={30}
-                                    iconColor={"#333"}
+                                    iconColor={colors.titleText}
                                     onPress={reload}
                                 />
                             </View>
@@ -310,7 +314,7 @@ export default function WebBrowserScreen() {
                                 onChangeText={setInputUrl}
                                 onSubmitEditing={handleUrlSubmit}
                                 placeholder="Search or enter address"
-                                placeholderTextColor="#999"
+                                placeholderTextColor={colors.inactiveTabLabel}
                                 returnKeyType="go"
                                 autoCapitalize="none"
                                 autoCorrect={false}
@@ -334,11 +338,11 @@ export default function WebBrowserScreen() {
     );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         flex: 1,
-        backgroundColor: Colors.light.primaryBackground,
-        borderTopColor: Colors.general.inactiveBorder,
+        backgroundColor: colors.primaryBackground,
+        borderTopColor: colors.inactiveBorder,
         borderTopWidth: 1,
     },
     contentContainer: {
@@ -352,8 +356,8 @@ const styles = StyleSheet.create({
     },
     bottomViewContainer: {
         marginTop: 'auto',
-        backgroundColor: Colors.general.white,
-        borderTopColor: Colors.general.inactiveBorder,
+        backgroundColor: colors.cardBackground,
+        borderTopColor: colors.inactiveBorder,
         borderTopWidth: 1,
         // height: 120,
         width: "100%"
@@ -402,18 +406,18 @@ const styles = StyleSheet.create({
     },
     urlBar: {
         height: 36,
-        backgroundColor: '#fff',
+        backgroundColor: colors.cardBackground,
         borderRadius: 18,
         paddingHorizontal: 16,
         fontSize: 14,
-        color: '#333',
+        color: colors.titleText,
         elevation: 1,
         shadowColor: '#000',
         shadowOffset: { width: 0, height: 1 },
         shadowOpacity: 0.1,
         shadowRadius: 2,
         borderWidth: 0.7,
-        borderColor: Colors.general.inactiveBorder,
+        borderColor: colors.inactiveBorder,
     },
     webview: {
         flex: 1,
@@ -428,7 +432,7 @@ const styles = StyleSheet.create({
     },
     progressBar: {
         height: '100%',
-        backgroundColor: Colors.light.primaryColor, // Pick your brand color
+        backgroundColor: colors.primaryColor, // Pick your brand color
         borderRadius: 2,
     },
 });

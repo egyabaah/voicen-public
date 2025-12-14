@@ -16,10 +16,14 @@ import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlatformPressable } from '@react-navigation/elements';
+import { TColorObject } from '@/src/components/ui/colors';
+import { useThemedStyles } from '@/src/hooks/useThemedStyles';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 export default function TabLayout() {
+  const styles = useThemedStyles(makeStyles);
+  const { colors } = useTheme();
   const insets = useSafeAreaInsets();
-  const colorScheme = useColorScheme();
   const { t } = useTranslation();
   const {fileMenuSheetRef, downloadSheetRef} = useSheet();
 
@@ -29,7 +33,7 @@ export default function TabLayout() {
       <Tabs
         screenOptions={{
           // tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
-          tabBarActiveTintColor: Colors.light.primaryColor.toString(),
+          tabBarActiveTintColor: colors.primaryColor.toString(),
           tabBarLabelStyle: styles.tabBarLabel,
           tabBarStyle: styles.tabBar,
           tabBarHideOnKeyboard: true,
@@ -111,11 +115,12 @@ export default function TabLayout() {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
   tabBarLabel: {
       fontSize: 12
   },
   tabBar: {
       height: 56,
+      backgroundColor: colors.cardBackground
   },
 })

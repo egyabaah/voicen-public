@@ -1,14 +1,17 @@
 import React, { useEffect, useRef, useState } from "react";
 import { StyleSheet, Text, View, Pressable, Animated, TextInput } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import PressableIcon from "../buttons/PressableIcon";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { TFormTextInputProps } from "../../types/props";
 import { LabelTextDirection } from "../../types/Enums";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 export default function FormTextInput(props: TFormTextInputProps): React.JSX.Element {
-
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const labelTextTranslateY = useRef(new Animated.Value(0)).current;
 
     const [labelTextOnTop, setLableTextOnTop] = useState(false);
@@ -57,7 +60,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
                     {
                         borderWidth: textInputFocused ? 2 : 1,
                         borderColor: textInputFocused ? 
-                        props.borderColor ?? Colors.light.primaryColor : props.borderColor ?? Colors.general.listBottomDivider
+                        props.borderColor ?? colors.primaryColor : props.borderColor ?? colors.listBottomDivider
                     }
                 ]}
             >
@@ -100,7 +103,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
                             fontSize: labelTextOnTop ? 14 : 16,
                             transform: [{translateY: labelTextTranslateY}],
                             color: labelTextOnTop && textInputFocused ? 
-                            props.borderColor ?? Colors.light.primaryColor : props.borderColor ?? Colors.light.subtitleText,
+                            props.borderColor ?? colors.primaryColor : props.borderColor ?? colors.subtitleText,
                         }
                     ]}>
                     {props.mainLabel}
@@ -111,7 +114,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
                 <View style={styles.supportingTextView}>
                     <Text style={[
                         styles.supportingText,
-                        {color: props.supportingTextColor??Colors.light.subtitleText}
+                        {color: props.supportingTextColor??colors.subtitleText}
                     ]}>{props.supportingText}</Text>
                 </View>
             : null}
@@ -119,7 +122,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         width: "100%",
         marginVertical: Margins.l
@@ -128,10 +131,10 @@ const styles = StyleSheet.create({
     pressable: {
         width: "100%",
         height: 56,
-        backgroundColor: Colors.general.white,
-        // backgroundColor: Colors.light.activeTabIconBackground,
+        backgroundColor: colors.cardBackground,
+        // backgroundColor: colors.activeTabIconBackground,
         // paddingTop: 30, // Must remove
-        borderColor: Colors.light.primaryColor,
+        borderColor: colors.primaryColor,
         borderWidth: 1,
         paddingVertical: 8,
         paddingHorizontal: 16,
@@ -152,7 +155,7 @@ const styles = StyleSheet.create({
         position: "absolute",
         top: 12,
         left: 16,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         // backgroundColor: "transparent",
         fontFamily: FontStyles.inputText.fontName,
     },
@@ -170,7 +173,7 @@ const styles = StyleSheet.create({
         textAlignVertical: "center",
         height: "100%",
         padding: 0,
-        color: "black"
+        color: colors.titleText
     },
     iconPressable: {
         height: "100%",
@@ -185,7 +188,7 @@ const styles = StyleSheet.create({
     },
     supportingText: {
         fontFamily: FontStyles.subtitle.fontName,
-        color: Colors.light.subtitleText,
+        color: colors.subtitleText,
         fontSize: FontStyles.subtitle.fontSize,
         lineHeight: 18
     },

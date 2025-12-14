@@ -9,10 +9,12 @@ import PressableIcon from "../buttons/PressableIcon";
 import ReadingSpeedPressable from "../buttons/ReadingSpeedPressable";
 import LanguagesBottomSheetView from "../screens/LanguagesBS";
 import SpeedPitchBS from "../screens/SpeedPitchBS";
-import Colors from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import BoxProgressBar from "../utils/BoxProgressBar";
 import BufferingSpinner from "../utils/BufferingSpinner";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
+import { TColorObject } from "../ui/colors";
 // import Tts from "react-native-tts";
 import storage from "@/src/data/rnmmkv/storage";
 import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
@@ -41,6 +43,8 @@ import { RootState } from "@/src/state/redux/store";
 import { selectAndSetVoiceForBook } from "../utils/selectAndSetVoiceForBook";
 
 const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref) => {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const {t} = useTranslation();
     const { isStandard, presentPaywall } = useUser();
     const { showLoading, hideLoading } = useModal();
@@ -236,9 +240,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         Snackbar.show({
             text: t("snackbar.note_added_text"),
             duration: Snackbar.LENGTH_LONG,
+            backgroundColor:" #252525",
             action: {
                 text: t("snackbar.note_added_action_text"),
-                textColor: Colors.light.primaryColor as string,
+                textColor: colors.primaryColor as string,
                 onPress: () => { 
                     // console.log("sNACKBAR PRESSED................")
                     changeNoteModalVisible(true) 
@@ -299,7 +304,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             <PressableIcon
                                 iconName="replay-5"
                                 iconSize={35}
-                                iconColor={Colors.light.primaryColor}
+                                iconColor={colors.primaryColor}
                                 onPress={seekPrevious}
                             />
                         </View>
@@ -313,7 +318,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                                 pressableStyle={styles.playPressable}
                                 iconName={isPlaying || isBuffering ? "pause-circle" : "play-circle"}
                                 // iconName={true ? "pause-circle" : "play-circle"}
-                                iconColor={Colors.light.primaryColor}
+                                iconColor={colors.primaryColor}
                                 iconSize={60}
                                 onPress={startPlayer}
                             />
@@ -322,7 +327,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             <PressableIcon
                                 iconName="forward-5"
                                 iconSize={35}
-                                iconColor={Colors.light.primaryColor}
+                                iconColor={colors.primaryColor}
                                 onPress={seekForward}
                             />
                         </View>
@@ -347,7 +352,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     )
 })
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     topView: {
         width: "100%",
         position: "absolute",
@@ -358,13 +363,13 @@ const styles = StyleSheet.create({
     mainView: {
         width: "100%",
         height: 110,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         // backgroundColor: "green",
 
         // marginTop: 200,
         padding: 10,
         paddingVertical: 5,
-        borderColor: Colors.general.inactiveBorder,
+        borderColor: colors.inactiveBorder,
         borderTopWidth: 1,
         borderTopEndRadius: 12,
         borderTopStartRadius: 12,

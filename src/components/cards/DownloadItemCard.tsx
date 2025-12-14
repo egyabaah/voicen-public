@@ -10,12 +10,17 @@ import { TDownloadProgressItemCardProps } from "../../types/props";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { FileIconNames } from "../others/constants";
 import ProgressTracker from "../progress/ProgressTracker";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function DownloadProgressItemCard(props : TDownloadProgressItemCardProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
 
     const book = useDatabaseItem<Book>(TableNames.BOOKS, props.bookId)
@@ -49,9 +54,9 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
                     <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                         <View style={styles.iconView}>
                             {book.fileType === SupportedMimeTypes.PDF ? 
-                                <FA6Icon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> 
+                                <FA6Icon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/> 
                                 :
-                                <MaterialCommunityIcon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                                <MaterialCommunityIcon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             }
                         </View>
                     </ImageBackground>
@@ -78,10 +83,10 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     listItemPressable: {
         height: 40,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         alignSelf: "center",
         marginVertical: Margins.m,
         borderRadius: 12,

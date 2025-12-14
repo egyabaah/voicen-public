@@ -1,17 +1,22 @@
 import React, { useEffect, useState } from "react";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { Pressable, View, Text, StyleSheet } from "react-native";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { TAddOptionItemCardProps } from "../../types/props";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
 import Animated, { FadeInDown, FadeInUp} from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useIsFocused } from "@react-navigation/native";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 // import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     const isFocused = useIsFocused();
@@ -50,7 +55,7 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <View style={styles.listItemView}>
@@ -58,14 +63,14 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
                         <View style={styles.imageView}>
                             <View style={styles.iconView}>
                                 {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
-                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </View> 
                         :
                         <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                             <View style={styles.iconView}>
                                 {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
-                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/>
+                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </ImageBackground>
                     }
@@ -83,10 +88,10 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         height: 80,
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.cardBackground,
         marginVertical: Margins.m,
         borderRadius: 12,
         marginHorizontal: Margins.l,

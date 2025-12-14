@@ -2,11 +2,13 @@ import { TDefaultModalProps } from "@/src/types/props";
 import { Modal, Pressable, StyleSheet, useWindowDimensions, View } from "react-native";
 import { KeyboardAwareScrollView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { FontStyles } from "../ui/styles/styles";
 
 
 export default function BaseDialogModal({visible, changeVisibility, children, dismissModalOnOutsidePress}: TDefaultModalProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
 
     const {height} = useWindowDimensions();
     function dismissModal(){
@@ -44,7 +46,7 @@ export default function BaseDialogModal({visible, changeVisibility, children, di
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     outerContainer:{
         display: "contents",
         // backgroundColor: "transparent",
@@ -57,7 +59,7 @@ const styles = StyleSheet.create({
         height: "100%",
     },
     mainView: {
-        backgroundColor: Colors.general.white, 
+        backgroundColor: colors.cardBackground, 
         // minWidth: 300, 
         // width: "100%",
         // maxWidth: 500, 
@@ -68,9 +70,9 @@ const styles = StyleSheet.create({
         alignSelf: "center", 
         padding: 24,
         borderRadius: 28,
-        borderColor: Colors.general.white,
+        borderColor: colors.cardBackground,
         elevation: 2,
-        shadowColor: Colors.general.white,
+        shadowColor: colors.cardBackground,
         // flexGrow: 1,
     },
     titleText: {
@@ -82,12 +84,12 @@ const styles = StyleSheet.create({
     noteTitleText: {
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.activeTabLabel
+        color: colors.activeTabLabel
     },
     textInput: {
         // width: "100%",
         height: 50,
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
         borderRadius: 10,
         padding: 10,
         // flexShrink: 1,

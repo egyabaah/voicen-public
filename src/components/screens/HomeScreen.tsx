@@ -11,9 +11,10 @@ import Book from "../../data/wmdb/models/Book";
 import CurrentlyReadingCard from "../cards/CurrentlyReadingCard";
 import RecentlyAddedCard from "../cards/RecentlyAddedCard";
 import ParallaxBanner from "../carousels/parallax";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import NoItemView from "../views/NoItemView";
 import { useTranslation } from "react-i18next";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function HomeScreen(): React.JSX.Element {
     const { t } = useTranslation();
@@ -44,7 +45,7 @@ export default function HomeScreen(): React.JSX.Element {
     useEffect(() => {
 
     }, [])
-
+    const styles = useThemedStyles(makeStyles);
     return (
         <ScrollView style={styles.scrollView}
             contentContainerStyle={[
@@ -75,9 +76,9 @@ export default function HomeScreen(): React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     scrollView: {
-        backgroundColor: Colors.light.primaryBackground,
+        backgroundColor: colors.primaryBackground,
     },
     scrollViewContentContainer: {
         paddingBottom: 140,

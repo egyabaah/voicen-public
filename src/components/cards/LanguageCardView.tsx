@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { StyleSheet, Text, View } from "react-native";
 import { FontStyles, Margins } from "../ui/styles/styles";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { TLanguageCardViewProps } from "../../types/props";
 import VoiceListItem from "../list-items/VoiceListItem";
 import MaterialIcon from "../icons/DefMaterialIcon";
@@ -17,10 +17,14 @@ import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp
 import VoicePreferenceService from "@/src/data/wmdb/services/VoicePreferenceService";
 import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -151,7 +155,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{
-                    color: Colors.general.rippleColor
+                    color: colors.rippleColor
                 }}
             >
                 <GestureDetector gesture={tapGesture}>
@@ -177,7 +181,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                             </View>
                             <MaterialIcon
                                 name={isExpanded ? "arrow-drop-up" : "arrow-drop-down"}
-                                iconColor={Colors.light.subtitleText}
+                                iconColor={colors.subtitleText}
                                 size={25}
                                 style={[styles.icon]}
                             />
@@ -190,12 +194,12 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         marginVertical: Margins.l,
         marginHorizontal: Margins.l,
         borderRadius: 12,
-        backgroundColor: "white",
+        backgroundColor: colors.cardBackground,
         overflow: "hidden",
         justifyContent: "center",
 
@@ -216,7 +220,7 @@ const styles = StyleSheet.create({
     title: {
         fontFamily: FontStyles.title.fontName,
         fontSize: 20,
-        color: Colors.light.subtitleText,
+        color: colors.subtitleText,
         textAlignVertical: "center",
         marginVertical: "auto"
     },
@@ -232,6 +236,6 @@ const styles = StyleSheet.create({
         borderRadius: 20,
         overflow: "hidden",
         alignSelf: "center",
-        borderColor: Colors.light.subtitleText,
+        borderColor: colors.subtitleText,
     }
 })

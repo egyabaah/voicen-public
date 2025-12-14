@@ -7,12 +7,13 @@ import { DocumentSourceType, SupportedMimeTypes } from "@/src/types/mimeTypes";
 // import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { TListCardViewProps } from "../../types/props";
 import FileListItem from "../list-items/FileListItem";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import Colors, { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import Divider from "../utils/Divider";
 import Animated from "react-native-reanimated";
 import { LegendList, LegendListRenderItemProps } from "@legendapp/list";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 const positionMapper = [1, 2, 3]
 const BATCH_SIZE = 3;
@@ -100,6 +101,8 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
         
         addFiles(true);
     }, [props.data])
+    const styles = useThemedStyles(makeStyles);
+    const GeneralStyles = useGeneralStyles();
 
     return (
         <>
@@ -132,7 +135,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     flashList: {
         // width: "100%",
     },
@@ -141,7 +144,7 @@ const styles = StyleSheet.create({
         margin: Margins.l,
         marginTop: Margins.m,
         borderRadius: 12,
-        backgroundColor: "white",
+        backgroundColor: colors.cardBackground,
         overflow: "hidden",
         elevation: 3,
         shadowColor: "#000000",
@@ -156,7 +159,7 @@ const styles = StyleSheet.create({
         marginLeft: Margins.xl,
         fontFamily: FontStyles.title.fontName,
         fontSize: 15,
-        color: Colors.light.subtitleText
+        color: colors.subtitleText
     },
     moreTextPressable: {
         textAlign: "right",

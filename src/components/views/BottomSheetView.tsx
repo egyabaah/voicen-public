@@ -2,12 +2,14 @@ import BottomSheet, { BottomSheetFlatList, BottomSheetModal, BottomSheetModalPro
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, StyleSheet, Text, View } from "react-native";
 import { TBaseBottomSheetProps} from "../../types/props";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import PressableIcon from "../buttons/PressableIcon";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function DefBottomSheetModalView({children, shouldUseScrollView, style, sheetRef, stickyHeaderIndices, snapPoints: paramSnapPoints}: TBaseBottomSheetProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     // hooks
     
     const snapPoints = useMemo(() =>  paramSnapPoints ?? ["50%", "90%", "100%"], []);
@@ -68,7 +70,7 @@ export default function DefBottomSheetModalView({children, shouldUseScrollView, 
     );
 };
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         flex: 1,
         // paddingTop: 20,
@@ -92,15 +94,15 @@ const styles = StyleSheet.create({
         backgroundColor: "#eee",
     },
     containerBackground: {
-        backgroundColor: Colors.general.white,
-        // backgroundColor: Colors.light.primaryBackground,
-        borderColor: Colors.general.listBottomDivider,
+        backgroundColor: colors.cardBackground,
+        // backgroundColor: colors.primaryBackground,
+        borderColor: colors.listBottomDivider,
         borderWidth: 1,
         elevation: 3
     },
     innerScrollView: {
             // marginTop: Margins.xl,
-            // backgroundColor: Colors.light.primaryBackground,
+            // backgroundColor: colors.primaryBackground,
             width: "100%",
             height: "100%",
             paddingTop: 10,
@@ -109,11 +111,11 @@ const styles = StyleSheet.create({
     },
     unscrollableView: {
         paddingTop: 10,
-        // backgroundColor: Colors.light.primaryBackground,
+        // backgroundColor: colors.primaryBackground,
         justifyContent: "center",
         width: "100%",
         marginVertical: "auto",
-        backgroundColor: Colors.general.white
+        backgroundColor: colors.cardBackground
     },
     closePressable: {
         // position: "absolute",

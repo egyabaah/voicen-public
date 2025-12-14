@@ -1,12 +1,14 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import Colors from "../ui/colors";
+import Colors, { TColorObject } from "../ui/colors";
 import { FontStyles, Margins } from "../ui/styles/styles";
 import { TButtonProps } from "../../types/props";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import Animated from "react-native-reanimated";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function PrimaryButton(props: TButtonProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
@@ -54,7 +56,7 @@ export default function PrimaryButton(props: TButtonProps) : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     container: {
         width: 150,
         height: 40,
@@ -64,13 +66,13 @@ const styles = StyleSheet.create({
     },
     pressable: {
         // paddingHorizontal: 24,
-        backgroundColor: Colors.light.primaryColor,
+        backgroundColor: colors.primaryColor,
         justifyContent: "center",
         width: "100%",
         height: "100%"
     },
     buttonText: {
-        color: Colors.general.white,
+        color: colors.primaryButtonText,
         textAlign: "center",
         textAlignVertical: "center",
         fontSize: FontStyles.button.fontSize,

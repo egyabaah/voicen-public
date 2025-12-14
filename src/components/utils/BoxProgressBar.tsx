@@ -15,14 +15,19 @@ import Animated, { useAnimatedStyle, useSharedValue, withTiming } from "react-na
 import { State, usePlaybackState } from "react-native-track-player";
 import AnimatedTextInput from "../animated/AnimatedTextInput";
 import { INITIAL_SPEED_STORAGE_KEY } from "../others/constants";
-import Colors from "../ui/colors";
-import GeneralStyles from "../ui/styles/generalStyles";
+import { TColorObject } from "../ui/colors";
+import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { eventEmitter } from "./EventEmitter";
 import BookService from "@/src/data/wmdb/services/BookService";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 // import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 // import AnimatedTextInput from "../animated/AnimatedTextInput";
 
 export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBarProps) : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
+    const GeneralStyles = useGeneralStyles();
     // const progressValueAnim = useRef(new Animated.Value(0)).current;
     const progressValue = useSharedValue(0);
     const currentTimeStampValueAnim = useSharedValue("00:00");
@@ -255,7 +260,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainContainer: {
         height: 23,
         // height: 3,
@@ -269,12 +274,12 @@ const styles = StyleSheet.create({
         // alignSelf: "center"
     },
     progressBackground: {
-        backgroundColor: Colors.light.activeTabIconBackground
+        backgroundColor: colors.activeTabIconBackground
     },
     progressView: {
         // width: "0%",
         // borderRadius: 12,sssss
-        backgroundColor: Colors.light.primaryColor,
+        backgroundColor: colors.primaryColor,
         // backgroundColor: "honeydew",
         // position: "absolute",
         // top: 0,
@@ -293,7 +298,7 @@ const styles = StyleSheet.create({
         textAlignVertical: "center",
         paddingVertical: 0,
         flexGrow: 1,
-        color: "black"
+        color: colors.titleText
         // marginTop: "auto",
         // lineHeight: 15
     },

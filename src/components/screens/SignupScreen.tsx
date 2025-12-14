@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react";
 import { ActivityIndicator, Alert, Dimensions, StyleSheet, TextInput } from "react-native";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import FormTextInput from "../forms/FormTextInput";
 import PasswordTextInput from "../forms/PasswordTextInput";
 import { AuthFieldNames, Routes } from "../../types/Enums";
@@ -15,8 +15,12 @@ import { getDeviceId } from "../utils/getDeviceId";
 import { TSubscriptionResult } from "@/src/types/types";
 import { storeUserSub } from "../utils/savedInLocalStorage";
 import { useModal } from "../contexts/ModalContext";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 export default function SignUpScreen () : React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
     const { t } = useTranslation();
     const { showAlert } = useModal();
 
@@ -172,7 +176,7 @@ export default function SignUpScreen () : React.JSX.Element {
                     textInputRef={confirmPasswordTextInputRef}
                 /> */}
                 {isLoading && (
-                    <ActivityIndicator color={Colors.light.primaryColor} size={"large"}/>
+                    <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}
                 <PrimaryButton 
                     labelText={t("auth.sign_up_label")} 
@@ -192,7 +196,7 @@ export default function SignUpScreen () : React.JSX.Element {
     )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
     imageContainer:{
         // width: "100%",
         // height: "100%"
@@ -206,7 +210,7 @@ const styles = StyleSheet.create({
         // bottom: 0
     },
     scrollView: {
-        backgroundColor: Colors.general.white,
+        backgroundColor: colors.primaryBackground,
         // backgroundColor: "transparent",
         // backgroundColor: "#dee4e9",
         flex: 1

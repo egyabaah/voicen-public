@@ -7,7 +7,7 @@ import { ScrollView, StyleSheet, View, Text, Button, NativeScrollEvent, NativeSy
 import DocumentProcessor from "../pdf/DocumentProcessor";
 import ServiceManager from "@/src/services/ServiceManager";
 import { SupportedMimeTypes } from "@/src/types/mimeTypes";
-import Colors from "../ui/colors";
+import { TColorObject } from "../ui/colors";
 import { FlashList, ViewToken, ListRenderItem} from "@shopify/flash-list";
 import { text } from "@nozbe/watermelondb/decorators";
 import PageManager from "@/src/services/processors/document/commons/PageManager";
@@ -21,6 +21,8 @@ import { setCurrentHighlightMarker } from "@/src/state/redux/highlightMarker/hig
 import { useDatabaseRows } from "@/src/hooks/useDatabaseRow";
 import { TableNames } from "@/src/data/wmdb/enums/TableNames";
 import { BookColumns } from "@/src/data/wmdb/enums/TableColumns";
+import { useThemedStyles } from "@/src/hooks/useThemedStyles";
+import { useTheme } from "@/src/contexts/ThemeContext";
 
 
 const BATCH_SIZE = 5; // Example batch size, can be any global const
@@ -43,9 +45,13 @@ const INITIAL_BATCH_SIZE = 5;
 //   return fullHeight;
 // }
 
-
+const makeStyles = (colors: TColorObject) => StyleSheet.create({
+    // Placeholder - styles will be added based on Colors.light references found in component
+});
 
 export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentViewerProps): React.JSX.Element {
+    const styles = useThemedStyles(makeStyles);
+    const { colors } = useTheme();
   // const [fileSize, setFileSize] = useState<number | null>(null);
   const [data, setData] = useState<string[]>([]);
   const [pagesData, setPagesData] = useState<(PageManager|null)[]>([]);
