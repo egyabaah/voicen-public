@@ -116,7 +116,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     // console.log("NOT SYNCING")
                     setIdsToBeDownloaded([]);
                     setIdsToBeUploaded([]);
-                    return;
+                    // return;
                 }
                 isSyncingRef.current = true;
                 // console.log("Syncing...");
