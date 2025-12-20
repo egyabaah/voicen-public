@@ -9,6 +9,45 @@ import FileService from '@/src/services/io/FileService';
 import { SaveFormat } from 'expo-image-manipulator';
 // import fontkit from 'fontkit'; // <- Do not use @pdf-lib/fontkit
 
+// Standard page sizes in points (72 points = 1 inch)
+const PAGE_SIZES = {
+  A4: { width: 595, height: 842 }, // 210x297mm
+  LETTER: { width: 612, height: 792 }, // 8.5x11"
+} as const;
+
+// Page configuration with margins
+const PAGE_CONFIG = {
+  size: PAGE_SIZES.A4,
+  margins: { top: 40, bottom: 40, left: 40, right: 40 },
+} as const;
+
+// Calculate available space for content
+const getAvailableSpace = () => ({
+  width: PAGE_CONFIG.size.width - PAGE_CONFIG.margins.left - PAGE_CONFIG.margins.right,
+  height: PAGE_CONFIG.size.height - PAGE_CONFIG.margins.top - PAGE_CONFIG.margins.bottom,
+});
+
+// Calculate scaled dimensions preserving aspect ratio
+const calculateScaledDimensions = (originalWidth: number, originalHeight: number, maxWidth: number, maxHeight: number) => {
+  const aspectRatio = originalWidth / originalHeight;
+  let scaledWidth = maxWidth;
+  let scaledHeight = maxWidth / aspectRatio;
+
+  if (scaledHeight > maxHeight) {
+    scaledHeight = maxHeight;
+    scaledWidth = maxHeight * aspectRatio;
+  }
+
+  return { width: scaledWidth, height: scaledHeight };
+};
+
+// Calculate centered position on page
+const calculateCenteredPosition = (contentWidth: number, contentHeight: number, availableWidth: number, availableHeight: number, marginLeft: number, marginBottom: number) => {
+  const x = marginLeft + (availableWidth - contentWidth) / 2;
+  const y = marginBottom + (availableHeight - contentHeight) / 2;
+  return { x, y };
+};
+
 
 
 export async function convertImagesToPDF(images: ScannedImage[]): Promise<string> {
@@ -78,41 +117,70 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
 
             // console.log("PDF IMAGE: ", image.width, image.height)
             
-            // Add a new page with the same dimensions as the image
-            const page = pdfDoc.addPage([image.width, image.height]);
+            // Add a new page with standardized dimensions
+            const page = pdfDoc.addPage([PAGE_CONFIG.size.width, PAGE_CONFIG.size.height]);
             
-            // Draw the image on the page
+            // Calculate scaled dimensions while preserving aspect ratio
+            const availableSpace = getAvailableSpace();
+            const { width: scaledWidth, height: scaledHeight } = calculateScaledDimensions(
+                image.width,
+                image.height,
+                availableSpace.width,
+                availableSpace.height
+            );
+            
+            // Calculate centered position on page
+            const { x, y } = calculateCenteredPosition(
+                scaledWidth,
+                scaledHeight,
+                availableSpace.width,
+                availableSpace.height,
+                PAGE_CONFIG.margins.left,
+                PAGE_CONFIG.margins.bottom
+            );
+            
+            // Draw the image on the page (centered and scaled)
             page.drawImage(pdfImage, {
-                x: 0,
-                y: 0,
-                width: image.width,
-                height: image.height,
+                x,
+                y,
+                width: scaledWidth,
+                height: scaledHeight,
             });
 
             // Get recognized text
             const pageText = await recognizeTextFromImage(image.uri);
             if (pageText.blocks) {
+                // Calculate scaling factor for text coordinates
+                const scaleX = scaledWidth / image.width;
+                const scaleY = scaledHeight / image.height;
+                
                 for (const block of pageText.blocks) {
                     for (const line of block.lines) {
                         if (line.frame) {
-                            // Calculate font size based on line height
-                            const lineHeight = line.frame.height;
-                            // const fontSize = font.sizeAtHeight(lineHeight);
-                            const fontSize = computeFontSizeToFitBox(line.text, line.frame.width, lineHeight, line.angle || 0, font);
-                            // console.log("LINE HEIGHT: ", lineHeight, "FONT SIZE: ", fontSize, "ANGLE: ", line.angle, "LINE TEXT: ", line.text, "LINE WIDTH: ", line.frame.width)
+                            // Scale line dimensions and positions
+                            const scaledLineHeight = line.frame.height * scaleY;
+                            const scaledLineWidth = line.frame.width * scaleX;
+                            const scaledLeft = line.frame.left * scaleX;
+                            const scaledTop = line.frame.top * scaleY;
+                            
+                            // Calculate font size based on scaled line height
+                            const fontSize = computeFontSizeToFitBox(line.text, scaledLineWidth, scaledLineHeight, line.angle || 0, font);
+                            // console.log("LINE HEIGHT: ", scaledLineHeight, "FONT SIZE: ", fontSize, "ANGLE: ", line.angle, "LINE TEXT: ", line.text, "LINE WIDTH: ", scaledLineWidth)
+                            
+                            // Transform coordinates to match scaled and centered image
+                            // Note: PDF coordinates start from bottom-left, while our frame is top-left
+                            const textX = x + scaledLeft;
+                            const textY = y + (scaledHeight - scaledTop - scaledLineHeight);
                             
                             // Draw text at the correct position
-                            // Note: PDF coordinates start from bottom-left, while our frame is top-left
-                            // So we need to adjust the y-coordinate
                             page.drawText(line.text, {
-                                x: line.frame.left,
-                                y: image.height - line.frame.top - line.frame.height, // Convert from top-left to bottom-left
+                                x: textX,
+                                y: textY,
                                 size: fontSize,
-                                // maxWidth: line.frame.width,
+                                // maxWidth: scaledLineWidth,
                                 font: font,
                                 color: rgb(0, 0, 0), // Black color using rgb helper
                                 opacity: 0, // Make text transparent
-                                // rotate: degrees(toCompatibleAngle(Math.round(line.angle || 0))) // Use degrees helper function
                                 rotate: degrees(toCompatibleAngle(Math.round(line.angle || 0))) // Use degrees helper function
                             });
                         }

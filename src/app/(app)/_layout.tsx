@@ -2,7 +2,7 @@ import React from "react";
 import AdProvider from "@/src/components/contexts/AdContext";
 import { SheetProvider } from "@/src/components/contexts/DefBottomSheetContext";
 import { SyncProvider } from "@/src/components/contexts/SyncContext";
-import Colors from "@/src/components/ui/colors";
+import Colors, { TColorObject } from "@/src/components/ui/colors";
 import { FontStyles, Margins } from "@/src/components/ui/styles/styles";
 import DefaultBanner from "@/src/components/views/DefaultBannerView";
 import { database } from "@/src/data/wmdb/database";
