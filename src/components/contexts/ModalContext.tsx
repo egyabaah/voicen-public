@@ -8,6 +8,7 @@ type ModalContextType = {
     hideAlert: () => void;
     showLoading: (params: LoadingParams) => void;
     hideLoading: () => void;
+    changeLoadingModalProps: (params: Partial<LoadingParams>) => void;
 };
 
 type AlertParams = Omit<TAlertDialogProps, "visible" | "changeVisibility">;
@@ -49,8 +50,13 @@ export function ModalProvider({ children }: { children: React.ReactNode }) {
         setLoadingParams(null);
     };
 
+    // Change loading text dynamically without hiding the modal
+    const changeLoadingModalProps = (params: Partial<LoadingParams>) => {
+        setLoadingParams((prev) => prev ? { ...prev, ...params } : null);
+    }
+
     return (
-        <ModalContext.Provider value={{ showAlert, hideAlert, showLoading, hideLoading }}>
+        <ModalContext.Provider value={{ showAlert, hideAlert, showLoading, hideLoading, changeLoadingModalProps }}>
             {children}
             
             {/* Alert Modal */}

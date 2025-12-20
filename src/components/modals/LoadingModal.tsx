@@ -73,8 +73,8 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     },
     closeView: {
         position: "absolute", 
-        right: 20, 
-        top: 0,
+        left: 20, 
+        top: 10,
     },
     loadingContainer: {
         alignItems: 'center',

@@ -16,13 +16,11 @@ import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { TColorObject } from "../ui/colors";
 // import Tts from "react-native-tts";
-import storage from "@/src/data/rnmmkv/storage";
 import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
 import Note from "@/src/data/wmdb/models/Note";
 import BookService from "@/src/data/wmdb/services/BookService";
 import NoteService from "@/src/data/wmdb/services/NoteService";
 import { EventEmitterEvents } from "@/src/types/EventEmitterEvents";
-import { TVoiceObject } from "@/src/types/types";
 import IdentifyLanguages from '@react-native-ml-kit/identify-languages';
 import { router } from "expo-router";
 import { useTranslation } from "react-i18next";
@@ -47,7 +45,7 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const { colors } = useTheme();
     const {t} = useTranslation();
     const { isStandard, presentPaywall } = useUser();
-    const { showLoading, hideLoading } = useModal();
+    const { showLoading, hideLoading, changeLoadingModalProps } = useModal();
     const [noteModalVisible, setNoteModalVisible] = useState(false);
     const [loadingModalVisible, setLoadingModalVisible] = useState(true);
     const { setModalVisible } = props;
@@ -63,11 +61,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     const { showInterstitialAd } = useAd();
 
     function showLoadingModal() {
-        showLoading({
+        changeLoadingModalProps({
             loadingText: t("player.loading_modal_text"),
             disableClosePressable: false,
             onDismissModal: handleLoadingModalOnDismiss
         });
+        // changeLoadingProps({ loadingText: t("player.loading_modal_text") });
     }
     function hideLoadingModal() {
         hideLoading();
