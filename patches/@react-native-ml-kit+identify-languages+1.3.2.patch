@@ -10,6 +10,89 @@ index 0cd9f91..6dc92bf 100644
 +  s.dependency "GoogleMLKit/LanguageID", "7.0.0"
  end
  
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/.classpath b/node_modules/@react-native-ml-kit/identify-languages/android/.classpath
+new file mode 100644
+index 0000000..bbe97e5
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/.classpath
+@@ -0,0 +1,6 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<classpath>
++	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17/"/>
++	<classpathentry kind="con" path="org.eclipse.buildship.core.gradleclasspathcontainer"/>
++	<classpathentry kind="output" path="bin/default"/>
++</classpath>
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/.project b/node_modules/@react-native-ml-kit/identify-languages/android/.project
+new file mode 100644
+index 0000000..3204759
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/.project
+@@ -0,0 +1,34 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<projectDescription>
++	<name>react-native-ml-kit_identify-languages</name>
++	<comment>Project react-native-ml-kit_identify-languages created by Buildship.</comment>
++	<projects>
++	</projects>
++	<buildSpec>
++		<buildCommand>
++			<name>org.eclipse.jdt.core.javabuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++		<buildCommand>
++			<name>org.eclipse.buildship.core.gradleprojectbuilder</name>
++			<arguments>
++			</arguments>
++		</buildCommand>
++	</buildSpec>
++	<natures>
++		<nature>org.eclipse.jdt.core.javanature</nature>
++		<nature>org.eclipse.buildship.core.gradleprojectnature</nature>
++	</natures>
++	<filteredResources>
++		<filter>
++			<id>1766259098770</id>
++			<name></name>
++			<type>30</type>
++			<matcher>
++				<id>org.eclipse.core.resources.regexFilterMatcher</id>
++				<arguments>node_modules|\.git|__CREATED_BY_JAVA_LANGUAGE_SERVER__</arguments>
++			</matcher>
++		</filter>
++	</filteredResources>
++</projectDescription>
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/.settings/org.eclipse.buildship.core.prefs b/node_modules/@react-native-ml-kit/identify-languages/android/.settings/org.eclipse.buildship.core.prefs
+new file mode 100644
+index 0000000..68c9fab
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/.settings/org.eclipse.buildship.core.prefs
+@@ -0,0 +1,2 @@
++connection.project.dir=../../../../android
++eclipse.preferences.version=1
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build.gradle b/node_modules/@react-native-ml-kit/identify-languages/android/build.gradle
+index 214a4f2..e68b3c7 100644
+--- a/node_modules/@react-native-ml-kit/identify-languages/android/build.gradle
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build.gradle
+@@ -61,5 +61,6 @@ repositories {
+ dependencies {
+     //noinspection GradleDynamicVersion
+     implementation 'com.facebook.react:react-native:+'  // From node_modules
+-    implementation 'com.google.mlkit:language-id:17.0.3'
++    implementation "androidx.camera:camera-core:1.5.0-rc01"
++    implementation 'com.google.mlkit:language-id:17.0.6'
+ }
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/0ae3258d38fe9046a0a60722a0ce1296/transformed/classes/classes_dex/classes.dex differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/55236229802bb759d10411214b4cda85/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/55236229802bb759d10411214b4cda85/results.bin
 new file mode 100644
 index 0000000..0d259dd
@@ -19,8 +102,73 @@ index 0000000..0d259dd
 +o/classes
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/55236229802bb759d10411214b4cda85/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/55236229802bb759d10411214b4cda85/transformed/classes/classes_dex/classes.dex
 new file mode 100644
-index 0000000..3597d2e
-Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/55236229802bb759d10411214b4cda85/transformed/classes/classes_dex/classes.dex differ
+index 0000000..e69de29
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/69b270453583901b04bbdf861945680d/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/adf5c95867d54fb6ed10b3d9a844653c/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..d872802
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/af5e6fd04d80185a88229f78ed1ce84c/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/b1a71f57d2951e1b9cfe3778f7a02dec/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/cc8a47799274ae695195d9fcfed7a62d/transformed/classes/classes_dex/classes.dex differ
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/results.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/results.bin
+new file mode 100644
+index 0000000..0d259dd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/results.bin
+@@ -0,0 +1 @@
++o/classes
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/transformed/classes/classes_dex/classes.dex b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/transformed/classes/classes_dex/classes.dex
+new file mode 100644
+index 0000000..8b75590
+Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/.transforms/e8a25ed30451d438f20236b45c54c54c/transformed/classes/classes_dex/classes.dex differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/generated/source/buildConfig/debug/com/rnmlkit/identifylanguages/BuildConfig.java b/node_modules/@react-native-ml-kit/identify-languages/android/build/generated/source/buildConfig/debug/com/rnmlkit/identifylanguages/BuildConfig.java
 new file mode 100644
 index 0000000..cfd5ecd
@@ -39,7 +187,7 @@ index 0000000..cfd5ecd
 +}
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
 new file mode 100644
-index 0000000..adadb51
+index 0000000..372b401
 --- /dev/null
 +++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/aapt_friendly_merged_manifests/debug/processDebugManifest/aapt/AndroidManifest.xml
 @@ -0,0 +1,8 @@
@@ -48,7 +196,7 @@ index 0000000..adadb51
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 +    package="com.rnmlkit.identifylanguages" >
 +
-+    <uses-sdk android:minSdkVersion="23" />
++    <uses-sdk android:minSdkVersion="24" />
 +
 +</manifest>
 \ No newline at end of file
@@ -99,7 +247,7 @@ index 0000000..9e26dfe
 \ No newline at end of file
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar
 new file mode 100644
-index 0000000..4497323
+index 0000000..a2a4407
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/compile_library_classes_jar/debug/bundleLibCompileToJarDebug/classes.jar differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/compile_r_class_jar/debug/generateDebugRFile/R.jar
 new file mode 100644
@@ -110,11 +258,11 @@ new file mode 100644
 index 0000000..e69de29
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 new file mode 100644
-index 0000000..780c544
+index 0000000..5d503bb
 --- /dev/null
 +++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties
 @@ -0,0 +1 @@
-+#Sun Jan 26 06:24:43 UTC 2025
++#Sat Dec 20 18:35:55 CET 2025
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/debug/packageDebugResources/merger.xml
 new file mode 100644
 index 0000000..628e5f0
@@ -123,6 +271,15 @@ index 0000000..628e5f0
 @@ -0,0 +1,2 @@
 +<?xml version="1.0" encoding="utf-8"?>
 +<merger version="3"><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\main\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="main" generated-set="main$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\main\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="debug" generated-set="debug$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\debug\res"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated$Generated" generated="true" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\build\generated\res\resValues\debug"/></dataSet><dataSet aapt-namespace="http://schemas.android.com/apk/res-auto" config="generated" generated-set="generated$Generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\build\generated\res\resValues\debug"/></dataSet><mergedItems/></merger>
+\ No newline at end of file
+diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/mergeDebugAssets/merger.xml b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/mergeDebugAssets/merger.xml
+new file mode 100644
+index 0000000..89bcafd
+--- /dev/null
++++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/mergeDebugAssets/merger.xml
+@@ -0,0 +1,2 @@
++<?xml version="1.0" encoding="utf-8"?>
++<merger version="3"><dataSet config="main" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\main\assets"/></dataSet><dataSet config="debug" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\debug\assets"/></dataSet><dataSet config="generated" ignore_pattern="!.svn:!.git:!.ds_store:!*.scc:.*:&lt;dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"><source path="C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\build\intermediates\shader_assets\debug\compileDebugShaders\out"/></dataSet></merger>
 \ No newline at end of file
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml
 new file mode 100644
@@ -157,19 +314,19 @@ index 0000000..8258561
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/BuildConfig.class differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$1.class b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$1.class
 new file mode 100644
-index 0000000..1d22044
+index 0000000..41a2ea0
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$1.class differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$2.class b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$2.class
 new file mode 100644
-index 0000000..c99ccb5
+index 0000000..6989a9a
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$2.class differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$3.class b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$3.class
 new file mode 100644
-index 0000000..e6d4f16
+index 0000000..b1d07c6
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$3.class differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$4.class b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$4.class
 new file mode 100644
-index 0000000..ed2f281
+index 0000000..4fa950f
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule$4.class differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule.class b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/rnmlkit/identifylanguages/IdentifyLanguagesModule.class
 new file mode 100644
@@ -189,7 +346,7 @@ index 0000000..78ac5b8
 +local
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
 new file mode 100644
-index 0000000..fecc928
+index 0000000..a4fad03
 --- /dev/null
 +++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/manifest_merge_blame_file/debug/processDebugManifest/manifest-merger-blame-debug-report.txt
 @@ -0,0 +1,8 @@
@@ -198,12 +355,12 @@ index 0000000..fecc928
 +3<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 +4    package="com.rnmlkit.identifylanguages" >
 +5
-+6    <uses-sdk android:minSdkVersion="23" />
++6    <uses-sdk android:minSdkVersion="24" />
 +7
 +8</manifest>
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
 new file mode 100644
-index 0000000..adadb51
+index 0000000..372b401
 --- /dev/null
 +++ b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/merged_manifest/debug/processDebugManifest/AndroidManifest.xml
 @@ -0,0 +1,8 @@
@@ -212,7 +369,7 @@ index 0000000..adadb51
 +<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 +    package="com.rnmlkit.identifylanguages" >
 +
-+    <uses-sdk android:minSdkVersion="23" />
++    <uses-sdk android:minSdkVersion="24" />
 +
 +</manifest>
 \ No newline at end of file
@@ -234,7 +391,7 @@ index 0000000..08f4ebe
 \ No newline at end of file
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar
 new file mode 100644
-index 0000000..3aec091
+index 0000000..2f48b75
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/runtime_library_classes_jar/debug/bundleLibRuntimeToJarDebug/classes.jar differ
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt b/node_modules/@react-native-ml-kit/identify-languages/android/build/intermediates/symbol_list_with_package_name/debug/generateDebugRFile/package-aware-r.txt
 new file mode 100644
@@ -268,5 +425,5 @@ index 0000000..b456f9d
 +		INJECTED from C:\Users\gyabe\Documents\GitHub\voicen\node_modules\@react-native-ml-kit\identify-languages\android\src\main\AndroidManifest.xml
 diff --git a/node_modules/@react-native-ml-kit/identify-languages/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin b/node_modules/@react-native-ml-kit/identify-languages/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin
 new file mode 100644
-index 0000000..b47b0b5
+index 0000000..f55eab4
 Binary files /dev/null and b/node_modules/@react-native-ml-kit/identify-languages/android/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin differ
