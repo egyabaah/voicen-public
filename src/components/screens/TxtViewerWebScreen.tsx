@@ -144,7 +144,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
                     .join("");
                 // console.log(sentenceHTML)
 
-                return `<div id="page${pageNumber}" class="page">${sentenceHTML}</div>`;
+                return `<div id="page${pageNumber}" class="page"><div class="page-number">Page ${pageDisplayNumber}</div><div class="page-content">${sentenceHTML}</div></div>`;
                 return sentenceHTML;
             })
             .join("");

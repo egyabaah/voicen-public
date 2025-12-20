@@ -4,13 +4,15 @@ export const txtViewerHtml = `
             <meta name="viewport" content="width=device-width, initial-scale=1.0">
             <style>
                 body { 
-                  font-family: Arial, 
-                  sans-serif; 
-                  line-height: 1.6; 
-                  /* padding: 0px 0px 160px; */
+                  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+                  font-size: 16px;
+                  line-height: 1.8;
                   padding: 0px 0px 50px; 
                   background-color: #f2f2ef; 
-                  margin: 0
+                  margin: 0;
+                  -webkit-text-size-adjust: 100%;
+                  -webkit-font-smoothing: antialiased;
+                  -moz-osx-font-smoothing: grayscale;
                 }
                 /* Apply to the parent container or the <span> elements */
                 .container {
@@ -50,11 +52,25 @@ export const txtViewerHtml = `
                 .disabled{pointer-events: auto;}
                 .vcnselectedsen{border-radius: 0;background-color: #d5e6f5;   border-radius: 2px}
                 .page {
-                  /* min-height: calc(100vh - 120px); */
                   min-height: calc(100vh - 10px);
                   background-color: white;
-                  padding-left: 8px;
-                  padding-right: 8px;
+                  padding-left: 12px;
+                  padding-right: 12px;
+                  padding-top: 16px;
+                  padding-bottom: 16px;
+                }
+                .page-number {
+                  font-size: 14px;
+                  color: #888888;
+                  font-weight: 600;
+                  margin-bottom: 16px;
+                  padding-bottom: 8px;
+                  border-bottom: 1px solid #e0e0e0;
+                  letter-spacing: 0.5px;
+                }
+                .page-content {
+                  word-spacing: 0.05em;
+                  text-rendering: optimizeLegibility;
                 }
 
             </style>
