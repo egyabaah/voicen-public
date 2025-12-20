@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { ColorValue } from 'react-native';
+import { useTheme } from '@/src/contexts/ThemeContext';
 
 interface SafeAreaContextType {
     shouldShowPadding: boolean;
@@ -16,8 +17,13 @@ const SafeAreaContext = createContext<SafeAreaContextType>({
 });
 
 export const SafeAreaProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+    const { colors, mode } = useTheme();
     const [shouldShowPadding, setShouldShowPadding] = useState(true);
-    const [paddingColor, setPaddingColor] = useState<ColorValue>('transparent');
+    const [paddingColor, setPaddingColor] = useState<ColorValue>(colors.cardBackground);
+
+    useEffect(() => {
+        setPaddingColor(colors.cardBackground);
+    }, [mode]);
 
     return (
         <SafeAreaContext.Provider value={{ 
