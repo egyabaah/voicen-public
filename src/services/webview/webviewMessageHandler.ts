@@ -182,6 +182,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                                             eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
                                             documentProcessor.isInitialRenderingDone = true;
                                         }
+                                        // webViewService.injectJavaScript(`TonePicker.updateReaderColors(2);`)
                                     }
                                 }
                                 // console.log("Text Layer", pn);
@@ -255,6 +256,14 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
                             // Resolve the request with the batch data
                             // requestResponseManager.resolveRequest(batchId, messageData);
                             break;
+                            case "autoScrollingDisabled":
+                                // console.log("Scrolling")
+                                eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_DISABLED);
+                                break;
+                            case "autoScrollingEnabled":
+                                // console.log("Enabled")
+                                eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_ENABLED);
+                                break;
 
 
 

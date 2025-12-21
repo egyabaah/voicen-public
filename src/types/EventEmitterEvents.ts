@@ -7,5 +7,7 @@ export  enum EventEmitterEvents {
     SPEED_CHANGED = "speedChanged",
     BOOK_COMPLETED = "bookCompleted",
     GO_TO_PAGE = "goToPage",
-    TTS_ERROR = 'tts_error'
+    TTS_ERROR = 'tts_error',
+    AUTO_SCROLLING_DISABLED = 'autoScrollingDisabled',
+    AUTO_SCROLLING_ENABLED = 'autoScrollingEnabled',
 }

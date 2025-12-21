@@ -18,6 +18,7 @@ import TxtViewerScreen from "./TxtViewerWebScreen";
 import MainPlayerView from "../views/MainPlayerView";
 import { router, useNavigation } from "expo-router";
 import PressableIcon from "../buttons/PressableIcon";
+import AutoScrollToggle from "../buttons/AutoScrollToggle";
 import { Margins } from "../ui/styles/styles";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
@@ -44,10 +45,12 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
     const [viewerMode, setViewerMode] = useState<PDFViewerMode>(PDFViewerMode.PDF);
+    const [autoScrollEnabled, setAutoScrollEnabled] = useState<boolean>(false);
     // const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
     const [pdfHtml, setPdfHtml] = useState<string>(secStorage.getString(PDF_TEXT_STORAGE_KEY) || "");
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
+    const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
 
     // Inline toggle handler: flip viewer mode and reset PDF webview ref when switching back to PDF
     function handleTogglePdfViewer() {
@@ -68,6 +71,14 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         });
     }
 
+    function handleEnableAutoScroll() {
+        setAutoScrollEnabled(true);
+        webviewServiceRef.current?.enableAutoScroll();
+        playbackServiceRef.current?.highlightLastReadSentence();
+        // TODO: Communicate auto scroll state to webview if needed
+        // webviewRef.current?.injectJavaScript(`window.toggleAutoScroll?.(${!autoScrollEnabled});`);
+    }
+
     const fetchViewerHtmlAsync = async () => {
     }
 
@@ -76,22 +87,25 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         useEffect(()=>{
             navigation.setOptions({
                 headerRight: () => (
-                    <View style={{height: "100%", justifyContent: "center"}}>
-    
+                    <View style={{height: "100%", justifyContent: "center", flexDirection: "row", alignItems: "center"}}>
+                        <AutoScrollToggle
+                            onPress={handleEnableAutoScroll}
+                            iconColor={colors.normalIcon}
+                        />
                         <PressableIcon
                             iconName={viewerMode === PDFViewerMode.TEXT ? "file-pdf-box" : "text-box-outline"}
                             iconSize={24}
                             iconColor={colors.normalIcon}
                             onPress={handleTogglePdfViewer}
                             hitSlop={10}
-                            pressableStyle={{ marginRight: Margins.m, }}
+                            pressableStyle={{ marginRight: Margins.l, }}
                             materialCommunity={true}
                         />
                     </View>
                 )
             })
     
-        }, [navigation, viewerMode, colors])
+        }, [navigation, viewerMode, autoScrollEnabled, colors])
 
     useEffect(() => {
         const documentProcessor = documentProcessorRef.current;
@@ -174,6 +188,21 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, handleScriptLoaded)
         return () =>{
         }
+    }, [])
+
+    // Sync auto-scroll state with WebView events
+    useEffect(() => {
+        const onEnabled = () => setAutoScrollEnabled(true);
+        const onDisabled = () => setAutoScrollEnabled(false);
+
+        eventEmitter.on(EventEmitterEvents.AUTO_SCROLLING_ENABLED, onEnabled);
+        eventEmitter.on(EventEmitterEvents.AUTO_SCROLLING_DISABLED, onDisabled);
+
+        return () => {
+            // If off/remove API exists, it should be used here.
+            eventEmitter.off(EventEmitterEvents.AUTO_SCROLLING_ENABLED, onEnabled);
+            eventEmitter.off(EventEmitterEvents.AUTO_SCROLLING_DISABLED, onDisabled);
+        };
     }, [])
 
     const mainPlayerRef = useRef<TMainPlayerRef>(null)

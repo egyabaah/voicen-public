@@ -12,6 +12,9 @@ import { eventEmitter } from "../utils/EventEmitter";
 import { txtViewerHtml } from "../utils/htmlStrings";
 import { txtViewerScript } from "../utils/webviewScripts";
 import CustomWebView from "../views/DefaultWebview";
+import AutoScrollToggle from "../buttons/AutoScrollToggle";
+import { useNavigation } from "expo-router";
+import { Margins } from "../ui/styles/styles";
 import MainPlayerView from "../views/MainPlayerView";
 import PageManager from "@/src/services/processors/document/commons/PageManager";
 import { debounce } from "lodash";
@@ -43,6 +46,7 @@ function sanitizeHTML(input: string) {
 export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocumentViewerProps): React.JSX.Element {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
+  const navigation = useNavigation();
   /** Data exclusive of current value */
   const chunkEndOffset = useRef(0);
   /** Data inclusive of current value */
@@ -55,9 +59,11 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
   const pageLoadedRef = useRef(false);
   const [showTopIndicator, setShowTopIndicator] = useState(false);
   const [showBottomIndicator, setShowBottomIndicator] = useState(false);
+  const [autoScrollEnabled, setAutoScrollEnabled] = useState(false);
 
   const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
   const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
+  const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
 
   async function loadFileAsync(){
     // const documentProcessor = documentProcessorRef.current;
@@ -127,6 +133,42 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
 
     }
   }, []);
+
+  // Sync auto-scroll state with WebView events
+  useEffect(() => {
+    const onEnabled = () => setAutoScrollEnabled(true);
+    const onDisabled = () => setAutoScrollEnabled(false);
+
+    eventEmitter.on(EventEmitterEvents.AUTO_SCROLLING_ENABLED, onEnabled);
+    eventEmitter.on(EventEmitterEvents.AUTO_SCROLLING_DISABLED, onDisabled);
+
+    return () => {
+      eventEmitter.removeListener(EventEmitterEvents.AUTO_SCROLLING_ENABLED, onEnabled);
+      eventEmitter.removeListener(EventEmitterEvents.AUTO_SCROLLING_DISABLED, onDisabled);
+    };
+  }, []);
+
+  function handleEnableAutoScroll() {
+    setAutoScrollEnabled(true);
+    webviewServiceRef.current?.enableAutoScroll();
+    playbackServiceRef.current?.highlightLastReadSentence();
+  }
+
+  // Add header control when used standalone
+  useEffect(() => {
+    if(!isPdf) {
+      navigation.setOptions?.({
+        headerRight: () => (
+          <View style={{height: "100%", justifyContent: "center", flexDirection: "row", alignItems: "center"}}>
+            <AutoScrollToggle
+              onPress={handleEnableAutoScroll}
+              iconColor={colors.normalIcon}
+            />
+          </View>
+        )
+      });
+    }
+  }, [navigation, autoScrollEnabled, colors]);
 
   async function updateContent(pages: PageManager[], insertAbove = false) {
     try {

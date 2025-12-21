@@ -215,6 +215,12 @@ class WebViewService {
             this.webViewRef.current.reload();
         }
     }
+
+    enableAutoScroll(){
+        /** MPF.eas */
+        // console.log("Enable Auto Scroll")
+        this.injectJavaScript(`MPF.eas();`)
+    }
 }
 
 export default WebViewService;
