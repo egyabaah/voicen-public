@@ -9,5 +9,7 @@ export default async function deepLinkHandler(data: {url: string | null}) {
     } else if (data.url.startsWith("http")){
       return;
     }
-    router.push({pathname: Routes.ADD, params: {filePath: data.url}});
+    // console.log("DEEP LINK URL:", data.url, "CURRENT PATHNAME:", pathname);
+
+    router.push({pathname: "/(app)/(tabs)", params: {filePath: data.url}});
 }

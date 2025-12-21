@@ -1,8 +1,21 @@
 import { Image, StyleSheet, Platform } from 'react-native';
 
 import HomeScreen from '@/src/components/screens/HomeScreen';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useEffect } from 'react';
+import { Routes } from '@/src/types/Enums';
 
 export default function Home() {
+  // Open intent filePath param
+  const { filePath } = useLocalSearchParams();
+  useEffect(() => {
+    // console.log("FILE PATH PARAM RECEIVED IN HOME:", filePath);
+    if (filePath) {
+      let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;
+      // Handle the filePath as needed, e.g., navigate to a specific screen or process the file
+      router.push({pathname: Routes.ADD, params: {filePath: finalFilePath}});
+    }
+  }, [filePath]);
   return (
     <HomeScreen/>
   );

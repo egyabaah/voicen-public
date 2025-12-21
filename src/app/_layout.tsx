@@ -84,13 +84,26 @@ function AppContent() : React.JSX.Element {
   }, []);
   useEffect(() => {
     if (hasShareIntent){
-      // console.log("SHARE INTENT: ", shareIntent);
       shareIntentHandler(shareIntent);
       resetShareIntent();
       
     }
     
   }, [hasShareIntent])
+
+  // Handle deep links and open intents
+  // useEffect(() => {
+
+  //   // This event will be fired when the app is already open and the notification is clicked
+  //   const subscription = Linking.addEventListener('url', deepLinkHandler);
+
+  //   // When you launch the closed app from the notification or any other link
+  //   Linking.getInitialURL().then((url) => {deepLinkHandler({url})});
+
+  //   return () => {
+  //     subscription.remove();
+  //   };
+  // }, []);
 
   async function refreshSession(){
     if (userSession) {
@@ -155,18 +168,7 @@ function RootLayout() {
 
   
 
-  useEffect(() => {
-
-    // This event will be fired when the app is already open and the notification is clicked
-    const subscription = Linking.addEventListener('url', deepLinkHandler);
-
-    // When you launch the closed app from the notification or any other link
-    Linking.getInitialURL().then((url) => {deepLinkHandler({url})});
-
-    return () => {
-      subscription.remove();
-    };
-  }, []);
+  
   
   if (!loaded || !i18nReady) {
     return null;
