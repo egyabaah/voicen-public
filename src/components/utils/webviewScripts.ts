@@ -28,6 +28,39 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //             // // // We need to delay opening until all HTML is loaded.
 //             animationStarted.then(async function () {
 //                 if (!window.animationStarted){
+
+//                     MPF.isAutoScrolling = false;
+//                     MPF.stopAutoScroll = false;
+
+//                     const viewerContainer = document.getElementById('viewerContainer');
+//                     viewerContainer.addEventListener('scroll', () => {
+//                         if (MPF.isAutoScrolling || MPF.stopAutoScroll) return; // Skip logic for programmatic scrolls
+//                         MPF.stopAutoScroll = true;
+//                         // alert('User scrolled!' + MPF.stopAutoScroll);
+                           // let _window$ReactNativeWe4;
+//                         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
+    
+//                     });
+//                     // 1. Listen for the PDF.js page change event
+//                     MPF.eventBus.on('pagechanging', (evt) => {
+                    
+//                         // Set flag to ignore subsequent scroll events
+//                         MPF.isAutoScrolling = true;
+
+//                         // 2. Reset the flag after the viewer has finished its internal jump
+//                         // PDF.js doesn't always have a 'scrollend', so a 0ms timeout 
+//                         // pushes the reset to the end of the current execution stack.
+//                         setTimeout(() => {
+//                             MPF.isAutoScrolling = false;
+//                         }, 100); // Small buffer for rendering
+//                     });
+
+//                     // MPF.enableAutoScroll - New function
+//                     MPF.eas = async function enableAutoScroll() {
+//                         MPF.stopAutoScroll = false;
+//                         let _window$ReactNativeWe4;
+//                         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingEnabled=" + true);
+//                     };
     
 //                     MPF.gpt = async function getPageText(pn, isBatch = false) {
 //                         const pageNumber = parseInt(pn);
@@ -264,6 +297,41 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                             ;
 //                         }
 //                     }
+
+//                     // Center the first selected span in the viewport
+//                     MPF.vcnCenterSpan = function(span) {
+//                         if (!span || MPF.stopAutoScroll) return;
+//                         // alert("Scrolling to span", MPF.stopAutoScroll.toString());
+//                         MPF.isAutoScrolling = true;
+//                         span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                         // Reset when scrolling stops
+//                         span.addEventListener('scrollend', () => {
+//                             MPF.isAutoScrolling = false;
+//                         }, { once: true });
+//                         return;
+//                         const container = document.scrollingElement || document.documentElement || document.body;
+//                         const scroller = (container === document.body || container === document.documentElement) ? window : container;
+//                         const rect = span.getBoundingClientRect();
+//                         const viewportHeight = window.innerHeight || (container && container.clientHeight) || 0;
+//                         if (!viewportHeight) return;
+
+//                         // Aim to place the span nearer the top half (around the upper 25% of the viewport)
+//                         const currentScroll = scroller === window
+//                             ? (window.scrollY || document.documentElement.scrollTop || 0)
+//                             : scroller.scrollTop;
+//                         const desiredTopOffset = rect.top - (viewportHeight * 0.25); // push content upward
+//                         const targetScroll = currentScroll + desiredTopOffset;
+
+//                         const scrollHeight = scroller === window
+//                             ? (document.scrollingElement?.scrollHeight || document.documentElement.scrollHeight || document.body.scrollHeight || 0)
+//                             : scroller.scrollHeight;
+//                         const maxScroll = Math.max(scrollHeight - viewportHeight, 0);
+//                         const clampedTarget = Math.min(Math.max(targetScroll, 0), maxScroll);
+
+//                         if (typeof scroller.scrollTo === "function") {
+//                             scroller.scrollTo({ top: clampedTarget, behavior: "smooth" });
+//                         }
+//                     };
                     
 //                     MPF.ss = function selectSentence(className) {
 //                         let currentSelection = document.querySelectorAll(".vcnselectedsen");
@@ -274,7 +342,8 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                         newSpans.forEach(function (span, index) {
 //                             if(index === 0) {
 //                                 // Scroll first span into view
-//                                 span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                                 // span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                                 MPF.vcnCenterSpan(span);                                
 //                             }
 //                             return span.classList.add("vcnselectedsen");
 //                         });
@@ -303,7 +372,7 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
                     
 //                     MPF.scp = function setCurrentPage(pageNumber) {
-//                         if (pageNumber > 0) {
+//                         if (pageNumber > 0 && !MPF.stopAutoScroll){
 //                             MPF.pdfViewer.currentPageNumber = pageNumber;
 //                         }
 //                     }
@@ -393,6 +462,24 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //     self.cdp = 0;
 //     // MAX_PAGES_TO_DISPLAY
 //     self.mp = ${MAX_PAGES};
+//     MPF.isAutoScrolling = false;
+//     MPF.stopAutoScroll = false;
+
+//     window.addEventListener('scroll', () => {
+//         if (MPF.isAutoScrolling) return; // Skip logic for programmatic scrolls
+//         // alert('User scrolled!');
+//         MPF.stopAutoScroll = true;
+//         let _window$ReactNativeWe4;
+//         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
+//     });
+
+//     // MPF.enableAutoScroll - New function
+//     MPF.eas = async function enableAutoScroll() {
+//         MPF.stopAutoScroll = false;
+//         let _window$ReactNativeWe4;
+//         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingEnabled=" + true);
+//     };
+
 //     MPF.rswih = function replaceSpanWithInnerHTML(span) {
 //         const innerHTML = span.innerHTML;
 //         const textNode = document.createTextNode(innerHTML);
@@ -463,13 +550,44 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //             // Sentence click handler
 //             var _window$ReactNativeWe4;
 //             (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:selectedSentence=" + event.target.classList[0].split("vcnsen")[1]);
-//             MPF.ss(event.target.classList[0]);
+//                 MPF.ss(event.target.classList[0]);
 //             });
 //             hLayer.appendChild(span);
 //         } catch (_unused3) {
 //             ;
 //         }
 //     }
+
+//     // Center the first selected span in the viewport
+//     MPF.vcnCenterSpan = function(span) {
+//         if (!span || MPF.stopAutoScroll) return;
+//         const container = document.scrollingElement || document.documentElement || document.body;
+//         const scroller = (container === document.body || container === document.documentElement) ? window : container;
+//         const rect = span.getBoundingClientRect();
+//         const viewportHeight = window.innerHeight || (container && container.clientHeight) || 0;
+//         if (!viewportHeight) return;
+
+//         // Aim to place the span nearer the top half (around the upper 25% of the viewport)
+//         const currentScroll = scroller === window
+//             ? (window.scrollY || document.documentElement.scrollTop || 0)
+//             : scroller.scrollTop;
+//         const desiredTopOffset = rect.top - (viewportHeight * 0.25); // push content upward
+//         const targetScroll = currentScroll + desiredTopOffset;
+
+//         const scrollHeight = scroller === window
+//             ? (document.scrollingElement?.scrollHeight || document.documentElement.scrollHeight || document.body.scrollHeight || 0)
+//             : scroller.scrollHeight;
+//         const maxScroll = Math.max(scrollHeight - viewportHeight, 0);
+//         const clampedTarget = Math.min(Math.max(targetScroll, 0), maxScroll);
+
+//         if (typeof scroller.scrollTo === "function") {
+//             MPF.isAutoScrolling = true;
+//             scroller.scrollTo({ top: clampedTarget, behavior: "smooth" });
+//             scroller.addEventListener('scrollend', () => {
+//                 MPF.isAutoScrolling = false;
+//             }, { once: true });
+//         }
+//     };
     
 //     MPF.ss = function selectSentence(className) {
 //         let currentSelection = document.querySelectorAll(".vcnselectedsen");
@@ -481,7 +599,8 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //         newSpans.forEach(function (span, index) {
 //             if(index === 0) {
 //                 // Scroll first span into view
-//                 span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                 // span.scrollIntoView({ behavior: "smooth", block: "nearest" });
+//                 MPF.vcnCenterSpan(span);
 //             }
 //             return span.classList.add("vcnselectedsen");
 //         });
@@ -514,7 +633,11 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //         const pageElement = document.getElementById(\`page\${pageIndex}\`);
 //         // alert(pageElement)
 //         if (pageElement) {
+//             MPF.isAutoScrolling = true;
 //             pageElement.scrollIntoView({ behavior: "smooth", block: "start" });
+//             scroller.addEventListener('scrollend', () => {
+//                 MPF.isAutoScrolling = false;
+//             }, { once: true });
 //         } else {
 //             // console.error(\`Page \${pageIndex} not found\`);
 //         }
