@@ -31,15 +31,17 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 //                     MPF.isAutoScrolling = false;
 //                     MPF.stopAutoScroll = false;
+//                     MPF.autoScrollEnabled = false;
 
 //                     const viewerContainer = document.getElementById('viewerContainer');
 //                     viewerContainer.addEventListener('scroll', () => {
-//                         if (MPF.isAutoScrolling || MPF.stopAutoScroll) return; // Skip logic for programmatic scrolls
-//                         MPF.stopAutoScroll = true;
-//                         // alert('User scrolled!' + MPF.stopAutoScroll);
-                           // let _window$ReactNativeWe4;
-//                         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
-    
+//                         if (MPF.isAutoScrolling) return; // Skip logic for programmatic scrolls
+//                         if (MPF.autoScrollEnabled) {
+//                             MPF.stopAutoScroll = true;
+//                             // alert('User scrolled!' + MPF.stopAutoScroll);
+//                             let _window$ReactNativeWe4;
+//                             await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
+//                         }
 //                     });
 //                     // 1. Listen for the PDF.js page change event
 //                     MPF.eventBus.on('pagechanging', (evt) => {
@@ -57,6 +59,7 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 //                     // MPF.enableAutoScroll - New function
 //                     MPF.eas = async function enableAutoScroll() {
+//                         MPF.autoScrollEnabled = true;
 //                         MPF.stopAutoScroll = false;
 //                         let _window$ReactNativeWe4;
 //                         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingEnabled=" + true);
@@ -300,37 +303,29 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 //                     // Center the first selected span in the viewport
 //                     MPF.vcnCenterSpan = function(span) {
-//                         if (!span || MPF.stopAutoScroll) return;
-//                         // alert("Scrolling to span", MPF.stopAutoScroll.toString());
+//                         if (!span || !MPF.autoScrollEnabled) return;
+                        
+//                         const viewerContainer = document.getElementById('viewerContainer');
+//                         if (!viewerContainer) return;
+                        
+//                         const spanRect = span.getBoundingClientRect();
+//                         const containerRect = viewerContainer.getBoundingClientRect();
+//                         const containerHeight = viewerContainer.clientHeight;
+                        
+//                         // Calculate target position to center span in the middle of viewerContainer
+//                         const spanCenterRelativeToViewport = spanRect.top + spanRect.height / 2;
+//                         const containerCenterRelativeToViewport = containerRect.top + containerHeight / 2;
+//                         const offset = spanCenterRelativeToViewport - containerCenterRelativeToViewport;
+                        
+//                         const targetScrollTop = viewerContainer.scrollTop + offset;
+//                         const maxScroll = Math.max(viewerContainer.scrollHeight - containerHeight, 0);
+//                         const clampedTarget = Math.min(Math.max(targetScrollTop, 0), maxScroll);
+                        
 //                         MPF.isAutoScrolling = true;
-//                         span.scrollIntoView({ behavior: "smooth", block: "nearest" });
-//                         // Reset when scrolling stops
-//                         span.addEventListener('scrollend', () => {
+//                         viewerContainer.scrollTo({ top: clampedTarget, behavior: "smooth" });
+//                         viewerContainer.addEventListener('scrollend', () => {
 //                             MPF.isAutoScrolling = false;
 //                         }, { once: true });
-//                         return;
-//                         const container = document.scrollingElement || document.documentElement || document.body;
-//                         const scroller = (container === document.body || container === document.documentElement) ? window : container;
-//                         const rect = span.getBoundingClientRect();
-//                         const viewportHeight = window.innerHeight || (container && container.clientHeight) || 0;
-//                         if (!viewportHeight) return;
-
-//                         // Aim to place the span nearer the top half (around the upper 25% of the viewport)
-//                         const currentScroll = scroller === window
-//                             ? (window.scrollY || document.documentElement.scrollTop || 0)
-//                             : scroller.scrollTop;
-//                         const desiredTopOffset = rect.top - (viewportHeight * 0.25); // push content upward
-//                         const targetScroll = currentScroll + desiredTopOffset;
-
-//                         const scrollHeight = scroller === window
-//                             ? (document.scrollingElement?.scrollHeight || document.documentElement.scrollHeight || document.body.scrollHeight || 0)
-//                             : scroller.scrollHeight;
-//                         const maxScroll = Math.max(scrollHeight - viewportHeight, 0);
-//                         const clampedTarget = Math.min(Math.max(targetScroll, 0), maxScroll);
-
-//                         if (typeof scroller.scrollTo === "function") {
-//                             scroller.scrollTo({ top: clampedTarget, behavior: "smooth" });
-//                         }
 //                     };
                     
 //                     MPF.ss = function selectSentence(className) {
