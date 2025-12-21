@@ -7,6 +7,7 @@ import { TWordMarker } from '../processors/document/helpers/types';
 import { requestResponseManager } from "./RequestResponseManager";
 import { eventEmitter } from '@/src/components/utils/EventEmitter';
 import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
+import { DocumentReadingMode } from '../processors/document/helpers/Enums';
 
 const batchEndText = "vcnact¬:p§§Text§§End§=";
 
@@ -150,7 +151,8 @@ class WebViewService {
             const {pageIndex} = utteranceMarker;
             const pageManager = this.documentProcessor.getPageManager(pageIndex);
             let wordMarker: TWordMarker;
-            if (pageManager && pageManager instanceof PdfPageManager) {
+            // console.log("HIGHLIGHT WORD: ", this.documentProcessor.getReadingMode())
+            if (pageManager && pageManager instanceof PdfPageManager && this.documentProcessor.getReadingMode() !== DocumentReadingMode.REFLOWED) {
                 wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
                 // return;
             } else {

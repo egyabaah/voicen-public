@@ -40,7 +40,7 @@ function sanitizeHTML(input: string) {
       // .replaceAll("\r", "&#13;"); // Replace carriage returns
 }
 
-export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentViewerProps): React.JSX.Element {
+export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocumentViewerProps): React.JSX.Element {
   const styles = useThemedStyles(makeStyles);
   const { colors } = useTheme();
   /** Data exclusive of current value */
@@ -66,7 +66,10 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessorRef.current.setWebViewService(webviewServiceRef.current);
     documentProcessorRef.current.setTotalPageCount(pageCount);
     documentProcessorRef.current.setBookId(bookId);
-    documentProcessorRef.current.setFileType(SupportedMimeTypes.TXT);
+    // For pdf pages that we want to render as text, don't change file type
+    if (!isPdf){
+      documentProcessorRef.current.setFileType(SupportedMimeTypes.TXT);
+    }
     documentProcessorRef.current.setDocumentUrl(uri);
     // console.log("ABOUT TO EMIT EVENT.....................")
     // console.log("ABOUT TO EMIT EVENT.....................", uri)
@@ -133,6 +136,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
             .filter(page => page !== null) // Ignore null/undefined pages
             .map(page => {
                 const pageNumber = page.getPageIndex();
+                const pageDisplayNumber = pageNumber + 1; // Page numbers are 1-indexed for display
                 const sentences = page.getSentences();
 
                 const sentenceHTML = sentences
@@ -373,7 +377,7 @@ async function loadNextBatch() {
   const debouncedOnScroll = debounce(async (event: TWebViewOnScrollNativeEvent) => {
     if (!pageLoadedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    
+    // console.log(chunkStartOffset.current)
     if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 50) {
       if (chunkEndOffset.current >= (pageCount || 0)) {
         return;
@@ -435,10 +439,10 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
         style={{position: "absolute", bottom: 120, left: 0, right: 0}}
         />
       }
-      <View style={styles.playerView}>
+      {!isPdf && <View style={styles.playerView}>
         {/* {isLoading && (<ActivityIndicator size="large" color={Colors.light.primaryColor}/>)} */}
         <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>
-      </View>
+      </View>}
 
 
     </View>

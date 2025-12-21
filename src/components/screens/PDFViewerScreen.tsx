@@ -21,9 +21,13 @@ import PressableIcon from "../buttons/PressableIcon";
 import { Margins } from "../ui/styles/styles";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
+import { DocumentReadingMode } from "@/src/services/processors/document/helpers/Enums";
 // import { encryptHtml } from "../utils/encryption/encryptString";
 
-
+enum PDFViewerMode {
+    PDF = 'pdf',
+    TEXT = 'text'
+}
 
 
 export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TDocumentViewerProps) : React.JSX.Element{
@@ -34,18 +38,60 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
     // const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : `file://${RNFS.MainBundlePath}/external/assets.bundle`;
 
-    const webviewRef = useRef<WebView>(null)
-    const pdfData = useRef<Uint8Array>();
-    const fileLength = useRef<number>();
+    const webviewRef = useRef<WebView | null>(null);
+    const pdfData = useRef<Uint8Array>(new Uint8Array());
+    const fileLength = useRef<number>(0);
     const [scriptLoaded, setScriptLoaded] = useState<boolean>(false)
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
+    const [viewerMode, setViewerMode] = useState<PDFViewerMode>(PDFViewerMode.PDF);
     // const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
     const [pdfHtml, setPdfHtml] = useState<string>(secStorage.getString(PDF_TEXT_STORAGE_KEY) || "");
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
 
+    // Inline toggle handler: flip viewer mode and reset PDF webview ref when switching back to PDF
+    function handleTogglePdfViewer() {
+        setViewerMode(m => {
+            const next = m === PDFViewerMode.PDF ? PDFViewerMode.TEXT : PDFViewerMode.PDF;
+            if (next === PDFViewerMode.PDF) {
+                try {
+                    webviewServiceRef.current.setWebViewRef(webviewRef as any);
+                    // webviewRef.current?.reload();
+                    documentProcessorRef.current.setReadingMode(DocumentReadingMode.ORIGINAL);
+                } catch (e) {
+                    // ignore errors resetting the ref
+                }
+            } else {
+                documentProcessorRef.current.setReadingMode(DocumentReadingMode.REFLOWED);
+            }
+            return next;
+        });
+    }
+
     const fetchViewerHtmlAsync = async () => {
     }
+
+    const navigation = useNavigation();
+    
+        useEffect(()=>{
+            navigation.setOptions({
+                headerRight: () => (
+                    <View style={{height: "100%", justifyContent: "center"}}>
+    
+                        <PressableIcon
+                            iconName={viewerMode === PDFViewerMode.TEXT ? "file-pdf-box" : "text-box-outline"}
+                            iconSize={24}
+                            iconColor={colors.normalIcon}
+                            onPress={handleTogglePdfViewer}
+                            hitSlop={10}
+                            pressableStyle={{ marginRight: Margins.m, }}
+                            materialCommunity={true}
+                        />
+                    </View>
+                )
+            })
+    
+        }, [navigation, viewerMode, colors])
 
     useEffect(() => {
         const documentProcessor = documentProcessorRef.current;
@@ -58,6 +104,8 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         documentProcessor.setFileType(SupportedMimeTypes.PDF);
         documentProcessor.setDocumentUrl(uri);
         documentProcessorRef.current.setTotalPageCount(pageCount);
+        // Reset to original mode when mounting
+        documentProcessorRef.current.setReadingMode(DocumentReadingMode.ORIGINAL);
     }, [bookId, uri]);
 
     async function fetchBookData() {
@@ -92,8 +140,10 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             // const b64 = await RNFS.readFile(uri, "base64");
             fileLength.current = file.size;
             const byteArray = await documentProcessorRef.current.fetchPdfChunk(0, 4000);
-            pdfData.current = byteArray;
-            setDataLoaded(true);
+            if (byteArray) {
+                pdfData.current = byteArray;
+                setDataLoaded(true);
+            }
             // console.log("DATA", b64);
             // return byteArray;
         }
@@ -114,7 +164,8 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
     // fetchBookData().then((d)=>{});
     useEffect(()=>{
-        webviewServiceRef.current.setWebViewRef(webviewRef);
+        // Cast to any to satisfy ref type expected by service (non-null assertion handled internally)
+        webviewServiceRef.current.setWebViewRef(webviewRef as any);
         // webviewRef.current?.clearCache(true);
         // fetchBookData().then(()=>{});
         fetchInitialBookData().then(()=>{});
@@ -146,16 +197,20 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
 
     return (
-        <View 
-            style={styles.mainView}
-        >
-            <CustomWebView
-                source={{html: pdfHtml! || "b", baseUrl: baseUrl}}
-                uri={uri}
-                script={script}
-                ref={webviewRef}
-                // onNavigationStateChange={(e: WebViewNavigation)=>{console.log(e)}}
-            />
+        <View style={styles.mainView}>
+            <View style={viewerMode === PDFViewerMode.PDF ? styles.pdfContainerVisible : styles.pdfContainerHidden}>
+                <CustomWebView
+                    source={{html: pdfHtml! || 'b', baseUrl: baseUrl}}
+                    uri={uri}
+                    script={script}
+                    ref={webviewRef}
+                />
+            </View>
+            {viewerMode === PDFViewerMode.TEXT && (
+                <View style={styles.textOverlayContainer} pointerEvents={viewerMode === PDFViewerMode.TEXT ? 'auto' : 'none'}>
+                    <TxtViewerScreen uri={uri} bookId={bookId} pageCount={pageCount} isPdf={true}/>
+                </View>
+            )}
             <View style={styles.playerView}>
                 <MainPlayerView 
                     ref={mainPlayerRef} 
@@ -197,22 +252,5 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
             ios: { flex: 1 },
             android: { flex: 1 }
         })
-    },
-    toggleContainer: {
-        position: 'absolute',
-        top: 10,
-        right: 10,
-        zIndex: 20
-    },
-    toggleButton: {
-        backgroundColor: colors.primaryColor,
-        paddingVertical: 6,
-        paddingHorizontal: 12,
-        borderRadius: 16
-    },
-    toggleText: {
-        color: colors.white,
-        fontSize: 12,
-        fontWeight: '600'
     }
 })
