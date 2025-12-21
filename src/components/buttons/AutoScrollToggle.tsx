@@ -1,10 +1,11 @@
 import React from "react";
 import PressableIcon from "../buttons/PressableIcon";
 import { Margins } from "../ui/styles/styles";
+import { ColorValue } from "react-native";
 
 export type AutoScrollToggleProps = {
   onPress: () => void;
-  iconColor: string;
+  iconColor: ColorValue;
   marginRight?: number;
 };
 

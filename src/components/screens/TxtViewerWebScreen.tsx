@@ -132,7 +132,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
       eventEmitter.removeListener(EventEmitterEvents.GO_TO_PAGE, onGoToPage);
 
     }
-  }, []);
+  }, [uri, bookId]);
 
   // Sync auto-scroll state with WebView events
   useEffect(() => {
