@@ -45,10 +45,10 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // Update mode if system changes and no user preference is set
   useEffect(() => {
     const saved = storage.getString(THEME_STORAGE_KEY);
-    if (!saved && system) {
+    if (!saved && system && system !== (mode === ThemeMode.DARK ? 'dark' : 'light')) {
       setModeState(system === 'dark' ? ThemeMode.DARK : ThemeMode.LIGHT);
     }
-  }, [system]);
+  }, [system, mode]);
 
   const colors = useMemo(() => (mode === ThemeMode.DARK ? Colors.dark : Colors.light), [mode]);
 
