@@ -66,7 +66,7 @@ export default function InputTextScreen(): React.JSX.Element {
         try {
             showLoadingModal();
             const result = await FileService.saveTextInputAsFile(text, title);
-            const book = await createDefaultBook(result)
+            const book = await createDefaultBook(result);
 
             if (book) {
                 // console.log("enqueeFileUp", enqueueFileUpload)

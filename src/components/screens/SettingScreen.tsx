@@ -173,8 +173,8 @@ export default function SettingScreen(): React.JSX.Element {
             });
             if (error && error instanceof FunctionsHttpError){
                 const errorMessage = await error.context.json();
+                // console.warn(errorMessage, Object.keys(errorMessage));
                 throw new Error("DASEFE02: " + errorMessage)
-                // console.warn(errorMessage)
             }
             if (error) {
                 // console.error(error);
@@ -184,7 +184,7 @@ export default function SettingScreen(): React.JSX.Element {
             await dispatchSignOut(true);
             
         } catch (error) {
-            // console.log("Error thrown")
+            // console.log("Error thrown", error)
             // Alert.alert('Error', 'Failed to delete the account. Please try again later.');
             showAlert({ 
                 title: t("general.error_text"), 
