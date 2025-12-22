@@ -142,6 +142,7 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     inputText: {
         fontFamily: FontStyles.inputText.fontName,
         fontSize: 15,
+        color: colors.titleText
     },
     placeholder: {
         fontFamily: FontStyles.placeholder.fontName,
