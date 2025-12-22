@@ -1,8 +1,10 @@
 import BookService from "@/src/data/wmdb/services/BookService";
-import { BookFieldTypes } from "@/src/data/wmdb/types/types";
-import FileService from "./io/FileService";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
+import FileService from "./io/FileService";
+import { PDFDocument, StandardFonts, rgb } from "@cantoo/pdf-lib";
+import * as RNFS from "@dr.pogodin/react-native-fs";
 import { createDefaultBook } from "../components/utils/bookUtils";
+import { SupportedMimeTypes } from "../types/mimeTypes";
 
 const SAMPLE_BOOK_CONTENT = `VOICEN AI - GETTING STARTED GUIDE
 
@@ -21,38 +23,38 @@ YOUR FIRST STEPS
 1. ADDING YOUR FIRST DOCUMENT
 
 Tap the [+] or "Add" button to:
-   • Upload a PDF or text file
-   • Scan a document with your camera
-   • Paste text 
-   • Import from storage
+    • Upload a PDF or text file
+    • Scan a document with your camera
+    • Paste text 
+    • Import from storage
 
 2. PLAYING BACK AUDIO
-   Once uploaded, tap any document to start listening:
-   • Press the play button to start
-   • Control playback with pause/resume
-   • Change by pressing on Voice button below
-   • Adjust speed and pitch using the Speed button below
+    Once uploaded, tap any document to start listening:
+    • Press the play button to start
+    • Control playback with pause/resume
+    • Change by pressing on Voice button below
+    • Adjust speed and pitch using the Speed button below
 
 PRO TIPS FOR BETTER EXPERIENCE
 
 SPEED ADJUSTMENT
-   • Start at 1.0x (normal) speed
-   • For learning: try 0.75x - 0.9x
-   • For efficiency: try 1.25x - 3x
-   • Find your comfortable pace!
+    • Start at 1.0x (normal) speed
+    • For learning: try 0.75x - 0.9x
+    • For efficiency: try 1.25x - 3x
+    • Find your comfortable pace!
 
 VOICE PREFERENCES
-   • Different languages have different voices
-   • Adjust pitch to find your preference
-   • Experiment to find what you like
-   • Consistent settings improve comprehension
+    • Different languages have different voices
+    • Adjust pitch to find your preference
+    • Experiment to find what you like
+    • Consistent settings improve comprehension
 
 SCANNING BEST PRACTICES
-   • Good lighting = better quality
-   • Keep camera steady
-   • Use clean, clear documents
-   • Flat surfaces work best
-   • Check text preview before converting
+    • Good lighting = better quality
+    • Keep camera steady
+    • Use clean, clear documents
+    • Flat surfaces work best
+    • Check text preview before converting
 
 READY TO GET STARTED?
 
@@ -76,39 +78,106 @@ We're constantly improving based on your feedback.
 
 Enjoy your personalized audio experience!`;
 
+const SAMPLE_TITLE = "Getting Started Guide";
+
+function wrapLine(line: string, maxChars = 90): string[] {
+    if (line.length <= maxChars) return [line];
+    const words = line.split(" ");
+    const lines: string[] = [];
+    let current = "";
+    for (const word of words) {
+        if ((current + (current ? " " : "") + word).length > maxChars) {
+            lines.push(current);
+            current = word;
+        } else {
+            current = current ? `${current} ${word}` : word;
+        }
+    }
+    if (current) lines.push(current);
+    return lines;
+}
+
+async function createSamplePdf(fileName: string) {
+    const filesDir = await FileService.ensureFilesDirectoryExists();
+    const filePath = `${filesDir}${fileName}.pdf`;
+
+    const pdfDoc = await PDFDocument.create();
+    const page = pdfDoc.addPage();
+    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+    const fontSize = 12;
+    const lineHeight = 16;
+    const margin = 40;
+    let { width, height } = page.getSize();
+    let y = height - margin;
+
+    const allLines = SAMPLE_BOOK_CONTENT.split("\n").flatMap(line => wrapLine(line, 90));
+
+    let currentPage = page;
+    for (const line of allLines) {
+        if (y < margin) {
+            currentPage = pdfDoc.addPage();
+            ({ width, height } = currentPage.getSize());
+            y = height - margin;
+        }
+        currentPage.drawText(line, {
+            x: margin,
+            y,
+            size: fontSize,
+            font,
+            color: rgb(0, 0, 0),
+            lineHeight,
+        });
+        y -= lineHeight;
+    }
+
+    const pdfBase64 = await pdfDoc.saveAsBase64({ dataUri: false });
+    await RNFS.writeFile(filePath, pdfBase64, "base64");
+    const stat = await RNFS.stat(filePath);
+
+    return {
+        path: filePath,
+        name: `${fileName}.pdf`,
+        size: stat.size,
+        mimeType: SupportedMimeTypes.PDF,
+    };
+}
+
+async function createSampleTxt(fileName: string) {
+    const result = await FileService.saveTextInputAsFile(SAMPLE_BOOK_CONTENT, fileName);
+    return result;
+}
+
 /**
  * Creates a sample "Getting Started" guide book for new users
- * This helps users understand how to use the app when they first sign up
+ * @param format Choose "txt" (default) or "pdf" for the sample guide.
  */
-export async function initializeSampleBookForNewUser(): Promise<void> {
+export async function initializeSampleBookForNewUser(format: "txt" | "pdf" = "pdf"): Promise<void> {
     try {
-        // Check if sample book already exists
         const allBooks = await BookService.getAllBooks();
-        const sampleBookExists = allBooks.some(
-            book => book.title === "Getting Started Guide"
-        );
-
+        // console.log("All books in library:", allBooks.length);
+        // console.log(allBooks);
+        const sampleBookExists = allBooks.some(book => book.title === `${SAMPLE_TITLE}.pdf`);
         if (sampleBookExists) {
-            console.log("Sample book already exists for this user");
+            // console.log("Sample book already exists for this user");
             return;
         }
 
-        // Create local file for the sample content
-        const fileName = "Getting Started Guide";
+        const fileName = SAMPLE_TITLE;
+        const fileResult = format === "pdf"
+            ? await createSamplePdf(fileName)
+            : await createSampleTxt(fileName);
 
-        // Write the sample content to a file
-        const result = await FileService.saveTextInputAsFile(SAMPLE_BOOK_CONTENT, fileName);
-        console.log("Sample book file created at: ", result);
-        const book = await createDefaultBook(result);
+        // const wordCount = SAMPLE_BOOK_CONTENT.split(/\s+/).length;
+
+        const book = await createDefaultBook(fileResult);
 
         if (book) {
-            console.log("Sample 'Getting Started Guide' book created successfully for new user");
+            console.log(`Sample '${SAMPLE_TITLE}' book created successfully for new user in ${format.toUpperCase()} format`);
         } else {
             console.warn("Failed to create sample book for new user");
         }
     } catch (error) {
         console.error("Error initializing sample book for new user:", error);
-        // Don't throw - we don't want to break the signup flow if sample creation fails
     }
 }
 
