@@ -42,7 +42,7 @@ export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumen
   };
   useEffect(() => {
     const fetchFileSize = async () => {
-      if (!pageCount) {
+      if (!pageCount || pageCount < 0) {
         await loadFileSize();
       }
     };
