@@ -159,7 +159,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
     if(!isPdf) {
       navigation.setOptions?.({
         headerRight: () => (
-          <View style={{height: "100%", justifyContent: "center", flexDirection: "row", alignItems: "center"}}>
+          <View style={{flexDirection: "row", alignItems: "center", columnGap: 12, marginVertical: "auto"}}>
             <AutoScrollToggle
               onPress={handleEnableAutoScroll}
               iconColor={colors.normalIcon}

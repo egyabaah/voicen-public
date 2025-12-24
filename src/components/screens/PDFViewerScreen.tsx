@@ -87,7 +87,7 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         useEffect(()=>{
             navigation.setOptions({
                 headerRight: () => (
-                    <View style={{height: "100%", justifyContent: "center", flexDirection: "row", alignItems: "center", gap: 12}}>
+                    <View style={{flexDirection: "row", alignItems: "center", columnGap: 12, marginVertical: "auto"}}>
                         <AutoScrollToggle
                             onPress={handleEnableAutoScroll}
                             iconColor={colors.normalIcon}
