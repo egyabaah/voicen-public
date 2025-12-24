@@ -1,4 +1,5 @@
 import { MAX_PAGES } from "../others/constants"
+import webviewPolyfill from "./webviewPolyfill";
 
 /** Production code */
 export const pdfViewerScript = (uri: string)=>{
@@ -16,11 +17,12 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 
 
-// export const pdfViewerScript = (uri: string)=>{
+// export const pdfViewerScript1 = (uri: string)=>{
 
 //     return `
-//             // // The offsetParent is not set until the PDF.js iframe or object is visible;
-//             // // waiting for first animation.
+//             ${webviewPolyfill}
+//             // The offsetParent is not set until the PDF.js iframe or object is visible;
+//             // waiting for first animation.
 //             const animationStarted = new Promise(function (resolve) {
 //                 window.requestAnimationFrame(resolve);
 //             });
@@ -31,13 +33,14 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 //                     MPF.isAutoScrolling = false;
 //                     MPF.stopAutoScroll = false;
-//                     MPF.autoScrollEnabled = false;
+//                     MPF.autoScrollEnabled = true;
 
 //                     const viewerContainer = document.getElementById('viewerContainer');
 //                     viewerContainer.addEventListener('scroll', () => {
 //                         if (MPF.isAutoScrolling) return; // Skip logic for programmatic scrolls
 //                         if (MPF.autoScrollEnabled) {
 //                             MPF.stopAutoScroll = true;
+//                             MPF.autoScrollEnabled = false;
 //                             // alert('User scrolled!' + MPF.stopAutoScroll);
 //                             let _window$ReactNativeWe4;
 //                             await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
@@ -324,6 +327,7 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                         MPF.isAutoScrolling = true;
 //                         viewerContainer.scrollTo({ top: clampedTarget, behavior: "smooth" });
 //                         viewerContainer.addEventListener('scrollend', () => {
+//                             MPF.autoScrollEnabled = true;
 //                             MPF.isAutoScrolling = false;
 //                         }, { once: true });
 //                     };
@@ -452,6 +456,7 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 
 // export const txtViewerScript = `
+//     ${webviewPolyfill}
 //     self.MPF = {};
 //     // currentlyDisplayedPages
 //     self.cdp = 0;
@@ -459,17 +464,22 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //     self.mp = ${MAX_PAGES};
 //     MPF.isAutoScrolling = false;
 //     MPF.stopAutoScroll = false;
+//     MPF.autoScrollEnabled = true;
 
 //     window.addEventListener('scroll', () => {
 //         if (MPF.isAutoScrolling) return; // Skip logic for programmatic scrolls
-//         // alert('User scrolled!');
-//         MPF.stopAutoScroll = true;
-//         let _window$ReactNativeWe4;
-//         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
+//         if (MPF.autoScrollEnabled) {
+//             MPF.stopAutoScroll = true;
+//             MPF.autoScrollEnabled = false;
+//             // alert('User scrolled!' + MPF.stopAutoScroll);
+//             let _window$ReactNativeWe4;
+//             await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingDisabled=" + true);
+//         }
 //     });
 
 //     // MPF.enableAutoScroll - New function
 //     MPF.eas = async function enableAutoScroll() {
+//         MPF.autoScrollEnabled = true;
 //         MPF.stopAutoScroll = false;
 //         let _window$ReactNativeWe4;
 //         await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:autoScrollingEnabled=" + true);
@@ -555,7 +565,7 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 
 //     // Center the first selected span in the viewport
 //     MPF.vcnCenterSpan = function(span) {
-//         if (!span || MPF.stopAutoScroll) return;
+//         if (!span || !MPF.autoScrollEnabled) return;
 //         const container = document.scrollingElement || document.documentElement || document.body;
 //         const scroller = (container === document.body || container === document.documentElement) ? window : container;
 //         const rect = span.getBoundingClientRect();
@@ -579,7 +589,9 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //             MPF.isAutoScrolling = true;
 //             scroller.scrollTo({ top: clampedTarget, behavior: "smooth" });
 //             scroller.addEventListener('scrollend', () => {
+//                 MPF.autoScrollEnabled = true;
 //                 MPF.isAutoScrolling = false;
+//                 // alert('Auto scrolled to sentence.');
 //             }, { once: true });
 //         }
 //     };
