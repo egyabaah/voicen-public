@@ -230,7 +230,7 @@ export class TTSEngine extends PlaybackEngineBase {
         await this.stop(); // Stop any existing TTS
         this.reset();
         await TrackPlayer.stop();
-        await TrackPlayer.add(silentTrack);
+        await TrackPlayer.add({...silentTrack, artist: this.bookTitle || 'Voicen AI App', album: this.bookTitle || 'Voicen AI App'});
         await TrackPlayer.setRepeatMode(RepeatMode.Track);
         this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
         this.isPlaying = true;

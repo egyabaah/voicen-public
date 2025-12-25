@@ -23,6 +23,7 @@ export default abstract class PlaybackEngineBase {
     protected voiceId: string | null = null;
     protected isInternetAvailable = true;
     protected netInfoSubscription: NetInfoSubscription;
+    protected bookTitle: string = "";
 
     constructor(bookId: string = "") {
         this.bookId = bookId;
@@ -57,6 +58,7 @@ export default abstract class PlaybackEngineBase {
         if (book) {
             this.currentUtteranceMarker.pageIndex = book.lastReadPage!;
             this.currentUtteranceMarker.sentenceIndex = book.lastReadSentence!;
+            this.bookTitle = book.title!;
             // this.highlightLastReadSentence();
             if (this.currentUtteranceMarker.pageIndex === 0 && this.currentUtteranceMarker.sentenceIndex === 0){
                 this.reset();

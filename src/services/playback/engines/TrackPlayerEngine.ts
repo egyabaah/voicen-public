@@ -312,8 +312,8 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 const track: Track = {
                     url: `file://${localAudioPath}`, // Ensure correct format for local files
                     title: 'Voicen AI',
-                    artist: 'Voicen AI App',
-                    album: 'Voicen AI App',
+                    artist: this.bookTitle || 'Voicen AI App',
+                    album: this.bookTitle || 'Voicen AI App',
                     artwork: require('../../../assets/images/icon.png'),
                 };
     
@@ -324,7 +324,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 // }
                 // Add silent track first, then the actual track
                     // This maintains the pattern: index 0=silent, 1=real, 2=silent, 3=real...
-                await TrackPlayer.add([periodTrack, track]);
+                await TrackPlayer.add([{...periodTrack, artist: this.bookTitle || 'Voicen AI App', album: this.bookTitle || 'Voicen AI App'}, track]);
                 // console.log(this.utteranceMarkers)
                 // await TrackPlayer.add([track]);
                 
