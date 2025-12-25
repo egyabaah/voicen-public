@@ -42,6 +42,7 @@ export const sortedFinalVoices : Record<string, TVoiceObject[]> = {};
 
 export const notInstalledVoices : string[] = [];
 export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
+    // console.log("Adding voices...")
     const finalVoices : Record<string, TVoiceObject[]> = {};
     // Handle premium voices
     for (const voiceName in premiumVoices) {
@@ -67,6 +68,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     }
     for (let voice of deviceVoices) {
         try {
+            // console.log("Processing voice: ", voice.id, voice.language, voice.name);
             const langCode = languageMap[voice.language];
             // console.log(SupportedLanguages)
             const languageVoiceList = SupportedVoices[langCode]
@@ -97,7 +99,7 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     })
     // console.log(notInstalledVoices)
 
-    // console.log(sortedFinalVoices);
+    // console.log(sortedFinalVoices.length);
 
     // TODO: Add result to mmkv after deleting old key
     // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
