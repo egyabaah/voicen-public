@@ -148,7 +148,7 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                 style={[
                     styles.pressable,
                     {
-                        minHeight: isExpanded ? Math.min(6, props.data.length) * 70 : 70
+                        minHeight: isExpanded ? props.data.length * 70 : 70
                     }
                 ]}
                 // onPress={toggleExpand}
