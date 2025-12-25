@@ -55,11 +55,12 @@ export async function setupTrackPlayer(){
             androidAudioContentType: AndroidAudioContentType.Speech,
             iosCategory: IOSCategory.Playback,
             iosCategoryOptions: [
-                IOSCategoryOptions.DuckOthers, 
+                // IOSCategoryOptions.DuckOthers, 
                 IOSCategoryOptions.AllowAirPlay, 
                 IOSCategoryOptions.AllowBluetoothA2DP, 
                 IOSCategoryOptions.AllowBluetoothA2DP
-            ]
+            ],
+            autoUpdateMetadata: true
         });
         // const nm = await TrackPlayer.getPlaybackState()
         // console.log(`######################################\n${nm}\n##############################################################`)

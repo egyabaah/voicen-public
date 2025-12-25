@@ -12,5 +12,10 @@ import {TrackPlayerPlaybackService} from './src/services/playback/trackPlayerPla
 // should be added here.
 renderRootComponent(App);
 
-TrackPlayer.registerPlaybackService(() => TrackPlayerPlaybackService);
+// TrackPlayer.registerPlaybackService(() => TrackPlayerPlaybackService);
 
+try {
+    TrackPlayer.registerPlaybackService(() => TrackPlayerPlaybackService);
+} catch (error) {
+    console.log('error From App entry : ', error.message)
+}
