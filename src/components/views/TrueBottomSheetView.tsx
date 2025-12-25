@@ -110,7 +110,6 @@ export default function TrueBottomSheetView({
                         backgroundColor: backgroundColor ?? colors.primaryBackground,
                         borderTopLeftRadius: 12,
                         borderTopRightRadius: 12,
-                        // backgroundColor: "green",
                         padding: 0,
                         zIndex: 1,
                         overflow: "hidden",
@@ -154,15 +153,10 @@ export default function TrueBottomSheetView({
                                 nestedScrollEnabled
                                 style={[
                                     {
-                                        backgroundColor: backgroundColor ?? colors.primaryBackground,
+                                        flex: 1,
                                         width: "100%",
-                                        flexGrow: 1,
-                                        overflow: "hidden",
-                                        height: "100%",
-                                        // height: height - 50,
-                                        // backgroundColor: "yellow",
+                                        backgroundColor: backgroundColor ?? colors.primaryBackground,
                                         zIndex: 2,
-                                        
                                     },
                                     isAndroid ? {
                                         borderBottomColor: colors.inactiveBorder,
@@ -172,9 +166,8 @@ export default function TrueBottomSheetView({
                                 contentContainerStyle={{
                                     flexGrow: 1,
                                     width: "100%",
-                                    height: "100%",
-                                    zIndex: 3
-
+                                    minHeight: "100%",
+                                    zIndex: 3,
                                 }}
                             >
                                 {/* <View style={{ flexGrow: 1 }}> */}
@@ -239,6 +232,7 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         height: "100%",
         marginRight: 20,
         marginLeft: "auto",
+        marginTop: Platform.OS === "ios" ? 0 : 10,
     },
     
 })
