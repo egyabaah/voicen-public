@@ -50,7 +50,7 @@ const ScannerPreviewScreen: React.FC = () => {
                 hidden: false
             });
             setShouldShowPadding(true);
-            setPaddingColor('white');
+            setPaddingColor(colors.cardBackground);
         }
         // Show system bars when component unmounts
         return () => {
