@@ -17,6 +17,8 @@ import { storeUserSub } from "../utils/savedInLocalStorage";
 import { useModal } from "../contexts/ModalContext";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
+import { initializeSampleBookForNewUser } from "@/src/services/firstTimeUserInitializer";
+import { useSync } from "../contexts/SyncContext";
 
 export default function SignUpScreen () : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
@@ -33,6 +35,7 @@ export default function SignUpScreen () : React.JSX.Element {
     const [confirmPassword, setConfirmPassword] = useState("")
     const confirmPasswordTextInputRef = useRef<TextInput>(null);
     const [isLoading, setIsLoading] = useState(false);
+    const { enqueueFileUpload } = useSync();
     
     const validateInputs = (): string | null => {
         if (!email.trim() || email.trim().length < 3) {
@@ -94,6 +97,8 @@ export default function SignUpScreen () : React.JSX.Element {
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
             // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
             await storeUserSub(initialSubType);
+            await initializeSampleBookForNewUser("pdf", enqueueFileUpload);
+            
         } catch (error: any) {
             console.log(error.code)
             showAlert({ 

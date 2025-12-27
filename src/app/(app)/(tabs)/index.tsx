@@ -4,7 +4,6 @@ import HomeScreen from '@/src/components/screens/HomeScreen';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect } from 'react';
 import { Routes } from '@/src/types/Enums';
-import { initializeSampleBookForNewUser } from '../../../services/firstTimeUserInitializer';
 
 export default function Home() {
   // Open intent filePath param
@@ -16,7 +15,6 @@ export default function Home() {
       // Handle the filePath as needed, e.g., navigate to a specific screen or process the file
       router.push({pathname: Routes.ADD, params: {filePath: finalFilePath}});
     }
-    initializeSampleBookForNewUser()
   }, [filePath]);
   return (
     <HomeScreen/>

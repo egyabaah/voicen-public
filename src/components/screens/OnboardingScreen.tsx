@@ -17,6 +17,8 @@ import { useModal } from "../contexts/ModalContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
+import { initializeSampleBookForNewUser } from "@/src/services/firstTimeUserInitializer";
+import { useSync } from "../contexts/SyncContext";
 
 export default function OnboardingScreen(): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
@@ -25,6 +27,7 @@ export default function OnboardingScreen(): React.JSX.Element {
     const { t } = useTranslation();
     const { showAlert } = useModal();
     const [isLoading, setIsLoading] = useState(false);
+    const { enqueueFileUpload } = useSync();
 
     const insets = useSafeAreaInsets();
 
@@ -79,6 +82,7 @@ export default function OnboardingScreen(): React.JSX.Element {
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
             // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
             await storeUserSub(initialSubType);
+            await initializeSampleBookForNewUser("pdf", enqueueFileUpload);
         } catch (error: any) {
             // Alert.alert(
             //     t("auth.login_error_title"),

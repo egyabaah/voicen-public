@@ -151,12 +151,15 @@ async function createSampleTxt(fileName: string) {
  * Creates a sample "Getting Started" guide book for new users
  * @param format Choose "txt" (default) or "pdf" for the sample guide.
  */
-export async function initializeSampleBookForNewUser(format: "txt" | "pdf" = "pdf"): Promise<void> {
+export async function initializeSampleBookForNewUser(
+    format: "txt" | "pdf" = "pdf",
+    enqueueUpload?: (fileId: string) => Promise<void>
+): Promise<void> {
     try {
         const allBooks = await BookService.getAllBooks();
-        // console.log("All books in library:", allBooks.length);
-        // console.log(allBooks);
-        const sampleBookExists = allBooks.some(book => book.title === `${SAMPLE_TITLE}.pdf`);
+        const sampleBookExists = allBooks.some(
+            book => book.title === `${SAMPLE_TITLE}.pdf` || book.title === `${SAMPLE_TITLE}.txt`
+        );
         if (sampleBookExists) {
             // console.log("Sample book already exists for this user");
             return;
@@ -172,6 +175,9 @@ export async function initializeSampleBookForNewUser(format: "txt" | "pdf" = "pd
         const book = await createDefaultBook(fileResult);
 
         if (book) {
+            if (enqueueUpload) {
+                await enqueueUpload(book.id);
+            }
             console.log(`Sample '${SAMPLE_TITLE}' book created successfully for new user in ${format.toUpperCase()} format`);
         } else {
             console.warn("Failed to create sample book for new user");
