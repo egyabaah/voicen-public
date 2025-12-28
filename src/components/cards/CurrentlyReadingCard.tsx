@@ -10,19 +10,28 @@ import { View } from "react-native";
 export default function CurrentlyReadingCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
     const MemoizedListCardView = useMemo(() : React.JSX.Element=>{
-        // console.log("Re-rendered")
-        return (<ListCardView
+        console.log("Re-rendered", data.length)
+        return (
+            <View>
+                <ListCardView
                     title={t("home.currently_reading_text")}
                     data={data}
                     columnToObserve={BookFields.LAST_READ_AT}
                     entering={SlideInUp.duration(1000)}
-                />)
+                />
+            </View>
+        )
     }, [data, t])
     // console.log("Created")
 
     return (
         <View>
-            {MemoizedListCardView}
+            <ListCardView
+                    title={t("home.currently_reading_text")}
+                    data={data}
+                    columnToObserve={BookFields.LAST_READ_AT}
+                    entering={SlideInUp.duration(1000)}
+                />
         </View>
     )
 }

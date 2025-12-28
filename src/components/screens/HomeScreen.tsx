@@ -4,7 +4,7 @@ import { Routes } from "@/src/types/Enums";
 import { Q } from "@nozbe/watermelondb";
 import { router } from "expo-router";
 import React, { useEffect, useMemo } from "react";
-import { ScrollView, StyleSheet } from "react-native";
+import { ScrollView, StyleSheet, View } from "react-native";
 import { BookFields } from "../../data/wmdb/enums/ModelFields";
 import { TableNames } from "../../data/wmdb/enums/TableNames";
 import Book from "../../data/wmdb/models/Book";
@@ -59,12 +59,17 @@ export default function HomeScreen(): React.JSX.Element {
             {allBooks?.length > 0 ?
                 <>
                     {/* <ParallaxBanner /> */}
-                    <CurrentlyReadingCard
-                        data={currentlyReadingBooks}
-                    />
-                    <RecentlyAddedCard
-                        data={recentlyAddedBooks}
-                    />
+                    <View style={{minHeight: 20 + (Math.min(currentlyReadingBooks.length, 3) * 86)}}>
+                        <CurrentlyReadingCard
+                            data={currentlyReadingBooks}
+                        />
+                    </View>
+                    <View style={{marginTop: 10, minHeight: 20 + (Math.min(recentlyAddedBooks.length, 3) * 86)}}>
+                        
+                        <RecentlyAddedCard
+                            data={recentlyAddedBooks}
+                        />
+                    </View>
                 </>
                 :
                 <NoItemView

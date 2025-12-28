@@ -5,14 +5,13 @@ import { TFileListCardProps } from "@/src/types/props";
 import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import { SlideInDown } from "react-native-reanimated";
-import { View } from "react-native";
+import { Platform, View } from "react-native";
 
 export default function RecentlyAddedCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
     const MemoizedRecentlyAddedListCardView = useMemo(() : React.JSX.Element=>{
         return (
             <View>
-
                 <ListCardView
                 title={t("home.recently_added_text")}
                 data={data}

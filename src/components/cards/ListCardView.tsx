@@ -109,8 +109,8 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             {data.length > 0 && (
                 <Animated.View
                     entering={props.entering}
-                    exiting={props.exiting}
-                    style={{minHeight: 20 + (data.length * 86)}}
+                    // exiting={props.exiting}
+                    style={{minHeight: 20 + (data.length * 86), marginBottom: 20}}
                 >
                     <View style={styles.titleView}>
                         <Text style={styles.title}>{props.title}</Text>
@@ -124,11 +124,11 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                             nestedScrollEnabled
                             recycleItems
                         />
-                        {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>
-                            <Text style={GeneralStyles.titleText}>{t("listcard.more_text")}</Text>
-                        </Pressable>)
-                        }
                     </View>
+                    {cursor.current < fileListLength && (<Pressable style={styles.moreTextPressable} onPress={handleMoreTextPress}>
+                        <Text style={GeneralStyles.titleText}>{t("listcard.more_text")}</Text>
+                    </Pressable>)
+                    }
                 </Animated.View>
             )}
         </>
@@ -148,6 +148,7 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         overflow: "hidden",
         elevation: 3,
         shadowColor: "#000000",
+        
         // minHeight: 86
         // height: 290.5
 
@@ -164,7 +165,12 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     moreTextPressable: {
         textAlign: "right",
         marginRight: Margins.xl,
-        marginVertical: Margins.m,
-        alignSelf: "flex-end"
+        marginVertical: Margins.l,
+        alignSelf: "flex-end",
+        borderWidth: 2,
+        borderColor: colors.titleText,
+        borderRadius: 8,
+        paddingHorizontal: 12,
+        paddingVertical: 6,
     }
 })
