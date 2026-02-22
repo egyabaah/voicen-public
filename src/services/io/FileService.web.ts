@@ -3,6 +3,9 @@ import { TFileResult } from '@/src/types/types';
 import * as DocumentPicker from 'expo-document-picker';
 import * as FileSystem from 'expo-file-system';
 
+/**
+ * Ensures the web documents storage directory exists and returns its path.
+ */
 const ensureFilesDirectoryExists = async () => {
     const filesDir = `${FileSystem.documentDirectory}files/`;
     const folderExists = await FileSystem.getInfoAsync(filesDir);
@@ -15,6 +18,9 @@ const ensureFilesDirectoryExists = async () => {
 const supportedMimeTypes = Object.values(SupportedMimeTypes) as string[];
 
 const FileService = {
+    /**
+     * Picks a document and moves it to the app-managed files directory.
+     */
     pickAndMoveDocument: async (): Promise<TFileResult | null> => {
         try {
             const result = await DocumentPicker.getDocumentAsync({
@@ -53,6 +59,9 @@ const FileService = {
         }
     },
 
+    /**
+     * Deletes a document from local app storage.
+     */
     deleteDocument: async (fileUri: string): Promise<void> => {
         try {
             await FileSystem.deleteAsync(fileUri);
@@ -63,6 +72,9 @@ const FileService = {
         }
     },
 
+    /**
+     * Persists user text input as a `.txt` file and returns file metadata.
+     */
     saveTextInputAsFile: async (content: string, fileName: string): Promise<TFileResult> => {
         try {
             const filesDir = await ensureFilesDirectoryExists();

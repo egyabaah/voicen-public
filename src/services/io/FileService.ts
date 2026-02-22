@@ -17,6 +17,9 @@ type TCustomResult = { uri: string, name: string, mimeType?: string};
 const supportedMimeTypes = Object.values(SupportedMimeTypes) as string[];
 
 const FileService = {
+    /**
+     * Picks a document (or uses a provided file path), copies it into app storage, and returns metadata.
+     */
     pickAndMoveDocument: async (filePath?: string, onFilePicked?: ()=>void): Promise<TFileResult | null> => {
         try {
             let result: TCustomResult;
@@ -85,6 +88,9 @@ const FileService = {
         }
     },
 
+    /**
+     * Deletes a local file by absolute path.
+     */
     deleteFile: async (fileUri: string): Promise<void> => {
         try {
             await RNFS.unlink(fileUri);
@@ -95,6 +101,9 @@ const FileService = {
         }
     },
 
+    /**
+     * Saves text content as a UTF-8 `.txt` file in app storage.
+     */
     saveTextInputAsFile: async (content: string, fileName: string): Promise<TFileResult> => {
         try {
             const filesDir = await FileService.ensureFilesDirectoryExists();
@@ -118,6 +127,10 @@ const FileService = {
             throw new Error(`FSSTIAF02: ${error}`);
         }
     },
+
+    /**
+     * Generates a collision-free filename within a target directory.
+     */
     ensureUniqueFileName: async (filesDir: string, fileName: string): Promise<string> => {
         let uniqueFileName = fileName;
         let fullPath = `${filesDir}${uniqueFileName}`;
@@ -136,6 +149,10 @@ const FileService = {
 
         return fullPath;
     },
+
+    /**
+     * Ensures the native `files` directory exists and returns its path.
+     */
     ensureFilesDirectoryExists: async (): Promise<string> => {
         const filesDir = `${RNFS.DocumentDirectoryPath}/files/`;
         const folderExists = await RNFS.exists(filesDir);
@@ -144,6 +161,10 @@ const FileService = {
         }
         return filesDir;
     },
+
+    /**
+     * Reads a PDF file chunk as base64 and returns it as a byte array.
+     */
     loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
         try {
             // console.log("FILE EXISTS: ", fileUri)
@@ -193,10 +214,18 @@ const FileService = {
             console.error('Error reading file:', error);
         }
     },
+
+    /**
+     * Returns whether a path exists in the local filesystem.
+     */
     exists: async (path: string): Promise<boolean> => {
         const results = await RNFS.exists(path);
         return results;
     },
+
+    /**
+     * Removes local app-managed files and cache artifacts.
+     */
     clearLocalFiles: async() => {
         try {
             // Clear documents directory
@@ -234,6 +263,10 @@ const FileService = {
             throw error;
         }
     },
+
+    /**
+     * Ensures the audio directory exists and returns its absolute path.
+     */
     async getAudioFilesDir() {
         const audioFilesDir = `${RNFS.DocumentDirectoryPath}/audio/`;
         const folderExists = await RNFS.exists(audioFilesDir);
@@ -242,6 +275,10 @@ const FileService = {
         }
         return audioFilesDir;
     },
+
+    /**
+     * Reads and parses a local JSON file into word-boundary records.
+     */
     async readJsonFile(filePath: string) : Promise<TWordBoundary[] | null> {
         try {
             const jsonString = await RNFS.readFile(filePath, "utf8")
@@ -253,6 +290,10 @@ const FileService = {
             return null;
         }
     },
+
+    /**
+     * Moves a file to a destination path, creating parent directories as needed.
+     */
     moveFile: async (sourcePath: string, destinationPath: string): Promise<void> => {
         try {
             // Check if source file exists
@@ -276,6 +317,10 @@ const FileService = {
             throw new Error(`FSMF02: ${error}`);
         }
     },
+
+    /**
+     * Renames a file by moving it to a unique path under the same directory.
+     */
     renameFile: async (oldPath: string, newName: string): Promise<string> => {
         try {
             // Check if source file exists

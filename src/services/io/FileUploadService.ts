@@ -4,6 +4,9 @@ import supabaseApi from "../api/axios";
 import { SUPABASE_STORAGE_URL, DOCUMENTS_BUCKET } from "@/src/components/others/constants";
 
 
+/**
+ * Checks whether a target file path already exists in the Supabase documents bucket.
+ */
 async function checkFileExists(path: string): Promise<boolean> {
     try {
         const { data, error } = await supabase
@@ -30,6 +33,9 @@ async function checkFileExists(path: string): Promise<boolean> {
     }
 }
 
+/**
+ * Uploads a local file to Supabase storage unless a file with the same path already exists.
+ */
 export default async function uploadFileToSupabase(localPath: string, fileName: string,  mimeType: MimeTypes, userId: string, onProgress?: (progress: number) => void) {
     // console.log("UPLOADING FILE TO SUPABASE.......")
 

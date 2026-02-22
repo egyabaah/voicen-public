@@ -3,8 +3,9 @@ import normalizeTtsRate from "@/src/components/utils/normalizeTtsRate";
 import storage from "@/src/data/rnmmkv/storage";
 
 /**
- * 
  * @param wordCount total words to comput durationfor
+ * Computes an estimated reading duration (in seconds) from a word count.
+ * Uses persisted playback speed and normalized TTS rate to scale the estimate.
  * @returns duration of reading words in seconds
  */
 export function computeReadingDuration(wordCount: number): number {
@@ -19,6 +20,9 @@ export function computeReadingDuration(wordCount: number): number {
     return (readingTimeMinutes * 60); // Convert to seconds
 }
 
+/**
+ * Formats a duration in seconds into `MM:SS` or `HH:MM:SS` display format.
+ */
 export function formatTimestamp(seconds: number): string {
     // "worklet";
     if (isNaN(seconds) || seconds < 0) return "00:00";

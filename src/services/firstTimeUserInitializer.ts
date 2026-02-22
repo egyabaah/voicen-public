@@ -80,6 +80,9 @@ Enjoy your personalized audio experience!`;
 
 const SAMPLE_TITLE = "Getting Started Guide";
 
+/**
+ * Wraps a line into chunks constrained by a maximum character count.
+ */
 function wrapLine(line: string, maxChars = 90): string[] {
     if (line.length <= maxChars) return [line];
     const words = line.split(" ");
@@ -97,6 +100,9 @@ function wrapLine(line: string, maxChars = 90): string[] {
     return lines;
 }
 
+/**
+ * Generates a local sample PDF guide and returns file metadata.
+ */
 async function createSamplePdf(fileName: string) {
     const filesDir = await FileService.ensureFilesDirectoryExists();
     const filePath = `${filesDir}${fileName}.pdf`;
@@ -142,6 +148,9 @@ async function createSamplePdf(fileName: string) {
     };
 }
 
+/**
+ * Generates a local sample TXT guide and returns file metadata.
+ */
 async function createSampleTxt(fileName: string) {
     const result = await FileService.saveTextInputAsFile(SAMPLE_BOOK_CONTENT, fileName);
     return result;
@@ -200,7 +209,9 @@ export async function initializeSampleBookForNewUser(
 //         return false;
 //     }
 // }
- 
+/**
+ * Returns whether the current user has no books yet.
+ */
 export async function isFirstTimeUser(): Promise<boolean> {
     try {
         const allBooks = await BookService.getAllBooks();

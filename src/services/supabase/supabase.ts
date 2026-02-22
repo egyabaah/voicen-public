@@ -9,6 +9,7 @@ const supabaseUrl = process.env.EXPO_PUBLIC_SUPABASE_URL!;
 const supabaseAnonKey = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY!;
 
 export const supabaseMMKVStorageConfig = {
+    // Persists Supabase auth payload into MMKV-backed storage.
     setItem: async (key: string, data: string) => {
         // console.log("settingsITEM: ", key, JSON.stringify(data)); 
         // supabaseStorage.delete(key);
@@ -21,6 +22,8 @@ export const supabaseMMKVStorageConfig = {
             resolve()
         })
     },
+
+    // Retrieves Supabase auth payload from MMKV-backed storage.
     getItem: async (key: string) : Promise<string | null> => {
         // console.log(`gettingITEM: key: ${key} ${supabaseStorage.contains(key)}\n\n Value: ${supabaseStorage.getString(key)}`); 
         // return supabaseStorage.getString(key) ?? null
@@ -40,6 +43,8 @@ export const supabaseMMKVStorageConfig = {
             resolve(result ?? null)
         })
     },
+
+    // Clears Supabase auth payload from MMKV-backed storage.
     removeItem: async (key: string) => {
         // console.log("removingITEM: ", key); 
         // console.log("removingITEM: ", supabaseStorage.getAllKeys()); 
@@ -53,6 +58,9 @@ export const supabaseMMKVStorageConfig = {
     },
 } satisfies SupportedStorage;
 
+/**
+ * Removes persisted auth token from local storage to force sign-out state.
+ */
 export async function forceSignOut() {
     await supabaseMMKVStorageConfig.removeItem(SUPABASE_AUTH_TOKEN_STORAGE_KEY)
     
@@ -84,6 +92,9 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
 //     }
 // }
 
+/**
+ * Reads and parses the last persisted Supabase session from local storage.
+ */
 export async function getOfflineSession() {
     // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString);
     // console.log("GETTING OFFLINE SESSION: ", supabaseStorage.getString("sb-your-project-ref-auth-token"));
@@ -103,6 +114,7 @@ export async function getOfflineSession() {
 // to receive `onAuthStateChange` events with the `TOKEN_REFRESHED` or
 // `SIGNED_OUT` event if the user's session is terminated. This should
 // only be registered once.
+// Starts automatic token refresh when app returns to foreground.
 AppState.addEventListener('change', async (state) => {
     if (state === 'active') {
         // await restoreOfflineSession()

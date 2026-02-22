@@ -3,6 +3,9 @@ import { ALL_VOICES_STORAGE_KEY } from "../components/others/constants";
 import { TVoiceObject } from "../types/types";
 // import { Alert } from "react-native";
 
+/**
+ * Singleton cache and persistence manager for synthesized voice metadata.
+ */
 class VoiceStore {
     private static instance: VoiceStore;
     private sortedFinalVoices: Record<string, TVoiceObject[]> | null = null;
@@ -16,6 +19,9 @@ class VoiceStore {
         return VoiceStore.instance;
     }
 
+    /**
+     * Loads cached voices from MMKV and memoizes them in memory.
+     */
     public loadVoices(): Record<string, TVoiceObject[]> {
         // console.log("LOADING VOICES......");
         if (!this.sortedFinalVoices) {
@@ -29,6 +35,9 @@ class VoiceStore {
         return this.sortedFinalVoices || {};
     }
 
+    /**
+     * Updates in-memory voices and persists them to MMKV.
+     */
     public updateVoices(voices: Record<string, TVoiceObject[]>): void {
         this.sortedFinalVoices = voices;
         storage.set(ALL_VOICES_STORAGE_KEY, JSON.stringify(voices));

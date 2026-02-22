@@ -4,6 +4,9 @@ import { TSentenceSplitterResult } from "./types";
 
 // TextUtils.js
 const TextUtils = {
+    /**
+     * Splits text into sentence array and returns derived word count.
+     */
     splitTextIntoSentences(text: string): TSentenceSplitterResult {
         if (!text) {
             return {sentences: [], wordCount: 0};
@@ -184,6 +187,9 @@ const TextUtils = {
 
         return resultText.split('\n');
     },
+    /**
+     * Returns whether token is a known non-breaking honorific prefix.
+     */
     isPrefixHonorific(prefix_: string, startingPunct_: string): boolean {
         // TODO: Replace "en" with lang
         if (prefix_ && NonBreakingPrefixes["en"][prefix_] === PrefixType.DEFAULT && !startingPunct_) {
@@ -192,21 +198,40 @@ const TextUtils = {
         return false;
     },
 
+    /**
+     * Returns whether token is a numeric-only non-breaking prefix context.
+     */
     isNumeric(prefix_: string, startingPunct_: string, nextWord: string): boolean {
         if (prefix_ && NonBreakingPrefixes["en"][prefix_] === PrefixType.NUMERIC_ONLY && !startingPunct_ && /^[0-9]+$/u.test(nextWord)) {
             return true;
         }
         return false;
     },
+
+    /**
+     * Checks if a character is alphabetic.
+     */
     isLetter(char: string): boolean {
         return char.toLowerCase() !== char.toUpperCase();
     },
+
+    /**
+     * Checks whether a string contains only punctuation/symbol/whitespace.
+     */
     isOnlyPunctuation(str: string): boolean {
         return /^[\p{P}\p{S}\s]+$/u.test(str); // Matches only punctuation, symbols, and whitespace
     },
+
+    /**
+     * Filters empty or punctuation-only sentences from sentence list.
+     */
     filterSentences(sentences: string[]): string[] {
         return sentences.filter(sentence => sentence.trim() && !this.isOnlyPunctuation(sentence.trim()));
     },
+
+    /**
+     * Counts words across space-separated and CJK/Thai scripts.
+     */
     countWords(text: string) : number {
         let wordCount = 0;
     

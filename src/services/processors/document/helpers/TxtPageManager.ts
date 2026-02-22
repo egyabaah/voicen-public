@@ -2,6 +2,9 @@ import PageManager from "../commons/PageManager";
 import TextUtils from "./TextUtils";
 
 /** Alias TxtChunkManager */
+/**
+ * Page manager specialized for sentence splitting and metadata on TXT pages.
+ */
 export default class TxtPageManager extends PageManager{
     // private sentences: string[];
 
@@ -19,6 +22,9 @@ export default class TxtPageManager extends PageManager{
     //     this.sentences = sentences;
     // }
     
+    /**
+     * Splits raw TXT page text into sentence units and stores word count.
+     */
     processText(rawText: string){
         try {
             // this.rawText = rawText;
@@ -31,6 +37,9 @@ export default class TxtPageManager extends PageManager{
         }
     }
 
+    /**
+     * Releases sentence data associated with this page.
+     */
     public cleanUpPage(): void {
         this.setSentences([]);
     }

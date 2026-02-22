@@ -3,6 +3,9 @@ import * as RNFS from '@dr.pogodin/react-native-fs';
 import FileService from '../io/FileService';
 import { Platform } from 'react-native';
 
+/**
+ * Executes an FFmpeg command through FFmpegKit on supported platforms.
+ */
 async function execFFmpeg(command: string) {
   if (Platform.OS !== 'ios') {
     throw new Error('FFmpegKit is only available on iOS in this app');
@@ -72,6 +75,9 @@ export const convertOggToCaf = async (iP: string): Promise<string> => {
   }
 };
 
+/**
+ * Converts an `.ogg` file to `.m4a` and removes the original source file.
+ */
 export const convertOggToM4a = async (iP: string): Promise<string> => {
   try {
     const audioFilesDir = await FileService.getAudioFilesDir();

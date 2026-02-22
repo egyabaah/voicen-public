@@ -12,6 +12,9 @@ import { setAppPlaybackState } from '@/src/state/redux/player/playerSlice';
 import { CustomPlayBackState } from '@/src/types/Enums';
 
 
+/**
+ * Base abstraction for playback engines handling sentence queues and reading progress.
+ */
 export default abstract class PlaybackEngineBase {
     protected bookId: string;
     protected utteranceMarkers: Queue<TUtteranceMarker> = new Queue();
@@ -37,6 +40,9 @@ export default abstract class PlaybackEngineBase {
 
     }
 
+    /**
+     * Updates internet availability state from NetInfo subscription events.
+     */
     private async handleConnectionChange(state: NetInfoState){
         if (state.isConnected === true && state.isInternetReachable === true){
             this.isInternetAvailable = true;
@@ -45,13 +51,24 @@ export default abstract class PlaybackEngineBase {
         }
 
     }
+
+    /**
+     * Returns the current utterance marker used by playback/highlighting.
+     */
     getCurrentUtteranceMarker() {
         return this.currentUtteranceMarker;
     }
 
+    /**
+     * Re-highlights the last read sentence in the reading surface.
+     */
     highlightLastReadSentence() {
         this.webViewService.highlightCurrentSentence(this.currentUtteranceMarker);
     }
+
+    /**
+     * Sets playback context for a book and restores persisted reading position.
+     */
     async setBookId(bookId: string) {
         this.bookId = bookId;
         const book = await BookService.getBookById(bookId);
@@ -78,18 +95,28 @@ export default abstract class PlaybackEngineBase {
         }
         this.reset();
     }
+
+    /**
+     * Clears queued utterances and resets internal id counters.
+     */
     protected reset(){
         this.utteranceMarkers.clear();
         // this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
         this.uid = 0;
     }
 
+    /**
+     * Stops playback and unregisters sentence-click listeners.
+     */
     public async cleanup(){
         eventEmitter.removeAllListeners(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`);
         await this.stop();
         // return this.netInfoSubscription;
     }
 
+    /**
+     * Appends a batch of sentence details to the utterance marker queue.
+     */
     protected async addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
         try{
             for (let sentenceDetail of sentenceDetailBatch) {
@@ -100,6 +127,10 @@ export default abstract class PlaybackEngineBase {
             console.log(e);
         }
     }
+
+    /**
+     * Fetches and enqueues the next sentence marker (or completion sentinel).
+     */
     protected async fetchNextSentence(){
         let nextSentence = await this.textService.getNextSentence();
         // console.log(`Next batch: ${nextSentence}`)
@@ -114,6 +145,10 @@ export default abstract class PlaybackEngineBase {
             })
         }
     }
+
+    /**
+     * Fetches and enqueues the previous sentence marker when available.
+     */
     protected async fetchPreviousSentence(){
         let previousSentence = await this.textService.getPreviousSentence();
         // console.log(`Next batch: ${previousSentence}`)
@@ -122,14 +157,26 @@ export default abstract class PlaybackEngineBase {
             await this.addSentenceToUtteranceMarkers(previousSentence);
         }
     }
+
+    /**
+     * Fetches sentence batch used for forward seek operations.
+     */
     protected async fetchSeekForwardSentences(){
         const newSentences = await this.textService.fetchNextSentenceBatch(this.currentUtteranceMarker)
         return newSentences;
     }
+
+    /**
+     * Fetches sentence batch used for backward seek operations.
+     */
     protected async fetchSeekPreviousSentences(){
         const newSentences = await this.textService.fetchPreviousSentenceBatch(this.currentUtteranceMarker)
         return newSentences;
     }
+
+    /**
+     * Wraps a sentence detail as an utterance marker and enqueues it.
+     */
     protected enqueueUtteranceMarker(sentenceDetail: TSentenceDetail){
         const utteranceMarker: TUtteranceMarker = {
             utteranceId: this.uid++,
@@ -143,6 +190,10 @@ export default abstract class PlaybackEngineBase {
         this.utteranceMarkers.enqueue(utteranceMarker);
         return utteranceMarker;
     }
+
+    /**
+     * Handles sentence selection updates and persists reading progress when required.
+     */
     async handleSelectSentence(utteranceMarker: TUtteranceMarker, shouldSelect: boolean){
         // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, shouldSelect);
         // async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
@@ -155,6 +206,9 @@ export default abstract class PlaybackEngineBase {
         }
     }
 
+    /**
+     * Handles user sentence-click events by restarting playback at the selected marker.
+     */
     async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
         // console.log("HERE");
         // console.log(event);
@@ -162,6 +216,10 @@ export default abstract class PlaybackEngineBase {
         await this._handleSentenceClicked(event);
         await this.play();
     }
+
+    /**
+     * Internal sentence-click handler that repositions current utterance state.
+     */
     async _handleSentenceClicked(event: TSentenceLocation){
         // console.log(this.utteranceMarkers.getValues());
         // console.log("HSC CLICKED: ", event)
@@ -169,20 +227,36 @@ export default abstract class PlaybackEngineBase {
         await this.handleSentenceFinished();
         await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10, sentence: ""}, true)
     }
+
+    /**
+     * Emits current-word highlight information for UI synchronization.
+     */
     handleHighlightWord(utteranceMarker: TUtteranceMarker, event: TProgressEvent){
         // console.log("HHW HIGHLIGHTING: ", utteranceMarker)
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);
     }
+
+    /**
+     * Persists the latest reading position for the current book.
+     */
     async updateBookProgress(pageIndex: number, sentenceIndex: number){
         // console.log("UPDATING: ", this.bookId)
         await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex, lastReadAt: new Date(Date.now()) });
     }
+
+    /**
+     * Fetches the initial sentence batch for playback bootstrap.
+     */
     async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0, batchSize?: number) {
         // console.log("PAGE INDEX: ", pageIndex)
         let initialSentences = await this.textService.fetchSentenceBatch(pageIndex, startSentenceIndex, batchSize);
         // console.log("SENTENCES: ", initialSentences)
         return initialSentences;
     }
+
+    /**
+     * Finalizes sentence playback state and clears transient highlights.
+     */
     async handleSentenceFinished() {
         if (!this.currentUtteranceMarker || this.currentUtteranceMarker.pageIndex === Infinity) {
             this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0, sentence: ""};
@@ -192,10 +266,17 @@ export default abstract class PlaybackEngineBase {
         await this.handleSelectSentence(this.currentUtteranceMarker, false)
     }
 
+    /**
+     * Marks the current book as complete and emits completion events.
+     */
     async handleOnCompleteBook() {
         await BookService.updateBook(this.bookId, {[BookFields.READ_PROGRESS]: 100})
         eventEmitter.emit(EventEmitterEvents.BOOK_COMPLETED, this.bookId)
     }
+
+    /**
+     * Returns the currently selected voice id.
+     */
     getVoice(): string | null {
         return this.voiceId
     }
@@ -213,11 +294,17 @@ export default abstract class PlaybackEngineBase {
     abstract setVoice(voiceId: string): Promise<void>;
     // abstract getVoice(voiceId: string): string | null;
 
+    /**
+     * Updates global Redux playback state for UI consumers.
+     */
     protected setAppPlaybackState(state: CustomPlayBackState) {
         store.dispatch(setAppPlaybackState(state));
     }
 }
 
+/**
+ * Engine playback status payload containing activity and position.
+ */
 export interface PlaybackStatus {
     isPlaying: boolean;
     position: number;

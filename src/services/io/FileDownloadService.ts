@@ -3,6 +3,9 @@ import { writeFile } from "@dr.pogodin/react-native-fs";
 import supabaseApi from "../api/axios";
 import FileService from "./FileService";
 
+/**
+ * Downloads a document from Supabase storage and saves it to local storage.
+ */
 export default async function downloadFileFromSupabase(remoteUrl: string, userId: string, onProgress?: (progress: number) => void) {
     // console.log("DOWNLOADING FILE FROM SUPABASE.......", remoteUrl)
 

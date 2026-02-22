@@ -7,6 +7,7 @@ const supabaseApi = axios.create({
 
 // Request interceptor
 supabaseApi.interceptors.request.use(
+    // Attaches Supabase auth headers to outgoing API requests when a session exists.
     async (config) => {
         try {
             const { data: { session } } = await supabase.auth.getSession();
@@ -21,6 +22,7 @@ supabaseApi.interceptors.request.use(
             return config;
         }
     },
+    // Propagates request setup errors to the caller.
     (error) => {
         return Promise.reject(error);
     }
@@ -28,7 +30,9 @@ supabaseApi.interceptors.request.use(
 
 // Response interceptor
 supabaseApi.interceptors.response.use(
+    // Returns successful responses unchanged.
     (response) => response,
+    // Refreshes expired tokens once and retries the failed request.
     async (error) => {
         const originalRequest = error.config;
 

@@ -1,10 +1,19 @@
+/**
+ * Utility implementing LZ-based string compression/decompression codecs.
+ */
 class LZString {
+    /**
+     * Initializes key alphabets and reverse lookup cache.
+     */
     constructor() {
         this.keyStrBase64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
         this.keyStrUriSafe = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$";
         this.baseReverseDic = {};
     }
 
+    /**
+     * Returns numeric value for a character in an alphabet, with cached dictionary.
+     */
     getBaseValue(alphabet, character) {
         if (!this.baseReverseDic[alphabet]) {
             this.baseReverseDic[alphabet] = {};
@@ -15,6 +24,9 @@ class LZString {
         return this.baseReverseDic[alphabet][character];
     }
 
+    /**
+     * Compresses input text into Base64.
+     */
     compressToBase64(input) {
         if (input == null) return "";
         const res = this._compress(input, 6, (a) => this.keyStrBase64.charAt(a));
@@ -27,23 +39,35 @@ class LZString {
         }
     }
 
+    /**
+     * Decompresses Base64 content back to string.
+     */
     decompressFromBase64(input) {
         if (input == null) return "";
         if (input === "") return null;
         return this._decompress(input.length, 32, (index) => this.getBaseValue(this.keyStrBase64, input.charAt(index)));
     }
 
+    /**
+     * Compresses input text into UTF-16-safe string format.
+     */
     compressToUTF16(input) {
         if (input == null) return "";
         return this._compress(input, 15, (a) => String.fromCharCode(a + 32)) + " ";
     }
 
+    /**
+     * Decompresses UTF-16-safe string format back to plain text.
+     */
     decompressFromUTF16(compressed) {
         if (compressed == null) return "";
         if (compressed === "") return null;
         return this._decompress(compressed.length, 16384, (index) => compressed.charCodeAt(index) - 32);
     }
 
+    /**
+     * Compresses text into a Uint8Array payload.
+     */
     compressToUint8Array(uncompressed) {
         const compressed = this.compress(uncompressed);
         const buf = new Uint8Array(compressed.length * 2);
@@ -56,6 +80,9 @@ class LZString {
         return buf;
     }
 
+    /**
+     * Decompresses a Uint8Array payload back to plain text.
+     */
     decompressFromUint8Array(compressed) {
         if (compressed === null || compressed === undefined) {
             return this.decompress(compressed);
@@ -73,6 +100,9 @@ class LZString {
         }
     }
 
+    /**
+     * Compresses text into an ArrayBuffer payload.
+     */
     compressToArrayBuffer(uncompressed) {
         const compressed = this.compress(uncompressed);
         const buffer = new ArrayBuffer(compressed.length * 2);
@@ -86,6 +116,9 @@ class LZString {
         return buffer;
     }
 
+    /**
+     * Decompresses an ArrayBuffer payload back to plain text.
+     */
     decompressFromArrayBuffer(compressedBuffer) {
         if (!compressedBuffer) {
             return this.decompress(null);
@@ -104,11 +137,17 @@ class LZString {
     
     
 
+    /**
+     * Compresses text into URI-safe encoded representation.
+     */
     compressToEncodedURIComponent(input) {
         if (input == null) return "";
         return this._compress(input, 6, (a) => this.keyStrUriSafe.charAt(a));
     }
 
+    /**
+     * Decompresses URI-safe encoded representation back to plain text.
+     */
     decompressFromEncodedURIComponent(input) {
         if (input == null) return "";
         if (input === "") return null;
@@ -116,10 +155,16 @@ class LZString {
         return this._decompress(input.length, 32, (index) => this.getBaseValue(this.keyStrUriSafe, input.charAt(index)));
     }
 
+    /**
+     * Compresses text using default UTF-16 character output mode.
+     */
     compress(uncompressed) {
         return this._compress(uncompressed, 16, (a) => String.fromCharCode(a));
     }
 
+    /**
+     * Core LZ-based compression routine.
+     */
     _compress(uncompressed, bitsPerChar, getCharFromInt) {
         if (uncompressed == null) return "";
         let i, value,
@@ -136,12 +181,18 @@ class LZString {
             context_data_position = 0,
             ii;
 
+            /**
+             * Decompresses text produced by `compress`.
+             */
         for (ii = 0; ii < uncompressed.length; ii += 1) {
             context_c = uncompressed.charAt(ii);
             if (!Object.prototype.hasOwnProperty.call(context_dictionary, context_c)) {
                 context_dictionary[context_c] = context_dictSize++;
                 context_dictionaryToCreate[context_c] = true;
             }
+            /**
+             * Core LZ-based decompression routine.
+             */
 
             context_wc = context_w + context_c;
             if (Object.prototype.hasOwnProperty.call(context_dictionary, context_wc)) {

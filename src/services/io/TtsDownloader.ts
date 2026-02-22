@@ -20,7 +20,10 @@ type TtsDownloadParams = {
   options?: DownloadOptions;
 }
 
-
+/**
+ * Downloads TTS content from Supabase storage and saves it locally.
+ * Supports JSON payloads and audio blobs with retry and cancellation options.
+ */
 export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, options = {} }: TtsDownloadParams): Promise<{ path: string; }> {
   const {
     onProgress,
@@ -56,6 +59,7 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         return { path: localPath };
       } else {
         const blob = data as Blob;
+        // Converts response blob to base64 so it can be saved through RNFS writeFile.
         const base64Data = await new Promise<string>((resolve, reject) => {
           const reader = new FileReader();
           reader.onload = () => resolve(reader.result as string);

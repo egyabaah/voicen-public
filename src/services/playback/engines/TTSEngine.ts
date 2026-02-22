@@ -1,5 +1,3 @@
-import { eventEmitter } from '@/src/components/utils/EventEmitter';
-import { EventEmitterEvents } from '@/src/types/EventEmitterEvents';
 import TrackPlayer, { RepeatMode } from 'react-native-track-player';
 import Tts, { TtsEvent } from 'react-native-tts';
 import { INITIAL_SPEED_STORAGE_KEY, INITIAL_PITCH_STORAGE_KEY, silentTrack } from '../../../components/others/constants';
@@ -13,7 +11,9 @@ import { CustomPlayBackState } from '@/src/types/Enums';
 
 
 
-// export class TTSEngine implements IPlaybackEngine {
+/**
+ * Native TTS playback engine with sentence queueing and word-boundary highlighting.
+ */
 export class TTSEngine extends PlaybackEngineBase {
     private isPlaying: boolean = false;
     private position: number = 0;
@@ -47,6 +47,9 @@ export class TTSEngine extends PlaybackEngineBase {
 
     
     // Set a custom voice by ID
+    /**
+     * Sets the default TTS voice id for this engine.
+     */
     async setVoice(voiceId: string): Promise<void> {
         this.voiceId = voiceId;
         await Tts.setDefaultVoice(this.voiceId);
@@ -56,21 +59,33 @@ export class TTSEngine extends PlaybackEngineBase {
     // }
 
     // Get a list of available voices
+    /**
+     * Retrieves all voices available from the device TTS engine.
+     */
     async getAvailableVoices(): Promise<any[]> {
         const voices = await Tts.voices();
         return voices;
     }
 
     // New methods
+    /**
+     * Sets the default spoken language for TTS output.
+     */
     async setLanguage(language: string) {
         await Tts.setDefaultLanguage(language)
     }
 
+    /**
+     * Sets the default TTS engine implementation.
+     */
     async setDefaultEngine(engine: string) {
         await Tts.setDefaultEngine(engine)
     }
 
     
+    /**
+     * Queues a sentence and triggers native TTS speak for the marker.
+     */
     protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
         try{
             // console.log(sentenceDetail)
@@ -84,33 +99,23 @@ export class TTSEngine extends PlaybackEngineBase {
         }
     }
 
+    /**
+     * Handles word-boundary progress updates and emits highlight state.
+     */
     async handleTtsProgress(event: TProgressEvent) {
-        // const wordBoundary
-        // console.log(event)
-        // console.log(this.currentUtteranceMarker)
-        // if (this.dispatch) {
-        //     this.dispatch(setCurrentHighlightMarker({ currentPageIndex: this.currentUtteranceMarker.pageIndex, currentSentenceIndex: this.currentUtteranceMarker.sentenceIndex, currentWordStartIndex: event.start, currentWordEndIndex: event.end }));
-        // }
-
-        // console.log(`UTTERANCE ID: ${this.currentUtteranceId}, ${this.currentUtteranceMarker.utteranceId}`)
-        // console.log(`START: ${this.currentWordStart}, ${event.start}`)
-        // console.log(`END: ${this.currentWordEnd}, ${event.end}`)
-        // console.log(`UTTERANCE ID: ${this.currentUtteranceId}, ${this.currentUtteranceMarker.utteranceId}`)
         if (this.currentUtteranceMarker.utteranceId !== this.currentUtteranceId || (event.start !== this.currentWordStart && event.end !== this.currentWordEnd) ) {
             this.currentWordStart = event.start;
             this.currentWordEnd = event.end;
-            // eventEmitter.emit("highlightWordTxt", {...event, ...this.currentUtteranceMarker});
-            // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {...event, ...this.currentUtteranceMarker});
-            // console.log("EVENT Triggered")
-            // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, event);
             this.webViewService?.highlightCurrentWord(event, this.currentUtteranceMarker)
             super.handleHighlightWord(this.currentUtteranceMarker, event)
         }
-        // event.
 
     }
     // TODO: Find a better way to handle seeking;
     // For instance we can be converting tts to audio for each sentence and keeping array of it so we pass to track player to play
+    /**
+     * Seeks forward by fetching the next sentence batch and replaying.
+     */
     async seekForward(): Promise<void> {
         await this.stop();
         // Tts.speak("Hello World. How are you doing.")
@@ -122,6 +127,10 @@ export class TTSEngine extends PlaybackEngineBase {
         await this.play("", newSentences)
         // throw new Error('Method not implemented.');
     }
+
+    /**
+     * Seeks backward by fetching the previous sentence batch and replaying.
+     */
     async seekPrevious(): Promise<void> {
         this.stop();
         const newSentences = await this.fetchSeekPreviousSentences();
@@ -132,6 +141,10 @@ export class TTSEngine extends PlaybackEngineBase {
         // this.addSentenceBatchToUtteranceMarkers(sentences);
         // throw new Error('Method not implemented.');
     }
+
+    /**
+     * Updates speech rate and restarts playback if currently active.
+     */
     async setSpeechRate(rate: number): Promise<void> {
         const normalizedRate = normalizeTtsRate(rate);
         const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
@@ -143,6 +156,10 @@ export class TTSEngine extends PlaybackEngineBase {
         // console.log("CLAMPED RATE: ", clampedRate);
         // throw new Error('Method not implemented.');
     }
+
+    /**
+     * Updates TTS pitch and restarts playback if currently active.
+     */
     async setPitch(value: number): Promise<void> {
         await Tts.setDefaultPitch(value);
         // console.log("ISPLAYING PITCH: ", this.isPlaying)
@@ -153,14 +170,14 @@ export class TTSEngine extends PlaybackEngineBase {
         // throw new Error('Method not implemented.');
     }
 
+    /**
+     * Handles TTS utterance start events and advances marker state.
+     */
     async handleTtsStart(event: TtsEvent) {
         // console.log("START: "+ event)
         if(this.utteranceMarkers.isEmpty()){
             return;
         }
-        // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, ...this.currentUtteranceMarker});
-        // eventEmitter.emit(`highlightWordTxt${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
-        // eventEmitter.emit(`selectSentence${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
         this.currentUtteranceMarker = this.utteranceMarkers.dequeue()!;
         await super.handleSelectSentence(this.currentUtteranceMarker, true);
         this.position++;
@@ -168,20 +185,13 @@ export class TTSEngine extends PlaybackEngineBase {
         this.currentUtteranceId = this.currentUtteranceMarker.utteranceId;
         this.currentWordStart = -1;
         this.currentWordEnd = -1;
-        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, true);
-        // eventEmitter.emit(`selectSentence${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {...this.currentUtteranceMarker});
-        // console.log(this.currentUtteranceMarker)
-        // let nextSentence = this.textService.getNextSentence();
-        // console.log(`Next batch: ${nextSentence}`)
-        // if (nextSentence){
-        //     this.addSentenceToUtteranceMarkers(nextSentence);
-        // }
         this.fetchNextSentence();
     }
     
+    /**
+     * Handles TTS utterance completion and checks end-of-book transitions.
+     */
     async handleTtsFinish(event: TtsEvent) {
-        // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
-        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
         await super.handleSentenceFinished();
         
         const nextUtterance = this.utteranceMarkers.peek();
@@ -190,6 +200,10 @@ export class TTSEngine extends PlaybackEngineBase {
             await this.stop()
         }
     }
+
+    /**
+     * Placeholder for TTS error event handling.
+     */
     async handleTtsError(event: TtsEvent) {
         
     }
@@ -203,6 +217,9 @@ export class TTSEngine extends PlaybackEngineBase {
     // }
 
 
+    /**
+     * Starts TTS playback from the current marker or provided sentence batch.
+     */
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
         const ttsRate = storage.getNumber(INITIAL_SPEED_STORAGE_KEY);
         const ttsPitch = storage.getNumber(INITIAL_PITCH_STORAGE_KEY);
@@ -214,19 +231,7 @@ export class TTSEngine extends PlaybackEngineBase {
         const clampedRate = Math.min(Math.max(normalizedRate, 0), 0.99);
         await Tts.setDefaultRate(clampedRate);
         await Tts.setDefaultPitch(!ttsPitch || isNaN(ttsPitch) ? 1.0 : ttsPitch!);
-        // console.log(`RATE: ${ttsRate}, PITCH: ${ttsPitch}`)
-        // let initialSentences = this.textService.fetchSentenceBatch(0, 0);
-        // console.log("SENTENCES: ", initialSentences)
-        // if (!initialSentences){
-            //     Alert.alert("Error found");
-            //     return;
-            // }
-        // console.log("SENTENCES 2: ", await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex))
-        // console.log("SID: ", this.bookId)
-        // console.log("CURR PAGE: ", this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex)
         const sentencesToRead = sentences || await this.fetchInitialSentenceBatch(this.currentUtteranceMarker.pageIndex, this.currentUtteranceMarker.sentenceIndex);
-        // console.log("SENTENCES: ", sentencesToRead)
-        // await Tts.stop();  // Stop any existing TTS
         await this.stop(); // Stop any existing TTS
         this.reset();
         await TrackPlayer.stop();
@@ -243,6 +248,9 @@ export class TTSEngine extends PlaybackEngineBase {
 
     
 
+    /**
+     * Pauses playback and clears pending utterance queue state.
+     */
     async pause(): Promise<void> {
         this.isPlaying = false;
         await TrackPlayer.pause();
@@ -254,6 +262,9 @@ export class TTSEngine extends PlaybackEngineBase {
         this.setAppPlaybackState(CustomPlayBackState.PAUSED);
     }
 
+    /**
+     * Stops playback and resets TTS/TrackPlayer sentence state.
+     */
     async stop(): Promise<void> {
         this.isPlaying = false;
         // this.utteranceMarkers = [];
@@ -267,10 +278,16 @@ export class TTSEngine extends PlaybackEngineBase {
         // Tts.s
     }
 
+    /**
+     * No-op seek implementation for sentence-based TTS playback.
+     */
     async seek(position: number): Promise<void> {
         // Seeking is not supported in TTS
     }
 
+    /**
+     * Returns current playback status for UI/state consumers.
+     */
     getStatus(): PlaybackStatus {
         return {
             isPlaying: this.isPlaying,

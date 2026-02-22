@@ -1,3 +1,6 @@
+/**
+ * Contract implemented by playback engines used by the playback service.
+ */
 export interface IPlaybackEngine {
     play(): Promise<void>;
     pause(): Promise<void>;
@@ -11,6 +14,9 @@ export interface IPlaybackEngine {
     setPitch(value: number): Promise<void>;
 }
 
+/**
+ * Basic playback state shape returned by engine implementations.
+ */
 export interface PlaybackStatus {
     isPlaying: boolean;
     position: number;

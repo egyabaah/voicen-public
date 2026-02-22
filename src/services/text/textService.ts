@@ -3,6 +3,10 @@ import DocumentProcessor from "../processors/document/DocumentProcessor";
 import ServiceManager from "../ServiceManager";
 
 const SENTENCE_BATCH_SIZE = 20;
+
+/**
+ * Provides sentence-level navigation and batching across processed document pages.
+ */
 export class TextService {
     private static instance : TextService | null = null;
     private currentPage = 0;
@@ -20,6 +24,9 @@ export class TextService {
         this.lastAddedPageSentences = [];
     }
 
+    /**
+     * Returns the singleton text service used for sentence navigation.
+     */
     public static getInstance(): TextService {
         if (TextService.instance === null) {
             TextService.instance = new TextService();
@@ -229,6 +236,9 @@ export class TextService {
 
     }
 
+    /**
+     * Returns the next sentence detail relative to the internal cursor.
+     */
     async getNextSentence(): Promise<TSentenceDetail | null> {
         // Check if we are at the last sentence of the last page
         if (this.isAtLastSentenceOfLastPage()) {
@@ -273,6 +283,9 @@ export class TextService {
         return this.getCurrentSentence();
     }
     
+    /**
+     * Returns the previous sentence detail relative to the internal cursor.
+     */
     async getPreviousSentence(): Promise<TSentenceDetail | null> {
         // Check if we are at the first sentence of the first page
         if (this.isAtFirstSentenceOfFirstPage()) {
@@ -308,23 +321,38 @@ export class TextService {
     }
     
     // Helper Functions
+    /**
+     * Checks whether cursor is on the final sentence of the final page.
+     */
     public isAtLastSentenceOfLastPage(): boolean {
         // console.log(`LAST ADSI: ${this.lastAddedSentenceIndex}, ${this.lastAddedPageSentences.length - 1} \n LAST ADPI: ${this.lastAddedSentencePageIndex}, ${this.documentProcessor.totalPageCount - 1}`)
         return this.lastAddedSentenceIndex === this.lastAddedPageSentences.length - 1 && this.lastAddedSentencePageIndex === this.documentProcessor.totalPageCount - 1;
     }
     
+    /**
+     * Checks whether cursor is on the final sentence of the current page.
+     */
     private isAtLastSentenceOfCurrentPage(): boolean {
         return this.lastAddedSentenceIndex === this.lastAddedPageSentences.length - 1;
     }
     
+    /**
+     * Checks whether cursor is at sentence 0 on page 0.
+     */
     private isAtFirstSentenceOfFirstPage(): boolean {
         return this.lastAddedSentenceIndex === 0 && this.lastAddedSentencePageIndex === 0;
     }
     
+    /**
+     * Checks whether cursor is at the first sentence of current page.
+     */
     private isAtFirstSentenceOfCurrentPage(): boolean {
         return this.lastAddedSentenceIndex === 0;
     }
     
+    /**
+     * Advances cursor to the next page and initializes sentence context.
+     */
     private async moveToNextPage(): Promise<void> {
         const nextPageIndex = this.lastAddedSentencePageIndex + 1;
         
@@ -340,6 +368,9 @@ export class TextService {
         this.documentProcessor.markPageActive(this.lastAddedSentencePageIndex);
     }
     
+    /**
+     * Moves cursor to previous page and positions at its last sentence.
+     */
     private async moveToPreviousPage(): Promise<void> {
         const prevPageIndex = this.lastAddedSentencePageIndex - 1;
         if (prevPageIndex < 0 || !this.documentProcessor.isPageProcessed(prevPageIndex)) {
@@ -357,6 +388,9 @@ export class TextService {
         // this.lastAddedSentenceIndex = this.lastAddedPageSentences.length - 1;  // Move to the last sentence of the previous page
     }
     
+    /**
+     * Returns sentence detail at current cursor position.
+     */
     private getCurrentSentence(): TSentenceDetail {
         // console.log(this.lastAddedPageSentences)
         return {
@@ -366,10 +400,16 @@ export class TextService {
         };
     }
     
+    /**
+     * Returns whether the target page index has already been processed.
+     */
     private isPageProcessed(pageIndex: number): boolean {
         return this.documentProcessor.isPageProcessed(pageIndex);
     }
     
+    /**
+     * Requests processor to load/process page text for a given page index.
+     */
     private async processPage(pageIndex: number): Promise<void> {
         // Call the processing function for the page
         await this.documentProcessor.getPageText(pageIndex, true);
@@ -382,6 +422,9 @@ export class TextService {
         // this.lastAddedPageSentences = this.documentProcessor.pagesSentences[pageIndex];
     }
 
+    /**
+     * Resets sentence navigation cursors to initial state.
+     */
     reset() {
         this.currentPage = 0;
         this.currentSentence = 0;

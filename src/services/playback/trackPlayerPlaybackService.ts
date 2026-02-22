@@ -1,31 +1,47 @@
 import TrackPlayer, { AndroidAudioContentType, AppKilledPlaybackBehavior, Capability, Event, IOSCategory, IOSCategoryMode, IOSCategoryOptions } from "react-native-track-player";
 import { PlaybackService } from "./PlaybackService";
 
+/**
+ * Registers remote transport control handlers for TrackPlayer media events.
+ */
 export const TrackPlayerPlaybackService = async function (){
     const playbackService = PlaybackService.getInstance();
     // Event handlers
+    // Handles remote play requests from OS-level media controls.
     async function handleRemotePlay(){
         await playbackService.play()
     }
+
+    // Handles remote pause requests from OS-level media controls.
     async function handleRemotePause(){
         // Tts.getInitStatus().then(()=>{
         //     Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         // })
         await playbackService.pause();
     }
+
+    // Handles remote next action by seeking forward.
     async function handleRemoteSkipToNext(){
         await playbackService.seekForward();
     }
+
+    // Handles remote previous action by seeking backward.
     async function handleRemoteSkipToPrevious(){
         await playbackService.seekPrevious();
     }
+
+    // Handles remote stop action.
     async function handleRemoteStop(){
         await playbackService.stop();
     }
+
+    // Handles remote jump backward action.
     async function handleRemoteJumpBackward(){
         // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         await playbackService.seekPrevious();
     }
+
+    // Handles remote jump forward action.
     async function handleRemoteJumpForward(){
         // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         await playbackService.seekForward();
@@ -47,6 +63,9 @@ export const TrackPlayerPlaybackService = async function (){
 let isPlayerSetup = false;
 
 // export const DefaultAudioServiceBehaviour = AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification;
+/**
+ * Configures and initializes TrackPlayer once for app-wide media playback.
+ */
 export async function setupTrackPlayer(){
     try {
         if (isPlayerSetup) return;

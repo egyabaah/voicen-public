@@ -4,6 +4,9 @@ import { TTSEngine } from './engines/TTSEngine';
 
 type TEngineType= "tts" | "tp";
 
+/**
+ * Facade service that orchestrates and switches between playback engines.
+ */
 export class PlaybackService {
   // private engine: IPlaybackEngine;
   private engine: PlaybackEngineBase;
@@ -17,6 +20,9 @@ export class PlaybackService {
       }
   }
 
+  /**
+   * Returns the singleton playback service, initializing with a default engine when needed.
+   */
   public static getInstance(engineType: TEngineType = "tts"): PlaybackService{
     if (PlaybackService.instance === null){
       PlaybackService.instance = new PlaybackService(engineType)
@@ -26,6 +32,9 @@ export class PlaybackService {
 
   }
 
+  /**
+   * Switches the active playback engine and migrates current book context.
+   */
   async setEngine(engineType: TEngineType){
     // Stop and cleanup current engine if it exists
     if (this.engine) {
@@ -44,6 +53,9 @@ export class PlaybackService {
     await this.engine.setBookId(this.bookId);
   }
 
+  /**
+   * Sets the current book id for the active engine.
+   */
   async setBookId(bookId: string){
     this.bookId = bookId;
     // console.log("SETTING BOOK ID: ", bookId)
@@ -53,10 +65,17 @@ export class PlaybackService {
   getPlaybackState() {
     
   }
+
+  /**
+   * Returns the active book id associated with playback.
+   */
   getBookId(): string {
     return this.bookId;
   }
 
+  /**
+   * Starts playback on the active engine.
+   */
   async play() {
     // if (this.engine instanceof TTSEngine) {
     //   // console.log("PLAYING TTS ENGINE")
@@ -64,29 +83,53 @@ export class PlaybackService {
     await this.engine?.play();
   }
 
+  /**
+   * Pauses playback on the active engine.
+   */
   async pause() {
     await this.engine?.pause();
   }
 
+  /**
+   * Stops playback on the active engine.
+   */
   async stop() {
     await this.engine?.stop();
   }
 
+  /**
+   * Seeks playback to a specific position for supported engines.
+   */
   async seek(position: number) {
     await this.engine?.seek(position);
   }
+
+  /**
+   * Moves playback forward to the next sentence chunk.
+   */
   async seekForward() {
     await this.engine?.seekForward();
     // await this.engine.;
   }
+
+  /**
+   * Moves playback backward to the previous sentence chunk.
+   */
   async seekPrevious() {
     await this.engine?.seekPrevious();
     // await this.engine.;
   }
+
+  /**
+   * Returns the engine's current utterance marker.
+   */
   getCurrentUtteranceMarker() {
     return this.engine?.getCurrentUtteranceMarker();
   }
 
+  /**
+   * Returns transport status from the active engine.
+   */
   getStatus() {
     return this.engine?.getStatus();
   }
@@ -130,6 +173,9 @@ export class PlaybackService {
     // }
   }
 
+  /**
+   * Returns available TTS voices when the TTS engine is active.
+   */
   async getAvailableVoices(): Promise<any[]> {
     if (this.engine instanceof TTSEngine) {
       return await this.engine.getAvailableVoices();
@@ -138,12 +184,23 @@ export class PlaybackService {
     }
   }
 
+  /**
+   * Updates speech rate on the active engine.
+   */
   async setRate(rate: number): Promise<void> {
     await this.engine?.setSpeechRate(rate);
   }
+
+  /**
+   * Updates speech pitch on the active engine.
+   */
   async setPitch(pitch: number): Promise<void> {
     await this.engine?.setPitch(pitch);
   }
+
+  /**
+   * Highlights the last-read sentence in the active text surface.
+   */
   highlightLastReadSentence() {
     this.engine?.highlightLastReadSentence();
   }

@@ -14,6 +14,9 @@ import { MAX_PAGES } from "@/src/components/others/constants";
 
 // const BOOK_ID = "ES512AB23C"
 
+/**
+ * Coordinates document page loading, parsing, caching, and highlight preparation.
+ */
 export default class DocumentProcessor {
     /** Stores the data for each page, where the page index is the key. */
     private pagesData: Map<number, PageManager> = new Map();
@@ -79,6 +82,9 @@ export default class DocumentProcessor {
         this.wordCountManager = WordCountManager.getInstance();
     }
 
+    /**
+     * Initializes or resets processor state for a document session.
+     */
     init(totalPageCount?: number){
         if (totalPageCount){
             this.totalPageCount = totalPageCount;
@@ -98,6 +104,9 @@ export default class DocumentProcessor {
         this.isInitialRenderingDone = false;
     }
 
+    /**
+     * Sets the active book id and restores page-manager related caches.
+     */
     async setBookId(bookId: string) {
         this.bookId = bookId;
         PdfPageManager.bookId = bookId;
@@ -106,42 +115,73 @@ export default class DocumentProcessor {
         if (savedAscentCache !== null) PdfPageManager.ascentCache = savedAscentCache;
         await this.wordCountManager.setBookId(bookId);
     }
+
+    /**
+     * Returns the current active book id.
+     */
     getBookId() : string {
         return this.bookId;
     }
 
+    /**
+     * Sets mime type used to decide page processing strategy.
+     */
     setFileType(fileType: SupportedMimeTypes) {
         this.fileType = fileType;
     }
 
+    /**
+     * Returns the active file type for this processor instance.
+     */
     getFileType(): SupportedMimeTypes{
         return this.fileType;
     }
 
+    /**
+     * Sets the local URI for the source document.
+     */
     setDocumentUrl(uri: string) {
         this.documentUrl = uri;
     }
 
+    /**
+     * Returns the current document URI.
+     */
     getDocumentUrl(): string {
         return this.documentUrl;
     }
 
+    /**
+     * Sets current reading mode for processing/rendering logic.
+     */
     setReadingMode(readingMode: DocumentReadingMode){
         this.readingMode = readingMode;
     }
 
+    /**
+     * Returns active reading mode.
+     */
     getReadingMode() : DocumentReadingMode {
         return this.readingMode;
     }
 
+    /**
+     * Injects the WebView service used for rendering and highlighting operations.
+     */
     setWebViewService(webViewService: WebViewService){
         this.webViewService = webViewService;
     }
 
+    /**
+     * Returns the currently attached WebView service.
+     */
     getWebViewService(): WebViewService | null {
         return this.webViewService
     }
 
+    /**
+     * Updates total page count and optionally persists it to the book record.
+     */
     setTotalPageCount(totalPageCount: number, shouldUpdateDb: boolean = false){
         // this.totalPageCount = totalPageCount;
         // shouldUpdateDb will only be true if pageCount is received from PDFViewer
@@ -157,17 +197,27 @@ export default class DocumentProcessor {
         }
         this.init(totalPageCount);
     }
+
+    /**
+     * Updates set of currently rendered pages.
+     */
     setRenderedPages(renderedPages: number[]){
         const newRenderedPages = new Set(renderedPages);
         // const destroyedPages = this.renderedPages.difference(newRenderedPages);
         this.renderedPages = newRenderedPages;
     }
 
+    /**
+     * Resets processor state for a new or refreshed reading session.
+     */
     reset(totalPageCount?: number){
         this.init(totalPageCount)
     }
 
 
+    /**
+     * Evicts inactive cached pages when memory cache exceeds configured limits.
+     */
     private ensurePageLimitUsingFIFO() {
         if (this.pagesData.size < MAX_PAGES + 5) return;
 
@@ -179,14 +229,23 @@ export default class DocumentProcessor {
         }
     }
 
+    /**
+     * Marks a page as active for cache retention.
+     */
     public markPageActive(pageIndex: number) {
         this.activePages.add(pageIndex);
     }
 
+    /**
+     * Marks a page as inactive so it can be evicted when needed.
+     */
     public markPageInactive(pageIndex: number) {
         this.activePages.delete(pageIndex);
     }
 
+    /**
+     * Persists raw PDF page payload in storage.
+     */
     saveRawPage(text: string){
         try{
             const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
@@ -198,6 +257,9 @@ export default class DocumentProcessor {
         }
     }
 
+    /**
+     * Loads a raw PDF byte-range chunk from local document storage.
+     */
     async fetchPdfChunk(start: number, end: number){
         return FileService.loadPDFFileChunk(this.documentUrl, start, end);
     }
@@ -259,6 +321,9 @@ export default class DocumentProcessor {
         }
     }
 
+    /**
+     * Processes and caches a TXT page, including sentence splitting and word count.
+     */
     async processTxtPage(text: string, pageIndex: number) {
         try {
             if (this.isPageProcessed(pageIndex)) {
@@ -288,6 +353,9 @@ export default class DocumentProcessor {
         }
     }
 
+    /**
+     * Routes page processing based on the current document mime type.
+     */
     public async processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
         // if (pageIndex < 0) {
         //     this.processPdfPage(text);
@@ -307,10 +375,16 @@ export default class DocumentProcessor {
         }
     }
 
+    /**
+     * Marks a page index as processed.
+     */
     public addProcessedPage(pageIndex: number): void {
         this.processedPages.add(pageIndex);
     }
 
+    /**
+     * Returns whether a page has already been processed into page manager cache.
+     */
     public isPageProcessed(pageIndex: number): boolean {
         // return this.processedPages.has(pageIndex);
         return this.pagesData.has(pageIndex);
@@ -328,23 +402,40 @@ export default class DocumentProcessor {
     public shouldAddHighlightsToPage(pageIndex: number): boolean{
         return this.pagesToBeHighlighted.has(pageIndex);
     }
+
+    /**
+     * Schedules a page for deferred highlight creation.
+     */
     public addPageToPagesToBeHighlighted(pageIndex: number){
         this.pagesToBeHighlighted.add(pageIndex)
     }
+
+    /**
+     * Removes a page from deferred highlight scheduling.
+     */
     public removePageFromPagesToBeHighlighted(pageIndex: number){
         this.pagesToBeHighlighted.delete(pageIndex);
     }
 
 
+    /**
+     * Returns the PDF page manager for a page index when available.
+     */
     public getPdfPageManager(pageIndex: number): PdfPageManager | null {
         // console.log("GETTING PAGE MANAGER")
         return this.pagesData.get(pageIndex) as PdfPageManager || null;
     }
 
+    /**
+     * Returns generic page manager instance for a page index.
+     */
     public getPageManager(pageIndex: number): PageManager | null {
         return this.pagesData.get(pageIndex) || null;
     }
 
+    /**
+     * Ensures a page text is available and processed, loading from source when needed.
+     */
     async getPageText(pageIndex: number, isPriority: boolean = false){
         // console.log("DAE: ", this.getBookId())
         const isPageSaved = this.isPageSavedInStorage(pageIndex);

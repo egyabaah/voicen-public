@@ -34,6 +34,9 @@ const MAX_RETRIES = 3;
 const BASE_DELAY = 1000; // 1 second base delay
 
 
+/**
+ * Coordinates cloud TTS generation, realtime subscriptions, retries, and downloads.
+ */
 export class CloudTTSDownloaderService {
     static instance: CloudTTSDownloaderService | null = null;
     private supabase: SupabaseClient = supabase;
@@ -72,6 +75,9 @@ export class CloudTTSDownloaderService {
 
     private constructor() {}
 
+    /**
+     * Returns the singleton cloud TTS downloader service.
+     */
     public static getInstance(): CloudTTSDownloaderService {
         if (!CloudTTSDownloaderService.instance) {
             CloudTTSDownloaderService.instance = new CloudTTSDownloaderService();
@@ -80,6 +86,9 @@ export class CloudTTSDownloaderService {
     }
 
     // --- Helper Functions ---
+    /**
+     * Extracts a filename from an absolute or relative storage path.
+     */
     private extractFilenameFromPath(path: string): string | null {
         try {
             // Use URL parsing for potentially more robust path handling
@@ -97,12 +106,18 @@ export class CloudTTSDownloaderService {
         }
     }
 
+    /**
+     * Converts a filename into the realtime channel identifier.
+     */
     private getChannelNameFromFilename(filename: string): string {
         // Assuming filename is ID.extension (e.g., abcdef.ogg)
         return filename.substring(0, filename.lastIndexOf('.')) || filename;
         // return filename.split('.')[0];
     }
 
+    /**
+     * Builds the expected Supabase storage path for generated TTS audio.
+     */
     private generateTtsPath(position: TGenerateCloudTTSPosition, channelName: string): string {
         const voiceModel = position.voiceModel || "0";
         // Consider making the base path configurable if it changes
@@ -187,6 +202,9 @@ export class CloudTTSDownloaderService {
         // console.log(`Cleaned up pending state for ${filename}.`);
     }
 
+    /**
+     * Runs the async timeout/retry loop for deferred TTS generation downloads.
+     */
     private _startTimeoutLoop(
         filename: string,
         channelName: string,
@@ -431,6 +449,9 @@ export class CloudTTSDownloaderService {
     // (Keep downloadTTS and generateTTS largely as they were from the previous good version,
     // ensuring generateTTS sets up pendingResolves/Rejects before calling subscribeToTTSChannel)
 
+    /**
+     * Downloads generated audio and timings, with cache and in-flight de-duplication.
+     */
     public async downloadTTS(remoteFilepath: string): Promise<string | undefined> {
         console.log(`Download already in progress for: ${remoteFilepath}. Waiting...`);
         // --- Improved Concurrency Check ---
@@ -540,6 +561,9 @@ export class CloudTTSDownloaderService {
         return downloadPromise; // Return the promise
     } // End downloadTTS
 
+    /**
+     * Applies exponential backoff before retrying TTS generation.
+     */
     private async retry(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition, retryCount: number) {
         const delay = BASE_DELAY * Math.pow(2, retryCount);
         console.log(`Retrying TTS generation in ${delay}ms (attempt ${retryCount + 1}/${MAX_RETRIES})`);
@@ -547,6 +571,9 @@ export class CloudTTSDownloaderService {
         return this.generateTTSWithRetry(body, position, retryCount + 1);
     }
 
+    /**
+     * Calls cloud TTS generation with retry/error classification handling.
+     */
     private async generateTTSWithRetry(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition, retryCount: number = 0): Promise<{ result: TGenerateCloudTTSResult, errorDisplayKey?: string }> {
         try {
             // Use axios with timeout for better control over network requests
@@ -653,6 +680,9 @@ export class CloudTTSDownloaderService {
         }
     }
 
+    /**
+     * Generates TTS for a sentence and resolves with a local audio file path.
+     */
     public async generateTTS(body: TGenerateCloudTTSOptions, position: TGenerateCloudTTSPosition): Promise<string> {
         // console.log("Adding..................") // Keep if useful
         // const filename = `${body.text.substring(0, 10)}_${position.marker.sentenceIndex}.ogg`; // Or generate a more robust temporary filename/ID if needed before getting real one
@@ -805,6 +835,9 @@ export class CloudTTSDownloaderService {
         }); // End of outer Promise
     } // End generateTTS
 
+    /**
+     * Maps backend error codes to localized UI display keys.
+     */
     private handleTtsError(errorDetails?: string): string | null {
         const code = errorDetails?.split(":")[0].toUpperCase(); // Extract error code (e.g., SGAC00)
         switch (code) {
@@ -921,6 +954,10 @@ export class CloudTTSDownloaderService {
         const key = this._getTTSStateKey(options, position);
         this.ttsStateMap.delete(key);
     }
+
+    /**
+     * Clears all cached queue and sentence state used for cloud TTS pre-generation.
+     */
     public resetTTSState() {
         this.ttsStateMap.clear();
         this.ttsGenerationQueue = [];

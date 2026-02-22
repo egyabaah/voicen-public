@@ -15,10 +15,16 @@ interface Services {
     TextService: TextService;
 }
 
+/**
+ * Centralized resolver for singleton service instances used across the app.
+ */
 class ServiceManager {
     private static services: Partial<Record<ServiceNames, any>> = {};
 
     // Use generics to enforce type safety on the returned service
+    /**
+     * Resolves and memoizes service singletons by service name.
+     */
     static getService<T extends ServiceNames>(serviceName: T, ...args: any[]): Services[T] {
         if (!this.services[serviceName]) {
             switch (serviceName) {

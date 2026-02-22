@@ -13,6 +13,9 @@ import Queue from '@/src/data-structures/Queue';
 import { CustomPlayBackState } from '@/src/types/Enums';
 
 
+/**
+ * TrackPlayer-backed engine that plays generated cloud TTS audio tracks.
+ */
 export class TrackPlayerEngine extends PlaybackEngineBase {
     private isPlaying: boolean = false;
     private position: number = 0;
@@ -42,6 +45,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         this.setupEventListeners();
     }
 
+    /**
+     * Registers TrackPlayer listeners used to synchronize playback and UI state.
+     */
     private setupEventListeners() {
         // eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation) => {
         //     await this.handleSentenceClicked(event);
@@ -57,22 +63,14 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
 
     
 
+    /**
+     * Handles active-track transitions and prepares utterance/highlight state.
+     */
     private async handleTrackChanged(event: PlaybackActiveTrackChangedEvent) {
-        // console.log("TRACK CHANGED:", event);
-        // const state = await TrackPlayer.getPlaybackState();
-        // if (state.state === State.Stopped){
-        //     return;
-        // }
-        // console.log("TRACK CHANGED:", event.track?.url)
-
         if (this.lastHandledIndex === event.index && this.lastHandledTrackUrl === event.track?.url) {
             return;
         }
 
-        // If we are done playing all sentences or if there is no current track or if the current track is a silent track
-        // if (event.index !== undefined && !this.utteranceMarkers.isEmpty() && (event.index % 2 === 0 || event.index === 0)) {
-        //     await this.handleTtsFinish();
-        // }
         // If we are done playing all sentences or if there is no current track or if the current track is a silent track
         if (event.index !== undefined && !this.utteranceMarkers.isEmpty() && (event.index % 2 !== 0 && event.index !== 0)) {
             await this.handleTtsFinish();
@@ -117,6 +115,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         }
     }
 
+    /**
+     * Maps TrackPlayer state changes to internal and Redux playback states.
+     */
     private async handlePlaybackState(state: PlaybackState) {
         // console.log("PLAYBACK STATE:", state);
         if (state.state === State.Playing || state.state === State.Buffering || state.state === State.Loading || state.state === State.Ready){
@@ -127,10 +128,6 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         }  else if (state.state === State.Ended) {
             this.isPlaying = false;
             this.setAppPlaybackState(CustomPlayBackState.BUFFERING);
-            // await this.stop();
-            // await TrackPlayer.reset();
-            // await TrackPlayer.setPlayWhenReady(true);
-            // await super.handleSentenceFinished();
         } else{
             this.isPlaying = false;
             // await super.handleSentenceFinished();
@@ -139,12 +136,18 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     }
 
     // Set a custom voice by ID
+    /**
+     * Sets voice id used for cloud TTS generation.
+     */
     async setVoice(voiceId: string): Promise<void> {
         this.voiceId = voiceId;
     }
 
 
 
+    /**
+     * Handles playback progress to synchronize per-word highlighting.
+     */
     async handlePlaybackProgress(event: PlaybackProgressUpdatedEvent) {
         // console.log('Progress update:', event);
 
@@ -193,6 +196,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         }
     }
 
+    /**
+     * Handles sentence completion and checks for end-of-book transitions.
+     */
     private async handleTtsFinish() {
         // eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId});
         // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${this.currentUtteranceMarker.pageIndex}${this.currentUtteranceMarker.sentenceIndex}`, false);
@@ -280,6 +286,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         }
     }
 
+    /**
+     * Generates TTS audio for a sentence and appends resulting tracks to TrackPlayer.
+     */
     private async processSentence(sentenceDetail: TSentenceDetail) {
         try {
             const utteranceMarker = super.enqueueUtteranceMarker(sentenceDetail);
@@ -368,6 +377,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         }
     }
 
+    /**
+     * Seeks forward by rebuilding playback from the next sentence batch.
+     */
     async seekForward(): Promise<void> {
         // TODO: Just skip forward
         await this.stop();
@@ -375,12 +387,18 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         await this.play("", newSentences);
     }
 
+    /**
+     * Seeks backward by rebuilding playback from the previous sentence batch.
+     */
     async seekPrevious(): Promise<void> {
         await this.stop();
         const newSentences = await this.fetchSeekPreviousSentences();
         await this.play("", newSentences);
     }
 
+    /**
+     * Sets playback rate in TrackPlayer.
+     */
     async setSpeechRate(rate: number): Promise<void> {
         await TrackPlayer.setRate(rate);
         // if (this.isPlaying) {
@@ -389,6 +407,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // }
     }
 
+    /**
+     * No-op pitch setter because TrackPlayer does not support pitch changes.
+     */
     async setPitch(value: number): Promise<void> {
         // TrackPlayer doesn't support pitch changes
         // if (this.isPlaying) {
@@ -403,6 +424,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     //     await this.play();
     // }
 
+    /**
+     * Starts TrackPlayer playback and bootstraps queue prefetching state.
+     */
     async play(title: string = "", sentences?: TSentenceDetail[]): Promise<void> {
         try {
 
@@ -454,6 +478,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         
     }
 
+    /**
+     * Pauses playback and transitions engine to a stopped queue state.
+     */
     async pause(): Promise<void> {
         this.isPlaying = false;
         this.stopped = true;
@@ -465,6 +492,9 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         // this.position = 0;
     }
 
+    /**
+     * Stops playback and clears all queued markers, tracks, and downloader state.
+     */
     async stop(): Promise<void> {
         this.isPlaying = false;
         this.stopped = true;
@@ -484,10 +514,16 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
         this.setAppPlaybackState(CustomPlayBackState.STOPPED);
     }
 
+    /**
+     * Seeks within the current TrackPlayer track position.
+     */
     async seek(position: number): Promise<void> {
         await TrackPlayer.seekTo(position);
     }
 
+    /**
+     * Returns current playback status for consumers.
+     */
     getStatus(): PlaybackStatus {
         return {
             isPlaying: this.isPlaying,

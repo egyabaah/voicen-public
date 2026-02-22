@@ -6,6 +6,9 @@ import { TSpanDetails, TPageDimension, TSentenceMarker, TPosition, TPageSentence
 
 const DEFAULT_PAGE_DIMENSIONS = { x: 0, y: 0, width: 0, height: 0 };
 const SPACE_MARKER = "\u0001";
+/**
+ * PDF-specific page manager for parsing spans, sentence markers, and highlight geometry.
+ */
 export default class PdfPageManager extends PageManager {
     /** Raw extracted text of page */
     public rawText: string;
@@ -109,6 +112,9 @@ export default class PdfPageManager extends PageManager {
         this.sentenceRects = sentenceRects;
     }
 
+    /**
+     * Processes raw PDF page text into sentences, markers, and sentence rectangles.
+     */
     processText(rawText: string, pageIndex: number){
         try {
             // this.rawText = rawText;
@@ -492,6 +498,9 @@ export default class PdfPageManager extends PageManager {
         return [originalText, normalized]
     }
 
+    /**
+     * Converts a normalized text index back to its original source index.
+     */
     getOriginalIndex(normalizedIndex: number) {
         if (this.positions === null) return;
         const positions = this.positions;
@@ -617,6 +626,9 @@ export default class PdfPageManager extends PageManager {
         return -1; // Return -1 if the target is not found
     }
 
+    /**
+     * Creates highlight rectangle spans for a sentence marker.
+     */
     createSentenceSpans(sentenceMarker: TSentenceMarker) : TSentenceSpanRect {
         try{
 
@@ -715,6 +727,9 @@ export default class PdfPageManager extends PageManager {
         // console.log(this.getSentenceRects())
     }
 
+    /**
+     * Resolves a sentence-relative word range into span marker coordinates.
+     */
     getWordMarker(sentenceIndex: number, start: number, end: number): TWordMarker{
         try{
             const sentenceMarkers = this.getSentenceMarkers();
@@ -731,6 +746,9 @@ export default class PdfPageManager extends PageManager {
         }
     }
 
+    /**
+     * Internal helper for computing span marker offsets for a word range.
+     */
     private computeWordMarker(start: number, end: number, sentenceMarker : TSentenceMarker, spanRanges: TSpanDetails[]): TWordMarker {
         // Replace with state management
         // const pageText = allPagesTextList[pageIndex];
@@ -772,10 +790,16 @@ export default class PdfPageManager extends PageManager {
     }
 
     // Helpers
+    /**
+     * Applies PDF transform matrix multiplication.
+     */
     transformPdfCoordinates(m1: number[], m2: number[]) {
         return [m1[0] * m2[0] + m1[2] * m2[1], m1[1] * m2[0] + m1[3] * m2[1], m1[0] * m2[2] + m1[2] * m2[3], m1[1] * m2[2] + m1[3] * m2[3], m1[0] * m2[4] + m1[2] * m2[5] + m1[4], m1[1] * m2[4] + m1[3] * m2[5] + m1[5]];
     }
     
+    /**
+     * Computes x/width values when a sentence range is within a single span.
+     */
     private calculateSingleSpan(charWidth: number, tm: number[], startOffset: number, endOffset: number) {
         const startOffsetWidth = charWidth * startOffset;
         const x = startOffsetWidth + tm[0];
@@ -786,6 +810,9 @@ export default class PdfPageManager extends PageManager {
         return { x, width };
     }
     
+    /**
+     * Computes x/width values for the first span of a multi-span sentence.
+     */
     private calculateSpanStart(charWidth: number, tm: number[], startOffset: number) {
         const offsetWidth = charWidth * startOffset;
         const x = offsetWidth + tm[0];
@@ -794,6 +821,9 @@ export default class PdfPageManager extends PageManager {
         return { x, width };
     }
     
+    /**
+     * Computes x/width values for the last span of a multi-span sentence.
+     */
     private calculateSpanEnd(charWidth: number, tm: number[], endOffset: number) {
         const offsetWidth = charWidth * endOffset;
         const x = tm[0];
@@ -802,6 +832,9 @@ export default class PdfPageManager extends PageManager {
         return { x, width };
     }
     
+    /**
+     * Calculates top coordinate for highlights using ascent and rotation.
+     */
     private calculateY(tm: number[], fontName: string, angle: number) {
         const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
         // console.log(PdfPageManager.ascentCache)
@@ -813,15 +846,24 @@ export default class PdfPageManager extends PageManager {
         return tm[1] - fontAscentHeight;
     }
     
+    /**
+     * Calculates highlight height based on transform and font ascent.
+     */
     private calculateHeight(tm: number[], fontName: string) {
         const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
         return tm[3] + fontAscent;
     }
     
+    /**
+     * Converts an absolute value to percentage string using a reference dimension.
+     */
     private convertToPercentage(value: number, reference: number) {
         return ((value / reference) * 100).toFixed(2) + "%";
     }
     // Clear all data in the page
+    /**
+     * Clears all parsed data associated with this page.
+     */
     public cleanUpPage(): void {
         this.rawText = "";
         this.sentences = [];

@@ -1,4 +1,4 @@
-import { ALL_VOICES_STORAGE_KEY, DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_STORAGE_INITIALIZED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, PDF_VERSION, PDF_VIEWER_VERSION_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "@/src/components/others/constants"
+﻿import { ALL_VOICES_STORAGE_KEY, DEFAULT_PITCH, DEFAULT_SPEED, INITIAL_PITCH_STORAGE_KEY, INITIAL_SPEED_STORAGE_KEY, IS_STORAGE_INITIALIZED_STORAGE_KEY, IS_TTS_INITIALIZED_STORAGE_KEY, PDF_VERSION, PDF_VIEWER_VERSION_STORAGE_KEY, TTS_OFFLINE_VOICES_STORAGE_KEY, VOICES_VERSION, VOICES_VERSION_STORAGE_KEY } from "@/src/components/others/constants"
 import addVoices from "@/src/components/utils/addVoices"
 import { initializeAndDecryptPdf } from "@/src/components/utils/initializeAndDecryptPdf"
 import storage from "@/src/data/rnmmkv/storage"
@@ -9,6 +9,9 @@ import { setupTrackPlayer } from "./trackPlayerPlaybackService"
 import VoiceStore from "../VoiceStore"
 // import PDF_STRING from "@/src/components/pdf/viewer/pdf_source/pdf/build";
 
+/**
+ * Fetches available device voices and persists initial TTS defaults.
+ */
 async function createVoiceStore() {
     let voices: TTTSVoiceModel[] = [];
     try {
@@ -26,6 +29,9 @@ async function createVoiceStore() {
     // console.log("Initialized TTS.......")
 }
 
+/**
+ * Initializes playback-related engines and refreshes persisted voice/pdf bootstrap data.
+ */
 export async function initializePlayers() {
     try {
 
@@ -95,6 +101,9 @@ export async function initializePlayers() {
     }
 }
 
+/**
+ * Async wrapper for player initialization used by startup flows.
+ */
 export default async function initializePlayersAsync(){
     await initializePlayers();
 }
