@@ -6,320 +6,272 @@ import { requestResponseManager } from "./RequestResponseManager";
 import WebViewService from "./webviewService";
 import { TProccessPageHtmlResults } from "@/src/types/props";
 
+const VIEWER_ACTION_PREFIX = "vcnact¬:";
+const VIEWER_ACTION_REGEX = /vcnact¬:\w+=/g;
+const BROWSER_ACTION_PREFIX = "vaaw¬:";
+const BROWSER_ACTION_REGEX = /vaaw¬:\w+=/g;
 
-// utils/eventHandlers.js
-export const handleMessageEvent = async (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
-    if (event) {
-        let message = event.nativeEvent.data;
-        if (message) {
-            const startRegex = /vcnact¬:\w+=/g;
-            const startIndex = message.indexOf("vcnact¬:");
+type ViewerActionContext = {
+    documentProcessor: DocumentProcessor;
+    webViewService: WebViewService;
+};
 
-            if (startIndex === 0) {
-                const actionMatch = message.match(startRegex);
-                if (!actionMatch) return;
+type BrowserActionContext = {
+    results: TProccessPageHtmlResults;
+};
 
-                const action = actionMatch[0];
-                const actionName = action.split(":")[1].slice(0, -1);
+type ParsedActionMessage = {
+    action: string;
+    actionName: string;
+    payload: string;
+};
 
-                if (actionName) {
-                    let current, total, state;
-                    switch (actionName) {
-                        case "viewerReady":
-                            // props.setViewerReady(true);
-                            break;
+/**
+ * Parses action-prefixed bridge messages into action token, action name, and payload.
+ */
+function parseActionMessage(message: string, prefix: string, regex: RegExp): ParsedActionMessage | null {
+    if (!message || message.indexOf(prefix) !== 0) return null;
+    const actionMatch = message.match(regex);
+    if (!actionMatch || !actionMatch[0]) return null;
 
-                        case "findState":
-                        case "matchesCount": {
-                            current = message.split("current=")[1]?.split("totalMatchesCount=")[0];
-                            total = message.split("totalMatchesCount=")[1];
-                            if (!current || !total || total === "undefined") return;
+    const action = actionMatch[0];
+    const actionName = action.split(":")[1]?.slice(0, -1);
+    if (!actionName) return null;
 
-                            // setCurrentSearchResultIndex(current);
-                            // setSearchResultCount(total);
+    return {
+        action,
+        actionName,
+        payload: message.substring(action.length),
+    };
+}
 
-                            if (actionName === "findState") {
-                                state = message.split("state=")[1]?.split("previous")[0];
-                                // setSearchPending(state === "3");
-                            }
-                            break;
-                        }
+/**
+ * Handles script-loaded bridge event.
+ */
+async function handleScriptLoaded() {
+    eventEmitter.emit(EventEmitterEvents.MPF_SCRIPT_LOADED);
+}
 
-                        case "currentPage": {
-                            const currentPage = message.substring(action.length);
-                            webViewService.setPageNumber(parseInt(currentPage));
-                            // setCurrentPageNumber(currentPage);
-                            break;
-                        }
+/**
+ * Handles current-page updates from the viewer bridge.
+ */
+async function handleCurrentPage(payload: string, context: ViewerActionContext) {
+    context.webViewService.setPageNumber(parseInt(payload));
+}
 
-                        case "pagesCount": {
-                            try {
-                                
-                                let pagesCount: number = parseInt(message.substring(action.length));
-                                documentProcessor.setTotalPageCount(pagesCount, true);
-                                // await delay(2000)
-                                // const batchSize = 20
-                                // // const batchSize = 20; // Define the size of each batch
-                                // // const batches = [];
+/**
+ * Handles total page count updates from the viewer bridge.
+ */
+async function handlePagesCount(payload: string, context: ViewerActionContext) {
+    const pagesCount = parseInt(payload);
+    context.documentProcessor.setTotalPageCount(pagesCount, true);
+}
 
-                                // // Create batches
-                                // for (let i = 1; i < pagesCount+1; i += batchSize) {
-                                //     const start = i; // PDFJS is 1 indexed
-                                //     const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
-                                //     // Create a request and get its ID and promise
-                                    
-                                //     const { id, promise } = requestResponseManager.createRequest(`${start}_${end}`);
-                                //     webViewService.injectJavaScript(`MPF.gbpt('${start}', '${end}')`);
-                                //     // Wait for the promise to resolve or catch errors
-                                //     try {
-                                //         const batchResult = await promise;
-                                //         const pagesTexts = batchResult.split(batchEndText);
-                                //         pagesTexts.forEach((text, index) => {
-                                //             documentProcessor.processPage(text);
-                                //         });
-                                //         // console.log(`Batch ${start}-${end} result:`, batchResult.split(batchEndText));
-                                //         console.log(`Batch ${start}-${end} result:`, "DONE");
+/**
+ * Handles single-page text payload processing.
+ */
+async function handlePageText(payload: string, context: ViewerActionContext) {
+    await context.documentProcessor.processPage(payload);
+}
 
-                                //         // Process the batch result
-                                //         // documentProcessor.processBatch(batchResult);
-                                //     } catch (error) {
-                                //         console.error(`Batch ${start}-${end} failed:`, error);
-                                //     }
-                                // }
-                                // for (let i = 0; i < pagesCount; i++) {
-                                //     if (!documentProcessor.isPageSavedInStorage(i)){
-                                //         documentProcessor.getPageText(i);
-                                //     }
-                                //     // console.log("PAGE: " + i)
-                                // }
-                                // Alert.alert("PAGES READY")
-                                // setTotalPages(pagesCount);
-                                break;
-                            } catch (error) {
-                                break;
-                            }
-                        }
+/**
+ * Handles text-layer rendered events and bootstrap batch processing.
+ */
+async function handlePageTextLayerRendered(payload: string, context: ViewerActionContext) {
+    const pn = parseInt(payload);
+    const { documentProcessor, webViewService } = context;
 
-                        case "scroll":
-                            // if (!searchInputFocus && setShouldHideHeader) {
-                            //     // props.onIsVisibleChange(0);
-                            // }
-                            // setShouldHideHeader(true);
-                            break;
+    if (!documentProcessor.isInitialRenderingDone && pn === 1) {
+        const pagesCount = documentProcessor.totalPageCount;
+        let i = 1;
 
-                        case "click":
-                            // props.onIsVisibleChange(1);
-                            break;
+        if (!documentProcessor.isPageSavedInStorage(i)) {
+            await webViewService.getBatchPages(i, 11, "hMEPTLR");
+            i = 10;
+        }
 
-                        case "scriptLoaded":
-                            // console.log("Script Loaded");
-                            eventEmitter.emit(EventEmitterEvents.MPF_SCRIPT_LOADED);
-                            // props.onScriptLoaded();
-                            break;
+        setTimeout(() => {
+            if (!documentProcessor.isInitialRenderingDone) {
+                eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+                documentProcessor.isInitialRenderingDone = true;
+            }
+        }, 45000);
 
-                        case "pageText":
-                            try {
-                                // console.log(message.substring(0, action.length+6))
-                                await documentProcessor.processPage(message.substring(action.length));
-                                break;
-                            } catch (error) {
-                                // console.log("PT:" + error)
-                                break;
-                            }
-                            // webViewService.createPageHighlights()
-
-                        case "pageTextLayerRendered":
-                            try {
-                                let pn = parseInt(message.substring(action.length));
-                                if (!documentProcessor.isInitialRenderingDone){
-                                    if (pn === 1){
-                                        const pagesCount = documentProcessor.totalPageCount;
-                                        let i = 1;
-    
-                                        // for (i; i < Math.min(pagesCount+1, 11); i++) {
-                                        if (!documentProcessor.isPageSavedInStorage(i)){
-                                            // documentProcessor.getPageText(i);
-                                            await webViewService.getBatchPages(i, 11, "hMEPTLR")
-                                            i = 10;
-                                        }
-                                            // console.log("PAGE: " + i)
-                                        // }
-                                        // console.log("PAGE COUNT READY")
-                                        // Schedule event emission after 30 seconds
-                                        setTimeout(() => {
-                                            if (!documentProcessor.isInitialRenderingDone){
-                                                // console.warn("Processing time exceeded 30 seconds. Emitting event but continuing execution.");
-                                                eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
-                                                documentProcessor.isInitialRenderingDone = true;
-                                            }
-                                        }, 45000);
-                                        // eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
-                                        // documentProcessor.isInitialRenderingDone = true;
-    
-                                        for (i; i < pagesCount+1; i++){
-                                            if (!documentProcessor.isPageSavedInStorage(i)){
-                                                // documentProcessor.getPageText(i);
-                                                // await getBatchPagesText(i, i)
-                                                i--;
-                                                break;
-                                            }
-                                        }
-                                        let batchSize = 20;
-                                        // const batchSize = 20; // Define the size of each batch
-                                        // const batches = [];
-    
-                                        // Create batches
-                                        for (i; i < pagesCount+1; i += batchSize) {
-                                            const start = i; // PDFJS is 1 indexed
-                                            const end = Math.min(i + batchSize - 1, pagesCount); // Ensure the last batch doesn't exceed pagesCount PDFJS is 1 indexed
-                                            // Create a request and get its ID and promise
-                                            
-                                            await webViewService.getBatchPages(start, end, "hMEPTLR");
-                                            // await delay(2000)
-                                        }
-                                        if (!documentProcessor.isInitialRenderingDone){
-                                            // console.warn("Processing time exceeded 30 seconds. Emitting event but continuing execution.");
-                                            eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
-                                            documentProcessor.isInitialRenderingDone = true;
-                                        }
-                                        // webViewService.injectJavaScript(`TonePicker.updateReaderColors(2);`)
-                                    }
-                                }
-                                // console.log("Text Layer", pn);
-                                webViewService.createPageHighlights(pn - 1);
-                                break;
-                            } catch (error) {
-                                console.log("TLR:" + error)
-                                break;
-                            }
-                        case "renderedPages":
-                            const renderedPages : number[] = JSON.parse(message.substring(action.length));
-                            documentProcessor.setRenderedPages(renderedPages);
-                            // console.log("MP: ", renderedPages);
-                            break;
-                        case "selectedSentence":
-                            try {
-                                // let pn = parseInt(message.substring(action.length));
-                                // console.log("SentenceSelected", message.substring(action.length));
-                                // webViewService.createPageHighlights(pn - 1);
-
-                                const messageParts = message.substring(action.length).split("_");
-                                // console.log("Message Parts", messageParts)
-
-                                const pageIndex = parseInt(messageParts[0]);
-                                const sentenceIndex = parseInt(messageParts[1]);
-                                if ( !isNaN(pageIndex) && !isNaN(sentenceIndex)) {
-                                    // console.log("Page Index", pageIndex)
-                                    // console.log("Sentence Index", sentenceIndex)
-                                    eventEmitter.emit(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, {pageIndex: pageIndex, sentenceIndex: sentenceIndex})
-                                }
-                                // webViewService.highlightCurrentSentence({pageIndex, sentenceIndex});
-                                break;
-                            } catch (error) {
-                                console.log("TLR:" + error)
-                                // console.log(message);
-                                break;
-                            }
-                        case "batchMessage":
-                            
-                            const messageParts = message.substring(action.length).split("=vxmt$%!§§batchId");
-                            // requestResponseManager.resolveRequest(requestId, pageText);
-                            const batchId = messageParts[0];
-                            const messageData = messageParts[1];
-                            // console.log("BATCH ID: ", batchId);
-                            // Resolve the request with the batch data
-                            requestResponseManager.resolveRequest(batchId, messageData);
-                            // console.log("Batch Message", "HERE", message.substring(0, action.length))
-                            break;
-
-                        case "fetchData":
-                            const fetchBatchId = message.substring(action.length);
-                            const parts = fetchBatchId.split("_");
-                            // requestResponseManager.resolveRequest(requestId, pageText);
-                            const start = parseInt(parts[0]);
-                            const end = parseInt(parts[1]);
-                            documentProcessor.fetchPdfChunk(start, end).then((chunk) => {
-                                if (chunk) {
-                                    // console.log("FETCH DATA CHUNK: ", chunk);
-                                    // console.log("FETCH DATA CHUNK: ", fetchBatchId);
-                                    // webViewService.injectJavaScript(`MPF.gbpt('${start}_${end}', '${chunk}')`);
-                                    // webViewService.injectJavaScript(`
-                                    //     MPF.rangeRequestResponseHandler('${fetchBatchId}',  new Uint8Array([${chunk}]),"resolve")
-                                    // `);
-                                    webViewService.injectRangeRequestResponse(fetchBatchId, chunk);
-                                } else{
-                                    // Reject promise
-                                }
-                            })
-                            // console.log("FETCH DATA BATCH ID: ", parts);
-                            // console.log("BATCH ID: ", batchId);
-                            // Resolve the request with the batch data
-                            // requestResponseManager.resolveRequest(batchId, messageData);
-                            break;
-                            case "autoScrollingDisabled":
-                                // console.log("Scrolling")
-                                eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_DISABLED);
-                                break;
-                            case "autoScrollingEnabled":
-                                // console.log("Enabled")
-                                eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_ENABLED);
-                                break;
-
-
-
-                        default:
-                            // console.warn(`Unknown action: ${actionName}`);
-                            break;
-                    }
-                }
+        for (i; i < pagesCount + 1; i++) {
+            if (!documentProcessor.isPageSavedInStorage(i)) {
+                i--;
+                break;
             }
         }
+
+        const batchSize = 20;
+        for (i; i < pagesCount + 1; i += batchSize) {
+            const start = i;
+            const end = Math.min(i + batchSize - 1, pagesCount);
+            await webViewService.getBatchPages(start, end, "hMEPTLR");
+        }
+
+        if (!documentProcessor.isInitialRenderingDone) {
+            eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY);
+            documentProcessor.isInitialRenderingDone = true;
+        }
+    }
+
+    webViewService.createPageHighlights(pn - 1);
+}
+
+/**
+ * Handles rendered-pages updates from viewer.
+ */
+async function handleRenderedPages(payload: string, context: ViewerActionContext) {
+    const renderedPages: number[] = JSON.parse(payload);
+    context.documentProcessor.setRenderedPages(renderedPages);
+}
+
+/**
+ * Handles sentence selection events emitted from viewer.
+ */
+async function handleSelectedSentence(payload: string) {
+    const messageParts = payload.split("_");
+    const pageIndex = parseInt(messageParts[0]);
+    const sentenceIndex = parseInt(messageParts[1]);
+
+    if (!isNaN(pageIndex) && !isNaN(sentenceIndex)) {
+        eventEmitter.emit(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, { pageIndex, sentenceIndex });
+    }
+}
+
+/**
+ * Handles batch-message payloads and resolves pending request promises.
+ */
+async function handleBatchMessage(payload: string) {
+    const messageParts = payload.split("=vxmt$%!§§batchId");
+    const batchId = messageParts[0];
+    const messageData = messageParts[1];
+    requestResponseManager.resolveRequest(batchId, messageData);
+}
+
+/**
+ * Handles range fetch-data requests from viewer and returns binary chunk responses.
+ */
+async function handleFetchData(payload: string, context: ViewerActionContext) {
+    const parts = payload.split("_");
+    const start = parseInt(parts[0]);
+    const end = parseInt(parts[1]);
+    context.documentProcessor.fetchPdfChunk(start, end).then((chunk) => {
+        if (chunk) {
+            context.webViewService.injectRangeRequestResponse(payload, chunk);
+        }
+    });
+}
+
+/**
+ * Validates find-state/matches payload shape; reserved for UI sync hooks.
+ */
+async function handleFindStateOrMatchesCount(payload: string, actionName: string) {
+    const current = payload.split("current=")[1]?.split("totalMatchesCount=")[0];
+    const total = payload.split("totalMatchesCount=")[1];
+    if (!current || !total || total === "undefined") return;
+
+    if (actionName === "findState") {
+        payload.split("state=")[1]?.split("previous")[0];
+    }
+}
+
+/**
+ * Dispatches viewer action names to handler functions.
+ */
+async function dispatchViewerAction(actionName: string, payload: string, context: ViewerActionContext): Promise<void> {
+    switch (actionName) {
+        case "viewerReady":
+        case "scroll":
+        case "click":
+            return;
+        case "findState":
+        case "matchesCount":
+            return handleFindStateOrMatchesCount(payload, actionName);
+        case "currentPage":
+            return handleCurrentPage(payload, context);
+        case "pagesCount":
+            return handlePagesCount(payload, context);
+        case "scriptLoaded":
+            return handleScriptLoaded();
+        case "pageText":
+            return handlePageText(payload, context);
+        case "pageTextLayerRendered":
+            return handlePageTextLayerRendered(payload, context);
+        case "renderedPages":
+            return handleRenderedPages(payload, context);
+        case "selectedSentence":
+            return handleSelectedSentence(payload);
+        case "batchMessage":
+            return handleBatchMessage(payload);
+        case "fetchData":
+            return handleFetchData(payload, context);
+        case "autoScrollingDisabled":
+            eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_DISABLED);
+            return;
+        case "autoScrollingEnabled":
+            eventEmitter.emit(EventEmitterEvents.AUTO_SCROLLING_ENABLED);
+            return;
+        default:
+            return;
+    }
+}
+
+/**
+ * Dispatches browser extractor action names to handler functions.
+ */
+async function dispatchBrowserAction(actionName: string, payload: string, context: BrowserActionContext): Promise<void> {
+    switch (actionName) {
+        case "res": {
+            const startOfTitleIndex = payload.lastIndexOf("vaaw¬:title=");
+            const title = payload.substring(startOfTitleIndex + "vaaw¬:title=".length);
+            const html = payload.substring(0, startOfTitleIndex);
+            context.results.html = html;
+            context.results.title = title;
+            context.results.success = true;
+            return;
+        }
+        case "error":
+            console.log("error", payload);
+            return;
+        default:
+            return;
+    }
+}
+
+/**
+ * Handles viewer bridge messages for PDF/text rendering and playback integration.
+ */
+export const handleMessageEvent = async (event: WebViewMessageEvent, documentProcessor: DocumentProcessor, webViewService: WebViewService) => {
+    if (!event) return;
+    const message = event.nativeEvent.data;
+    if (!message) return;
+
+    const parsed = parseActionMessage(message, VIEWER_ACTION_PREFIX, VIEWER_ACTION_REGEX);
+    if (!parsed) return;
+
+    try {
+        await dispatchViewerAction(parsed.actionName, parsed.payload, { documentProcessor, webViewService });
+    } catch (error) {
+        console.log(`WVH:${parsed.actionName}:` + error);
     }
 };
 
 
+/**
+ * Handles web-browser extraction messages and returns parsed HTML/title payload.
+ */
 export const handleWebBrowserMessageEvent = async (event: WebViewMessageEvent) => {
-    if (event) {
-        let message = event.nativeEvent.data;
-        const results: TProccessPageHtmlResults = {html: "", title: "", success: false};
-        if (message) {
-            // console.log("MESSAGE: ", message);
-            const startRegex = /vaaw¬:\w+=/g;
-            const startIndex = message.indexOf("vaaw¬:");
+    if (!event) return;
+    const message = event.nativeEvent.data;
+    const results: TProccessPageHtmlResults = { html: "", title: "", success: false };
+    if (!message) return results;
 
-            if (startIndex === 0) {
-                const actionMatch = message.match(startRegex);
-                if (!actionMatch) return;
+    const parsed = parseActionMessage(message, BROWSER_ACTION_PREFIX, BROWSER_ACTION_REGEX);
+    if (!parsed) return results;
 
-                const action = actionMatch[0];
-                const actionName = action.split(":")[1].slice(0, -1);
-                console.log("action", actionName);
-
-                if (actionName) {
-                    let current, total, state;
-                    switch (actionName) {
-                        case "res":
-                            const messageContent = message.substring(action.length);
-                            const startOfTitleIndex = messageContent.lastIndexOf("vaaw¬:title=");
-                            const title = messageContent.substring(startOfTitleIndex + "vaaw¬:title=".length);
-                            const html = messageContent.substring(0, startOfTitleIndex);
-                            // console.log("HTML", html);
-                            // console.log("TITLE", title);
-                            // await webViewService.createPDF(html, title);
-                            results.html = html;
-                            results.title = title;
-                            results.success = true;
-                            break;
-                        case "error":
-                            console.log("error", message);
-                            break;
-                        default:
-                            // console.warn(`Unknown action: ${actionName}`);
-                            break;
-                    }
-                }
-            }
-        }
-        return results;
-    }
+    await dispatchBrowserAction(parsed.actionName, parsed.payload, { results });
+    return results;
 }

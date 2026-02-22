@@ -3,6 +3,9 @@ type RequestHandlers<T> = {
     reject: (reason?: any) => void;
 };
 
+/**
+ * Tracks WebView bridge requests and resolves/rejects them by request id.
+ */
 class RequestResponseManager<T = any> {
     private requests: Map<string, RequestHandlers<T>>;
     private currentId: number;
@@ -12,10 +15,16 @@ class RequestResponseManager<T = any> {
         this.currentId = 0;
     }
 
+    /**
+     * Generates an incremental request id.
+     */
     private generateId(): number {
         return this.currentId++;
     }
 
+    /**
+     * Registers a request and returns id + promise pair.
+     */
     createRequest(customId: string = ""): { id: string; promise: Promise<T> } {
         const id = customId || `${this.generateId()}`;
 
@@ -26,6 +35,9 @@ class RequestResponseManager<T = any> {
         return { id, promise };
     }
 
+    /**
+     * Resolves a pending request by id and removes it from registry.
+     */
     resolveRequest(id: string, data: T): void {
         const handlers = this.requests.get(id);
         if (handlers) {
@@ -36,6 +48,9 @@ class RequestResponseManager<T = any> {
         }
     }
 
+    /**
+     * Rejects a pending request by id and removes it from registry.
+     */
     rejectRequest(id: string, error: any): void {
         const handlers = this.requests.get(id);
         if (handlers) {

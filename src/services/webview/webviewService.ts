@@ -12,6 +12,9 @@ import { DocumentReadingMode } from '../processors/document/helpers/Enums';
 const batchEndText = "vcnact¬:p§§Text§§End§=";
 
 
+/**
+ * Service layer for WebView bridge operations, navigation, and text highlighting.
+ */
 class WebViewService {
     private static instance: WebViewService | null = null;
     private webViewRef: React.RefObject<WebView | null> | null = null;
@@ -30,31 +33,49 @@ class WebViewService {
         return WebViewService.instance;
     }
 
+    /**
+     * Sets the active WebView ref and resets tracked current page.
+     */
     public setWebViewRef(webviewRef: React.RefObject<WebView>){
         this.webViewRef = webviewRef;
         this.currentPage = 0;
     }
 
+    /**
+     * Sets current visible page number maintained by the service.
+     */
     public setPageNumber(pageNumber: number) {
         this.currentPage = pageNumber;
     }
 
+    /**
+     * Navigates the embedded WebView to a new URL.
+     */
     public loadUrl(url: string): void {
         if (this.webViewRef && this.webViewRef.current) {
             this.webViewRef.current.injectJavaScript(`window.location.href = '${url}';`);
         }
     }
 
+    /**
+     * Appends HTML fragment content into the viewer document.
+     */
     appendHtmlContent(newContent: string, insertAbove: boolean = false) {
         /** window.addContent */
         this.injectJavaScript(`MPF.ac(\`${newContent}\`, ${insertAbove});`)
     }
 
+    /**
+     * Clears current HTML content in the viewer.
+     */
     resetHtmlContent() {
         /** window.resetContent */
         this.injectJavaScript(`MPF.rhc();`)
     }
 
+    /**
+     * Fetches and processes a page batch from the WebView bridge.
+     */
     async getBatchPages(start: number, end: number, requester: string = "") {
         // console.log("ID: ", start, end)
         const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
@@ -76,11 +97,17 @@ class WebViewService {
         }
     }
 
+    /**
+     * Injects arbitrary JavaScript into the WebView context.
+     */
     injectJavaScript(script: string) {
         // console.log(script)
         this.webViewRef?.current?.injectJavaScript(script);
     }
 
+    /**
+     * Injects initial PDF byte data used to bootstrap viewer rendering.
+     */
     injectInitialPdfData(fileLength: number, pdfData: Uint8Array) {
         /** showPdf */
         const script = `
@@ -103,6 +130,9 @@ class WebViewService {
         this.webViewRef?.current?.injectJavaScript(script);
     }
 
+    /**
+     * Responds to range chunk requests from the PDF viewer bridge.
+     */
     injectRangeRequestResponse(rangeId: string, chunk?: Uint8Array, type = "resolve") {
         if (type === "resolve") {
 
@@ -115,6 +145,9 @@ class WebViewService {
         }
     }
 
+    /**
+     * Creates sentence highlights for a processed page.
+     */
     createPageHighlights(pageIndex: number){
         if (!this.documentProcessor.isPageProcessed(pageIndex)){
             this.documentProcessor.addPageToPagesToBeHighlighted(pageIndex)
@@ -130,11 +163,17 @@ class WebViewService {
         this.injectJavaScript(`MPF.hps('${sentenceRects}', '${pageIndex}')`);
     }
 
+    /**
+     * Enables or disables text selection in the viewer.
+     */
     enableTextSelection(value: boolean){
         /** MPF.toggleTextSelection */
         this.injectJavaScript(`MPF.tts(${value})`)
     }
 
+    /**
+     * Highlights the currently selected sentence and navigates to its page.
+     */
     highlightCurrentSentence(marker: TUtteranceMarker) {
 
         // console.log("PAGE NUMBER: ", marker)
@@ -146,6 +185,9 @@ class WebViewService {
         this.injectJavaScript(`MPF.ss('vcnsen${marker.pageIndex}_${marker.sentenceIndex}')`);
     }
 
+    /**
+     * Highlights the current spoken word based on boundary offsets.
+     */
     highlightCurrentWord(wordBoundary: TProgressEvent, utteranceMarker: TUtteranceMarker){
         try{
             const {pageIndex} = utteranceMarker;
@@ -169,16 +211,25 @@ class WebViewService {
         }
     }
 
+    /**
+     * Requests and processes text for a single page.
+     */
     async getPageText(pageNumber: number, isPriority: boolean = false){
         // this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
         await this.getBatchPages(pageNumber, pageNumber)
     }
 
+    /**
+     * Requests a raw page-text batch from the viewer runtime.
+     */
     getBatchPageText(start: number, end: number, requester: string) {
         /** MPF.getBatchPagesText */
         this.injectJavaScript(`MPF.gbpt('${start}', '${end}', '${requester}')`);
     }
 
+    /**
+     * Navigates viewer to a page and emits navigation events.
+     */
     goToPage(pageNumber: number){
         // console.log(pageNumber)
         /** MPF.currentPage */
@@ -188,34 +239,56 @@ class WebViewService {
         eventEmitter.emit(EventEmitterEvents.GO_TO_PAGE, pageNumber);
         this.currentPage = pageNumber;
     }
+
+    /**
+     * Scrolls a page into view in continuous layout mode.
+     */
     scrollPageIntoView(pageIndex: number){
         /** MPF.scrollPageIntoView */
         this.injectJavaScript(`MPF.sptv(${pageIndex})`);
     }
 
+    /**
+     * Placeholder for in-view text search integration.
+     */
     searchForText(text: string){
         // Add logic to search for text
         // this.injectJavaScript(`MPF`)
     }
 
+    /**
+     * Placeholder for viewer color mode changes.
+     */
     changeViewerColorMode(mode: number){
         // TODO: Add logic
     }
 
+    /**
+     * Placeholder for viewer zoom-in action.
+     */
     zoomIn(){
         // TODO: Add logic
     }
 
+    /**
+     * Placeholder for viewer zoom-out action.
+     */
     zoomOut(){
         // TODO: Add logic
     }
 
+    /**
+     * Reloads the underlying WebView.
+     */
     public reload(): void {
         if (this.webViewRef && this.webViewRef.current) {
             this.webViewRef.current.reload();
         }
     }
 
+    /**
+     * Enables viewer auto-scroll behavior.
+     */
     enableAutoScroll(){
         /** MPF.eas */
         // console.log("Enable Auto Scroll")
