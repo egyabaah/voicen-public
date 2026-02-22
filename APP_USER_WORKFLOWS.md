@@ -5,7 +5,7 @@ This document explains app behavior from a user/product perspective (non-deep te
 ## 1) First-Time Experience
 
 ```mermaid
-;flowchart TD
+flowchart TD
     A[User opens app] --> B[App initializes]
     B --> C{Has session?}
     C -->|No| D[Auth / Onboarding]
