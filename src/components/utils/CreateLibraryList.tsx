@@ -20,7 +20,7 @@ export default function LibraryList({data, ListHeaderComponent}: TLibraryListPro
                 renderItem={({item, index})=> {return <SingleItemCard title="Animal" position={index} iconName="folder-table-outline"/>}}
                 estimatedItemSize={85}
                 nestedScrollEnabled
-                contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 136: 0}}
+                contentContainerStyle={{paddingBottom: sampleData.length > 0 ? 136: 0, paddingTop: 66}}
                 recycleItems
             />
         </View>

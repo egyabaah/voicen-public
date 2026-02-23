@@ -28,6 +28,8 @@ import { SafeAreaProvider, useSafeArea } from '../components/contexts/SafeAreaCo
 import { initializeTrackPlayer } from '../state/redux/player/playerSlice';
 import { initI18n } from '@/src/i18n';
 import { renameExistingDatabase } from '../data/wmdb/database';
+import { useEngagement } from '../hooks/useEngagement';
+import AchievementToast from '../components/engagement/AchievementToast';
 
 
 
@@ -59,6 +61,7 @@ function AppContent() : React.JSX.Element {
   const isConnected = useNetInfo().isConnected;
   const insets = useSafeAreaInsets();
   const { shouldShowPadding, paddingColor } = useSafeArea();
+  useEngagement(); // load engagement state + subscribe to events
   useEffect(() => {
     dispatch(initializeTrackPlayer());
   }, [dispatch]);
@@ -126,6 +129,7 @@ function AppContent() : React.JSX.Element {
       <GestureHandlerRootView style={{ flex: 1 }}>
         <Slot/>
       </GestureHandlerRootView>
+      <AchievementToast />
     </View>
   )
 }

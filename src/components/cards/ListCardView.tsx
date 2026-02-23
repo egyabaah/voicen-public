@@ -110,11 +110,11 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                 <Animated.View
                     entering={props.entering}
                     // exiting={props.exiting}
-                    style={{minHeight: 20 + (data.length * 86), marginBottom: 20}}
+                    style={{minHeight: 20 + (data.length * 86), marginBottom: 0}}
                 >
-                    <View style={styles.titleView}>
+                    {/* <View style={styles.titleView}>
                         <Text style={styles.title}>{props.title}</Text>
-                    </View>
+                    </View> */}
                     <View style={[styles.mainView, {minHeight: data.length * 86}]}>
                         <LegendList
                             data={data}
@@ -140,9 +140,9 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         // width: "100%",
     },
     mainView: {
-        // paddingVertical: 10,
-        margin: Margins.l,
-        marginTop: Margins.m,
+        paddingVertical: 4,
+        // margin: Margins.l,
+        // marginTop: Margins.m,
         borderRadius: 12,
         backgroundColor: colors.cardBackground,
         overflow: "hidden",
@@ -164,13 +164,13 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     },
     moreTextPressable: {
         textAlign: "right",
-        marginRight: Margins.xl,
-        marginVertical: Margins.l,
+        marginRight: Margins.l,
+        marginTop: Margins.l,
         alignSelf: "flex-end",
-        borderWidth: 2,
+        // borderWidth: 2,
         borderColor: colors.titleText,
         borderRadius: 8,
-        paddingHorizontal: 12,
-        paddingVertical: 6,
+        // paddingHorizontal: 12,
+        // paddingVertical: 6,
     }
 })

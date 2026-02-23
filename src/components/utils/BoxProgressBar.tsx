@@ -21,6 +21,7 @@ import { eventEmitter } from "./EventEmitter";
 import BookService from "@/src/data/wmdb/services/BookService";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
+import { EngagementOrchestrator } from "@/src/services/engagement/EngagementOrchestrator";
 // import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
 // import AnimatedTextInput from "../animated/AnimatedTextInput";
 
@@ -49,6 +50,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     // const seconds = useSecondsCounter(isRunning);
 
     
+    const orchestratorRef = useRef(EngagementOrchestrator.getInstance());
     const wordCountManagerRef = useRef(WordCountManager.getInstance());
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     // const documentProcessor = ServiceManager.getService("DocumentProcessor");
@@ -147,6 +149,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
         if (book && bookId === book.id){
             currentTimeStampValueAnim.value = totalTimeStampValueAnim.value;
             progressValue.value = 100;
+            orchestratorRef.current.onBookCompleted(bookId);
         }
     }
     useEffect(()=>{
@@ -189,6 +192,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
         } else if (book && book[BookFields.LAST_READ_SENTENCE]  !== currentSentence.current) {
             if (book[BookFields.LAST_READ_SENTENCE] !== null && book[BookFields.LAST_READ_SENTENCE] !== undefined) {
                 currentSentence.current = book[BookFields.LAST_READ_SENTENCE];
+                orchestratorRef.current.recordSentence();
             }
         }
     }, [book])
@@ -207,6 +211,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     // }, [seconds])
     useEffect(() => {
         if (isRunning) {
+            orchestratorRef.current.startSession(bookId);
             const interval = setInterval(async () => {
                 if (currentTimestamp.current < totalDuration.current) {
                     currentTimestamp.current += 1;
@@ -222,6 +227,8 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
             }, 1000);
     
             return () => clearInterval(interval); // Cleanup on unmount or when `isRunning` changes
+        } else {
+            orchestratorRef.current.pauseSession();
         }
     }, [isRunning]);
 
