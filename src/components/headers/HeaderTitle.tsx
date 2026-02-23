@@ -1,7 +1,7 @@
 import React from "react";
 import { StyleSheet, Text, View } from "react-native";
 import { THeaderTitleProps } from "../../types/props";
-import { FontStyles, Margins } from "../ui/styles/styles";
+import { Margins } from "../ui/styles/styles";
 import { TColorObject } from "../ui/colors";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
@@ -17,15 +17,11 @@ export default function HeaderTitle(props: THeaderTitleProps) : React.JSX.Elemen
 const makeStyles = (colors: TColorObject) => StyleSheet.create({
     titleView: {
         marginLeft: Margins.xl,
-        marginTop: "auto",
-        marginBottom: "auto"
+        justifyContent: 'center',
     },
     titleText: {
-        fontSize: 22,
-        fontFamily: FontStyles.title.fontName,
+        fontSize: 24,
+        fontFamily: 'Poppins-Bold',
         color: colors.primaryColor,
-        textAlignVertical: "center",
-        marginTop: "auto",
-        marginBottom: "auto"
     }
 })

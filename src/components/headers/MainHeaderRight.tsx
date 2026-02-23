@@ -1,15 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { TColorObject } from '../ui/colors';
 import { useThemedStyles } from '@/src/hooks/useThemedStyles';
 import { useTheme } from '@/src/contexts/ThemeContext';
-import SearchCircleIcon from '../icons/SearchCircleIcon';
 import { THeaderRightProps } from '../../types/props';
-import { Margins } from '../ui/styles/styles';
-import PressableIcon from '../buttons/PressableIcon';
 import { router } from 'expo-router';
 import { Routes } from '@/src/types/Enums';
 import { useUser } from '../contexts/UserContext';
+
+import { MaterialCommunityIcons, Ionicons } from '@expo/vector-icons';
 
 export default function MainHeaderRight(
     props: THeaderRightProps,
@@ -18,20 +17,11 @@ export default function MainHeaderRight(
     const { colors } = useTheme();
     
     const { isPremium, presentPaywall, fetchPremiumStatus, isNew } = useUser();
-    const [isSearchIconPressedIn, setIsSearchIconPressedIn] = useState(false);
-    const [isPremiumIconPressedIn, setIsPremiumIconPressedIn] = useState(false);
-    const [isAccountIconPressedIn, setIsAccountIconPressedIn] = useState(false);
 
     useEffect(()=>{
         // console.log("IS Premium: ", isPremium)
     }, [isPremium])
 
-    function handlePressIn(set: React.Dispatch<React.SetStateAction<boolean>>) {
-        set(true);
-    }
-    function handlePressOut(set: React.Dispatch<React.SetStateAction<boolean>>) {
-        set(false);
-    }
     function handleAccountPress() {
         router.push(Routes.SETTINGS);
     }
@@ -44,65 +34,47 @@ export default function MainHeaderRight(
     return (
         <View style={styles.rightView}>
             {props.shouldShowSearchIcon && !props.shouldShowSearchMenu ? (
-                <PressableIcon 
-                    iconName="search"
-                    iconSize={30}
-                    iconColor={colors.primaryColor}
-                    iconComponent={<SearchCircleIcon />}
-                    pressableStyle={styles.iconPressable}
-                    onPress={props.onPressSearchIcon}
-                />
+                <Pressable onPress={props.onPressSearchIcon} style={styles.iconPressable}>
+                    <Ionicons name="search" size={24} color={colors.primaryColor} />
+                </Pressable>
             ) : null}
-            {!isPremium && (<PressableIcon 
-                iconName="crown-circle" 
-                // iconColor={Colors.light.primaryColor} 
-                iconColor={colors.gold} 
-                iconSize={30} 
-                materialCommunity={true}
-                pressableStyle={styles.iconPressable}
-                onPress={handleCrownPress}
-                rippleDuration={1}
-            />)}
-            <PressableIcon 
-                iconName="account-circle-outline" 
-                iconColor={colors.primaryColor} 
-                iconSize={30} 
-                materialCommunity={true}
-                pressableStyle={styles.iconPressable}
-                onPress={handleAccountPress}
-                rippleDuration={1}
-            />
-            
+            {!isPremium && (
+                <Pressable onPress={handleCrownPress} style={styles.crownBadge}>
+                    <MaterialCommunityIcons name="crown" size={24} color="#FFFFFF" />
+                </Pressable>
+            )}
+            <Pressable onPress={handleAccountPress}>
+                <Ionicons name="person-circle" size={40} color={colors.primaryColor} />
+            </Pressable>
         </View>
     );
 }
 
 const makeStyles = (colors: TColorObject) => StyleSheet.create({
     rightView: {
-        // flex: "fl"
-        // alignSelf: "flex-end"
         position: 'absolute',
-        right: 10,
+        right: 20,
         flexDirection: 'row',
+        alignItems: 'center',
+        gap: 12,
     },
-    crownIcon: {
-        marginRight: Margins.l,
-    },
-    searchIcon: {
-        marginRight: Margins.l,
-        // borderWidth: 2,
-        // borderColor: Colors.light.primaryColor,
-        // borderRadius: 200,
-        // padding: 3
+    crownBadge: {
+        backgroundColor: '#FFB800',
+        width: 32,
+        height: 32,
+        borderRadius: 16,
+        justifyContent: 'center',
+        alignItems: 'center',
+        shadowColor: '#FFB800',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 8,
+        elevation: 4,
     },
     iconPressable: {
-        marginRight: Margins.m,
-        // padding: 5,
         justifyContent: 'center',
         alignItems: 'center',
         width: 40,
         height: 40,
-        // borderRadius: 20,
-        overflow: 'hidden',
     },
 });

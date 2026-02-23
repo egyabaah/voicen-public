@@ -3,8 +3,6 @@ import { StyleSheet, View } from "react-native";
 import { TColorObject } from "../ui/colors";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import SearchBar from "./SearchBar";
-import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
-import SearchView from "./GptSearchView";
 import { TMainHeaderProps } from "../../types/props";
 import MainHeaderRight from "./MainHeaderRight";
 import HeaderTitle from "./HeaderTitle";
@@ -32,18 +30,18 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     mainView: {
         // height: 56,
         width: "100%",
-        backgroundColor: colors.bottomTabHeaderColor,
+        // backgroundColor: colors.bottomTabHeaderColor,
         // borderBottomWidth: 0.3333333333333333333,
-        elevation: 8,
-        borderTopColor: colors.bottomTabHeaderBorderBottom,
-        backgroundColor: colors.mainHeader
+        // elevation: 8,
+        // borderTopColor: colors.bottomTabHeaderColor,
+        backgroundColor: colors.primaryBackground,
         // flexDirection: "row",
         // alignItems: "center",
         // flex: 1
     },
     contentView: {
         flexDirection: "row",
-        height: 56,
+        height: 60,
         width: "100%",
         alignItems: "center"
     }
