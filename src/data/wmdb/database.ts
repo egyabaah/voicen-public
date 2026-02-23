@@ -10,6 +10,7 @@ import Library from './models/Library'
 import LibraryBook from './models/LibraryBook'
 import Phonetic from './models/Phonetic'
 import VoicePreference from './models/VoicePreference'
+import ReadingSession from './models/ReadingSession'
 import { reloadAppAsync } from 'expo';
 import { secStorage } from '../rnmmkv/storage';
 import { DATABASE_NAME, DATABASE_NAME_STORAGE_KEY } from '@/src/components/others/constants';
@@ -88,6 +89,7 @@ export const database = new Database({
         Library,
         LibraryBook,
         Phonetic,
-        VoicePreference
+        VoicePreference,
+        ReadingSession,
     ]
 })

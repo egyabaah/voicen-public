@@ -60,3 +60,12 @@ export enum VoicePreferenceFields {
     VOICE = "voice",
     LOCALE = "locale", 
 }
+
+export enum ReadingSessionFields {
+    DATE = "date",
+    BOOK_ID = "bookId",
+    DURATION_SECONDS = "durationSeconds",
+    SENTENCES_READ = "sentencesRead",
+    COMPLETED_GOAL = "completedGoal",
+    CREATED_AT = "createdAt",
+}

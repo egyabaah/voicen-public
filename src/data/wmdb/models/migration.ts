@@ -4,6 +4,22 @@ import { TableNames } from "../enums/TableNames";
 export default schemaMigrations({
     migrations: [
         {
+            toVersion: 3,
+            steps: [
+                createTable({
+                    name: TableNames.READING_SESSIONS,
+                    columns: [
+                        { name: "date", type: "string", isIndexed: true },
+                        { name: "book_id", type: "string", isIndexed: true },
+                        { name: "duration_seconds", type: "number" },
+                        { name: "sentences_read", type: "number" },
+                        { name: "completed_goal", type: "boolean" },
+                        { name: "created_at", type: "number" },
+                    ]
+                })
+            ]
+        },
+        {
             toVersion: 2,
             steps: [
                 createTable({

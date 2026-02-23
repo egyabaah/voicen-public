@@ -59,3 +59,13 @@ export enum VoicePreferenceColumns {
     VOICE_ID = "voice_id", 
     LOCALE = "locale", 
 }
+
+export enum ReadingSessionColumns {
+    DATE = "date",
+    BOOK_ID = "book_id",
+    DURATION_SECONDS = "duration_seconds",
+    SENTENCES_READ = "sentences_read",
+    COMPLETED_GOAL = "completed_goal",
+    CREATED_AT = "created_at",
+
+}
