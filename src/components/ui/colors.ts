@@ -28,6 +28,7 @@ export type TColorObject = {
     loadingModalBackground: ColorValue,
     gold: ColorValue,
     mainHeader: ColorValue,
+    successColor: ColorValue
 };
 export type TNotesColorObject = {
     pink: ColorValue,
@@ -69,7 +70,7 @@ const Colors : TColorModeObject = {
         mainText: "",
         secondaryText: "",
         // primaryBackground: "#F0F8FF",
-        primaryBackground: "#F2F2F2",
+        primaryBackground: "#F9F9F9",
         bottomTabHeaderColor: "#FFFFFF",
         primaryColor: "#245F96",
         // primaryColor: "#245F96",
@@ -118,6 +119,7 @@ const Colors : TColorModeObject = {
         loadingModalBackground:"#FFFFFF",
         gold: "#EFBF04",
         mainHeader: "#FFFFFF",
+        successColor: "#22C55E"
     },
     dark: {
         primaryText: "#FBFBFB", // hsl(0, 0%, 98.5%)
@@ -147,7 +149,7 @@ const Colors : TColorModeObject = {
         loadingModalBackground:"#252525",
         gold: "#EFBF04",
         mainHeader: "#343434",
-
+        successColor: "#22C55E"
     },
     general: {
         listBottomDivider: "#C8C7CC",
