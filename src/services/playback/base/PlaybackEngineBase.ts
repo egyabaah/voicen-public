@@ -1,3 +1,4 @@
+import * as Sentry from '@sentry/react-native';
 import { eventEmitter } from "@/src/components/utils/EventEmitter";
 import Queue from "@/src/data-structures/Queue";
 import BookService from "@/src/data/wmdb/services/BookService";
@@ -34,7 +35,6 @@ export default abstract class PlaybackEngineBase {
         this.webViewService = WebViewService.getInstance();
         this.netInfoSubscription = NetInfo.addEventListener(this.handleConnectionChange.bind(this));
         eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation)=>{
-            // console.log("HERE")
             this.handleSentenceClicked(event);
         })
 
@@ -110,21 +110,21 @@ export default abstract class PlaybackEngineBase {
      */
     public async cleanup(){
         eventEmitter.removeAllListeners(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`);
+        this.netInfoSubscription?.();
         await this.stop();
-        // return this.netInfoSubscription;
     }
 
     /**
      * Appends a batch of sentence details to the utterance marker queue.
      */
     protected async addSentenceBatchToUtteranceMarkers(sentenceDetailBatch: TSentenceDetail[]) {
-        try{
-            for (let sentenceDetail of sentenceDetailBatch) {
+        try {
+            for (const sentenceDetail of sentenceDetailBatch) {
                 await this.addSentenceToUtteranceMarkers(sentenceDetail);
             }
-        } catch(e){
-            // TODO: Handle error
-            console.log(e);
+        } catch (e) {
+            console.error("Failed to enqueue sentence batch:", e);
+            Sentry.captureException(e);
         }
     }
 
@@ -132,8 +132,7 @@ export default abstract class PlaybackEngineBase {
      * Fetches and enqueues the next sentence marker (or completion sentinel).
      */
     protected async fetchNextSentence(){
-        let nextSentence = await this.textService.getNextSentence();
-        // console.log(`Next batch: ${nextSentence}`)
+        const nextSentence = await this.textService.getNextSentence();
         if (nextSentence){
             await this.addSentenceToUtteranceMarkers(nextSentence);
         }
@@ -150,10 +149,8 @@ export default abstract class PlaybackEngineBase {
      * Fetches and enqueues the previous sentence marker when available.
      */
     protected async fetchPreviousSentence(){
-        let previousSentence = await this.textService.getPreviousSentence();
-        // console.log(`Next batch: ${previousSentence}`)
+        const previousSentence = await this.textService.getPreviousSentence();
         if (previousSentence){
-            // this.utteranceMarkers.enqueueFront(previousSentence)
             await this.addSentenceToUtteranceMarkers(previousSentence);
         }
     }
@@ -195,12 +192,6 @@ export default abstract class PlaybackEngineBase {
      * Handles sentence selection updates and persists reading progress when required.
      */
     async handleSelectSentence(utteranceMarker: TUtteranceMarker, shouldSelect: boolean){
-        // eventEmitter.emit(`${EventEmitterEvents.SELECT_TXT_SENTENCE_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, shouldSelect);
-        // async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
-            // await this.stop();
-            // await this.handleSentenceClicked({pageIndex: utteranceMarker.pageIndex, sentenceIndex: utteranceMarker.sentenceIndex});
-        // }
-        // console.log("HSS SELECTING: ", utteranceMarker)
         if (shouldSelect){
             await this.updateBookProgress(utteranceMarker.pageIndex, utteranceMarker.sentenceIndex);
         }
@@ -210,8 +201,6 @@ export default abstract class PlaybackEngineBase {
      * Handles user sentence-click events by restarting playback at the selected marker.
      */
     async handleSentenceClicked(event: TSentenceLocation): Promise<void> {
-        // console.log("HERE");
-        // console.log(event);
         await this.stop();
         await this._handleSentenceClicked(event);
         await this.play();
@@ -221,8 +210,6 @@ export default abstract class PlaybackEngineBase {
      * Internal sentence-click handler that repositions current utterance state.
      */
     async _handleSentenceClicked(event: TSentenceLocation){
-        // console.log(this.utteranceMarkers.getValues());
-        // console.log("HSC CLICKED: ", event)
         this.currentUtteranceMarker = {utteranceId: 0, pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, sentence: ""};
         await this.handleSentenceFinished();
         await this.handleSelectSentence({pageIndex: event.pageIndex, sentenceIndex: event.sentenceIndex, utteranceId: 10, sentence: ""}, true)
@@ -232,7 +219,6 @@ export default abstract class PlaybackEngineBase {
      * Emits current-word highlight information for UI synchronization.
      */
     handleHighlightWord(utteranceMarker: TUtteranceMarker, event: TProgressEvent){
-        // console.log("HHW HIGHLIGHTING: ", utteranceMarker)
         eventEmitter.emit(`${EventEmitterEvents.HIGHLIGHT_TXT_WORD_PREFIX}${utteranceMarker.pageIndex}${utteranceMarker.sentenceIndex}`, event);
     }
 
@@ -240,7 +226,6 @@ export default abstract class PlaybackEngineBase {
      * Persists the latest reading position for the current book.
      */
     async updateBookProgress(pageIndex: number, sentenceIndex: number){
-        // console.log("UPDATING: ", this.bookId)
         await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex, lastReadAt: new Date(Date.now()) });
     }
 
@@ -248,10 +233,7 @@ export default abstract class PlaybackEngineBase {
      * Fetches the initial sentence batch for playback bootstrap.
      */
     async fetchInitialSentenceBatch(pageIndex: number = 0, startSentenceIndex: number = 0, batchSize?: number) {
-        // console.log("PAGE INDEX: ", pageIndex)
-        let initialSentences = await this.textService.fetchSentenceBatch(pageIndex, startSentenceIndex, batchSize);
-        // console.log("SENTENCES: ", initialSentences)
-        return initialSentences;
+        return await this.textService.fetchSentenceBatch(pageIndex, startSentenceIndex, batchSize);
     }
 
     /**
@@ -261,7 +243,6 @@ export default abstract class PlaybackEngineBase {
         if (!this.currentUtteranceMarker || this.currentUtteranceMarker.pageIndex === Infinity) {
             this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: 0, pageIndex: 0, sentence: ""};
         }
-        // console.log(".......................jkkjh", this.currentUtteranceMarker)
         this.handleHighlightWord(this.currentUtteranceMarker, {start: -1, end: -1, utteranceId: this.currentUtteranceMarker.utteranceId})
         await this.handleSelectSentence(this.currentUtteranceMarker, false)
     }

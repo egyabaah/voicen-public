@@ -39,6 +39,7 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
     private isProcessingSentenceQueue: boolean = false;
     private prefetchThreshold: number = 5; // How many tracks ahead to prepare
     private isEndOfBook: boolean = false; // Flag to stop fetching
+    private trackPlayerSubscriptions: Array<{ remove: () => void }> = [];
 
     constructor() {
         super();
@@ -49,16 +50,22 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
      * Registers TrackPlayer listeners used to synchronize playback and UI state.
      */
     private setupEventListeners() {
-        // eventEmitter.on(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, async (event: TSentenceLocation) => {
-        //     await this.handleSentenceClicked(event);
-        // });
+        this.trackPlayerSubscriptions = [
+            TrackPlayer.addEventListener(Event.PlaybackActiveTrackChanged, this.handleTrackChanged.bind(this)),
+            TrackPlayer.addEventListener(Event.PlaybackState, this.handlePlaybackState.bind(this)),
+            TrackPlayer.addEventListener(Event.PlaybackProgressUpdated, this.handlePlaybackProgress.bind(this)),
+        ];
+    }
 
-        // TrackPlayer event listeners
-        TrackPlayer.addEventListener(Event.PlaybackActiveTrackChanged, this.handleTrackChanged.bind(this));
-        TrackPlayer.addEventListener(Event.PlaybackState, this.handlePlaybackState.bind(this));
-        // TrackPlayer.addEventListener('playback-state', this.handlePlaybackState.bind(this));
-        TrackPlayer.addEventListener(Event.PlaybackProgressUpdated, this.handlePlaybackProgress.bind(this));
-        // TrackPlayer.addEventListener(Event., this.handlePlaybackProgress.bind(this));
+    /**
+     * Removes registered TrackPlayer listeners before running base cleanup.
+     */
+    public async cleanup(): Promise<void> {
+        for (const subscription of this.trackPlayerSubscriptions) {
+            subscription.remove();
+        }
+        this.trackPlayerSubscriptions = [];
+        await super.cleanup();
     }
 
     
@@ -361,13 +368,12 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
                 if (sentenceDetail.sentence) {
                     try {
                         // Prefetch TTS in the background (do not await)
-                        // console.log("Prefetching...............", sentenceDetail.sentence)
                         this.cloudTTSDownloader.enqueueSingleTTSGeneration(
                             {voiceModel: this.voiceId || "0", text: sentenceDetail.sentence, language: 'en-US'},
                             {bookId: this.bookId, marker: utteranceMarker, voiceModel: this.voiceId || "0"}
                         );
                     } catch (err) {
-                        console.log("Prefetching error: ", err)
+                        console.error("Prefetching error:", err);
                     }
                 }
                 this.startSentenceQueueProcessing();
@@ -465,15 +471,10 @@ export class TrackPlayerEngine extends PlaybackEngineBase {
             // this.startSentenceQueueProcessing();
     
             
-            // await this.addSentenceBatchToUtteranceMarkers(sentencesToRead);
-            // this.isPlaying = true;
             await TrackPlayer.play();
             this.setAppPlaybackState(CustomPlayBackState.PLAYING);
-            // const queue = await TrackPlayer.getQueue();
-            // console.log(queue);
         } catch (e) {
-            console.log("Player Error", e);
-            // throw e;
+            console.error("Player Error:", e);
         }
         
     }
