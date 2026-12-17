@@ -1,10 +1,27 @@
 import * as React from 'react';
-import renderer from 'react-test-renderer';
+import renderer, { act } from 'react-test-renderer';
 
+jest.mock('@/src/data/rnmmkv/storage', () => ({
+  __esModule: true,
+  default: {
+    getString: jest.fn(() => undefined),
+    set: jest.fn(),
+    delete: jest.fn(),
+  },
+}));
+
+import { ThemeProvider } from '@/src/contexts/ThemeContext';
 import { ThemedText } from '../ThemedText';
 
 it(`renders correctly`, () => {
-  const tree = renderer.create(<ThemedText>Snapshot test!</ThemedText>).toJSON();
+  let root!: renderer.ReactTestRenderer;
+  act(() => {
+    root = renderer.create(
+      <ThemeProvider>
+        <ThemedText>Snapshot test!</ThemedText>
+      </ThemeProvider>
+    );
+  });
 
-  expect(tree).toMatchSnapshot();
+  expect(root.toJSON()).toMatchSnapshot();
 });
