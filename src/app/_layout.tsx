@@ -41,8 +41,11 @@ SplashScreen.preventAutoHideAsync();
 //   enableTimeToInitialDisplay: true,
 // });
 
+const sentryDsn = process.env.EXPO_PUBLIC_SENTRY_DSN ?? "";
+
 Sentry.init({
-  dsn: 'REDACTED_SENTRY_DSN',
+  dsn: sentryDsn,
+  enabled: Boolean(sentryDsn),
   debug: __DEV__, // If `true`, Sentry will try to print out useful debugging information if something goes wrong with sending the event. Set it to `false` in production
   tracesSampleRate: __DEV__ ? 1.0 : 0.2, // Set tracesSampleRate to 1.0 to capture 100% of transactions for tracing. Adjusting this value in production.
   // profilesSampleRate: 1.0,

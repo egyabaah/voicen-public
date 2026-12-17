@@ -103,9 +103,10 @@ export const PDF_VERSION = "v1";
 export const USER_PREMIUM_STATUS_STORAGE_KEY = "isUserSubscribed";
 export const SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY = "sbUserSubStatus";
 export const USER_COINS_STORAGE_KEY= "userAvailableCoins";
-export const REVENUECAT_APPLE_API_KEY= "REDACTED_REVENUECAT_APPLE_API_KEY";
-export const REVENUECAT_GOOGLE_API_KEY= "REDACTED_REVENUECAT_GOOGLE_API_KEY";
-export const SUPABASE_AUTH_TOKEN_STORAGE_KEY: string = "sb-your-project-ref-auth-token";
+export const REVENUECAT_APPLE_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_APPLE_API_KEY ?? "";
+export const REVENUECAT_GOOGLE_API_KEY = process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_API_KEY ?? "";
+export const SUPABASE_AUTH_TOKEN_STORAGE_KEY: string =
+  process.env.EXPO_PUBLIC_SUPABASE_AUTH_TOKEN_STORAGE_KEY ?? "sb-your-project-ref-auth-token";
 export const ENTERING_ANIMATION_DEFAULT_DURATION = 300;
 export const DATABASE_NAME = "voicen_ai";
 export const DATABASE_NAME_STORAGE_KEY = "dbname";

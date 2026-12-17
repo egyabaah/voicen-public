@@ -91,7 +91,10 @@ web-build/
 expo-env.d.ts
 # @end expo-cli
 .env
+.env.*
+!.env.example
 src/assets/country_flags/svg_strings.json
 
 android/
-.env
+firebase/google-services.json
+firebase/GoogleService-Info.plist
