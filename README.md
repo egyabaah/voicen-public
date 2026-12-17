@@ -74,11 +74,12 @@ npm run test:ci
 npx jest --watchAll=false
 ```
 
-## Workflow Documentation
+## Documentation
 
+- [Architecture, Indexing & State Management](docs/ARCHITECTURE.md)
 - [Application Workflows & Architecture](docs/APP_WORKFLOWS.md)
 - [User Workflows](docs/APP_USER_WORKFLOWS.md)
 
 ## License
 
-Released under the [MIT License](LICENSE).
+Released under the [MIT License](LICENSE). Prebuilt `ffmpeg-kit` binaries in `repo/` and `vendor/` remain subject to their upstream LGPL license terms (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-third-party-native-binaries-notice-lgpl)).
