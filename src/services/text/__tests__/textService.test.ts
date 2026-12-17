@@ -133,4 +133,16 @@ describe('TextService', () => {
             sentenceIndex: 0,
         });
     });
+
+    it('advances to sentence 0 of the next page when a batch ends exactly at a page boundary', async () => {
+        const batch = await textService.fetchSentenceBatch(0, 0, mockPages[0].length);
+        expect(batch).toEqual([
+            { sentence: 'P0S0.', pageIndex: 0, sentenceIndex: 0 },
+            { sentence: 'P0S1.', pageIndex: 0, sentenceIndex: 1 },
+            { sentence: 'P0S2.', pageIndex: 0, sentenceIndex: 2 },
+        ]);
+
+        const next = await textService.getNextSentence();
+        expect(next).toEqual({ sentence: 'P1S0.', pageIndex: 1, sentenceIndex: 0 });
+    });
 });
