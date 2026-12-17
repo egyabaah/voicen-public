@@ -67,11 +67,7 @@ export default class DocumentProcessor {
  */
 
     public static getInstance(totalPageCount?: number): DocumentProcessor {
-        // Fix: Correct check to handle the uninitialized instance
         if (!DocumentProcessor.instance) {
-            // if (totalPageCount === undefined) {
-            //     throw new Error('pagesCount is required to initialize DocumentProcessor');
-            // }
             DocumentProcessor.instance = new DocumentProcessor(totalPageCount);
         }
         return DocumentProcessor.instance;
@@ -111,7 +107,6 @@ export default class DocumentProcessor {
         this.bookId = bookId;
         PdfPageManager.bookId = bookId;
         const savedAscentCache = this.storageService.getAscentCache(PdfPageManager.bookId);
-        // console.log("savedAscentCache", savedAscentCache);
         if (savedAscentCache !== null) PdfPageManager.ascentCache = savedAscentCache;
         await this.wordCountManager.setBookId(bookId);
     }
@@ -277,32 +272,18 @@ export default class DocumentProcessor {
             // console.log(pageIndex)
             // Check if the page has already been processed TODO: Also check if page has already been fetched or not;
             if (this.isPageProcessed(pageIndex)) {
-                // console.log(`Page ${pageNumber} already processed.`);
                 return;
             }
-            // if(pageNumber === this.totalPageCount){
-            //     console.log("PAGE NUMBER: ", pageNumber)
-            // }
-            // Save page text in mmkv storage
             this.storageService.savePage(this.getBookId(), pageIndex, text);
-    
+
             const rawText = text.split("=vxmt$%!§§pageNumber")[1];
-    
-            // console.log(rawText);
-            
-            // console.log(decompressedString)
             const pageManager = new PdfPageManager(pageIndex);
             pageManager.processText(rawText, pageIndex);
             await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
             if (!addToPagesData){
                 return;
             }
-    
-            // console.log("RAWTEXT: ", rawText)
-            
-            // console.log(pageManager.getSentences()!)
-    
-            // console.log(this.pagesData.size);
+
             this.ensurePageLimitUsingFIFO();
             this.pagesData.set(pageIndex, pageManager);
             

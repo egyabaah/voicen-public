@@ -17,7 +17,6 @@ import MainPlayerView from "../views/MainPlayerView";
 import { useDispatch, useSelector, } from "react-redux";
 import { RootState } from "@/src/state/redux/store";
 import { set } from "lodash";
-import { setCurrentHighlightMarker } from "@/src/state/redux/highlightMarker/highlightMarkerSlice";
 import { useDatabaseRows } from "@/src/hooks/useDatabaseRow";
 import { TableNames } from "@/src/data/wmdb/enums/TableNames";
 import { BookColumns } from "@/src/data/wmdb/enums/TableColumns";
@@ -113,10 +112,8 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
                     <MemoizedReadAlongView 
                       key={""+count+sentenceIndex}
                       text={sentence} 
-                      // currentStartPosition={isActive ? currentHighlightMarker.currentWordStartIndex : -1} 
                       currentStartPosition={-1} 
                       currentEndPosition={-1} 
-                      // currentEndPosition={isActive ? currentHighlightMarker.currentWordEndIndex : -1} 
                       isActive={count===sentenceIndex}
                       pageIndex={item.getPageIndex()}
                       sentenceIndex={sentenceIndex}

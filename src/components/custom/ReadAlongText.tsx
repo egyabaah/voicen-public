@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from "react";
 import { TReadAlongTextProps } from "../../types/props";
 import { StyleSheet, Text, TextProps, View } from "react-native";
 import { useDispatch, useSelector } from "react-redux";
-import { setCurrentHighlightMarker } from "@/src/state/redux/highlightMarker/highlightMarkerSlice";
 import { RootState } from "@/src/state/redux/store";
 import useDatabaseItem from "@/src/hooks/useDatabaseItem";
 import Book from "@/src/data/wmdb/models/Book";
@@ -126,36 +125,9 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
     //     console.log("ACTIVE CHANGED")
     // }, [props.isActive])
 
-    // const setActiveSentence = React.useCallback(() => {
-    //     // console.log("OLD ACTIVE SENTENCE: ", currentHighlightMarker.currentPageIndex, currentHighlightMarker.currentSentenceIndex,);
-    //     // dispatch(setCurrentHighlightMarker({ currentPageIndex: props.pageIndex, currentSentenceIndex: props.sentenceIndex, currentWordStartIndex: -1, currentWordEndIndex: -1 }));
-    //     // console.log("SET ACTIVE SENTENCE: ", props.pageIndex, props.sentenceIndex);
-        
-    //     BookService.updateBook(props.bookId, { lastReadPage: props.pageIndex, lastReadSentence: props.sentenceIndex });
-    //     // props.onPress && props.onPress()
-    //     // setTh(prev=> !prev);
-
-    //     // console.log("TH: ", th);
-    // }, [currentBook]);
     const setActiveSentence = React.useCallback(() => {
-        // console.log("OLD ACTIVE SENTENCE: ", currentHighlightMarker.currentPageIndex, currentHighlightMarker.currentSentenceIndex,);
-        // dispatch(setCurrentHighlightMarker({ currentPageIndex: props.pageIndex, currentSentenceIndex: props.sentenceIndex, currentWordStartIndex: -1, currentWordEndIndex: -1 }));
-        // console.log("SET ACTIVE SENTENCE: ", props.pageIndex, props.sentenceIndex);
-        
-        // BookService.updateBook(props.bookId, { lastReadPage: props.pageIndex, lastReadSentence: props.sentenceIndex });
-        // props.onPress && props.onPress()
-        // setTh(prev=> !prev);
-
-        // console.log("TH: ", th);
         eventEmitter.emit(`${EventEmitterEvents.TXT_SENTENCE_CLICKED}`, {pageIndex: props.pageIndex, sentenceIndex: props.sentenceIndex})
     }, []);
-
-
-    // useEffect(() => {
-    //     console.log("Highlight marker changed:", currentHighlightMarker);
-    //     // console.log("TH Effecyt: ", th);
-    //     // This will run whenever currentHighlightMarker updates, triggering a re-render
-    // }, [currentHighlightMarker]);
 
     function updateProgress(event: {start: number, end: number}) {
         if (event.start === - 1){

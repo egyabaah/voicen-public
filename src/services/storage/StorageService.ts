@@ -12,7 +12,6 @@ export default class StorageService {
     public static instance : StorageService | null = null;
 
     public static getInstance(): StorageService {
-        // Fix: Correct check to handle the uninitialized instance
         if (StorageService.instance === null) {
             StorageService.instance = new StorageService();
         }
@@ -28,10 +27,6 @@ export default class StorageService {
      */
     public saveSentenceAudioFilePath(bookId: string, voiceModel: string, pageIndex: number, sentenceIndex: number, path: string) {
         const key = this.createKey(`${bookId}_${voiceModel}_${pageIndex}`, sentenceIndex);
-        // if (this.keyExists(key)){
-        //     return;
-        // }
-        // console.log("SAVING AUDIO PATH:", path)
         storage.set(key, path);
     }
 
@@ -61,12 +56,9 @@ export default class StorageService {
         const key = this.createKey(bookId, pageIndex);
         if (this.keyExists(key)){
             return;
-        } 
+        }
         const compressedBuffer = this.compressText(pageText);
-        // const arrayBuffer: ArrayBuffer = compressedBuffer.buffer.slice(0);
-        // console.log(compressedBuffer, typeof compressedBuffer)
         storage.set(key, compressedBuffer);
-        // this.savedKeys.push(key);
     }
 
     /**
@@ -132,27 +124,20 @@ export default class StorageService {
      * Checks whether a storage key currently exists.
      */
     private keyExists(key: string) : boolean {
-        // console.log("SIZZE: ", storage.size)
         return storage.contains(key);
-        // return this.savedKeys.includes(key)
     }
 
-    // private compressText(text: string) : Uint8Array {
     /**
      * Compresses plain text into an ArrayBuffer for MMKV storage.
      */
     private compressText(text: string) : ArrayBuffer {
-        // let compressedData = lzStringCompressor.compressToUint8Array(text);
-        // return lzStringCompressor.compressToUint8Array(text);
         return lzStringCompressor.compressToArrayBuffer(text);
     }
 
-    // private decompressText(buffer: Uint8Array) : string {
     /**
      * Decompresses an ArrayBuffer payload back into page text.
      */
     private decompressText(buffer: ArrayBuffer) : string {
-        // const decompressedData = lzStringCompressor.decompressFromUint8Array(buffer);
         return lzStringCompressor.decompressFromArrayBuffer(buffer) || "";
     }
 

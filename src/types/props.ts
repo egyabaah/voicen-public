@@ -292,13 +292,6 @@ export type AuthProps = {
     signOut?: () => void
 }
 
-export type THighlightMarkerProps = {
-    currentPageIndex: number,
-    currentSentenceIndex: number,
-    currentWordStartIndex: number,
-    currentWordEndIndex: number
-}
-
 export type TRippleViewProps = {
     isPressedIn: boolean,
     color?: ColorValue,
