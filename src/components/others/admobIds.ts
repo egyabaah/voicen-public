@@ -1,5 +1,8 @@
 import { Platform } from 'react-native';
 
+// Configured with Google's official sample/test AdMob unit IDs for public builds.
+// Replace these (and the App IDs in app.json) with your own AdMob IDs in production.
+
 type TAdmobIds = {
     APP_OPEN: string;
     BANNER: string;
