@@ -10,6 +10,7 @@
     "web": "expo start --web",
     "test": "jest --watchAll",
     "test:ci": "jest --watchAll=false",
+    "typecheck": "tsc --noEmit",
     "lint": "expo lint",
     "postinstall": "patch-package",
     "knip": "knip"

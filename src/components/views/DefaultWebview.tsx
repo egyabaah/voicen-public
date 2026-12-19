@@ -49,7 +49,7 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
           };
         }
     };
-    const conditionalProps = getSecurityConfig(source, source.uri ?? source.uri)
+    const conditionalProps = getSecurityConfig(source, 'uri' in source ? source.uri : undefined)
     // Wrapping onMessage in useCallback
     const defaultOnMessage = useCallback((event: WebViewMessageEvent) => {
         handleMessageEvent(event, documentProcessor, webviewService)

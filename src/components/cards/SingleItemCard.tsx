@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { TColorObject } from "../ui/colors";
 import { Pressable, View, Text, StyleSheet } from "react-native";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
-import { TAddOptionItemCardProps } from "../../types/props";
+import { TAddOptionItemCardProps, TMaterialCommunityIconName } from "../../types/props";
 import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import { ImageBackground } from 'expo-image';
@@ -51,13 +51,13 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
                     {props.noImageBackground ? 
                         <View style={styles.imageView}>
                             <View style={styles.iconView}>
-                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
+                                <MaterialCommunityIcon name={(props.iconName ?? "text-box-outline") as TMaterialCommunityIconName} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </View> 
                         :
                         <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                             <View style={styles.iconView}>
-                                <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
+                                <MaterialCommunityIcon name={(props.iconName ?? "text-box-outline") as TMaterialCommunityIconName} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </ImageBackground>
                     }

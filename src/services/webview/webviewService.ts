@@ -35,7 +35,7 @@ class WebViewService {
     /**
      * Sets the active WebView ref and resets tracked current page.
      */
-    public setWebViewRef(webviewRef: React.RefObject<WebView>){
+    public setWebViewRef(webviewRef: React.RefObject<WebView | null>){
         this.webViewRef = webviewRef;
         this.currentPage = 0;
     }

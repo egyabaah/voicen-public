@@ -2,8 +2,8 @@ import React, { createContext, ReactNode, RefObject, useContext, useRef, useStat
 import { TrueSheet } from '@lodev09/react-native-true-sheet';
 
 type TSheetContextProviderValue = {
-    fileMenuSheetRef: RefObject<TrueSheet>,
-    downloadSheetRef: RefObject<TrueSheet>,
+    fileMenuSheetRef: RefObject<TrueSheet | null>,
+    downloadSheetRef: RefObject<TrueSheet | null>,
     sheetChildren?: ReactNode
     setSheetChildren: (children?: ReactNode) => void
 }

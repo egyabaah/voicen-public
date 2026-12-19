@@ -213,11 +213,15 @@ export type TDefaultFABProps = {
     style?: StyleProp<ViewStyle>
 }
 
+// Icon names for each icon set. Components that pick the set at runtime cast to these.
+export type TMaterialCommunityIconName = keyof typeof MaterialCommunityIcons.glyphMap
+export type TMaterialIconName = keyof typeof MaterialIcons.glyphMap
+
 export type TIconNameType = 
     | { materialCommunity: true; iconName: keyof typeof MaterialCommunityIcons.glyphMap }
     | { materialCommunity?: undefined; iconName: keyof typeof MaterialIcons.glyphMap }
 
-export type TPressableIconProps = {
+export type TPressableIconBaseProps = {
     iconSize?: number,
     iconColor: ColorValue,
     iconStyle?: StyleProp<TextStyle>,
@@ -230,7 +234,11 @@ export type TPressableIconProps = {
     rippleDuration?: number,
     shouldUseRNGestureHandler?: boolean,
     disabled?: boolean
-} & TIconNameType
+}
+
+export type TPressableIconProps = TPressableIconBaseProps & TIconNameType
+
+export type TSmallFABProps = TPressableIconBaseProps & { iconName: keyof typeof MaterialCommunityIcons.glyphMap }
 
 export type TNoteItemCardProps = {
     title: string,
@@ -342,7 +350,7 @@ export type TBottomSheetButtonProps = {
     rippleDuration?: number,
     rippleColor?: ColorValue,
 
-} & TIconNameType
+} & (TIconNameType | { materialCommunity?: undefined; iconName?: undefined })
 
 export type TIntroTextProps = {
     title: string,
@@ -362,7 +370,7 @@ export type TBaseTrueBottomSheetProps = {
     topComponent?: ReactNode,
     shouldUseScrollView?: boolean,
     style?: StyleProp<ViewStyle>,
-    sheetRef: React.RefObject<TrueSheet>,
+    sheetRef: React.RefObject<TrueSheet | null>,
     stickyHeaderIndices?: number[],
     snapPoints?: SheetSize[],
     backgroundColor?: ColorValue,

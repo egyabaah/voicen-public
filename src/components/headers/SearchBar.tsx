@@ -102,6 +102,6 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     placeholder: {
         fontFamily: FontStyles.placeholder.fontName,
         fontSize: FontStyles.placeholder.fontSize,
-        color: colors.searchPlaceholderText
+        color: colors.searchPlaceHolderText
     },
 })

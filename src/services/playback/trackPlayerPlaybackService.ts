@@ -88,8 +88,6 @@ export async function setupTrackPlayer(){
                 // Capability.Like
             ],
         
-            // Capabilities that will show up when the notification is in the compact form on Android
-            compactCapabilities: [Capability.Play, Capability.Pause, Capability.JumpBackward, Capability.JumpForward],
             notificationCapabilities: [
                 // Capability.SkipToPrevious,
                 Capability.JumpBackward,
@@ -101,7 +99,6 @@ export async function setupTrackPlayer(){
                 Capability.SkipToNext,
                 Capability.SkipToPrevious
             ],
-            icon: require("../../assets/images/icon.png"),
             color:  0xFFFFFFFF, // ARGB6,
             progressUpdateEventInterval: 0.01,
             

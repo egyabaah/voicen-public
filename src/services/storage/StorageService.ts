@@ -137,7 +137,7 @@ export default class StorageService {
     /**
      * Decompresses an ArrayBuffer payload back into page text.
      */
-    private decompressText(buffer: ArrayBuffer) : string {
+    private decompressText(buffer: ArrayBufferLike) : string {
         return lzStringCompressor.decompressFromArrayBuffer(buffer) || "";
     }
 

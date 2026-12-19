@@ -510,7 +510,7 @@ export default class PdfPageManager extends PageManager {
             // Creates a sentence marker
             const sentenceMarker: TSentenceMarker = {
                 startSpanId: startSpanIndex ?? -1,
-                startSpanOffset: startIndex - startSpan?.firstCharIndex ?? -1,
+                startSpanOffset: startIndex - startSpan?.firstCharIndex,
                 endSpanId: endSpanIndex ?? -1,
                 endSpanOffset: Math.abs(endSpan?.firstCharIndex - endIndex) ?? -1,
                 startIndex,
@@ -682,7 +682,7 @@ export default class PdfPageManager extends PageManager {
         
             const wordMarker: TWordMarker = {
                 startSpanId: startSpanIndex,
-                startSpanOffset: (startIndex0 - startSpan?.firstCharIndex) ?? -1,
+                startSpanOffset: startIndex0 - startSpan?.firstCharIndex,
                 endSpanId: endSpanIndex,
                 endSpanOffset: Math.abs(endSpan?.firstCharIndex - endIndex0) ?? -1
             }

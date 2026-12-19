@@ -1,7 +1,7 @@
 import { MimeTypes, SupportedMimeTypes } from '@/src/types/mimeTypes';
 import { TFileResult } from '@/src/types/types';
 import * as DocumentPicker from 'expo-document-picker';
-import * as FileSystem from 'expo-file-system';
+import * as FileSystem from 'expo-file-system/legacy';
 
 /**
  * Ensures the web documents storage directory exists and returns its path.
@@ -79,7 +79,7 @@ const FileService = {
 
             await FileSystem.writeAsStringAsync(destinationUri, content);
 
-            const fileInfo = await FileSystem.getInfoAsync(destinationUri, { size: true });
+            const fileInfo = await FileSystem.getInfoAsync(destinationUri);
             if (!fileInfo.exists) {
                 throw new Error('FSSTIAF01: File not found');
             }

@@ -1,7 +1,7 @@
 import { TPlatformSpecificVoices, TVoiceObject } from "@/src/types/types";
 import { Platform } from "react-native";
 
-const TTSVoices: Record<string, TVoiceObject[]> = Platform.select({
+const TTSVoices: Record<string, TVoiceObject[]> = Platform.select<Record<string, TVoiceObject[]>>({
     android: {
         "ur-PK": [{ "id": "ur-PK-language", "offline": true, "premium": false }, { "id": "ur-pk-x-urm-local", "offline": true, "premium": false }, { "id": "ur-pk-x-cfn-local", "offline": true, "premium": false }],
         "en-GB": [{ "id": "en-gb-x-gba-local", "offline": true, "premium": false }, { "id": "en-gb-x-rjs-local", "offline": true, "premium": false }, { "id": "en-gb-x-gbg-local", "offline": true, "premium": false }, { "id": "en-gb-x-gbd-local", "offline": true, "premium": false }, { "id": "en-gb-x-gbb-local", "offline": true, "premium": false }, { "id": "en-gb-x-gbc-local", "offline": true, "premium": false }, { "id": "en-GB-language", "offline": true, "premium": false }, { "id": "en-gb-x-fis-local", "offline": true, "premium": false }],

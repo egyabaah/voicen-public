@@ -3,7 +3,8 @@ import { generateKey } from './keyGenerator';
 import { Platform } from 'react-native';
 import { PDF_HTML } from "../../pdf/viewer/pdf_source/pdf/html/viewer";
 import { btoa } from 'react-native-quick-base64';
-import { isIos } from '../../pdf/viewer/pdf_source/pdf/js/v';
+
+const isIos = Platform.OS === 'ios';
 
 const encryptData = async (text: string, key: string, customIV?: string) => {
             return Aes.randomKey(16).then(async(iv) => {

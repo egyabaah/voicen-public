@@ -16,8 +16,8 @@ export default function SquareCardGrid() : React.JSX.Element {
     )
 }
 
-const makeStyles = (colors: TColorObject) => StyleSheet.create({
-    mainView: {
+const styles = StyleSheet.create({
+    gridView: {
         flexDirection: "row",
         // flex: 1,
         // justifyContent: "space-between",

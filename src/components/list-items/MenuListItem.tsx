@@ -1,6 +1,6 @@
 import React from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { TMenuListItemProps } from "../../types/props";
+import { TMaterialCommunityIconName, TMaterialIconName, TMenuListItemProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { TColorObject } from "../ui/colors";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
@@ -45,9 +45,9 @@ export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Elem
                 <View style={styles.listItemView}>
                     <View style={styles.imageView}>
                         {props.iconType === "MaterialIcons" ?
-                            <MaterialIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
+                            <MaterialIcon name={props.iconName as TMaterialIconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
                             :
-                            <MaterialCommunityIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={props.iconName as TMaterialCommunityIconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>
                         }
                     </View>
                     <View style={styles.textView}>
