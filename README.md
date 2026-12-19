@@ -1,8 +1,6 @@
-# VoiceN
+# Voicen AI
 
-VoiceN is a cross-platform iOS and Android PDF and document text-to-speech reader built with Expo, React Native, and TypeScript. Designed around an offline-first architecture (WatermelonDB, MMKV, and Redux Toolkit), it combines a custom PDF.js WebView bridge, dual native/cloud audio playback engines with word-level read-along highlighting, on-device ML Kit OCR document scanning, and daily reading engagement tracking.
-
-> **Repository note:** This public snapshot preserves the pre-pivot VoiceN codebase (`c72197c`, Expo SDK 54 / React Native 0.81) and its full 2024–2026 commit history (18+ months of manual mobile engineering from July 2024 through v0.6.0 in December 2025, followed by August 2026 refactoring, workflow documentation, and engagement features). Secrets, `.env` history, and Firebase credential files were stripped before export.
+Voicen AI is a cross-platform iOS and Android PDF and document text-to-speech reader built with Expo, React Native, and TypeScript. Designed around an offline-first architecture (WatermelonDB, MMKV, and Redux Toolkit), it combines a custom PDF.js WebView bridge, dual native/cloud audio playback engines with word-level read-along highlighting, on-device ML Kit OCR document scanning, and daily reading engagement tracking.
 
 ## Architecture & Key Features
 

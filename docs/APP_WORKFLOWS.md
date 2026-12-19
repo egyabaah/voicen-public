@@ -1,4 +1,4 @@
-# VoiceN App Workflows
+# Voicen AI App Workflows
 
 This document maps the major runtime workflows in the app based on the current implementation in `src/app`, `src/components`, `src/services`, and `src/state`.
 

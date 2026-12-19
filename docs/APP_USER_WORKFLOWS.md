@@ -1,4 +1,4 @@
-# VoiceN User Journey Workflows
+# Voicen AI User Journey Workflows
 
 This document explains app behavior from a user/product perspective (non-deep technical view).
 

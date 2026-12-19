@@ -1,6 +1,6 @@
-# VoiceN Architecture & Design Notes
+# Voicen AI Architecture & Design Notes
 
-This note summarizes the indexing contract, state-management boundaries, and third-party native binary licensing in the pre-pivot VoiceN codebase.
+This note summarizes the indexing contract, state-management boundaries, and third-party native binary licensing in the Voicen AI codebase.
 
 ## 1. Indexing Convention
 
@@ -10,7 +10,7 @@ This note summarizes the indexing contract, state-management boundaries, and thi
 
 ## 2. State Management Roles
 
-VoiceN evolved iteratively as a solo product, using five complementary state/persistence mechanisms each scoped to a specific concern:
+Voicen AI evolved iteratively as a solo product, using five complementary state/persistence mechanisms each scoped to a specific concern:
 
 | Layer | Role | Examples |
 | --- | --- | --- |
