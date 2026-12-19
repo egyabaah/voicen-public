@@ -52,6 +52,7 @@ npm ci
 cp .env.example .env
 ```
 Fill in your Supabase URL/anon key and any optional client keys (`EXPO_PUBLIC_REVENUECAT_*`, `EXPO_PUBLIC_SENTRY_DSN`).
+Set `EXPO_PUBLIC_MMKV_SUPABASE_ENCRYPTION_KEY` and `EXPO_PUBLIC_MMKV_SECURE_ENCRYPTION_KEY` to encrypt local MMKV storage. Release builds must reuse the values from earlier releases, or installed apps cannot open their existing storage.
 
 For native iOS/Android Firebase builds, copy the templates and add your own Firebase app config files, plus your Apple Team ID / EAS project ID in `app.json`:
 ```bash
