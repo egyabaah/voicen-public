@@ -1,6 +1,12 @@
+<p align="center"><img src="src/assets/images/icon.png" width="96" alt="Voicen AI app icon"></p>
+
 # Voicen AI
 
 Voicen AI is a cross-platform iOS and Android PDF and document text-to-speech reader built with Expo, React Native, and TypeScript. Designed around an offline-first architecture (WatermelonDB, MMKV, and Redux Toolkit), it combines a custom PDF.js WebView bridge, dual native/cloud audio playback engines with word-level read-along highlighting, on-device ML Kit OCR document scanning, and daily reading engagement tracking.
+
+**Get the app:** [App Store](https://apps.apple.com/app/voicen-ai-text-to-speech/id6743101399) · [Google Play](https://play.google.com/store/apps/details?id=com.manny.voicen)
+
+<p align="center"><img src="docs/images/voice-picker.jpg" width="260" alt="Voice picker listing languages and accents, with offline voices marked"></p>
 
 ## Architecture & Key Features
 
@@ -68,10 +74,11 @@ npm start
 ## Running Tests
 
 ```bash
-npm run test:ci
-# or
-npx jest --watchAll=false
+npm run typecheck   # TypeScript type check
+npm run test:ci     # Jest unit tests
 ```
+
+CI runs both on every pull request and on pushes to `main`.
 
 ## Documentation
 

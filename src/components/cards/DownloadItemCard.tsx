@@ -6,7 +6,7 @@ import { ImageBackground } from 'expo-image';
 import React from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
-import { TDownloadProgressItemCardProps } from "../../types/props";
+import { TDownloadProgressItemCardProps, TMaterialCommunityIconName } from "../../types/props";
 import MaterialCommunityIcon, { FA6Icon } from "../icons/DefMaterialCommunityIcon";
 import { FileIconNames } from "../others/constants";
 import ProgressTracker from "../progress/ProgressTracker";
@@ -43,7 +43,7 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
                             {book.fileType === SupportedMimeTypes.PDF ? 
                                 <FA6Icon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/> 
                                 :
-                                <MaterialCommunityIcon name={FileIconNames[book.fileType as SupportedMimeTypes]} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
+                                <MaterialCommunityIcon name={FileIconNames[book.fileType as SupportedMimeTypes] as TMaterialCommunityIconName} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             }
                         </View>
                     </ImageBackground>

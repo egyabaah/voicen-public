@@ -56,7 +56,6 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         marginBottom: Margins.m
     },
     speedButtonsContainer: {
-        backgroundColor: colors.white,
         borderColor: colors.listBottomDivider,
         borderWidth: 1,
         flexDirection: "row",
@@ -73,7 +72,6 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         alignItems: "center",
     },
     scrollView: {
-        backgroundColor: colors.white,
     },
     container: {
         paddingHorizontal: 20,

@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   test:
-    name: Install and unit tests
+    name: Type check and unit tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,4 +24,5 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
       - run: npm run test:ci

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Pressable, StyleSheet, Text, View } from "react-native";
-import { TSettingListItemProps } from "../../types/props";
+import { TMaterialCommunityIconName, TMaterialIconName, TSettingListItemProps } from "../../types/props";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import { TColorObject } from "../ui/colors";
@@ -42,9 +42,9 @@ export default function SettingListItem(props: TSettingListItemProps) : React.JS
                 <View style={styles.listItemView}>
                     <View style={styles.imageView}>
                         { props.iconType === "MaterialIcons" ?
-                            <MaterialIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
+                            <MaterialIcon name={(props.iconName || "") as TMaterialIconName} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
                             :
-                            <MaterialCommunityIcon name={props.iconName || ""} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
+                            <MaterialCommunityIcon name={(props.iconName || "") as TMaterialCommunityIconName} size={25} style={styles.documentIcon} iconColor={props.color || colors.iconInactiveTint}/>
                         }
                     </View>
                     <View style={styles.textView}>

@@ -7,7 +7,7 @@ const useIsUserInEU = () => {
     useEffect(() => {
         const checkEU = () => {
             // Get the user's country code from the locale
-            const userCountryCode = Localization.region;
+            const userCountryCode = Localization.getLocales()[0]?.regionCode;
 
             // List of EU country codes
             const euCountryCodes = [

@@ -4,7 +4,7 @@ import { SvgXml } from 'react-native-svg'; // Assuming you're using SvgXml from 
 import MaterialCommunityIcon, { FA6Icon } from '../icons/DefMaterialCommunityIcon';
 import Colors, { TColorObject } from '../ui/colors';
 import { Margins } from '../ui/styles/styles';
-import { TMemoizedFileIconProps } from '@/src/types/props';
+import { TMaterialCommunityIconName, TMaterialIconName, TMemoizedFileIconProps } from '@/src/types/props';
 import { TIconTypes } from '@/src/types/types';
 import MaterialIcon from '../icons/DefMaterialIcon';
 import { ImageBackground } from 'expo-image';
@@ -23,10 +23,10 @@ const getCachedIcon = (iconName: string, iconType: TIconTypes, iconSize?: number
             iconCache[`${iconName}_${iconSize}`] = <FA6Icon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         case "MaterialCommunityIcons":
-            iconCache[`${iconName}_${iconSize}`] = <MaterialCommunityIcon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialCommunityIcon name={iconName as TMaterialCommunityIconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         case "MaterialIcons":
-            iconCache[`${iconName}_${iconSize}`] = <MaterialIcon name={iconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
+            iconCache[`${iconName}_${iconSize}`] = <MaterialIcon name={iconName as TMaterialIconName} size={iconSize ?? 30} style={{padding: 0, margin: Margins.zero}} iconColor={primaryColor ?? Colors.light.primaryColor}/>;
             break;
         default:
             break;

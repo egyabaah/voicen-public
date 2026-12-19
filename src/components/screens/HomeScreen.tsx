@@ -41,7 +41,7 @@ export default function HomeScreen(): React.JSX.Element {
     const streak = useSelector(selectStreak);
     const goal = useSelector(selectDailyGoal);
     const stats = useSelector(selectEngagementStats);
-    const sheetRef = useRef<TrueSheet>(null) as React.RefObject<TrueSheet>;
+    const sheetRef = useRef<TrueSheet>(null);
 
     const progressWidth = useSharedValue(0);
     useEffect(() => {

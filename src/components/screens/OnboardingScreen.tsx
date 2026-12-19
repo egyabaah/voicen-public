@@ -36,10 +36,12 @@ export default function OnboardingScreen(): React.JSX.Element {
     const navigation = useNavigation();
     function clearHistory() {
         const state = navigation.getState();
-        navigation.reset({
-            ...state,
-            routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
-        });
+        if (state) {
+            navigation.reset({
+                ...state,
+                routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
+            } as Parameters<typeof navigation.reset>[0]);
+        }
         const shouldReloadM = Array.isArray(shouldReload) ? shouldReload[0] : shouldReload;
         if (shouldReloadM) {
             location.reload();

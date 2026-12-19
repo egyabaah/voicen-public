@@ -1,4 +1,4 @@
-export function redirectSystemPath({ path, initial }) {
+export function redirectSystemPath({ path }: { path: string; initial: boolean }) {
     try {
         if (!path.startsWith("vcn://")) {
             // Handle third-party URLs

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Pressable, StyleSheet} from "react-native";
 import Colors, { TColorObject } from "../ui/colors";
 import { useTheme } from '@/src/contexts/ThemeContext';
-import {TPressableIconProps } from "../../types/props";
+import { TSmallFABProps } from "../../types/props";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import MaterialCommunityIcon from "../icons/DefMaterialCommunityIcon";
 import { Margins } from "../ui/styles/styles";
@@ -10,7 +10,7 @@ import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
-export default function SmallFAB(props: (TPressableIconProps)): React.JSX.Element {
+export default function SmallFAB(props: TSmallFABProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
