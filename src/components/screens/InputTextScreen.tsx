@@ -22,7 +22,6 @@ export default function InputTextScreen(): React.JSX.Element {
 
     const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
 
-
     const { t } = useTranslation();
     const { height } = useWindowDimensions();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
@@ -43,7 +42,6 @@ export default function InputTextScreen(): React.JSX.Element {
     function hideLoadingModal() {
         hideLoading();
     }
-
 
     async function handleTextChange(newText: string) {
         setText(newText.replace(/￼/g, "\n\n"));
@@ -70,7 +68,6 @@ export default function InputTextScreen(): React.JSX.Element {
             if (book) {
                 await enqueueFileUpload(book.id);
                 router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                // hideLoadingModal();
                 return;
             } else {
                 throw new Error("Failed to create book");
@@ -86,7 +83,6 @@ export default function InputTextScreen(): React.JSX.Element {
         }
     }
     
-
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
             'keyboardDidShow',

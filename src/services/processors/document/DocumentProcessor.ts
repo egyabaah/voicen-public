@@ -12,8 +12,6 @@ import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import FileService from "../../io/FileService";
 import { MAX_PAGES } from "@/src/components/others/constants";
 
-// const BOOK_ID = "ES512AB23C"
-
 /**
  * Coordinates document page loading, parsing, caching, and highlight preparation.
  */
@@ -56,7 +54,6 @@ export default class DocumentProcessor {
     // Flag to indicate if the initial rendering is done
     isInitialRenderingDone: boolean = false;
 
-
     private wordCountManager : WordCountManager;
 
     public static instance : DocumentProcessor | null = null;
@@ -91,8 +88,6 @@ export default class DocumentProcessor {
         this.pagesData = new Map();
         this.storageService = StorageService.getInstance();
         this.processedPages = new Set();
-        // this.documentUrl = "";
-        // this.bookId = "";
         // Reset ascentCache
         PdfPageManager.ascentCache = new Map<string, number>()
         this.renderedPages = new Set();
@@ -178,12 +173,9 @@ export default class DocumentProcessor {
      * Updates total page count and optionally persists it to the book record.
      */
     setTotalPageCount(totalPageCount: number, shouldUpdateDb: boolean = false){
-        // this.totalPageCount = totalPageCount;
         // shouldUpdateDb will only be true if pageCount is received from PDFViewer
         // In such cases we only update book table if the book's total_pages column 
-        // is not already set else we return;
         if (this.totalPageCount < 0 && shouldUpdateDb) {
-            // throw new Error('pagesCount is required to initialize DocumentProcessor');
             BookService.updateBook(this.bookId, { [BookFields.TOTAL_PAGES]: totalPageCount });
         }
         else if (this.totalPageCount > 0 && shouldUpdateDb) {
@@ -197,7 +189,6 @@ export default class DocumentProcessor {
      */
     setRenderedPages(renderedPages: number[]){
         const newRenderedPages = new Set(renderedPages);
-        // const destroyedPages = this.renderedPages.difference(newRenderedPages);
         this.renderedPages = newRenderedPages;
     }
 
@@ -207,7 +198,6 @@ export default class DocumentProcessor {
     reset(totalPageCount?: number){
         this.init(totalPageCount)
     }
-
 
     /**
      * Evicts inactive cached pages when memory cache exceeds configured limits.
@@ -289,7 +279,6 @@ export default class DocumentProcessor {
             this.addProcessedPage(pageIndex);
     
             if (this.shouldAddHighlightsToPage(pageIndex)){
-                // eventEmitter.emit("applyHighlights", pageIndex);
                 this.webViewService?.createPageHighlights(pageIndex);
                 this.removePageFromPagesToBeHighlighted(pageIndex);
                 
@@ -333,12 +322,6 @@ export default class DocumentProcessor {
      * Routes page processing based on the current document mime type.
      */
     public async processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
-        // if (pageIndex < 0) {
-        //     this.processPdfPage(text);
-        // }
-        // else {
-        //     this.processTxtPage(text, pageIndex);
-        // }
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
                 await this.processPdfPage(text, addToPagesData);
@@ -362,7 +345,6 @@ export default class DocumentProcessor {
      * Returns whether a page has already been processed into page manager cache.
      */
     public isPageProcessed(pageIndex: number): boolean {
-        // return this.processedPages.has(pageIndex);
         return this.pagesData.has(pageIndex);
     }
 
@@ -392,7 +374,6 @@ export default class DocumentProcessor {
     public removePageFromPagesToBeHighlighted(pageIndex: number){
         this.pagesToBeHighlighted.delete(pageIndex);
     }
-
 
     /**
      * Returns the PDF page manager for a page index when available.
@@ -427,7 +408,6 @@ export default class DocumentProcessor {
                 default:
                     break;
             }
-            // this.webViewService?.getPageText(pageIndex+1, isPriority);
             return;
         }
         const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
@@ -444,9 +424,4 @@ export default class DocumentProcessor {
 
     }
 
-    
-
-
 }
-
-

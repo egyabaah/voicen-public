@@ -12,14 +12,11 @@ export default function SecondaryButton(props: TButtonProps) : React.JSX.Element
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View style={[

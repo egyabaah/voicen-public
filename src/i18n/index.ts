@@ -128,4 +128,3 @@ initI18n().catch((error) => {
 
 export { initI18n };
 export default i18n;
-

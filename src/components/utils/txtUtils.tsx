@@ -2,18 +2,10 @@ import * as FileSystem from 'expo-file-system';
 import * as RNFS from '@dr.pogodin/react-native-fs';
 import { TXT_CHUNK_SIZE, TXT_ENCODING } from '../others/constants';
 
-
-
-
-
 // Function to load file chunks
 export const loadFileChunk = async (fileUri: string, offset: number) => {
     try {
       const fileExists = await RNFS.exists(fileUri);
-      // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
-      // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
-      // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
-      // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
       const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
 
       const start = offset * TXT_CHUNK_SIZE;
@@ -35,22 +27,9 @@ export const loadFileChunk = async (fileUri: string, offset: number) => {
       //   length: CHUNK_SIZE,
       // });
       
-      
-      // Manage memory by keeping only a limited number of chunks
-    //   setFileContentChunks((prevChunks) => {
-    //     // Trim the chunk list to fit the window (MAX_CHUNKS_IN_MEMORY)
-    //     const updatedChunks = [...prevChunks, chunk];
-    //     if (updatedChunks.length > MAX_CHUNKS_IN_MEMORY) {
-    //       updatedChunks.shift(); // Remove the oldest chunk if we've exceeded the limit
-    //     }
-    //     return updatedChunks;
-    //   });
-
         return chunk
-    //   setOffset(prev => prev + CHUNK_SIZE); // Update the offset
     } catch (error) {
       console.error('Error reading file:', error);
     } finally {
-    //   setLoading(false);
     }
   };

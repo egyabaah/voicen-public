@@ -14,7 +14,6 @@ import { LegendList, LegendListRenderItemProps } from "@legendapp/list";
 import storage from "@/src/data/rnmmkv/storage";
 import { THEME_STORAGE_KEY } from "../others/constants";
 
-
 const themeOptions: TThemeOption[] = [
     { labelKey: "settings.theme_light", value: ThemeMode.LIGHT, iconName: "weather-sunny" },
     { labelKey: "settings.theme_dark", value: ThemeMode.DARK, iconName: "weather-night" },
@@ -47,7 +46,6 @@ export default function ThemeBottomSheetView({ sheetRef }: TBaseTrueBottomSheetP
                 <ThemeItemCard 
                     title={t(item.labelKey)} 
                     position={0}
-                    // subtitle="Ts"
                     iconName={item.iconName}
                     noImageBackground
                     onPress={() => handleSelect(item.value)}
@@ -71,10 +69,6 @@ export default function ThemeBottomSheetView({ sheetRef }: TBaseTrueBottomSheetP
                     nestedScrollEnabled
                     extraData={savedTheme}
                     recycleItems
-                    // renderScrollComponent={ScrollView}
-                    // estimatedItemSize={50}
-                    // nestedScrollEnabled
-                    // renderScrollComponent={ScrollView}
     
                 />
             </View>

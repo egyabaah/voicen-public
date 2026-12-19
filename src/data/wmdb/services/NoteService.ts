@@ -16,12 +16,10 @@ class NoteService {
         let counter = storage.getNumber(NOTE_ID_COUNTER_STORAGE_KEY) || 0;
         counter++;
         storage.set(NOTE_ID_COUNTER_STORAGE_KEY, counter);
-        // if ()
         return "Note#" + counter;
     }
     // Create new note
     static async createNote(fields: NoteFieldTypes) {
-        // return await createTableRecord<Note>(TableNames.NOTES, fields);
         return database.write(async () => {
             const newNote = await database.get<Note>(TableNames.NOTES).create(note => {
                 note.title = fields.title;
@@ -36,7 +34,6 @@ class NoteService {
                 note.color = fields.color ?? null;
                 
                 // Assign the book relation using WatermelonDB's method
-                // note.book.set(fields.book)
                 note.book?.set(fields.book)
             });
     

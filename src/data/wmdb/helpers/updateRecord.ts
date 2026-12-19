@@ -2,8 +2,6 @@ import { database } from "../database";
 import { TableNames } from "../enums/TableNames";
 import { Model } from "@nozbe/watermelondb";
 
-
-
 /**
  * Update a record in a specific table.
  * 

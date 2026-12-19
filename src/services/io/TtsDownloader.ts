@@ -15,7 +15,6 @@ type DownloadOptions = {
 
 type TtsDownloadParams = {
   remoteFilepath: string;
-//   userId: string;
   isJson?: boolean;
   options?: DownloadOptions;
 }
@@ -44,13 +43,7 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         responseType: isJson ? 'json' : 'blob',
         cancelToken: cancelToken?.token,
         timeout: 20000,
-        // onDownloadProgress(progressEvent) {
-        //   if (onProgress && progressEvent.progress) {
-        //     onProgress(progressEvent.progress);
-        //   }
-        // },
       });
-
 
       if (isJson) {
         const jsonContent = typeof data === 'string' ? JSON.parse(data) : data;
@@ -71,7 +64,6 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         await writeFile(localPath, base64Content, B64_ENCODING);
         if (Platform.OS === "ios") {
           localPath = await convertOggToCaf(filename);
-          // localPath = await convertOggToM4a(filename);
         }
         return { path: localPath };
       }
@@ -85,7 +77,6 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         console.error(`Download failed after ${retries} retries:`, err);
         if (err instanceof AxiosError) {
           const errorMessage =  `Axios Download failed: ${err.response?.status} ${err.response?.statusText}: ${err.response?.data}, ${remoteFilepath}` || err.message ; 
-          // console.error(`Axios Download failed:`, err.toJSON());
           throw new Error(errorMessage)
         }
         throw err;

@@ -7,7 +7,6 @@ import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { TSettingsGroupView } from "@/src/types/props";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
-
 export default function SettingsGroupView({title, children}: TSettingsGroupView) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const GeneralStyles = useGeneralStyles();
@@ -17,9 +16,7 @@ export default function SettingsGroupView({title, children}: TSettingsGroupView)
                 <Text style={[GeneralStyles.titleText, styles.title]}>{title}</Text>
             </View>
             
-            {/* <SettingListItem name="Change Password"/> */}
             <View style={styles.listItemView}>
-                {/* {items.map((item, index) => {return <SettingListItem key={index} {...item}/>})} */}
                 {children}
             </View>
         </View>

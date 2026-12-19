@@ -34,10 +34,6 @@ const CameraView: React.FC<CameraViewProps> = ({
     const { hasPermission, handlePermissionRequest } = useCameraPermission();
     const [flash, setFlash] = useState<'off' | 'on'>('off');
 
-    // const supportsFlash = device?.hasFlash ?? false
-    // const canToggleNightMode = device?.supportsLowLightBoost ?? false
-
-    
     // check if camera page is active
     const isFocused = useIsFocused();
     const isForeground = useIsForeground();
@@ -57,17 +53,8 @@ const CameraView: React.FC<CameraViewProps> = ({
     }, [])
 
     //#region Tap Gesture
-    // const onFocusTap = useCallback(
-    //     ({ nativeEvent: event }: GestureResponderEvent) => {
-    //     if (!device?.supportsFocus) return;
-    //     camera.current?.focus({
-    //         x: event.locationX,
-    //         y: event.locationY,
-    //     })
-    // }, [device?.supportsFocus])
     
     const onDoubleTap = useCallback(() => {
-        // handleFlipCamera();
     }, [handleFlipCamera])
 
     const handleCameraInitialized = () => {
@@ -78,9 +65,6 @@ const CameraView: React.FC<CameraViewProps> = ({
     const handleCapture = async () => {
         const hasCameraPermission = await handlePermissionRequest();
         if (!hasCameraPermission) return;
-
-        // Using custom directory to be able to cleanup easily later
-        // const photosDir = await FileService.getPhotosDirectory();
 
         try {
             if (camera.current && isCameraReady.current && isActive) {
@@ -151,8 +135,6 @@ const CameraView: React.FC<CameraViewProps> = ({
         }
     };
 
-    
-
     if (hasPermission === null) {
         return <View style={[styles.camera, styles.blackScreen]} />;
     }
@@ -172,8 +154,6 @@ const CameraView: React.FC<CameraViewProps> = ({
                             responsiveOrientationWhenOrientationLocked
                             onCameraReady={handleCameraInitialized}
                             flash={flash}
-                            // outputOrientation='portrait'
-                            // orientation={'portrait'}
                         />
                     ) : (
                         <View style={[styles.camera, styles.blackScreen]}>

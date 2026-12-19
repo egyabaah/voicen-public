@@ -12,7 +12,6 @@ import { database } from "../database";
  */
 export async function deleteTableRecord<T extends Model>(tableName: TableNames, recordId: string) {
     try {
-        // const record = await database.get<T>(tableName).find(recordId);
         const record = await getRecordById<T>(tableName, recordId);
         await database.write(async () => {
             await record?.markAsDeleted();  // This is a soft delete

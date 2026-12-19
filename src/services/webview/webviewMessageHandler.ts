@@ -258,7 +258,6 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
     }
 };
 
-
 /**
  * Handles web-browser extraction messages and returns parsed HTML/title payload.
  */

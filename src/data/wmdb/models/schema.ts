@@ -17,8 +17,6 @@ export const AppSchema = appSchema({
                 // For books which have been converted to mp3
                 { name: "audio_url", type: "string", isOptional: true },
                 { name: "created_at", type: "number" },
-                // { name: "updated_at", type: "number", isOptional: true },
-                // { name: "deleted_at", type: "number", isOptional: true },
                 { name: "last_read_at", type: "number" },
                 { name: "last_read_page", type: "number", isOptional: true },
                 { name: "last_read_sentence", type: "number", isOptional: true },
@@ -52,8 +50,6 @@ export const AppSchema = appSchema({
                 { name: "is_orphaned", type: "boolean", isOptional: true },
                 // New
                 { name: "color", type: "string", isIndexed: true, isOptional: true },
-                // { name: "deleted_at", type: "number", isOptional: true },
-                // { name: "deleted_at", type: "number", isOptional: true },
                 { name: "book_id", type: "string", isIndexed: true, isOptional: true },
             ]
         }),
@@ -63,8 +59,6 @@ export const AppSchema = appSchema({
                 { name: "title", type: "string" },
                 { name: "description", type: "string", isOptional: true },
                 { name: "created_at", type: "number" },
-                // { name: "updated_at", type: "number", isOptional: true},
-                // { name: "deleted_at", type: "number", isOptional: true }
             ]
         }),
         tableSchema({
@@ -73,8 +67,6 @@ export const AppSchema = appSchema({
             columns: [
                 {name: "library_id",  type: "string", isIndexed: true},
                 {name: "book_id",  type: "string", isIndexed: true},
-                // { name: "updated_at", type: "number", isOptional: true },
-                // { name: "deleted_at", type: "number", isOptional: true },
                 { name: "created_at", type: "number" }
             ]
         }),

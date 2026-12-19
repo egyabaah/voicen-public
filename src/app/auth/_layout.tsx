@@ -12,7 +12,6 @@ import { useDispatch, useSelector } from "react-redux";
 export default function UnAuthenticatedLayout() {
     const dispatch = useDispatch();
     const session = useSelector((state: RootState) => state.auth.session);
-    // const [session, setSession] = useState<Session | null>(null);
     const insets = useSafeAreaInsets();
 
     async function restoreSession() {
@@ -37,21 +36,12 @@ export default function UnAuthenticatedLayout() {
     }
     useEffect(()=>{
         if (session) {
-            // restoreSession();
             router.replace({pathname: Routes.HOME})
         }
     }, [session])
     async function getSession() {
         const localSession = await getOfflineSession();
         if (localSession) {
-            // setSession(localSession);
-            // const {data, error} = await supabase.auth.setSession({
-            //     // userSession.
-            //     access_token: localSession?.access_token,
-            //     refresh_token: localSession?.refresh_token
-            //   });
-            // if (error) {
-            // }
             dispatch(setAuthState({ user: localSession.user, session: localSession }));
         }
     }

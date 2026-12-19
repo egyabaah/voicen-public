@@ -15,7 +15,6 @@ import BufferingSpinner from "../utils/BufferingSpinner";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { TColorObject } from "../ui/colors";
-// import Tts from "react-native-tts";
 import { BookFields, NoteFields } from "@/src/data/wmdb/enums/ModelFields";
 import Note from "@/src/data/wmdb/models/Note";
 import BookService from "@/src/data/wmdb/services/BookService";
@@ -66,13 +65,11 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             disableClosePressable: false,
             onDismissModal: handleLoadingModalOnDismiss
         });
-        // changeLoadingProps({ loadingText: t("player.loading_modal_text") });
     }
     function hideLoadingModal() {
         hideLoading();
     }
 
-    
     async function handlePageCountReady(){
         const sortedFinalVoices = VoiceStore.getInstance().loadVoices();
         if (!props.language || props.language.length > 2){
@@ -82,10 +79,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             if (!sentences){
                 lang = "en";
             } else {
-                // sentence = sentences.reduce((acc, current)=>{
-                //     acc += " " + current.sentence;
-                //     return acc;
-                // }, "");
                 sentence = sentences.map(s => s.sentence).join(" ");
                 lang = await IdentifyLanguages.identify(sentence);
                 if (lang === "und"){
@@ -93,10 +86,8 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 }
                 try {
                     
-
                     const langLocCode = langToLoc[lang]?.loc;
                     if (langLocCode && langLocCode in sortedFinalVoices) {
-                        // lang = langLocCode;
                     } else {
                         lang = "en"
 
@@ -125,23 +116,9 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             changeLoadingModalVisible(false);
         }
         
-        // const book = await BookService.getBookById(props.bookId);
-        // let lang = book?.[BookFields.LANGUAGE] || DEFAULT_VOICE_LANGUAGE;
-        // let title = SupportedLanguages[lang].language_name;
-        // if (!title){
-        //     lang = DEFAULT_VOICE_LANGUAGE;
-        //     title = SupportedLanguages[lang].language_name;
-        // } 
-        // const cc = SupportedLanguages[lang].country_code;
-        // const voiceInfo = sortedFinalVoices[lang][0];
-        // storage.delete(SELECTED_VOICE_STORAGE_KEY);
-        // storage.set(SELECTED_VOICE_STORAGE_KEY, JSON.stringify({...voiceInfo, language: title, cc: cc}));
-        // await playbackServiceRef.current.setTTSVoice(voiceInfo.id);
-        // changeLoadingModalVisible(false); 
     }
     async function displayAd() {
         await delay(500);
-        // await showInterstitialAd();
         await delay(500);
         setShouldShowloadingModal(false);
     }
@@ -160,7 +137,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     useEffect(() => {
         eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady);
         showLoadingModal();
-        // playbackServiceRef.current.setBookId(props.bookId)
         setPlaybackBookId();
         return  ()=>{
             eventEmitter.removeAllListeners(EventEmitterEvents.PAGE_COUNT_READY);
@@ -252,8 +228,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         dismissBottomSheetModal
     }))
 
-
-
     async function startPlayer() {
         if (isBuffering || isPlaying) {
             await playbackServiceRef.current.pause();
@@ -280,9 +254,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             <View style={styles.mainView}>
                 <BoxProgressBar bookId={props.bookId} shouldShowTimer={true}/>
                 <View style={styles.contentView}>
-                    {/* <View style={styles.leftView}>
-                        <ReadingSpeedPressable onPress={showSpeedPitchBS} />
-                    </View> */}
 
                     <View style={styles.centerView}>
 
@@ -304,7 +275,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                             <PressableIcon
                                 pressableStyle={styles.playPressable}
                                 iconName={isPlaying || isBuffering ? "pause-circle" : "play-circle"}
-                                // iconName={true ? "pause-circle" : "play-circle"}
                                 iconColor={colors.primaryColor}
                                 iconSize={60}
                                 onPress={startPlayer}
@@ -321,16 +291,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                         <CurrentVoicePressable onPress={showLanguageBS} />
 
                     </View>
-                    {/* <View style={styles.rightView}>
-                        <CurrentVoicePressable onPress={showLanguageBS} />
-                    </View> */}
                 </View>
             </View>
             <SpeedPitchBS sheetRef={speedPitchSheetRef} />
             <LanguagesBottomSheetView sheetRef={languageSheetRef} />
             <AddNoteModal
                 visible={noteModalVisible}
-                // visible={true}
                 changeVisibility={changeNoteModalVisible}
                 note={note}
                 onDismissModal={handleNoteModalOnDismiss}

@@ -27,7 +27,6 @@ export default function MaterialCommunityIcon(props: TMaterialCommunityIconProps
             color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
-            // solid={props.light ? false : true}
         />
     )
 }
@@ -41,7 +40,6 @@ export function FA6Icon(props: TIconProps): React.JSX.Element {
             color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
-            // solid={props.light ? false : true}
         />
     )
 }

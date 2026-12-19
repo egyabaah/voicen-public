@@ -12,16 +12,11 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
         const filesDir = await FileService.ensureFilesDirectoryExists();
         const localPath = await FileService.ensureUniqueFileName(filesDir, remoteUrl);
         const path = `${userId}/${remoteUrl}`;
-        // const path = `${userId}/yCBlK3ShOU6gpM4Z.pdf`;
 
         // supabase.auth.getUser().then((user) => {
         //     user.data.user.
         // })
 
-        // const { data } = await supabase.storage
-        // .from('documents')
-        // .createSignedUrl(path, 2000)
-        
         const downloadUrl = `/${SUPABASE_STORAGE_URL}/${DOCUMENTS_BUCKET}/${userId}/${remoteUrl}`
 
         const { data } = await supabaseApi.get(downloadUrl, {
@@ -32,13 +27,6 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
                 }
             },
         })
-
-        // const { data, error } = await supabase.storage
-        //     .from('documents')
-        //     .download(path);
-        
-
-        // if (error) throw error;
 
         // Convert blob to base64
         const blob = data as Blob;

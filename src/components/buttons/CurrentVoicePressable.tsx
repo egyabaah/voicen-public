@@ -20,20 +20,16 @@ export default function CurrentVoicePressable(props: TMainPlayerCustomPressableP
     const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
 
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
 
-    
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View 

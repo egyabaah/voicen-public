@@ -9,12 +9,8 @@ export default function SquareCardGrid() : React.JSX.Element {
     const { t } = useTranslation();
     return (
         <View style={styles.gridView}>
-                {/* <HomeSquareCard backgroundColor="#8B008B"/> */}
                 <MediumSquareCard backgroundColor="#487368" title={t("library.favourites_text")}/>
-                {/* <HomeSquareCard backgroundColor="#8B0000"/> */}
                 <MediumSquareCard backgroundColor="#A05540" title={t("library.now_reading_text")}/>
-                {/* <HomeSquareCard backgroundColor="#1E90FF"/> */}
-                {/* <HomeSquareCard backgroundColor="#008B"/> */}
                 <MediumSquareCard backgroundColor="#3C6277" title={t("library.completed_text")}/>
         </View>
     )

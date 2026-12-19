@@ -18,11 +18,9 @@ export default function BottomSheetButton(props: TBottomSheetButtonProps) : Reac
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View

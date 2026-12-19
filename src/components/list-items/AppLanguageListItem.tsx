@@ -11,8 +11,6 @@ import { Margins } from "../ui/styles/styles";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import Animated from "react-native-reanimated";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
-
 
 export default function AppLanguageListItem(props: TAppLanguageListItemProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
@@ -20,17 +18,13 @@ export default function AppLanguageListItem(props: TAppLanguageListItemProps) : 
     const GeneralStyles = useGeneralStyles();
     
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     function handlePress(){
-        // router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
     }
     
     function handleLongPress() {
@@ -41,7 +35,6 @@ export default function AppLanguageListItem(props: TAppLanguageListItemProps) : 
     .maxDuration(500)
     .runOnJS(true)
     .onStart(() => {
-        // console.log("Tapped
         props.onPress && props.onPress();
         
     })
@@ -56,7 +49,6 @@ export default function AppLanguageListItem(props: TAppLanguageListItemProps) : 
                 style={[
                     styles.pressable,
                 ]} 
-                // onPressIn={handlePressIn} 
                 onPressOut={handlePressOut}
                 onPress={props.onPress}
                 android_ripple={{
@@ -65,10 +57,6 @@ export default function AppLanguageListItem(props: TAppLanguageListItemProps) : 
             >
                 <GestureDetector gesture={tapGesture}>
                     <View style={styles.listItemView}>
-                        {/* <MemoizedFileIcon 
-                            iconName={props.iconName || "account"} 
-                            iconType={props.iconType || "FA6"}
-                        /> */}
                         <View style={styles.imageView}>
                             <MaterialCommunityIcon name={props.isChecked ? "radiobox-marked" : "radiobox-blank"} size={25} style={styles.documentIcon} iconColor={props.isChecked ? colors.titleText : colors.iconInactiveTint}/>
                         </View>

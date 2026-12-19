@@ -3,7 +3,6 @@ import { supabase } from "../supabase/supabase";
 import supabaseApi from "../api/axios";
 import { SUPABASE_STORAGE_URL, DOCUMENTS_BUCKET } from "@/src/components/others/constants";
 
-
 /**
  * Checks whether a target file path already exists in the Supabase documents bucket.
  */
@@ -38,13 +37,7 @@ async function checkFileExists(path: string): Promise<boolean> {
 export default async function uploadFileToSupabase(localPath: string, fileName: string,  mimeType: MimeTypes, userId: string, onProgress?: (progress: number) => void) {
 
     try {
-        // const userId = user?.id;
-        // if (!userId) {
-        //     throw new Error('User ID not found');
-        // }
-        // delay(3000)
         const uri ="file://" + localPath;
-        // const fileName = fileName;
         const arraybuffer = await fetch(uri).then((res) => res.arrayBuffer())
 
         let finalFileName = `${fileName}.${uri.split(".").pop()}`
@@ -52,11 +45,6 @@ export default async function uploadFileToSupabase(localPath: string, fileName: 
         const filePath = `${userId}/${finalFileName}`;
         const contentType = mimeType;
 
-        // const { data:data1 } = await supabase.storage.from("documents").list();
-        // if(data1){
-        // }
-
-        // const isFileExistsOnSupabse = await checkFileExists(finalFileName, userId);
         const isFileExistsOnSupabse = await checkFileExists(filePath);
         // Check if file already exists on supabase
         if (!isFileExistsOnSupabse) {
@@ -76,13 +64,6 @@ export default async function uploadFileToSupabase(localPath: string, fileName: 
                     },
                 }
             )
-            // Upload to Supabase
-            // const { data, error } = await supabase.storage
-            //     .from('documents')
-            //     .upload(filePath, arraybuffer, { contentType });
-    
-            // if (error) throw error;
-    
     
             return data;
         }

@@ -39,7 +39,6 @@ export default function TrueBottomSheetView({
     // Present the sheet ✅
     const present = async () => {
         await sheetRef.current?.present()
-        // await sheetRef.current?.snapToPosition("50%")
     }
 
     // Dismiss the sheet ✅

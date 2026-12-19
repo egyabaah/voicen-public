@@ -7,7 +7,6 @@ import * as Application from 'expo-application';
 import * as ImageManipulator from 'expo-image-manipulator';
 import FileService from '@/src/services/io/FileService';
 import { SaveFormat } from 'expo-image-manipulator';
-// import fontkit from 'fontkit'; // <- Do not use @pdf-lib/fontkit
 
 // Standard page sizes in points (72 points = 1 inch)
 const PAGE_SIZES = {
@@ -48,8 +47,6 @@ const calculateCenteredPosition = (contentWidth: number, contentHeight: number, 
   return { x, y };
 };
 
-
-
 export async function convertImagesToPDF(images: ScannedImage[]): Promise<string> {
     try {
         const timestamp = new Date().getTime();
@@ -76,7 +73,6 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
         // Process each image
         for (const image of images) {
             // Read the normalized image file as base64
-            // const imageBase64 = await RNFS.readFile(manipulatedImage.uri, 'base64');
             const imageBase64 = await RNFS.readFile(image.uri, 'base64');
             
             // Embed the image in the PDF
@@ -97,25 +93,20 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
                         base64: true
                     });
                     
-
-                    
                     // Read the converted image
                     pdfImage = await pdfDoc.embedJpg(manipulatedImage.base64!);
                     
                     // Clean up the temporary converted image
                     await FileService.deleteFile(manipulatedImage.uri);
                 } catch (error) {
-                    // console.error('Error converting image:', error);
                     continue; // Skip this image if conversion fails
                 }
             }
 
             if (!pdfImage) {
-                // console.error('Failed to embed image:', image.uri);
                 continue; // Skip this image if embedding fails
             }
 
-            
             // Add a new page with standardized dimensions
             const page = pdfDoc.addPage([PAGE_CONFIG.size.width, PAGE_CONFIG.size.height]);
             
@@ -201,7 +192,6 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
         
         return pdfPath;
     } catch (error) {
-        // console.error('Error converting images to PDF:', error);
         throw error;
     }
 } 

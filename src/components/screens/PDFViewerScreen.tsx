@@ -23,20 +23,17 @@ import { Margins } from "../ui/styles/styles";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { DocumentReadingMode } from "@/src/services/processors/document/helpers/Enums";
-// import { encryptHtml } from "../utils/encryption/encryptString";
 
 enum PDFViewerMode {
     PDF = 'pdf',
     TEXT = 'text'
 }
 
-
 export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TDocumentViewerProps) : React.JSX.Element{
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
-    // const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : `file://${RNFS.MainBundlePath}/external/assets.bundle`;
 
     const webviewRef = useRef<WebView | null>(null);
     const pdfData = useRef<Uint8Array>(new Uint8Array());
@@ -45,7 +42,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const [dataLoaded, setDataLoaded] = useState<boolean>(false)
     const [viewerMode, setViewerMode] = useState<PDFViewerMode>(PDFViewerMode.PDF);
     const [autoScrollEnabled, setAutoScrollEnabled] = useState<boolean>(false);
-    // const [pdfHtml, setPdfText] = useMMKVString(PDF_TEXT_STORAGE_KEY, secStorage);
     const [pdfHtml, setPdfHtml] = useState<string>(secStorage.getString(PDF_TEXT_STORAGE_KEY) || "");
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
@@ -58,7 +54,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             if (next === PDFViewerMode.PDF) {
                 try {
                     webviewServiceRef.current.setWebViewRef(webviewRef as any);
-                    // webviewRef.current?.reload();
                     documentProcessorRef.current.setReadingMode(DocumentReadingMode.ORIGINAL);
                 } catch (e) {
                     // ignore errors resetting the ref
@@ -75,7 +70,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         webviewServiceRef.current?.enableAutoScroll();
         playbackServiceRef.current?.highlightLastReadSentence();
         // TODO: Communicate auto scroll state to webview if needed
-        // webviewRef.current?.injectJavaScript(`window.toggleAutoScroll?.(${!autoScrollEnabled});`);
     }
 
     const fetchViewerHtmlAsync = async () => {
@@ -131,12 +125,10 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             const byteArray = toByteArray(b64);
             pdfData.current = byteArray;
             setDataLoaded(true);
-            // return byteArray;
         }
     }
     async function fetchInitialBookData() {
         /** html encryptor */
-        // await encryptHtml()
         const file = await RNFS.stat(uri);
         if (!file) {
             router.back();
@@ -145,15 +137,12 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
         // })
         if (Platform.OS === 'ios' && file){
-            // Fetch the book data using the bookId (from your BookService)
-            // const b64 = await RNFS.readFile(uri, "base64");
             fileLength.current = file.size;
             const byteArray = await documentProcessorRef.current.fetchPdfChunk(0, 4000);
             if (byteArray) {
                 pdfData.current = byteArray;
                 setDataLoaded(true);
             }
-            // return byteArray;
         }
     }
 
@@ -169,12 +158,9 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         }
     }, [scriptLoaded, dataLoaded])
 
-    // fetchBookData().then((d)=>{});
     useEffect(()=>{
         // Cast to any to satisfy ref type expected by service (non-null assertion handled internally)
         webviewServiceRef.current.setWebViewRef(webviewRef as any);
-        // webviewRef.current?.clearCache(true);
-        // fetchBookData().then(()=>{});
         fetchInitialBookData().then(()=>{});
         webviewRef.current?.clearCache?.(true);
         webviewRef.current?.reload();
@@ -215,7 +201,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     }, [documentProcessorRef.current, webviewServiceRef.current]);
 
     const script = pdfViewerScript(uri);
-
 
     return (
         <View style={styles.mainView}>

@@ -11,21 +11,17 @@ import { Routes } from "@/src/types/Enums";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     function handlePress(){
         router.push(`${Routes.NOTE_VIEWER_PREFIX}${props.noteId}`);
@@ -43,7 +39,6 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
                 style={[
                     styles.listItemPressable, 
                     {
-                        // transform: translateXYAnim.getTranslateTransform(), 
                         backgroundColor: props.color ? props.color : DEFAULT_NOTE_BACKGROUND_COLOR
                     }
                 ]} 
@@ -55,7 +50,6 @@ export default function NoteItemCard(props : TNoteItemCardProps): React.JSX.Elem
                 }}
             >
                 <View style={styles.listItemView}>
-                    {/* <View style={styles.imageView}></View> */}
                     <View style={styles.textView}>
                         <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.title}</Text>
                         <Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={2}>{props.note}</Text>

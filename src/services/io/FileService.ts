@@ -9,9 +9,6 @@ import { loadFileChunk } from '@/src/components/utils/txtUtils';
 import { toByteArray } from 'react-native-quick-base64';
 import * as MimeType from 'react-native-mime-types';
 
-
-
-
 type TCustomResult = { uri: string, name: string, mimeType?: string};
 
 const supportedMimeTypes = Object.values(SupportedMimeTypes) as string[];
@@ -25,16 +22,13 @@ const FileService = {
             let result: TCustomResult;
             if (filePath) {
 
-                // const fileInfo = await FileSystem.getInfoAsync(filePath);
                 const fileInfo = await RNFS.stat(filePath);
 
-    
                 if (!fileInfo) {
                 return null;
                 }
                 // NB: originalFilePath is not available on ios
                 let realFilePath = Platform.OS === "android" ? fileInfo.originalFilepath : fileInfo.path;
-                // const { originalFilepath } = fileInfo; 
 
                 const name = realFilePath.split('/').pop() || "Untitled"; // Extracts filename
                 const mimeType = MimeType.lookup(realFilePath || '') || 'application/octet-stream'; // Guess MIME type
@@ -54,20 +48,17 @@ const FileService = {
             onFilePicked?.();
             // TODO: Check if mimeType is in acceptable list 
 
-
             const { uri, name, mimeType } = result;
 
             if (!mimeType || !supportedMimeTypes.includes(mimeType)) {
                 throw new Error(`FSPM02: Unsupported file type: ${mimeType}`);
             }
             const filesDir = await FileService.ensureFilesDirectoryExists();
-            // const destinationUri = `${filesDir}${name}`;
             const destinationUri = await FileService.ensureUniqueFileName(filesDir, name);
 
             await RNFS.copyFile(uri, destinationUri);
             const fileInfo = await RNFS.stat(destinationUri);
             const { size, mtime } = fileInfo;
-
 
             return {
                 path: Platform.OS === "ios" ? `file://${destinationUri}` : destinationUri,
@@ -77,7 +68,6 @@ const FileService = {
                 lastModified: mtime
             };
         } catch (error) {
-            // console.error('Error moving file:', error);
             throw new Error(`FSPMD01: ${error}`);
         }
     },
@@ -89,7 +79,6 @@ const FileService = {
         try {
             await RNFS.unlink(fileUri);
         } catch (error) {
-            // console.error('Error deleting file:', error);
             throw new Error(`FSDD01: ${error}`);
         }
     },
@@ -161,11 +150,6 @@ const FileService = {
     loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
         try {
             const fileExists = await RNFS.exists(fileUri);
-            // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
-            // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
-            // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
-            // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
-            //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
 
             const length = end - start;
 
@@ -184,19 +168,7 @@ const FileService = {
             //   length: CHUNK_SIZE,
             // });
 
-
-            // Manage memory by keeping only a limited number of chunks
-            //   setFileContentChunks((prevChunks) => {
-            //     // Trim the chunk list to fit the window (MAX_CHUNKS_IN_MEMORY)
-            //     const updatedChunks = [...prevChunks, chunk];
-            //     if (updatedChunks.length > MAX_CHUNKS_IN_MEMORY) {
-            //       updatedChunks.shift(); // Remove the oldest chunk if we've exceeded the limit
-            //     }
-            //     return updatedChunks;
-            //   });
-
             return toByteArray(chunk)
-            //   setOffset(prev => prev + CHUNK_SIZE); // Update the offset
         } catch (error) {
             console.error('Error reading file:', error);
         }
@@ -216,10 +188,6 @@ const FileService = {
     clearLocalFiles: async() => {
         try {
             // Clear documents directory
-            // const files = await RNFS.readDir(RNFS.DocumentDirectoryPath);
-            // await Promise.all(
-            //     files.map(file => RNFS.unlink(file.path))
-            // );
 
             // Delete audio and files directory : 
             // Deleting all files in document directory on iOS also deletes db and mmkv files too.
@@ -319,10 +287,6 @@ const FileService = {
             const newPath = await FileService.ensureUniqueFileName(directory, newName);
 
             // Check if new filename already exists
-            // const newPathExists = await RNFS.exists(newPath);
-            // if (newPathExists) {
-            //     throw new Error(`FSRF02: A file with the new name already exists: ${newPath}`);
-            // }
 
             // Rename the file
             await RNFS.moveFile(oldPath, newPath);

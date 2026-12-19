@@ -10,7 +10,6 @@ export default function NoteViewer() {
     router.back();
   };
 
-  // if (!book) return <Text>Loading...</Text>;  // Handle loading state
   if (!noteId) return <></>;  // Handle loading state
   
   // TODO: Get document from wmdb using documentId then use file type to do routing

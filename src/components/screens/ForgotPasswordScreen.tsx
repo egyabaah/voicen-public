@@ -29,20 +29,11 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
 
     async function resetPassword() {
 
-
-        // await supabase.auth.signOut();
         const {
-            // data: { session },
             error,
         } = await supabase.auth.resetPasswordForEmail(email, {
         })
 
-    
-        // if (error) {
-        //     Alert.alert(error.message);
-        // }
-        // if (!session) Alert.alert('Please check your inbox for email verification!')
-        // if (session) navigation.navigate("MainBottomTabNavigator")
     }
     
     function moveFocusTo(fieldName: string){
@@ -51,10 +42,8 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
                 emailTextInputRef.current?.focus();
                 break
             case AuthFieldNames.PASSWORD:
-                // passwordTextInputRef.current?.focus();
                 break;
             case AuthFieldNames.CONFIRM_PASSWORD:
-                // confirmPasswordTextInputRef.current?.focus();
                 break;
             default:
                 break;
@@ -69,8 +58,6 @@ export default function ForgotPasswordScreen () : React.JSX.Element {
                 styles.scrollContentContainer, {minHeight: scrollViewHeight}
             ]}
         >
-            {/* <BottomSheetView/> */}
-            {/* <Text></Text> */}
             {/* <ImageBackground 
                 source={require("../../assets/images/mainBg1.png")}
                 style={[styles.fixed, styles.imageContainer]}

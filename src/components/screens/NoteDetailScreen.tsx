@@ -57,7 +57,6 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
     }
 
     if (!note) {
-        // return <LoadingSpinner />;
         return <Text>Loading...</Text>;
     }
 
@@ -108,7 +107,6 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
                     visible={noteModalVisible}
                     changeVisibility={changeNoteModalVisible}
                     note={note}
-                    // onDismissModal={handleNoteModalOnDismiss}
                 />
             </View>
         </>

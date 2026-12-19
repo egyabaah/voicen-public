@@ -20,7 +20,6 @@ export default function MaterialIcon(props: TMaterialIconProps): React.JSX.Eleme
             color={props.iconColor ? props.iconColor : colors.normalIcon}
             size={props.size ? props.size : 25}
             style={[props.style]}
-            // solid={props.light ? false : true}
         />
     )
 }

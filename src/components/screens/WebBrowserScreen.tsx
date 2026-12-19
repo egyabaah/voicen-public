@@ -60,7 +60,6 @@ export default function WebBrowserScreen() {
 
     const webViewRef = useRef<WebView>(null);
 
-
     // Lading bar fuctions
     const onLoadProgress = (event: WebViewProgressEvent ) => {
         progress.value = withTiming(event.nativeEvent.progress, { duration: 300 });
@@ -75,7 +74,6 @@ export default function WebBrowserScreen() {
     const handleNavigationStateChange = (navState: WebViewNavigation) => {
         setCanGoBack(navState.canGoBack);
         setCanGoForward(navState.canGoForward);
-        // setUrl(navState.url);
         setInputUrl(navState.url)
         setLoading(navState.loading);
     };
@@ -121,8 +119,6 @@ export default function WebBrowserScreen() {
     const onOpenWindow = (targetUrl: string) => {
         setUrl(targetUrl);
     }
-
-    
 
     const handleUrlSubmit = () => {
         dismissKeyboard();
@@ -178,7 +174,6 @@ export default function WebBrowserScreen() {
                     if (book) {
                         await enqueueFileUpload(book.id);
                         router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                        // hideLoadingModal();
                         return;
                     } else {
                         throw new Error("Failed to create book");
@@ -205,14 +200,11 @@ export default function WebBrowserScreen() {
         }
     }, [])
 
-
-
     function handleContinuePress() {
         dismissKeyboard()
         showLoadingModal();
         webViewRef.current?.injectJavaScript(script);
     }
-
 
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
@@ -237,16 +229,13 @@ export default function WebBrowserScreen() {
     return (
         <KeyboardAvoidingView
             style={styles.mainView}
-            // contentContainerStyle={[{ height: isKeyboardVisible ? height - 10 : "100%" }]}
             keyboardVerticalOffset={80}
             behavior="translate-with-padding"
-        // keyboardShouldPersistTaps="handled"
         >
             <CustomWebView
                 source={{ uri: url }}
                 script=""
                 ref={webViewRef}
-                // onNavigationStateChange={handleNavigationStateChange}
                 onLoadStart={handleLoadStart}
                 onLoad={handleLoadSuccess}
                 onError={handleLoadError}
@@ -426,4 +415,3 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         borderRadius: 2,
     },
 });
-

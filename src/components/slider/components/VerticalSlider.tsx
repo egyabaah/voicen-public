@@ -6,7 +6,6 @@ import { convertSliderValueToValue, formatSliderTranslateValue } from "./utils/u
 import { text } from "@nozbe/watermelondb/decorators";
 import { TSliderProps, TSliderRef } from "../../../types/props";
 
-
 // export default function VerticalSlider<>(props: VerticalSliderProps): React.JSX.Element {
   const VerticalSlider = forwardRef<TSliderRef, TSliderProps>((props, ref) => {
   const { sliderLength, knobSize, onValueChange, maxValue, decimalPlaces, step:sliderStep, sliderTintColor, progressTintColor, text, initialValue, textOffset, minValue } = props;
@@ -39,7 +38,6 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
     .onUpdate((event) => {
       translateY.value = clamp(event.translationY * -1 + offsetY.value, 0, sliderLength);
       translateY.value = formatSliderTranslateValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, decimalPlaces, step);
-    //   if (onValueChange) onValueChange(translateY.value);
     })
     .onEnd(() => {
       isSliding.value = false;
@@ -78,9 +76,6 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
     }
   }, [translateY])
   
-
-  
-
   return (
     <GestureHandlerRootView style={{}}>
 
@@ -112,12 +107,4 @@ const styles = StyleSheet.create({
   },
 });
 
-// const VerticalSlider = gestureHandlerRootHOC(VerticalSliderBase);
-
-// Wrap the base component with gestureHandlerRootHOC and forward the ref
-// const VerticalSlider = gestureHandlerRootHOC<TSliderProps & React.RefAttributes<TSliderRef>>(
-//   forwardRef<TSliderRef, TSliderProps>((props, ref) => (
-//     <VerticalSliderBase {...props} ref={ref} />
-//   ))
-// );
 export default VerticalSlider;

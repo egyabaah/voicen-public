@@ -1,7 +1,6 @@
 import storage from "@/src/data/rnmmkv/storage";
 import { ALL_VOICES_STORAGE_KEY } from "../components/others/constants";
 import { TVoiceObject } from "../types/types";
-// import { Alert } from "react-native";
 
 /**
  * Singleton cache and persistence manager for synthesized voice metadata.
@@ -27,7 +26,6 @@ class VoiceStore {
             const storedVoices = storage.getString(ALL_VOICES_STORAGE_KEY);
             this.sortedFinalVoices = storedVoices ? JSON.parse(storedVoices) as Record<string, TVoiceObject[]>  : {};
         }
-        // Alert.alert("FULL VOICES LEN: ", "" + Object.keys(this.sortedFinalVoices).length)
 
         return this.sortedFinalVoices || {};
     }

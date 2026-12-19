@@ -26,8 +26,5 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         zIndex: 1,  // Ensure spinner is behind the icon
         // width: "100%"
       },
-    // playPressable: {
-    // zIndex: 2, // Ensure the icon is in front of the spinner
-    // }
     
 })

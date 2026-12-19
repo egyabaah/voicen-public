@@ -199,9 +199,6 @@ export class TextService {
                 startingIndex = currentUtterance.sentenceIndex + 1;
             }
         } else {
-            // if (!this.isPageProcessed(pageIndex)) {}
-
-            
 
             if (currentUtterance.sentenceIndex === currentPageManager.getSentences().length - 1) {
                 pageIndex = currentUtterance.pageIndex + 1;
@@ -225,7 +222,6 @@ export class TextService {
             return null;
         }
 
-        
         if (this.isAtLastSentenceOfCurrentPage() && this.lastAddedSentencePageIndex < this.documentProcessor.totalPageCount - 1) {
             try {
                 await this.moveToNextPage();

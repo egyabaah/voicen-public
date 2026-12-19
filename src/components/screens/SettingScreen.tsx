@@ -83,8 +83,6 @@ export default function SettingScreen(): React.JSX.Element {
     }
 
     const loadLink = async (url: string) =>{
-        // const canOpenUrl = await Linking.canOpenURL(url)
-        // if (canOpenUrl){
             await Linking.openURL(url)
         // }
     }
@@ -113,21 +111,17 @@ export default function SettingScreen(): React.JSX.Element {
                 await Linking.openURL(url);
             }
 
-            
         } catch (error) {
             console.error(error)
         }
     }
     
     async function handleLanguage() {
-        // setShowLanguageSheet(true);
         appLanguageBSRef.current?.present();
     }
 
     const dispatchSignOut = async (skipSync: boolean = false) => {
         try {
-            // setLoadingModalText(t("settings.modal_signout_loading_text"));
-            // setLoading(true);
             loadingModalTextRef.current = t("settings.modal_signout_loading_text");
             showLoadingModal();
             await dispatch(signOut(skipSync)).unwrap();
@@ -144,9 +138,7 @@ export default function SettingScreen(): React.JSX.Element {
                 confirmText: "OK",
             });
             
-            // console.error('SignOut Error:', error);
         } finally {
-            // setLoading(false);
             hideLoadingModal();
         }
     };
@@ -160,7 +152,6 @@ export default function SettingScreen(): React.JSX.Element {
             showLoadingModal();
             const { data: user, error: userError } = await supabase.auth.getUser();
             if (userError || !user?.user) {
-                // console.error('Unauthorized');
                 throw new Error("DASEFE01: " + userError?.message || "Unauthorized")
             }
     
@@ -170,29 +161,23 @@ export default function SettingScreen(): React.JSX.Element {
             });
             if (error && error instanceof FunctionsHttpError){
                 const errorMessage = await error.context.json();
-                // console.warn(errorMessage, Object.keys(errorMessage));
                 throw new Error("DASEFE02: " + errorMessage)
             }
             if (error) {
-                // console.error(error);
                 throw new Error("DASEFE03: " + error)
 
             }
             await dispatchSignOut(true);
             
         } catch (error) {
-            // Alert.alert('Error', 'Failed to delete the account. Please try again later.');
             showAlert({ 
                 title: t("general.error_text"), 
                 message: t("settings.delete_account_failed_message"),
                 confirmText: "OK",
             });
         } finally {
-            // setLoading(false);
             hideLoadingModal();
         }
-        
-
         
     }
 
@@ -226,8 +211,6 @@ export default function SettingScreen(): React.JSX.Element {
     } 
 
     async function handleRestorePurchase() {
-        // setLoadingModalText("Restoring Purchases...");
-        // setLoading(true);
         loadingModalTextRef.current = t("settings.modal_restoring_purchases_text");
         showLoadingModal();
         try{
@@ -239,7 +222,6 @@ export default function SettingScreen(): React.JSX.Element {
                     confirmText: "OK",
                 });
             } else {
-                // Alert.alert("", "Purchases restored successfully.");
                 showAlert({ 
                     title: t("general.success_text").toUpperCase(), 
                     message: t("settings.purchases_restored_successfully"),
@@ -247,19 +229,16 @@ export default function SettingScreen(): React.JSX.Element {
                 });
             }
         } catch (error) {
-            // Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
             showAlert({ 
                 title: t("general.error_text").toUpperCase(), 
                 message: t("settings.restore_purchases_failed"),
                 confirmText: "OK",
             });
         } finally {
-            // setLoading(false);
             hideLoadingModal()
         }
     }
 
-    
     return (
         // <SafeAreaView style={styles.scrollView}>
             <ScrollView style={styles.scrollView} contentContainerStyle={styles.scrollViewContentContainer} nestedScrollEnabled>
@@ -274,10 +253,6 @@ export default function SettingScreen(): React.JSX.Element {
                 <SettingsGroupView 
                     title={t("settings.group.preferences_title")}
                 >
-                    {/* <SettingListItem 
-                        name={t("settings.daily_tts_usage")}
-                        iconName="volume-high"
-                    /> */}
                     <SettingListItem 
                         name={t("settings.language")} 
                         dropDownLabel={SupportedAppLanguages[selectedLanguage || "en"]}

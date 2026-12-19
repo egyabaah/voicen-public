@@ -11,7 +11,6 @@ import { DocumentReadingMode } from '../processors/document/helpers/Enums';
 
 const batchEndText = "vcnact¬:p§§Text§§End§=";
 
-
 /**
  * Service layer for WebView bridge operations, navigation, and text highlighting.
  */
@@ -88,8 +87,6 @@ class WebViewService {
                 pagesTexts.map((text) => this.documentProcessor.processPage(text, -2, false))
             );
 
-            // Process the batch result
-            // documentProcessor.processBatch(batchResult);
         } catch (error) {
             console.error(`Batch ${start}-${end} failed:`, error);
         }
@@ -191,15 +188,12 @@ class WebViewService {
             let wordMarker: TWordMarker;
             if (pageManager && pageManager instanceof PdfPageManager && this.documentProcessor.getReadingMode() !== DocumentReadingMode.REFLOWED) {
                 wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
-                // return;
             } else {
-                // wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
                 wordMarker = {startSpanId: utteranceMarker.sentenceIndex, startSpanOffset: wordBoundary.start, endSpanId: utteranceMarker.sentenceIndex, endSpanOffset: wordBoundary.end};
 
             }
             /** MPF.highlightWord */
             this.injectJavaScript(`MPF.hw('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
-            // this.injectJavaScript(`MPF.highlightWordBridge('${JSON.stringify(wordMarker)}', '${pageIndex}')`)
         } catch (e) {
         }
     }
@@ -208,7 +202,6 @@ class WebViewService {
      * Requests and processes text for a single page.
      */
     async getPageText(pageNumber: number, isPriority: boolean = false){
-        // this.injectJavaScript(`MPF.addPageToQueue(${pageNumber}, ${isPriority})`)
         await this.getBatchPages(pageNumber, pageNumber)
     }
 
@@ -245,7 +238,6 @@ class WebViewService {
      */
     searchForText(text: string){
         // Add logic to search for text
-        // this.injectJavaScript(`MPF`)
     }
 
     /**

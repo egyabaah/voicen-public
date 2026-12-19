@@ -10,14 +10,11 @@ import Animated from "react-native-reanimated";
 export default function ExtendedFAB(props: TExtendedFABProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View

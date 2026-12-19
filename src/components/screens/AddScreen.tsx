@@ -12,14 +12,12 @@ import { useModal } from "../contexts/ModalContext";
 import AddWebPageDialog from "../modals/AddWebPageDialog";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
-
 export default function AddScreen() : React.JSX.Element{
   const styles = useThemedStyles(makeStyles);
   const { filePath } = useLocalSearchParams(); // Get filePath param
 
   const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
 
-  // console.log("File Path:", filePath); // Debugging
   const { t } = useTranslation();
   const { enqueueFileUpload } = useSync();
 
@@ -43,13 +41,11 @@ export default function AddScreen() : React.JSX.Element{
     hideLoading();
   }
   function onFilePicked(){
-    // setLoadingModalVisible(true);
     showLoadingModal();
   }
     const handlePickFile = async (path?: string) => {
         try {
           if (Platform.OS === "android"){
-            // setLoadingModalVisible(true);
             showLoadingModal();
           }
           const result = await FileService.pickAndMoveDocument(path, onFilePicked);
@@ -65,7 +61,6 @@ export default function AddScreen() : React.JSX.Element{
             } else {
               throw new Error("Failed to create book")
             }
-            // Alert.alert('File Picked', `File saved at: ${result.path}`);
           }
           hideLoadingModal();
           

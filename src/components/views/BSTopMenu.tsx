@@ -39,17 +39,6 @@ export default function BSTopMenu({activeFilter, onFilterPress}: TBSTopMenuProps
                 rippleDuration={400}
             />
             
-            {/* <BottomSheetButton
-                labelText="Languages"
-                onPress={() => { }}
-                // borderColor={"white"}
-                borderColor={Colors.general.listBottomDivider}
-                width={130}
-                iconName="expand-more"
-                iconSize={16}
-                marginLeft={20}
-                iconColor={Colors.general.listBottomDivider}
-            /> */}
         </View>
     )
 }

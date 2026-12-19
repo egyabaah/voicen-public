@@ -6,22 +6,6 @@ import { SharedValue } from "react-native-reanimated";
 import { text } from "@nozbe/watermelondb/decorators";
 import { TBaseSliderProps, TSliderProps, TSliderRef } from "../../types/props";
 
-// interface SliderProps {
-//   isVertical?: boolean;
-//   sliderLength: number;
-//   knobSize?: number;
-//   onValueChange?: (value: number) => void;
-//   maxValue?: number;
-//   decimalPlaces?: number;
-//   step?: number;
-//   sliderTintColor?: ColorValue,
-//   progressTintColor?: ColorValue,
-//   text?: SharedValue<string>,
-//   initialValue?: number,
-//   ref: React.Ref<VerticalSliderRef>
-// }
-
-
 const Slider = React.forwardRef<TSliderRef, TBaseSliderProps>((props, ref) => {
   const { isVertical = true, sliderLength, knobSize = 10, onValueChange, maxValue, decimalPlaces, step, sliderTintColor, progressTintColor, text, initialValue, textOffset, minValue } = props;
 

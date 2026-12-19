@@ -2,7 +2,6 @@ import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import BookService from "@/src/data/wmdb/services/BookService";
 import storage from "../../data/rnmmkv/storage";
 
-
 type WordCounts = Record<number, number>;
 
 /**
@@ -20,7 +19,6 @@ export default class WordCountManager {
     private constructor() {
         this.wordCounts = this.loadWordCounts(); // Initialize word counts
     }
-
 
     /**
      * Reloads in-memory word counts from storage for the current book context.
@@ -40,9 +38,6 @@ export default class WordCountManager {
         this.bookId = bookId;
         this.wordCounts = this.loadWordCounts(); 
     }
-    // setTotalPageCount(totalPageCount: number) {
-    //     this.totalPageCount = totalPageCount;
-    // }
 
     /**
      * Get the singleton instance of the WordCountManager.
@@ -76,7 +71,6 @@ export default class WordCountManager {
      */
     private async saveWordCounts(): Promise<void> {
         const key = this.createKey();
-        // storage.delete(key);
         storage.set(key, JSON.stringify(this.wordCounts));
     }
 
@@ -110,7 +104,6 @@ export default class WordCountManager {
      * Computes and persists the aggregate word count for the current book.
      */
     private async updateBookWordCount() {
-        // this.debouncedUpdateBook.cancel();
         const totalPageCount = this.getTotalWordCount();
         this.debounceAlreadyCalled = false;
         await BookService.updateBook(this.bookId, { [BookFields.WORD_COUNT]: totalPageCount });

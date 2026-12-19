@@ -74,7 +74,6 @@ const ScannerPreviewScreen: React.FC = () => {
                 cropperToolbarTitle: t('scan.crop_image'),
                 cropperToolbarColor: colors.cardBackground.toString(),
                 cropperTintColor: colors.primaryColor.toString(),
-                // cropperStatusBarColor: Colors.general.white.toString(),
                 cropperActiveWidgetColor: colors.primaryColor.toString(),
                 cropperToolbarWidgetColor: colors.primaryColor.toString(),
                 // hideBottomControls: true,
@@ -90,11 +89,9 @@ const ScannerPreviewScreen: React.FC = () => {
                 height: croppedImage.height,
                 source: updatedImages[index].source
             };
-            // setScannedImages(updatedImages);
             handleImagesUpdated(updatedImages)
         } catch (error: any) {
             if (error.code !== 'E_PICKER_CANCELLED') {
-                // console.error('Error cropping image:', error);
                 showAlert({
                     title: t('general.error_text'),
                     message: t('scan.crop_error'),
@@ -109,8 +106,6 @@ const ScannerPreviewScreen: React.FC = () => {
     };
 
     const handleRemoveImage = (index: number) => {
-        // const updatedImages = scannedImages.filter((_, i) => i !== index);
-        // setScannedImages(updatedImages);
         dispatch(removeScannedImage(index))
     };
 
@@ -153,7 +148,6 @@ const ScannerPreviewScreen: React.FC = () => {
                     // Clean ImageCropPicker cache
                     await ImageCropPicker.clean();
                 } catch (error) {
-                    // console.error('Error cleaning ImageCropPicker cache:', error);
                 }
 
                 // Find and delete expo-camera images directory
@@ -175,7 +169,6 @@ const ScannerPreviewScreen: React.FC = () => {
                 // Clear scanned images store
                 dispatch(clearScannedImages());
                 router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                // hideLoadingModal();
                 return;
             } else {
                 throw new Error("Failed to create book");

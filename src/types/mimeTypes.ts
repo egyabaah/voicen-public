@@ -56,20 +56,7 @@ export const MimeTypeLabels: Record<MimeTypes | SupportedMimeTypes, string> = {
 
 export enum SupportedMimeTypes {
     PDF = 'application/pdf',
-    // DOC = 'application/msword',
-    // XLS = 'application/vnd.ms-excel',
-    // PPT = 'application/vnd.ms-powerpoint',
-    // EPUB = 'application/epub+zip',
-    // KINDLE = 'application/vnd.amazon.ebook',
-    // PNG = 'image/png',
-    // JPEG = 'image/jpeg',
-    // MP3 = 'audio/mpeg',
-    // MP4 = 'video/mp4',
     TXT = 'text/plain',
-    // HTML = 'text/html',
-    // ZIP = 'application/zip',
-    // JSON = 'application/json',
-    // CSV = 'text/csv',
 }
 
 export enum DocumentSourceType {
@@ -77,8 +64,3 @@ export enum DocumentSourceType {
     WEB = 'WEB',           // Converted from web page
     UNKNOWN = 'unknown'    // Default/unknown source
 }
-
-// // Example usage
-// const fileMimeType: MimeTypes = MimeTypes.DOCX;
-// const uiLabel = MimeTypeLabels[fileMimeType]; // Returns "Word Document (DOCX)"
-

@@ -12,7 +12,6 @@ import { VoicePreferenceFieldTypes } from "../types/types";
 class VoicePreferenceService {
     // Create new voice preference
     static async createVoicePreference(fields: VoicePreferenceFieldTypes) {
-        // return await createTableRecord<VoicePreference>(TableNames.VOICE_PREFERENCE, fields);
         try {
             const id = langToLoc[fields.language].rawId;
             const currentRecord = await this.getVoicePreferenceById(id);

@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import Book from "@/src/data/wmdb/models/Book";
 import { DocumentSourceType, SupportedMimeTypes } from "@/src/types/mimeTypes";
-// import { FlashList, ListRenderItem } from "@shopify/flash-list";
 import { TListCardViewProps } from "../../types/props";
 import FileListItem from "../list-items/FileListItem";
 import Colors, { TColorObject } from "../ui/colors";
@@ -32,9 +31,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
                 dateAdded={item[BookFields.CREATED_AT]}
                 uri={item[BookFields.LOCAL_PATH]}
                 remoteUrl={item[BookFields.REMOTE_URL]}
-                // isLastItem={index === data.length - 1}
                 position={index < 4 ? 0 : positionMapper[index%3]}
-                // isFirstItem={index === 0}
                 bookId={item.id}
             />
         )
@@ -59,7 +56,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
         if (cursor.current < fileListLength) {
 
             // List to hold new items to be added to data to be displayed
-            // let newFilesToBeDisplayed : any[] = []
             let newFilesToBeDisplayed = props.data.slice(cursor.current, lastIndexToBeAdded);
             cursor.current = lastIndexToBeAdded;
             let oldDataLength = 0;
@@ -80,8 +76,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
 
     useEffect(() => {
         // Automatically add first 3 items to data to be displayed on first render
-        // cursor.current = 0;
-        // addFiles(true);
         if (!props.data || props.data.length === 0) return;
 
         if (prevfileListLength.current === fileListLength) {
@@ -102,12 +96,8 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             {data.length > 0 && (
                 <Animated.View
                     entering={props.entering}
-                    // exiting={props.exiting}
                     style={{minHeight: 20 + (data.length * 86), marginBottom: 0}}
                 >
-                    {/* <View style={styles.titleView}>
-                        <Text style={styles.title}>{props.title}</Text>
-                    </View> */}
                     <View style={[styles.mainView, {minHeight: data.length * 86}]}>
                         <LegendList
                             data={data}

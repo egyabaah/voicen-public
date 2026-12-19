@@ -85,35 +85,8 @@ class LibraryService {
                 }
             });
         } catch (error) {
-            // console.error(`Failed to remove book ${bookId} from library ${libraryId}`, error);
-            // throw error;
         }
     }
 }
 
 export default LibraryService;
-
-
-// Delete a library
-// static async deleteLibrary(libraryId: string) {
-//     try {
-//         // Find and soft delete related library_books
-//         const libraryBooks = await database.get(LibraryBook).query(
-//             Q.where('library_id', libraryId)
-//         ).fetch();
-
-//         await database.write(async () => {
-//             for (const libraryBook of libraryBooks) {
-//                 await libraryBook.markAsDeleted();  // Soft delete library_book
-//             }
-
-//             // Soft delete the library
-//             const library = await getLibraryById(libraryId);
-//             if (library) {
-//                 await library.markAsDeleted();
-//             }
-//         });
-//         await deleteTableRecord<Library>(TableNames.LIBRARY, libraryId); // Soft delete
-//     } catch (error) {
-//     }
-// }

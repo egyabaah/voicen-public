@@ -15,7 +15,6 @@ interface ProgressTrackerProps {
     onError?: (error: Error) => void;
 }
 
-
 export default function ProgressTracker ({
     progress,
     status,
@@ -38,24 +37,12 @@ export default function ProgressTracker ({
 
     return (
         <View>
-            {/* {showIcon && (
-                <MaterialIcon 
-                    name={getStatusIcon()} 
-                    size={24} 
-                    iconColor={status === 'error' ? Colors.light.accentColor : Colors.light.primaryColor} 
-                />
-            )} */}
             <Progress.Bar 
                 progress={progress} 
                 width={60}
                 color={colors.primaryColor as string}
                 animated={true}
             />
-            {/* {showPercentage && (
-                <Text style={styles.percentageText}>
-                    {Math.round(progress)}%
-                </Text>
-            )} */}
         </View>
     )
 };

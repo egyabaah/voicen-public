@@ -26,8 +26,6 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     const GeneralStyles = useGeneralStyles();
     const { t } = useTranslation();
     const insets = useSafeAreaInsets();
-    // const sheetRef = useRef<TrueSheet>(null);
-    // const sheetRef = useRef<BottomSheetModal>(null)
     const speedSliderRef = useRef<TSliderRef>(null)
     const pitchSliderRef = useRef<TSliderRef>(null)
 
@@ -37,8 +35,6 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
     const [initialSpeed, setInitialSpeed] = useMMKVNumber(INITIAL_SPEED_STORAGE_KEY, storage);
     const [rawInitialPitch, setInitialPitch] = useMMKVNumber(INITIAL_PITCH_STORAGE_KEY, storage);
     const initialPitch = (rawInitialPitch || DEFAULT_PITCH) - 0.5;
-    // const initialSpeed = DEFAULT_SPEED;
-    // const initialPitch = DEFAULT_PITCH
 
     const speedText = useSharedValue((initialSpeed || DEFAULT_SPEED).toFixed(2))
     const pitchText = useSharedValue(initialPitch.toFixed(2))
@@ -81,9 +77,6 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         }
     }
     function handleRateChange(value: number) {
-        // consolo
-        // setInitialSpeed(value);
-        // storage.delete(INITIAL_SPEED_STORAGE_KEY)
         storage.set(INITIAL_SPEED_STORAGE_KEY, value)
         playbackService.setRate(value);
         eventEmitter.emit(EventEmitterEvents.SPEED_CHANGED);

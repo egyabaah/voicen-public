@@ -41,7 +41,6 @@ export default class PdfPageManager extends PageManager {
     ) {
         super(sentences, pageIndex);
         this.rawText = rawText;
-        // this.sentences = sentences;
         this.spanRanges = spanRanges;
         this.dimensions = dimensions;
         this.sentenceMarkers = sentenceMarkers;
@@ -57,15 +56,6 @@ export default class PdfPageManager extends PageManager {
     public setRawText(rawText: string): void {
         this.rawText = rawText;
     }
-
-    // Getter and Setter for sentences
-    // public getSentences(): string[] {
-    //     return this.sentences;
-    // }
-
-    // public setSentences(sentences: string[]): void {
-    //     this.sentences = sentences;
-    // }
 
     // Getter and Setter for spanRanges
     public getSpanRanges(): TSpanDetails[] {
@@ -117,13 +107,10 @@ export default class PdfPageManager extends PageManager {
      */
     processText(rawText: string, pageIndex: number){
         try {
-            // this.rawText = rawText;
             const [originalText, normalizedText] = this.extractText(rawText);
             const splittedSentences = TextUtils.splitTextIntoSentences(normalizedText);
             this.setWordCount(splittedSentences.wordCount);
             this.setSentences(splittedSentences.sentences);
-            // this.setSentences(TextUtils.splitTextIntoSentencesOldPhones(normalizedText));
-            // this.split(normalizedText)
             if (this.getSpanRanges()?.length === 0) {
                 // Exit if spanRanges for current page is empty signifying 0 text;
                 return;
@@ -149,14 +136,11 @@ export default class PdfPageManager extends PageManager {
         let cumulativeCursor = 0;
         /** Array of spans and their details of a page */
         const spanRanges: TSpanDetails[] = [];
-        // const spanMap: Map<number, TSpanDetails> = new Map();
-        // const spanMapKeysArray: number[] = [];
         // // Holds all text of a page in string format
         let pageText = "";
         // Stores text like pageText but includes my inserted custom breaks
         let tempText = ""
         let pageContents = text.split("=vxmt$%!§§pageRect");
-        // let pageRect = pageContents[0].split(',').map(Number);
         // Holds the rect of page [x, y, width, height]
         let pageRect = pageContents[0].split("=vxmt$%!§§fontAscent")[1].split(',').map(Number);
         // Holds new fonts and their cache to fontsCache array eg.: [fontName: string, ascent: string] convert ascent to number before adding to map
@@ -173,13 +157,10 @@ export default class PdfPageManager extends PageManager {
         let pageTransform: number[] = [1, 0, 0, -1, -pageRect[0], pageRect[1] + pageRect[3]];
         let lastAngle = 0;
 
-
         if (pageContents[1] === "") {
             this.setDimensions(pageDimension);
             return ["", ""];
         }
-
-
 
         /**
          * Parse text according to my custom implementation
@@ -188,17 +169,11 @@ export default class PdfPageManager extends PageManager {
         */
         pageContents[1].split("vxmt$%!§§endObj").forEach((obj, index) => {
             let startParagraph = obj.startsWith("vxmt$%!§§Paragraph=")
-            // if (obj == ""){
-            //     continue;
-            // }
             const rawText = obj.split("vxmt$%!§§Text=")[1].split("vxmt$%!§§fontName=")[0];
             // Font name of current span
             const fontName = obj.split("vxmt$%!§§fontName=")[1].split("vxmt$%!§§transform=")[0]
             // Determines if text should be splitted or joined
             const hasEOL = obj.split("vxmt$%!§§hasEOL=")[1] === "true";
-            // transform = [x, y, width, height]
-            // const transform = obj.split("vxmt$%!§§transform=")[1].split(',').map(Number);
-            // dimensions = [transform, width, isVertical]
             const dimensions = obj.split("vxmt$%!§§transform=")[1].split("vxmt$%!§§hasEOL=")[0].split(',').map(Number);
             // Convert pdf coordinates to web coordinates
             let tx = this.transformPdfCoordinates(pageTransform, dimensions.splice(0, 6))
@@ -212,7 +187,6 @@ export default class PdfPageManager extends PageManager {
             lastAngle = angle;
             // Font height of current span
             const fontHeight = Math.hypot(tx[2], tx[3]);
-            // transform = [x, y, width, height]
             const transform = [tx[4], tx[5], dimensions[0], fontHeight, angle];
 
             // Add null character to originalText to be used to mark manual paragraphs
@@ -255,21 +229,13 @@ export default class PdfPageManager extends PageManager {
             spanRanges.push(spanDetail);
         });
 
-        // Add current pages text to list of all pages text
-        // allPagesTextList.push(pageText);
-
         // Add current pages span details to list of all pages span details
-        // spanMapList.push(spanRanges);
-        // spanMapKeysArrayList.push(spanMapKeysArray);
 
         this.setSpanRanges(spanRanges);
         this.setDimensions(pageDimension);
         // this.
 
-        // normalize(originalText)
-
         // TODO: Store in index of page in pagesSpanRanges
-        // pagesSpanRanges[pageIndex -1] = spanRanges;
 
         return this.normalize(originalText)
     }
@@ -311,7 +277,6 @@ export default class PdfPageManager extends PageManager {
         ]);
 
         let DIACRITICS_EXCEPTION_STR: string | undefined;
-        // const DIACRITICS_REG_EXP: RegExp = /\p{M}+/gu;
         const DIACRITICS_REG_EXP: RegExp = /(?:[\u0300-\u036F\u0483-\u0489\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0898-\u089F\u08CA-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B55-\u0B57\u0B62\u0B63\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0C00-\u0C04\u0C3C\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0CF3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D81-\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECE\u0F18\u0F19\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D\u135D-\u135F\u1712-\u1715\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u180B-\u180D\u180F\u1885\u1886\u18A9\u1920-\u192B\u1930-\u193B\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F\u1AB0-\u1ACE\u1B00-\u1B04\u1B34-\u1B44\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BF3\u1C24-\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DFF\u20D0-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA82C\uA880\uA881\uA8B4-\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9E5\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F]|\uD800[\uDDFD\uDEE0\uDF76-\uDF7A]|\uD802[\uDE01-\uDE03\uDE05\uDE06\uDE0C-\uDE0F\uDE38-\uDE3A\uDE3F\uDEE5\uDEE6]|\uD803[\uDD24-\uDD27\uDEAB\uDEAC\uDEFD-\uDEFF\uDF46-\uDF50\uDF82-\uDF85]|\uD804[\uDC00-\uDC02\uDC38-\uDC46\uDC70\uDC73\uDC74\uDC7F-\uDC82\uDCB0-\uDCBA\uDCC2\uDD00-\uDD02\uDD27-\uDD34\uDD45\uDD46\uDD73\uDD80-\uDD82\uDDB3-\uDDC0\uDDC9-\uDDCC\uDDCE\uDDCF\uDE2C-\uDE37\uDE3E\uDE41\uDEDF-\uDEEA\uDF00-\uDF03\uDF3B\uDF3C\uDF3E-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF57\uDF62\uDF63\uDF66-\uDF6C\uDF70-\uDF74]|\uD805[\uDC35-\uDC46\uDC5E\uDCB0-\uDCC3\uDDAF-\uDDB5\uDDB8-\uDDC0\uDDDC\uDDDD\uDE30-\uDE40\uDEAB-\uDEB7\uDF1D-\uDF2B]|\uD806[\uDC2C-\uDC3A\uDD30-\uDD35\uDD37\uDD38\uDD3B-\uDD3E\uDD40\uDD42\uDD43\uDDD1-\uDDD7\uDDDA-\uDDE0\uDDE4\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE3E\uDE47\uDE51-\uDE5B\uDE8A-\uDE99]|\uD807[\uDC2F-\uDC36\uDC38-\uDC3F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD31-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD45\uDD47\uDD8A-\uDD8E\uDD90\uDD91\uDD93-\uDD97\uDEF3-\uDEF6\uDF00\uDF01\uDF03\uDF34-\uDF3A\uDF3E-\uDF42]|\uD80D[\uDC40\uDC47-\uDC55]|\uD81A[\uDEF0-\uDEF4\uDF30-\uDF36]|\uD81B[\uDF4F\uDF51-\uDF87\uDF8F-\uDF92\uDFE4\uDFF0\uDFF1]|\uD82F[\uDC9D\uDC9E]|\uD833[\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC8F\uDD30-\uDD36\uDEAE\uDEEC-\uDEEF]|\uD839[\uDCEC-\uDCEF]|\uD83A[\uDCD0-\uDCD6\uDD44-\uDD4A]|\uDB40[\uDD00-\uDDEF])+/gu;
         const SPECIAL_CHARS_REG_EXP: RegExp = /([.*+?^${}()|[\]\\])|(\p{P})|(\s+)|(\p{M})|(\p{L})/gu;
         const NOT_DIACRITIC_FROM_END_REG_EXP: RegExp = /([^\p{M}])\p{M}*$/u;
@@ -347,10 +312,8 @@ export default class PdfPageManager extends PageManager {
         } else {
             const replace = Object.keys(CHARACTERS_TO_NORMALIZE).join("");
             const toNormalizeWithNFKC = getNormalizeWithNFKC();
-            // const CJK = "(?:\\p{Ideographic}|[\u3040-\u30FF])";
             const CJK = "(?:(?:[\u3006\u3007\u3021-\u3029\u3038-\u303A\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFA6D\uFA70-\uFAD9]|\uD81B\uDFE4|[\uD81C-\uD820\uD822\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD887][\uDC00-\uDFFF]|\uD821[\uDC00-\uDFF7]|\uD823[\uDC00-\uDCD5\uDD00-\uDD08]|\uD82C[\uDD70-\uDEFB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF39\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD888[\uDC00-\uDFAF])|[\u3040-\u30FF])";
             const HKDiacritics = "(?:\u3099|\u309A)";
-            // const regexp = `([${replace}])|([${toNormalizeWithNFKC}])|(${HKDiacritics}\\n)|(\\p{M}+(?:-\\n)?)|(\\S-\\n)|(${CJK}\\n)|(\\n)`;
             const regexp = `([${replace}])|([${toNormalizeWithNFKC}])|(${HKDiacritics}\\n)|((?:[\u0300-\u036F\u0483-\u0489\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06DC\u06DF-\u06E4\u06E7\u06E8\u06EA-\u06ED\u0711\u0730-\u074A\u07A6-\u07B0\u07EB-\u07F3\u07FD\u0816-\u0819\u081B-\u0823\u0825-\u0827\u0829-\u082D\u0859-\u085B\u0898-\u089F\u08CA-\u08E1\u08E3-\u0903\u093A-\u093C\u093E-\u094F\u0951-\u0957\u0962\u0963\u0981-\u0983\u09BC\u09BE-\u09C4\u09C7\u09C8\u09CB-\u09CD\u09D7\u09E2\u09E3\u09FE\u0A01-\u0A03\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A70\u0A71\u0A75\u0A81-\u0A83\u0ABC\u0ABE-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AE2\u0AE3\u0AFA-\u0AFF\u0B01-\u0B03\u0B3C\u0B3E-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B55-\u0B57\u0B62\u0B63\u0B82\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD7\u0C00-\u0C04\u0C3C\u0C3E-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C62\u0C63\u0C81-\u0C83\u0CBC\u0CBE-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CE2\u0CE3\u0CF3\u0D00-\u0D03\u0D3B\u0D3C\u0D3E-\u0D44\u0D46-\u0D48\u0D4A-\u0D4D\u0D57\u0D62\u0D63\u0D81-\u0D83\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DF2\u0DF3\u0E31\u0E34-\u0E3A\u0E47-\u0E4E\u0EB1\u0EB4-\u0EBC\u0EC8-\u0ECE\u0F18\u0F19\u0F35\u0F37\u0F39\u0F3E\u0F3F\u0F71-\u0F84\u0F86\u0F87\u0F8D-\u0F97\u0F99-\u0FBC\u0FC6\u102B-\u103E\u1056-\u1059\u105E-\u1060\u1062-\u1064\u1067-\u106D\u1071-\u1074\u1082-\u108D\u108F\u109A-\u109D\u135D-\u135F\u1712-\u1715\u1732-\u1734\u1752\u1753\u1772\u1773\u17B4-\u17D3\u17DD\u180B-\u180D\u180F\u1885\u1886\u18A9\u1920-\u192B\u1930-\u193B\u1A17-\u1A1B\u1A55-\u1A5E\u1A60-\u1A7C\u1A7F\u1AB0-\u1ACE\u1B00-\u1B04\u1B34-\u1B44\u1B6B-\u1B73\u1B80-\u1B82\u1BA1-\u1BAD\u1BE6-\u1BF3\u1C24-\u1C37\u1CD0-\u1CD2\u1CD4-\u1CE8\u1CED\u1CF4\u1CF7-\u1CF9\u1DC0-\u1DFF\u20D0-\u20F0\u2CEF-\u2CF1\u2D7F\u2DE0-\u2DFF\u302A-\u302F\u3099\u309A\uA66F-\uA672\uA674-\uA67D\uA69E\uA69F\uA6F0\uA6F1\uA802\uA806\uA80B\uA823-\uA827\uA82C\uA880\uA881\uA8B4-\uA8C5\uA8E0-\uA8F1\uA8FF\uA926-\uA92D\uA947-\uA953\uA980-\uA983\uA9B3-\uA9C0\uA9E5\uAA29-\uAA36\uAA43\uAA4C\uAA4D\uAA7B-\uAA7D\uAAB0\uAAB2-\uAAB4\uAAB7\uAAB8\uAABE\uAABF\uAAC1\uAAEB-\uAAEF\uAAF5\uAAF6\uABE3-\uABEA\uABEC\uABED\uFB1E\uFE00-\uFE0F\uFE20-\uFE2F]|\uD800[\uDDFD\uDEE0\uDF76-\uDF7A]|\uD802[\uDE01-\uDE03\uDE05\uDE06\uDE0C-\uDE0F\uDE38-\uDE3A\uDE3F\uDEE5\uDEE6]|\uD803[\uDD24-\uDD27\uDEAB\uDEAC\uDEFD-\uDEFF\uDF46-\uDF50\uDF82-\uDF85]|\uD804[\uDC00-\uDC02\uDC38-\uDC46\uDC70\uDC73\uDC74\uDC7F-\uDC82\uDCB0-\uDCBA\uDCC2\uDD00-\uDD02\uDD27-\uDD34\uDD45\uDD46\uDD73\uDD80-\uDD82\uDDB3-\uDDC0\uDDC9-\uDDCC\uDDCE\uDDCF\uDE2C-\uDE37\uDE3E\uDE41\uDEDF-\uDEEA\uDF00-\uDF03\uDF3B\uDF3C\uDF3E-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF57\uDF62\uDF63\uDF66-\uDF6C\uDF70-\uDF74]|\uD805[\uDC35-\uDC46\uDC5E\uDCB0-\uDCC3\uDDAF-\uDDB5\uDDB8-\uDDC0\uDDDC\uDDDD\uDE30-\uDE40\uDEAB-\uDEB7\uDF1D-\uDF2B]|\uD806[\uDC2C-\uDC3A\uDD30-\uDD35\uDD37\uDD38\uDD3B-\uDD3E\uDD40\uDD42\uDD43\uDDD1-\uDDD7\uDDDA-\uDDE0\uDDE4\uDE01-\uDE0A\uDE33-\uDE39\uDE3B-\uDE3E\uDE47\uDE51-\uDE5B\uDE8A-\uDE99]|\uD807[\uDC2F-\uDC36\uDC38-\uDC3F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD31-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD45\uDD47\uDD8A-\uDD8E\uDD90\uDD91\uDD93-\uDD97\uDEF3-\uDEF6\uDF00\uDF01\uDF03\uDF34-\uDF3A\uDF3E-\uDF42]|\uD80D[\uDC40\uDC47-\uDC55]|\uD81A[\uDEF0-\uDEF4\uDF30-\uDF36]|\uD81B[\uDF4F\uDF51-\uDF87\uDF8F-\uDF92\uDFE4\uDFF0\uDFF1]|\uD82F[\uDC9D\uDC9E]|\uD833[\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC8F\uDD30-\uDD36\uDEAE\uDEEC-\uDEEF]|\uD839[\uDCEC-\uDCEF]|\uD83A[\uDCD0-\uDCD6\uDD44-\uDD4A]|\uDB40[\uDD00-\uDDEF])+(?:\x2D\n)?)|((?:[\0-\x08\x0E-\x1F!-\x9F\xA1-\u167F\u1681-\u1FFF\u200B-\u2027\u202A-\u202E\u2030-\u205E\u2060-\u2FFF\u3001-\uD7FF\uE000-\uFEFE\uFF00-\uFFFF]|[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?:[^\uD800-\uDBFF]|^)[\uDC00-\uDFFF])\x2D\n)|((?:(?:[\u3006\u3007\u3021-\u3029\u3038-\u303A\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFA6D\uFA70-\uFAD9]|\uD81B\uDFE4|[\uD81C-\uD820\uD822\uD840-\uD868\uD86A-\uD86C\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD887][\uDC00-\uDFFF]|\uD821[\uDC00-\uDFF7]|\uD823[\uDC00-\uDCD5\uDD00-\uDD08]|\uD82C[\uDD70-\uDEFB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86D[\uDC00-\uDF39\uDF40-\uDFFF]|\uD86E[\uDC00-\uDC1D\uDC20-\uDFFF]|\uD873[\uDC00-\uDEA1\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD888[\uDC00-\uDFAF])|[\u3040-\u30FF])\n)|(\n)`;
             if (syllablePositions.length === 0) {
                 normalizationRegex = noSyllablesRegExp = new RegExp(regexp + "|(\\u0000)", "gum");
@@ -479,7 +442,6 @@ export default class PdfPageManager extends PageManager {
         this.setPositions(positions);
 
         normalized = normalized.replaceAll("\0", "\n");
-        // normalized = normalized.replaceAll("\0", " ");
         normalized = normalized.replaceAll(SPACE_MARKER, " ");
         let originalText = text.replaceAll("\n", "")
         // Output debug information (optional)
@@ -497,7 +459,6 @@ export default class PdfPageManager extends PageManager {
         }
         let left = 0, right = positions.length - 1;
 
-
         while (left <= right) {
             const mid = (left + right) >> 1;
             if (positions[mid][0] <= normalizedIndex) left = mid + 1;
@@ -506,7 +467,6 @@ export default class PdfPageManager extends PageManager {
         return normalizedIndex + positions[right][1];
     }
 
-    
     /**
      * Groups spans in a given page according to sentences in that page
      * @param pageIndex - Index of current page
@@ -558,25 +518,11 @@ export default class PdfPageManager extends PageManager {
                 normalizedStartIndex: startIndex0
             }
     
-    
             //
             sentenceMarkers.push(sentenceMarker);
-            // pageSentenceMarkers.push(sentenceMarker);
     
-            // const sentenceMarker = new SentenceMarker(
-            //   startSpanIndex ?? -1,
-            //   startIndex - startSpan?.firstCharIndex ?? -1,
-            //   endSpanIndex ?? -1,
-            //   Math.abs(endSpan?.firstCharIndex - endIndex) ?? -1,
-            //   startIndex,
-            //   endIndex
-            // );
-    
-            // updateSentenceMarkerMap(i, sentenceMarker);
         });
         this.setSentenceMarkers(sentenceMarkers);
-        // return sentenceMarkers;
-        // }
     }
 
     /**
@@ -624,13 +570,7 @@ export default class PdfPageManager extends PageManager {
             const pageWidth = dimensions.width;
             const pageHeight = dimensions.height;
             const sentenceRects : TSentenceSpanRect = [];
-            // const textLayer = document.querySelector(".page .textLayer") as HTMLElement;
-            // const highlightLayer = textLayer.querySelector(".highlightLayer") as HTMLElement;
         
-            // if (!highlightLayer) {
-            //     console.error("Highlight layer not found.");
-            //     return;
-            // }
             const spanRanges = this.getSpanRanges();
             if (spanRanges === null) throw("CSS02: span ranges is null");
         
@@ -667,7 +607,6 @@ export default class PdfPageManager extends PageManager {
                 if (angle !== 0){
                     const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
                     
-                    // const fontAscentHeight = PdfPageManager.ascentCache.get(fontName) || 0.77 * tm[3];
                     const fontAscentHeight = fontAscent * tm[3];
                     x = x + fontAscentHeight * Math.sin(angle);
                 }
@@ -678,14 +617,11 @@ export default class PdfPageManager extends PageManager {
                 width = this.convertToPercentage(widthInPixels, pageWidth);
                 height = this.convertToPercentage(heightInPixels, pageHeight);
         
-                // 
-                // const rect = { left: x, top: y, width, height };
                 // Store the value of pi.
                 let pi = Math.PI;
                 // Multiply radians by 180 divided by pi to convert to degrees.
                 let degree = angle * (180/pi);
                 sentenceRects.push({ left, top, width, height, angle: degree });
-                // highlightSentence(rect, highlightLayer, false, id);
             }
             return sentenceRects;
         }
@@ -705,7 +641,6 @@ export default class PdfPageManager extends PageManager {
             sentencesSpanRect.push(this.createSentenceSpans(sentenceMarkers[i]));
         }
         this.setSentenceRects(sentencesSpanRect);
-        // this.pagesSentencesSpanRect[pageIndex] = sentencesSpanRect;
     }
 
     /**
@@ -717,7 +652,6 @@ export default class PdfPageManager extends PageManager {
             const PageSpanRanges = this.getSpanRanges();
             if (sentenceMarkers === null || PageSpanRanges === null) throw("HW01: SentenceMarkers/PageSpanRanges is null")
             const sentenceMarker = sentenceMarkers[sentenceIndex];
-            // const cursor = 0
             const wordMarker = this.computeWordMarker(start, end, sentenceMarker, PageSpanRanges);
             return wordMarker;
         } catch(e){
@@ -729,23 +663,14 @@ export default class PdfPageManager extends PageManager {
      * Internal helper for computing span marker offsets for a word range.
      */
     private computeWordMarker(start: number, end: number, sentenceMarker : TSentenceMarker, spanRanges: TSpanDetails[]): TWordMarker {
-        // Replace with state management
-        // const pageText = allPagesTextList[pageIndex];
-        // const sentenceMarker = sentenceMarkerMap.get(sentenceIndex);
-        // const spanMap = spanMapList[pageIndex];
-    
-        // const sentenceMarker = sentenceMarkers[sentenceIndex];
     
         try{
             const sentenceStartSpanId = sentenceMarker.startSpanId
             const sentenceEndSpanId = sentenceMarker.endSpanId
-            // const sentenceStartIndex = sentenceMarker.startIndex;
-            // const sentenceEndIndex = sentenceMarker.endIndex;
             const normalizedSentenceStartIndex = sentenceMarker.normalizedStartIndex;
             // New Changes 4
             const wordStartIndex = start + normalizedSentenceStartIndex;
             const wordEndIndex = end + normalizedSentenceStartIndex;
-        
         
             const startIndex0 = this.getOriginalIndex(wordStartIndex);
             const endIndex0 = this.getOriginalIndex(wordEndIndex);

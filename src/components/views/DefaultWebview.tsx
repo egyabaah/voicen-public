@@ -5,8 +5,6 @@ import React, { forwardRef, useCallback } from 'react';
 import { WebView, WebViewMessageEvent } from 'react-native-webview';
 import { WebViewOpenWindowEvent } from 'react-native-webview/lib/WebViewTypes';
 
-
-
 const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({ 
   source, 
   onMessage, 
@@ -71,7 +69,6 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
             startInLoadingState={true}
             allowsBackForwardNavigationGestures={true}
             onNavigationStateChange={onNavigationStateChange}
-            // webviewDebuggingEnabled={__DEV__ && true}
             onError={onError}
             onMessage={onMessage ? onMessage : defaultOnMessage}
             injectedJavaScript={script}

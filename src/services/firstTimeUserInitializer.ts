@@ -178,8 +178,6 @@ export async function initializeSampleBookForNewUser(
             ? await createSamplePdf(fileName)
             : await createSampleTxt(fileName);
 
-        // const wordCount = SAMPLE_BOOK_CONTENT.split(/\s+/).length;
-
         const book = await createDefaultBook(fileResult);
 
         if (book) {
@@ -198,15 +196,6 @@ export async function initializeSampleBookForNewUser(
  * Checks if this is the first time a user is logging in
  * Returns true if user has no books in their library
  */
-// export async function isFirstTimeUser(): Promise<boolean> {
-//     try {
-//         const allBooks = await BookService.getAllBooks();
-//         return allBooks.length === 0;
-//     } catch (error) {
-//         console.error("Error checking if user is first-time:", error);
-//         return false;
-//     }
-// }
 /**
  * Returns whether the current user has no books yet.
  */

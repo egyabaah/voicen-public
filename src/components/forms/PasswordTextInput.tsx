@@ -17,11 +17,9 @@ export default function PasswordTextInput(props: TFormTextInputProps): React.JSX
 
     const textInputRef = props.textInputRef;
 
-    
     const [textInputFocused, setTextInputFocused] = useState(false);
 
     const [secureText, setSecureText] = useState(true);
-
 
     function moveLabelText(direction: string) {
         let value: number;
@@ -95,15 +93,11 @@ export default function PasswordTextInput(props: TFormTextInputProps): React.JSX
                         enterKeyHint={props.enterKeyHint}
                         onSubmitEditing={props.onSubmitEditing}
                         nativeID={props.nativeID}
-                        // autoComplete= {"current-password", "new-password", "username", "username-new"//Android only}
-                        // enterKeyHint="enter    done     next    search    send"
-                        // enterKeyHint="enter    done     next    search    send"
                     />
                     {/* <View style={styles.iconView}> */}
 
                         <PressableIcon 
                             iconName={secureText ? "eye" : "eye-off" }
-                            // iconName="eye-off" 
                             iconSize={25} 
                             iconColor={colors.subtitleText}
                             materialCommunity={true} 

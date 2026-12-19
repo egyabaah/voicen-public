@@ -5,13 +5,11 @@ import { HAS_PDF_TEXT_STORAGE_KEY, PDF_KEY_STORAGE_KEY, PDF_TEXT_STORAGE_KEY, PD
 const decryptData = async (cipher: string, iv: string, key: string) => await Aes.decrypt(cipher, key, iv, 'aes-256-cbc')
         
 export async function decryptString(cipher: string) {
-    // const results = decodeB64(b64Key);
     try {
         const results = secStorage.getString(PDF_KEY_STORAGE_KEY);
         if (!results || !cipher) throw new Error("Something went wrong. Please try again");
         const decryptedData = await decryptData(cipher, results.substring(64), results.substring(0, 64));
         storage.delete(HAS_PDF_TEXT_STORAGE_KEY)
-        // secStorage.delete(PDF_TEXT_STORAGE_KEY);
         secStorage.delete(PDF_TEXT_STORAGE_KEY);
         secStorage.delete(PDF_VIEWER_VERSION_STORAGE_KEY);
         secStorage.set(PDF_TEXT_STORAGE_KEY, decryptedData);

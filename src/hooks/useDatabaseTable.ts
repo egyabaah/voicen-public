@@ -53,4 +53,3 @@ const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Claus
 };
 
 export default useDatabaseTable;
-
