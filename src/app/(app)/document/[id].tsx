@@ -32,13 +32,11 @@ export default function DocumentViewer() {
   const playbackService = ServiceManager.getService("PlaybackService");
   const { enqueueFileDownload } = useSync();
 
-
   const [book, setBook] = useState<Book | null>(null);
 
   const dispatch = useDispatch<AppDispatch>();
 
   const isPlayerInitialized = useSelector((state: RootState) => state.player.isTrackPlayerInitialized);
-
 
   function showLoadingModal() {
     showLoading({
@@ -67,7 +65,6 @@ export default function DocumentViewer() {
     const fetchedBook = await BookService.getBookById(bookId);
     if (!fetchedBook) {
       // Throw error
-      // Alert.alert("Error", "Document not found.");
       showAlert({
         title: "Error", 
         message: "Document not found.",
@@ -80,7 +77,6 @@ export default function DocumentViewer() {
     if (!bookExistsLocally) {
       await BookService.updateBook(bookId, { [BookFields.LOCAL_PATH]: null });
       enqueueFileDownload(fetchedBook[BookFields.ID])
-      // Alert.alert("ATTENTION", "Sorry, file not downloaded yet. Please try again later.");
       showAlert({
         title: "ATTENTION", 
         message: "Sorry, file not downloaded yet. Please try again later.",
@@ -90,10 +86,8 @@ export default function DocumentViewer() {
       return;
     }
     setBook(fetchedBook);
-    // setCurrentBook(bookId);
     if (bookId !== currentBook) {
       await playbackService.stop();
-      // storage.delete(CURRENT_BOOK_ID_STORAGE_KEY);
       setCurrentBook(bookId);
     }
   };
@@ -110,7 +104,6 @@ export default function DocumentViewer() {
     }
   };
 
-  
   // Fetch the book data using the bookId (from your BookService)
   useEffect(() => {
     const initialize = async () => {
@@ -153,7 +146,6 @@ export default function DocumentViewer() {
     }
   };
 
-  // if (!book) return <Text>Loading...</Text>;  // Handle loading state
   if (!book) return <></>;  // Handle loading state
   
   // TODO: Get document from wmdb using documentId then use file type to do routing

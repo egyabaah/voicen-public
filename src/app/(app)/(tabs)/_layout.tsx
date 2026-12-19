@@ -1,8 +1,6 @@
 import { Tabs } from 'expo-router';
 import React from 'react';
 
-// import { ExpoTabBarIcon } from '@/src/components/navigation/TabBarIcon';
-// import { Colors } from '@/src/constants/Colors';
 import { useSheet } from '@/src/components/contexts/DefBottomSheetContext';
 import MainHeader from '@/src/components/headers/MainHeader';
 import TabBarIcon from '@/src/components/navigation/components/TabBarIcon';
@@ -54,7 +52,6 @@ export default function TabLayout() {
             tabBarIcon: ({focused}) => {
                 return <TabBarIcon focused={focused} activeName={"home-variant"} inactiveName={"home-variant-outline"}/>
             },
-            // header: (props)=>{return <MainHeader {...props} shouldShowSearchMenu={true}/>},
             header: (props)=>{return <MainHeader {...props} title='Voicen AI'/>},
             headerStyle: {
                 // height: 56,
@@ -103,7 +100,6 @@ export default function TabLayout() {
           headerStyle: {
               // height: 56,
           },
-          // tabBarIcon: (props) => {return <MaterialCommunityIcon name="notebook-outline" iconColor={"black"}/>},
           tabBarLabel: (props) => (TabBarLabel({...props, label: t("bottom_tab.label_notes")}))
           }}
         />

@@ -60,7 +60,6 @@ export default function WebBrowserScreen() {
 
     const webViewRef = useRef<WebView>(null);
 
-
     // Lading bar fuctions
     const onLoadProgress = (event: WebViewProgressEvent ) => {
         progress.value = withTiming(event.nativeEvent.progress, { duration: 300 });
@@ -73,10 +72,8 @@ export default function WebBrowserScreen() {
     });
 
     const handleNavigationStateChange = (navState: WebViewNavigation) => {
-        // console.log("NAVSTATE: ", navState.loading);
         setCanGoBack(navState.canGoBack);
         setCanGoForward(navState.canGoForward);
-        // setUrl(navState.url);
         setInputUrl(navState.url)
         setLoading(navState.loading);
     };
@@ -96,7 +93,6 @@ export default function WebBrowserScreen() {
     };
 
     const reload = () => {
-        // console.log('reload', loading);
         dismissKeyboard();
         if (webViewRef.current && !loading) {
             webViewRef.current.reload();
@@ -106,7 +102,6 @@ export default function WebBrowserScreen() {
     };
 
     const handleLoadStart = (event: WebViewNavigationEvent) => {
-        // console.log("STARTED: ", event.nativeEvent.loading);
         handleNavigationStateChange(event.nativeEvent);
     }
     const handleLoadSuccess = (event: WebViewNavigationEvent) => {
@@ -114,7 +109,6 @@ export default function WebBrowserScreen() {
         handleNavigationStateChange(event.nativeEvent);
     }
     const handleLoadError = (event: WebViewErrorEvent) => {
-        // console.log(event.nativeEvent);
         setCanGoBack(event.nativeEvent.canGoBack);
         setCanGoForward(event.nativeEvent.canGoForward);
         setInputUrl(event.nativeEvent.url);
@@ -125,8 +119,6 @@ export default function WebBrowserScreen() {
     const onOpenWindow = (targetUrl: string) => {
         setUrl(targetUrl);
     }
-
-    
 
     const handleUrlSubmit = () => {
         dismissKeyboard();
@@ -152,7 +144,6 @@ export default function WebBrowserScreen() {
         try {
             // On iOS/android prints the given html. On web prints the HTML from the current page.
             const { uri } = await Print.printToFileAsync({ html });
-            // console.log('File has been saved to:', uri);
             return uri;
         } catch (error) {
             throw error;
@@ -165,13 +156,10 @@ export default function WebBrowserScreen() {
             
             if (webPageData?.success && webPageData.html) {
                 const pdfFileUri = await printToFile(webPageData.html);
-                // console.log(webPageData.title)
                 
                 if (pdfFileUri) {
                     const sanitizedFileName = sanitizeForFilename(webPageData.title.trim() || "webpage") + ".pdf";
-                    // console.log("PDF saved a new name: ", sanitizedFileName);
                     const finalPdfPath = await FileService.renameFile(pdfFileUri, sanitizedFileName);
-                    // console.log("PDF saved at: ", finalPdfPath);
                     const bookData = await FileService.pickAndMoveDocument(finalPdfPath);
                     if (!bookData) {
                         throw new Error("Failed to generate PDF file");
@@ -186,7 +174,6 @@ export default function WebBrowserScreen() {
                     if (book) {
                         await enqueueFileUpload(book.id);
                         router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                        // hideLoadingModal();
                         return;
                     } else {
                         throw new Error("Failed to create book");
@@ -213,28 +200,23 @@ export default function WebBrowserScreen() {
         }
     }, [])
 
-
-
     function handleContinuePress() {
         dismissKeyboard()
         showLoadingModal();
         webViewRef.current?.injectJavaScript(script);
     }
 
-
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
             'keyboardDidShow',
             () => {
                 setKeyboardVisible(true);
-                // console.log('Keyboard is shown');
             }
         );
         const keyboardDidHideListener = Keyboard.addListener(
             'keyboardDidHide',
             () => {
                 setKeyboardVisible(false);
-                // console.log('Keyboard is hidden');
             }
         );
 
@@ -247,16 +229,13 @@ export default function WebBrowserScreen() {
     return (
         <KeyboardAvoidingView
             style={styles.mainView}
-            // contentContainerStyle={[{ height: isKeyboardVisible ? height - 10 : "100%" }]}
             keyboardVerticalOffset={80}
             behavior="translate-with-padding"
-        // keyboardShouldPersistTaps="handled"
         >
             <CustomWebView
                 source={{ uri: url }}
                 script=""
                 ref={webViewRef}
-                // onNavigationStateChange={handleNavigationStateChange}
                 onLoadStart={handleLoadStart}
                 onLoad={handleLoadSuccess}
                 onError={handleLoadError}
@@ -436,4 +415,3 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         borderRadius: 2,
     },
 });
-

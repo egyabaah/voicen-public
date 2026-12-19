@@ -26,7 +26,7 @@ class BookService {
         try {
             return await getRecordById<Book>(TableNames.BOOKS, bookId);
         } catch (error) {
-            console.log(`Book with ID ${bookId} not found.`);
+            console.error(`Book with ID ${bookId} not found.`);
             return null;
         }
     }
@@ -36,7 +36,7 @@ class BookService {
         try {
             return await getAllRecordsOfTable<Book>(TableNames.BOOKS);
         } catch (error) {
-            console.log('Failed to fetch all books', error);
+            console.error('Failed to fetch all books', error);
             return [];
         }
     }
@@ -47,7 +47,6 @@ class BookService {
             await database.write(async () => {
                 const book = await this.getBookById(bookId);
                 if (!book) {
-                    console.log(`Book with ID ${bookId} not found.`);
                     return;
                 }
 

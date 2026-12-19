@@ -12,49 +12,27 @@ import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
 export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
-    // const progressValue = useSharedValue(0)
     const progressValueAnim = useRef(new Animated.Value(0)).current;
-    // const progressText = useSharedValue("0%")
     const [progressText, setProgressText] = useState("0%");
     const currentProgress = useRef(0);
-    // const animatedWidth = useAnimatedStyle(()=>({
-    //     width: `${progressValue.value}%`
-    // }))
 
     const isFocused = useIsFocused()
 
     const book = useDatabaseItem<Book>(TableNames.BOOKS, bookId)
 
-    // function updateProgress1(value: number) {
-    //     progressValue.value = 0
-    //     // progressText.value = "0%"
-    //     progressValue.value = withTiming(value, {
-    //         duration: 1000
-    //     })
-    //     // progressText.value = withTiming(`${value.toFixed(2)}%`, {
-    //     //     duration: 1000,
-    //     //     easing: Easing.inOut(Easing.steps(28, true))
-    //     // })
-    // }
     function updateProgress(value: number) {
-        // progressValueAnim.setValue(0);
         Animated.timing(progressValueAnim, {
             toValue: value,
             duration: 300,
             useNativeDriver: false,
         }).start() 
         
-        // useEffect(()=>{
-        //     animatedWidth.addListener((value)=> setProgressText(value))
-        // }, [])
     }
 
     const animatedWidth = progressValueAnim.interpolate({
         inputRange: [0, 100],
         outputRange: ["0%", "100%"]
     })
-
-
 
     useEffect(()=>{
         progressValueAnim.addListener(({value})=> {setProgressText(`${value.toFixed(2)}%`)})
@@ -63,7 +41,6 @@ export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Ele
             currentProgress.current = newValue;
             updateProgress(newValue);
         }
-        // updateProgress1(90.67)
         return ()=>{
             animatedWidth.removeAllListeners()
         }
@@ -78,7 +55,6 @@ export default function ProgressBar({bookId}: TProgressBarProps) : React.JSX.Ele
             <Animated.Text style={styles.progressText}>{progressText}</Animated.Text>
             {/* <View style={{padding:0, marginTop: "auto", marginBottom: "auto", }}> */}
 
-            {/* <AnimatedTextInput text={progressText} style={styles.progressText}/> */}
             {/* </View> */}
         </View>
     )

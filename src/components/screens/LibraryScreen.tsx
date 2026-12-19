@@ -11,9 +11,7 @@ export default function LibraryScreen() : React.JSX.Element {
     
     return (
         <View style={styles.safeAreaView}>
-            {/* <MainHeader/> */}
             {/* <View style={{margin: 10}}> */}
-                {/* <SquareCardGrid /> */}
                 <LibraryList
                     ListHeaderComponent={<SquareCardGrid/>}
                     data={[]}

@@ -16,20 +16,15 @@ import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
-
 export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrueBottomSheetProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { t, i18n } = useTranslation();
 
-    
     const [isSheetPresented, setIsSheetPresented] = useState(false);
     const { idsToBeUploaded, idsToBeDownloaded } = useSync();
     
-
-
     const handlePresent = () => {
         setIsSheetPresented(true);
     }
@@ -42,17 +37,13 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
     const TopComponents = useMemo(() => {
         return(
             <View style={styles.topView}>
-                {/* <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text> */}
                 <Text style={[GeneralStyles.titleText, {marginLeft: Margins.xl, color: colors.subtitleText}]}>{"DOWNLOADS/UPLOADS".toUpperCase()}</Text>
             </View>
         );
     }, [])
 
-    // const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    // const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
     const [currentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
     const [currentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
-
 
     // Merge the two lists
     // const [queueItems, setQueueItems] = useState([
@@ -80,28 +71,23 @@ export default function DownloadBottomSheetView ({sheetRef, children}: TBaseTrue
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
             shouldUseScrollView={true} 
-            // stickyHeaderIndices={[1]}
             topComponent={TopComponents}
             backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
             snapPoints={["medium", "large"]}
-            // snapPoints={[300]}
         >
             <ScrollView 
                 style={[styles.menuView]} 
                 contentContainerStyle={{paddingBottom: 20}} 
             >
-                {/* <DownloadSheetView/> */}
                 <LegendList
-                    // data={isSheetPresented ? queueItems : []}
                     data={queueItems}
                     renderItem={renderItem}
                     estimatedItemSize={50}
                     recycleItems
                     extraData={currentTransferProgress}
                     contentContainerStyle={{paddingBottom: IS_IOS ? 20 : undefined}}
-                    // keyExtractor={item => `${item.type}-${item.id}`}
                 />
             </ScrollView>
         </TrueBottomSheetView>

@@ -9,7 +9,6 @@ export default function Home() {
   // Open intent filePath param
   const { filePath } = useLocalSearchParams();
   useEffect(() => {
-    // console.log("FILE PATH PARAM RECEIVED IN HOME:", filePath);
     if (filePath) {
       let finalFilePath = Array.isArray(filePath) ? filePath[0] : filePath;
       // Handle the filePath as needed, e.g., navigate to a specific screen or process the file

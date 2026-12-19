@@ -15,10 +15,6 @@ type AlertParams = Omit<TAlertDialogProps, "visible" | "changeVisibility">;
 
 type LoadingParams = Omit<TLoadingModalProps, "visible" | "changeVisibility">;
 
-// const ini: LoadingParams = {loadingText: "Testing....", disableClosePressable: false};
-
-// const ti : AlertParams = {title: "Testing...", message: "Test", confirmText: "Cancel", cancelText: "Cancel", onConfirm: () => {}, onCancel: () => {}}
-
 const ModalContext = createContext<ModalContextType | undefined>(undefined);
 
 export function ModalProvider({ children }: { children: React.ReactNode }) {

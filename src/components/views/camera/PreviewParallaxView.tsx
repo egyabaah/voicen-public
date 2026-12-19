@@ -37,7 +37,6 @@ const PreviewParallaxView: React.FC<PreviewParallaxViewProps> = ({
                 <Carousel
                     ref={ref}
                     width={PAGE_WIDTH}
-                    // height={CAROUSEL_HEIGHT}
                     loop={false}
                     pagingEnabled={true}
                     snapEnabled={true}

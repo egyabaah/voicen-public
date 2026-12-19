@@ -22,14 +22,11 @@ import BookService from "@/src/data/wmdb/services/BookService";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 import { EngagementOrchestrator } from "@/src/services/engagement/EngagementOrchestrator";
-// import  { Easing, useAnimatedStyle, useSharedValue, withTiming } from "react-native-reanimated";
-// import AnimatedTextInput from "../animated/AnimatedTextInput";
 
 export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBarProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
-    // const progressValueAnim = useRef(new Animated.Value(0)).current;
     const progressValue = useSharedValue(0);
     const currentTimeStampValueAnim = useSharedValue("00:00");
     const totalTimeStampValueAnim = useSharedValue("00:00");
@@ -47,32 +44,12 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     const isPlaying = playbackState.state === State.Playing;
     const isBuffering = playbackState.state === State.Buffering;
     const isRunning = isPlaying || isBuffering;
-    // const seconds = useSecondsCounter(isRunning);
 
-    
     const orchestratorRef = useRef(EngagementOrchestrator.getInstance());
     const wordCountManagerRef = useRef(WordCountManager.getInstance());
     const documentProcessorRef = useRef(ServiceManager.getService("DocumentProcessor"));
-    // const documentProcessor = ServiceManager.getService("DocumentProcessor");
-    // const wordCountManager = WordCountManager.getInstance();
-    // const animatedWidth = progressValueAnim.interpolate({
-    //     inputRange: [0, 100],
-    //     outputRange: ["0%", "100%"]
-    // })
-
-    // function updateProgress(value: number) {
-    //     // console.log("PROGRESS VAL: ", value)
-
-    //     // progressValueAnim.setValue(0);
-    //     Animated.timing(progressValueAnim, {
-    //         toValue: value,
-    //         duration: 50,
-    //         useNativeDriver: false,
-    //     }).start() 
-    // }
 
     const animatedProgressStyle = useAnimatedStyle(() => {
-        // console.log("MANS: ", progressValue.value)
         if (Math.abs(progressValue.value) === Infinity || isNaN(progressValue.value)) {
             progressValue.value = 1;
         }
@@ -88,7 +65,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     async function getTotalDuration(){
         const wordCount = book?.[BookFields.WORD_COUNT] || 0;
         const duration = computeReadingDuration(wordCount)
-        // console.log("DURATION: ", duration);
         totalDuration.current = duration;
         totalTimeStampValueAnim.value = formatTimestamp(totalDuration.current)
         currentTotalWordCount.current = wordCount;
@@ -135,7 +111,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }
 
     async function callGetTotalDuration(){
-        // console.log("CURRENT SPEED: ", currentSpeed)
         await getTotalDuration();
     }
 
@@ -155,8 +130,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     useEffect(()=>{
         eventEmitter.on(EventEmitterEvents.SPEED_CHANGED, callGetTotalDuration);
         eventEmitter.on(EventEmitterEvents.BOOK_COMPLETED, handleBookCompleted);
-        // getTotalDuration();
-        // callGetTotalDuration();
         return ()=> {
             eventEmitter.removeAllListeners(EventEmitterEvents.SPEED_CHANGED);
             eventEmitter.removeListener(EventEmitterEvents.BOOK_COMPLETED, handleBookCompleted);
@@ -164,29 +137,19 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }, [currentSpeed])
 
     useEffect(()=>{
-        // console.log("WORD COUNT: ", book)
         if (book && book?.id !== fetchedBookId.current){
-            // console.log("New book")
-            // console.log("WORD COUNT 23: ", book?.[BookFields.WORD_COUNT])
             if (book?.[BookFields.WORD_COUNT]) {
-                // getTotalDuration();
                 callGetTotalDuration();
             } else {
-                // currentTimestamp.current = 1;
-                // totalDuration.current = 100;
             }
         } else if((book && book[BookFields.WORD_COUNT] && book[BookFields.WORD_COUNT] !== currentTotalWordCount.current)){
-            // console.log("WORD COUNT 23: ", book?.[BookFields.WORD_COUNT])
             if (book?.[BookFields.WORD_COUNT]) {
-                // getTotalDuration();
                 callGetTotalDuration();
             }
         } else if (book && book[BookFields.LAST_READ_PAGE] !== currentPage.current && ((book[BookFields.LAST_READ_PAGE] || 0) - currentPage.current !== 1)){
         // } else {
-            // console.log("HERE IS CALLED")
             computeCurrentTimeStamp()
         } else if (book && (book[BookFields.LAST_READ_SENTENCE] || 0) !== currentSentence.current && (book[BookFields.LAST_READ_SENTENCE] || 0) - currentSentence.current !== 1) {
-            // console.log("THIRD CALLED", (book[BookFields.LAST_READ_SENTENCE] || 0) - currentSentence.current)
             computeCurrentTimeStamp();
 
         } else if (book && book[BookFields.LAST_READ_SENTENCE]  !== currentSentence.current) {
@@ -197,18 +160,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
         }
     }, [book])
 
-    // useEffect(()=>{
-    //     // if (currentTimestamp.current < totalDuration.current) {
-    //     //     currentTimestamp.current += 1;
-    //     // }
-    //     console.log("Effect ran, seconds:", seconds.seconds);
-    //     const percentage = (currentTimestamp.current ?? 1)/(totalDuration.current ?? 100) * 100;
-    //     // updateProgress(percentage);
-    //     progressValue.value = percentage;
-    //     const displayTimestamp = formatTimestamp(currentTimestamp.current);
-    //     // console.log(displayTimestamp);
-    //     currentTimeStampValueAnim.value = displayTimestamp;
-    // }, [seconds])
     useEffect(() => {
         if (isRunning) {
             orchestratorRef.current.startSession(bookId);
@@ -217,7 +168,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                     currentTimestamp.current += 1;
                 }
     
-                // console.log("Effect ran, seconds:", currentTimestamp.current);
                 const percentage = (currentTimestamp.current / (totalDuration.current || 100)) * 100;
     
                 progressValue.value = percentage;
@@ -244,7 +194,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                             text={currentTimeStampValueAnim}
                             numberOfLines={1}
                             style={[GeneralStyles.titleText, styles.textInput]}
-                            // textAlign="right"
                             textAlignVertical="bottom"
                             
                         />
@@ -256,7 +205,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                             text={totalTimeStampValueAnim}
                             numberOfLines={1}
                             style={[GeneralStyles.titleText, styles.textInput]}
-                            // textAlign="right"
                             textAlignVertical="bottom"
                             
                         />
@@ -315,14 +263,4 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
     rightView: {
         marginLeft: "auto"
     }
-    // textInput: {
-    //     // margin: "auto", 
-    //     flexGrow: 1, 
-    //     // height: "100%", 
-    //     color: "black",
-    //     textAlign: "center",
-    //     fontSize: 20,
-    //     textAlignVertical: "center",
-    //     paddingVertical: 0
-    // },
 })

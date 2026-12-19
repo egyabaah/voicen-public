@@ -104,16 +104,12 @@ export default function MiniPlayerView(): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { isStandard, presentPaywall } = useUser();
 
-    // const fileType = SupportedMimeTypes.PDF
     const { idsToBeDownloaded, idsToBeUploaded } = useSync();
     const [currentBookId] = useMMKVString(CURRENT_BOOK_ID_STORAGE_KEY, storage);
     const { downloadSheetRef } = useSheet();
-    // const [idsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    // const [idsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
 
     const hasDownloads = (idsToBeDownloaded && idsToBeDownloaded?.length > 0) || (idsToBeUploaded && idsToBeUploaded?.length > 0);
 
-    // const [currentBook, setCurrentBook] = useState<Book>(null);
     const currentBook = useDatabaseItem<Book>(TableNames.BOOKS, currentBookId || "");
     const playbackState = usePlaybackState();
     const appPlaybackState = useSelector((state: RootState) => state.player.appPlaybackState);
@@ -124,10 +120,6 @@ export default function MiniPlayerView(): React.JSX.Element {
     const webviewServiceRef = useRef(ServiceManager.getService("WebViewService"));
     // if (currentBook){
         
-    //     documentProcessorRef.current.setBookId(currentBookId!);
-    //     documentProcessorRef.current.setFileType(currentBook!.fileType as SupportedMimeTypes);
-    //     documentProcessorRef.current.setDocumentUrl(currentBook?.localPath || "");
-    // }
     const [bookId, setBookId] = useState<string>(""); 
 
     function displayDownloadProgressView(){
@@ -149,7 +141,6 @@ export default function MiniPlayerView(): React.JSX.Element {
         }
     }, [currentBook])
 
-    
     async function handlePlayPress(){
         if (isBuffering || isPlaying){
             await playbackServiceRef.current.pause();
@@ -158,11 +149,8 @@ export default function MiniPlayerView(): React.JSX.Element {
         if(!currentBook?.id){
             return;
         }
-        // console.log("CURRENT BOOK ID: ", currentBook?.id)
         if (!playbackServiceRef.current.getBookId()){
-            // console.log("SETTING BOOKID: ..................");
             await playbackServiceRef.current.setBookId(currentBook?.id);
-            // console.log("DONE SETTING BOOKID: ..................", playbackServiceRef.current.getBookId());
         }
         if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
             goToDocument();
@@ -179,16 +167,12 @@ export default function MiniPlayerView(): React.JSX.Element {
             });
         }
         // TODO: Handle if file does not exist
-        // console.log("DONE SETTING BOOKID: ..................");
-        // console.log("STARTING PLAYER")
         await playbackServiceRef.current.play();
     }
 
     function goToDocument(){
-        // console.log("HERE")
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
     }
-    // console.log("EMPTY IS: ", hasDownloads, idsToBeDownloaded, idsToBeUploaded);
     
     return (
         <View style={styles.mainView}>

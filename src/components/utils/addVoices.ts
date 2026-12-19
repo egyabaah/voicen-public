@@ -42,7 +42,6 @@ export const sortedFinalVoices : Record<string, TVoiceObject[]> = {};
 
 export const notInstalledVoices : string[] = [];
 export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
-    // console.log("Adding voices...")
     const finalVoices : Record<string, TVoiceObject[]> = {};
     // Handle premium voices
     for (const voiceName in premiumVoices) {
@@ -51,7 +50,6 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
         // Simplified voiceInfo without supported languages array
         // const compactVoice: TVoiceObject = {...voice, supportedLanguages: undefined} 
         const { supportedLanguages, ...compactVoice } = voice;
-        // console.log(compactVoice)
         if (voice.supportedLanguages) {
             for (const lang of voice.supportedLanguages) {
                 if (!finalVoices[lang]) {
@@ -68,14 +66,11 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
     }
     for (let voice of deviceVoices) {
         try {
-            // console.log("Processing voice: ", voice.id, voice.language, voice.name);
             const langCode = languageMap[voice.language];
-            // console.log(SupportedLanguages)
             const languageVoiceList = SupportedVoices[langCode]
             if (languageVoiceList) {
                 const voiceDetails = languageVoiceList.filter(item => item.id === voice.id)[0];
                 if(!voiceDetails){
-                    // console.log(voice)
                     continue;
                 }
                 if (!finalVoices[langCode]) {
@@ -88,24 +83,16 @@ export default function addVoices(deviceVoices: TTTSVoiceModel[]) {
 
             }
         } catch (error) {
-            console.log("ERROR: ", error)
+            console.error("ERROR: ", error)
         }
     }
 
     const sortedKeys = sortLanguages(Object.keys(finalVoices))
     sortedKeys.forEach((language)=>{
         sortedFinalVoices[language] = finalVoices[language]
-        // console.log(`${language}: `, sortedFinalVoices[language])
     })
-    // console.log(notInstalledVoices)
-
-    // console.log(sortedFinalVoices.length);
 
     // TODO: Add result to mmkv after deleting old key
-    // storage.delete(TTS_OFFLINE_VOICES_STORAGE_KEY);
-    // storage.set(TTS_OFFLINE_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
-    // storage.delete(ALL_VOICES_STORAGE_KEY);
-    // storage.delete(VOICES_VERSION_STORAGE_KEY)
     storage.set(ALL_VOICES_STORAGE_KEY, JSON.stringify(sortedFinalVoices))
     storage.set(VOICES_VERSION_STORAGE_KEY, VOICES_VERSION)
 }

@@ -23,7 +23,7 @@ class PhoneticService {
         try {
             return await getRecordById<Phonetic>(TableNames.PRONOUNCIATION_DICTIONARY, phoneticId);
         } catch (error) {
-            console.log(`Phonetic with ID ${phoneticId} not found.`);
+            console.error(`Phonetic with ID ${phoneticId} not found.`);
             return null;
         }
     }
@@ -42,7 +42,7 @@ class PhoneticService {
         try {
             await deleteTableRecord<Phonetic>(TableNames.PRONOUNCIATION_DICTIONARY, phoneticId); // Soft delete
         } catch (error) {
-            console.log(`Failed to delete phonetic with ID ${phoneticId}`);
+            console.error(`Failed to delete phonetic with ID ${phoneticId}`);
         }
     }
 }

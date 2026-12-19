@@ -115,11 +115,4 @@ export const langToLoc: Record<string, TLangToLocaleObj> = {
     zu: { loc: 'zu-ZA', rawId: 'voicen_zu' }
 }
 
-// const results: Record<string, any> = {}
-
-// for (const key in langToLoc) {
-//     results[key] = {"loc": langToLoc[key], "rawId": `voicen_${key.split("-Latn")[0]}`}
-
 // }
-
-// console.log(results);

@@ -13,8 +13,6 @@ export function computeReadingDuration(wordCount: number): number {
 
     const storedSpeed = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) ?? DEFAULT_SPEED;
     const normalizedSpeed = normalizeTtsRate(storedSpeed) || 1;
-    // const normalizedSpeed = storedSpeed;
-    // console.log("STORED: ", normalizedSpeed);
     
     const readingTimeMinutes = wordCount / (normalizedSpeed * (DEFAULT_WPM * 2));
     return (readingTimeMinutes * 60); // Convert to seconds
@@ -24,7 +22,6 @@ export function computeReadingDuration(wordCount: number): number {
  * Formats a duration in seconds into `MM:SS` or `HH:MM:SS` display format.
  */
 export function formatTimestamp(seconds: number): string {
-    // "worklet";
     if (isNaN(seconds) || seconds < 0) return "00:00";
 
     const hrs = Math.floor(seconds / 3600);
@@ -37,4 +34,3 @@ export function formatTimestamp(seconds: number): string {
         return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
     }
 }
-

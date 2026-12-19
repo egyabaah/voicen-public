@@ -19,7 +19,6 @@ export default function MainHeaderRight(
     const { isPremium, presentPaywall, fetchPremiumStatus, isNew } = useUser();
 
     useEffect(()=>{
-        // console.log("IS Premium: ", isPremium)
     }, [isPremium])
 
     function handleAccountPress() {

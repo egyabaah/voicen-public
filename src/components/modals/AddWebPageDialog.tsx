@@ -10,13 +10,11 @@ import { useTheme } from '@/src/contexts/ThemeContext';
 import { FontStyles } from "../ui/styles/styles";
 import BaseDialogModal from "./BaseDialogModal";
 
-
 export default function AddWebPageDialog({visible, changeVisibility, onDismissModal, onOpen}: TAddWebPageDialogProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const {t} = useTranslation();
 
-    // const [modalVisible, setModalVisible] = useState(true);
     const [url, setUrl] = useState<string>("");
     function onUrlChange(value: string){
         setUrl(value)
@@ -36,13 +34,6 @@ export default function AddWebPageDialog({visible, changeVisibility, onDismissMo
         }
         await onOpen(url);
     }
-    // useEffect(() => {
-    //     if (note) {
-    //         setTitle(note.title)
-    //         setDescription(note.currentText || note.initialText);
-    //         setSelectedColor(note.color!)
-    //     }
-    // }, [note])
     return (
         <BaseDialogModal
             visible={visible}
@@ -50,9 +41,6 @@ export default function AddWebPageDialog({visible, changeVisibility, onDismissMo
             dismissModalOnOutsidePress={false}
         >
             <Pressable style={styles.mainView}>
-                {/* <Text 
-                    style={[GeneralStyles.centerAlignedText, GeneralStyles.titleText]} 
-                >{t("modal.edit_note_label_text")}</Text> */}
                 <View style={styles.title}>
                     <Text style={styles.titleText}>{t("modal.add_url_label")}</Text>
                     <TextInput

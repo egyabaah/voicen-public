@@ -33,7 +33,6 @@ const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Claus
           // Fixes `Warning: Maximum update depth exceeded.` by not updating data 
           // when record observer is initialized
           if (!isInitialRef.current){
-            // console.log(isInitialRef.current);
             setData((prevData) =>
               prevData.map((item) => (item.id === updatedRecord.id ? updatedRecord : item))
             );
@@ -54,4 +53,3 @@ const useDatabaseTable = <T extends Model>(tableName: TableNames, query: Q.Claus
 };
 
 export default useDatabaseTable;
-

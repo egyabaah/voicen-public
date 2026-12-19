@@ -26,12 +26,8 @@ export default function StackHeader(props: TStackHeaderProps) : React.JSX.Elemen
                     hitSlop={10}
                     rippleDuration={0}        
                 />
-                {/* {shouldShowSearchMenu ? <SearchBar shouldAnimate={!props.shouldShowSearchMenu}/> : <HeaderTitle title={props.title}/>} */}
                 <View style={styles.rightView}>
                     <Text>Hello world</Text>
-                    {/* {props.headerRight} */}
-                    {/* <SearchView onSelectResult={(result)=>{console.log(result)}}/> */}
-                    {/* <MainHeaderRight shouldShowSearchMenu={shouldShowSearchMenu} shouldShowSearchIcon={props.shouldShowSearchIcon} onPressSearchIcon={onPressSearchIcon}/> */}
                 </View>
             </View>
         </View>

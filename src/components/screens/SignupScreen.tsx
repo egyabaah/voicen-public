@@ -67,9 +67,7 @@ export default function SignUpScreen () : React.JSX.Element {
 
             setIsLoading(true);
             moveFocusTo("lose"); // Blur all inputs
-            // await delay(20000)
             const did = await getDeviceId();
-
 
             const { data, error } = await supabase.auth.signUp({
                 email: email.trim(),
@@ -95,12 +93,11 @@ export default function SignUpScreen () : React.JSX.Element {
             }
             // Success case is handled by auth state change listener
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
-            // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
             await storeUserSub(initialSubType);
             await initializeSampleBookForNewUser("pdf", enqueueFileUpload);
             
         } catch (error: any) {
-            console.log(error.code)
+            console.error(error.code)
             showAlert({ 
                 title: t("auth.sign_up_error_title"), 
                 message: error.message || t("auth.unexpected_error_text"),
@@ -110,7 +107,6 @@ export default function SignUpScreen () : React.JSX.Element {
         } finally {
             setIsLoading(false);
         }
-        // if (session) navigation.navigate("MainBottomTabNavigator")
     }
     
     function moveFocusTo(fieldName: string){
@@ -145,7 +141,6 @@ export default function SignUpScreen () : React.JSX.Element {
                 styles.scrollContentContainer, {minHeight: scrollViewHeight}
             ]}
         >
-            {/* <Text></Text> */}
             {/* <ImageBackground 
                 source={require("../../assets/images/mainBg1.png")}
                 style={[styles.fixed, styles.imageContainer]}
@@ -170,16 +165,8 @@ export default function SignUpScreen () : React.JSX.Element {
                     inputValue={password}
                     setInputValue={setPassword}
                     enterKeyHint="done"
-                    // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
                     textInputRef={passwordTextInputRef}
                 />
-                {/* <PasswordTextInput
-                    mainLabel="Confirm Password" 
-                    supportingText="Required*" 
-                    inputValue={confirmPassword}
-                    setInputValue={setConfirmPassword}
-                    textInputRef={confirmPasswordTextInputRef}
-                /> */}
                 {isLoading && (
                     <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}

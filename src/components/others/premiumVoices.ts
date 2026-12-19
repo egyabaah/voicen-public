@@ -11,7 +11,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         name: "Ethan"
-        // en-US-AlloyTurboMultilingualNeural1,2 (Male)
     },
     "Emily": {
         "id": "1", 
@@ -21,7 +20,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Emily"
-        // en-US-NovaTurboMultilingualNeural1,2 (Female)
     },
     "James": {
         "id": "2", 
@@ -31,7 +29,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "James"
-       // en-US-AndrewMultilingualNeural2 (Male)
     },
     "Madison": {
         "id": "3", 
@@ -41,7 +38,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Madison"
-        // en-US-EmmaMultilingualNeural2 (Female)
     },
     "William": {
         "id": "4", 
@@ -51,7 +47,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "William"
-       // en-US-EchoTurboMultilingualNeural1,2 (Male)
     },
     "Jessica": {
         "id": "5", 
@@ -61,7 +56,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Jessica"
-        // en-US-ShimmerTurboMultilingualNeural1,2 (Female)
     },
     "Michael": {
         "id": "6", 
@@ -71,9 +65,7 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "Michael"
-       // en-US-OnyxTurboMultilingualNeural1,2 (Male)
     },
-    // en-US-FableTurboMultilingualNeural1,2 (Neutral)
     "George": {
         "id": "7", 
         "defaultLocale": "en-GB", 
@@ -82,7 +74,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "George"
-       // en-GB-OllieMultilingualNeural1,2 (Male)
     },
     "Amelia": {
         "id": "8", 
@@ -92,7 +83,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Amelia"
-        // en-GB-AdaMultilingualNeural1,2 (Female)
     },
     "Mathieu": {
         "id": "9", 
@@ -102,7 +92,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "Mathieu"
-       // fr-FR-RemyMultilingualNeural2 (Male)
     },
     "Chloé": {
         "id": "10", 
@@ -112,7 +101,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Chloé"
-        // fr-FR-VivienneMultilingualNeural2 (Female)
     },
     "Lina": {
         "id": "11", 
@@ -122,7 +110,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Female",
         "name": "Lina"
-        // de-DE-SeraphinaMultilingualNeural2 (Female)
     },
     "Maximilian": {
         "id": "12", 
@@ -132,7 +119,6 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": DEFAULT_SUPPORTED_LANGUAGES,
         "gender": "Male",
         "name": "Maximilian"
-       // de-DE-FlorianMultilingualNeural2 (Male)
     },
     "Antoine": {
         "id": "13", 
@@ -142,6 +128,5 @@ export const premiumVoices: Record<string, TPremiumVoiceObject> = {
         "supportedLanguages": ['fr-CA'],
         "gender": "Male",
         "name": "Antoine"
-       // fr-CA-ThierryNeural (Male)
     },
 }

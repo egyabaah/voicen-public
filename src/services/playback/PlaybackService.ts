@@ -132,13 +132,11 @@ export class PlaybackService {
       if (isNaN(voiceIdInt)) {
         // If voiceId is not a number, use TTS engine
         if (!(this.engine instanceof TTSEngine)) {
-          // await this.stop();
           await this.setEngine("tts");
         }
       } else {
         // If voiceId is a number, use TrackPlayer engine
         if (!(this.engine instanceof TrackPlayerEngine)) {
-          // await this.stop();
           await this.setEngine("tp");
         }
       }
@@ -148,20 +146,9 @@ export class PlaybackService {
     }
   }
 
-  // // Expose TTS-specific methods
-  // async setTTSVoice(voiceId: string): Promise<void> {
-  //   if (this.engine instanceof TTSEngine) {
-  //     await this.engine.setVoice(voiceId);
-  //   } else {
-  //     throw new Error('setTTSVoice is only available for TTS playback');
-  //   }
-  // }
   getCurrentVoice(): string | null {
     // if (this.engine instanceof TTSEngine) {
       return this.engine?.getVoice() || null;
-    // } else {
-    //   throw new Error('setTTSVoice is only available for TTS playback');
-    // }
   }
 
   /**
@@ -195,9 +182,5 @@ export class PlaybackService {
   highlightLastReadSentence() {
     this.engine?.highlightLastReadSentence();
   }
-
-  // async updateBookProgress(pageIndex: number, sentenceIndex: number){
-  //   await BookService.updateBook(this.bookId, { lastReadPage: pageIndex, lastReadSentence: sentenceIndex });
-  // }
 
 }

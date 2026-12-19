@@ -40,23 +40,19 @@ export default function OnboardingScreen(): React.JSX.Element {
             ...state,
             routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
         });
-        // console.log(state.routes.length);
         const shouldReloadM = Array.isArray(shouldReload) ? shouldReload[0] : shouldReload;
         if (shouldReloadM) {
             location.reload();
         }
     }
     useEffect(() => {
-        // console.log("ONBOARDING SCREEN");
         clearHistory();
     }, []);
 
     function navigateToLoginScreen(){
-        // navigation.navigate("Login")
         router.push(Routes.SIGNIN)
     }
     function navigateToSignupScreen(){
-        // navigation.navigate("Login")
         router.push(Routes.SIGNUP)
     }
     async function handleAnonymousLogin(){
@@ -73,21 +69,15 @@ export default function OnboardingScreen(): React.JSX.Element {
                 }
             });
 
-            // console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }
 
             // Success case - handled by auth state listener
             const initialSubType: TSubscriptionResult = {i_s: false, st: "n"};
-            // secStorage.set(SB_USER_SUBSCRIPTION_STATUS_STORAGE_KEY, JSON.stringify(initialSubType));
             await storeUserSub(initialSubType);
             await initializeSampleBookForNewUser("pdf", enqueueFileUpload);
         } catch (error: any) {
-            // Alert.alert(
-            //     t("auth.login_error_title"),
-            //     error.message || t("auth.unexpected_error_text")
-            // );
             showAlert({ 
                 title: t("auth.login_error_title"), 
                 message: error.message || t("auth.unexpected_error_text"),
@@ -144,7 +134,6 @@ export default function OnboardingScreen(): React.JSX.Element {
                     <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}
                 <SecondaryButton 
-                    // labelText={"Continue as Guest"} 
                     labelText={t("auth.skip_login_label")} 
                     onPress={handleAnonymousLogin}
                     pressableStyle={styles.zeroMarginsButtons}

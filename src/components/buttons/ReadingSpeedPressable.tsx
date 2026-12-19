@@ -16,14 +16,11 @@ export default function ReadingSpeedPressable(props: TMainPlayerCustomPressableP
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View 

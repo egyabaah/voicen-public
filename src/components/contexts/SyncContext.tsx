@@ -39,7 +39,6 @@ const SyncContext = createContext<TSyncProviderValue>({
     idsToBeDownloaded: [],
     idsToBeUploaded: [],
     isResettingDatabase: false
-    // queueFileUpload: () => {} 
 });
 function useSync() {
     return useContext(SyncContext);
@@ -72,17 +71,11 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const isSyncing1Ref = useRef(false);
     const isResettingDatabase = useSelector(selectIsResettingDatabase);
 
-    // const [idsToBeUploaded, setIdsToBeUploaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, storage);
-    // const [idsToBeDownloaded, setIdsToBeDownloaded] = useMMKVObject<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, storage);
-    // const [currentTransferId, setCurrentTransferId] = useMMKVString(CURRENT_TRANSFER_ID_STORAGE_KEY, storage);
-    // const [currentTransferProgress, setCurrentTransferProgress] = useMMKVNumber(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, storage);
     const isConnected = useNetInfo().isConnected;
-
 
     async function _sync() {
         try {
             if (isResettingDatabase) return;
-            // console.log("CALLING SYNC................")
             await syncDB(); // Perform the actual sync
             await processFileUploads();
             await ProcessFileDownloads();
@@ -107,19 +100,15 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     async function sync() {
-        // console.log("Syncing...", isSyncingRef.current);
         if (isSyncingRef.current === false) {
             uploadDownloadQueue.current = [];
             try {
                 // Do not sync anonymous user's files
                 if (user && user.is_anonymous){
-                    // console.log("NOT SYNCING")
                     setIdsToBeDownloaded([]);
                     setIdsToBeUploaded([]);
-                    // return;
                 }
                 isSyncingRef.current = true;
-                // console.log("Syncing...");
                 if (!user?.id){
                     return;
                 }
@@ -142,12 +131,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     function onProgress(progress: number) {
         storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, progress);
-        // setCurrentTransferProgress(progress);
     }
 
     // Queue operations
     const enqueueId = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
-        // console.log("Adding to queue: ", fileId);
         try {
             const newItem = { id: fileId, type: type};
             let newList: TDownloadQueueItem[] = [];
@@ -160,14 +147,12 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             if (newList.length > 0) {
                 if (type === 'upload'){
                     storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                    // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
                 } else {
                     storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                    // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
                 }
             }
         } catch (error) {
-            console.log("EID ERRROR: ", error);
+            console.error("EID ERRROR: ", error);
             throw error
         }
     };
@@ -180,10 +165,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         });
         if (type === 'upload'){
             storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, newList || []);
         } else {
             storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-            // await database.localStorage.set<TDownloadQueueItem[]>(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, newList || []);
 
         }
     };
@@ -194,13 +177,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const removeFileFromDownloadQueue = async (fileId: string) => await removeFromList(fileId, "download", setIdsToBeDownloaded);
 
     async function processFileUploads() {
-        // const files = [...uploadQueueRef.current];
-        // uploadQueueRef.current = []; // Clear the queue
         if (!idsToBeUploaded) return;
 
-        // console.log("Uploading...");
-        // console.log(idsToBeUploaded);
-        // console.log("Uploading...");
         const currentUploadIds = [...(idsToBeUploaded || [])];
         isProcessingUploadRef.current = true;
         for (const item of currentUploadIds) {
@@ -211,25 +189,19 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
                     storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
                     storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
-                    // setCurrentTransferProgress(0);
                     await uploadFileToSupabase(book.localPath!, book.id, book.fileType as MimeTypes, user?.id, onProgress);
-                    // setIdsToBeUploaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful upload
                     await removeFileFromUploadQueue(fileId);
-                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                 }
 
             } catch (error: any) {
                 if (error?.statusCode && error?.statusCode === "409"){
                     await removeFileFromUploadQueue(fileId);
-                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                     continue;
                 }
                 console.error('Upload exception:', error);
                 // Re-queue failed uploads
             } finally {
-                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
                 storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
                 storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }
@@ -247,11 +219,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             try {
                 const book = await BookService.getBookById(fileId);
                 if (book && user){
-                    // console.log(book)
 
-                    // setCurrentTransferId(fileId);
                     storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
-                    // setCurrentTransferProgress(0);
                     storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
                     if (!book.remoteUrl) {
                         const errorMessage = `${book.title}'s file not found on server. Please ensure upload is complete from the original device you added the document.`
@@ -265,7 +234,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     }
                     const localPath = await downloadFileFromSupabase(book.remoteUrl!, user?.id, onProgress);
                     await BookService.updateBook(book.id, { [BookFields.LOCAL_PATH] : localPath } );
-                    // setIdsToBeDownloaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful download
                     await removeFileFromDownloadQueue(fileId);
                 }
@@ -274,8 +242,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 console.error('Download exception:', error);
                 // Re-queue failed uploads
             } finally {
-                // storage.delete(CURRENT_TRANSFER_ID_STORAGE_KEY);
-                // storage.delete(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY);
                 storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, '');
                 storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
             }
@@ -284,18 +250,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     async function callSync() {
-        // console.log("Calling Sync..........................................")
         await sync();
     }
-
-    // useEffect(()=>{
-    //     // sync().then(()=>{})
-    //     if (isSyncingRef.current && isProcessingDownloadRef.current && isProcessingUploadRef.current){
-    //         uploadDownloadQueue.current.push(1);
-    //     } else {
-    //         callSync();
-    //     }
-    // }, [idsToBeUploaded, idsToBeDownloaded, isConnected])
 
     async function fetchDataFromLocalStorage() {
         try {
@@ -319,7 +275,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     useEffect(()=>{
         fetchDataFromLocalStorage();
     }, [])
-
 
     useEffect(() => {
         if (isSyncing1Ref.current) return; // 🔹 Prevent recursive calls
@@ -362,12 +317,10 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         return () => subscription.unsubscribe();
     }, []);
 
-
     useEffect(() => {
         // Trigger sync on network reachability
         const unsubscribe = addEventListener(async (state) => {
             if (state.isInternetReachable) {
-                // console.log("Internet reachable, triggering sync.");
                 setTimeout(async () =>{
                     try {
                         await sync();
@@ -382,27 +335,17 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     useEffect(()=>{
-        // supabase.storage.from("documents/user_id").upload("id.pdf", )
         
-        // const tables = ['books', 'library', 'library_books', 'notes', 'pronounciation_dictionary'];
         const tables = ['user_changes'];
         const channel = supabase.channel('db-changes')
         setupSupabaseChannel(channel, tables, sync);
         channel.subscribe();
-        // supabase
-        // .channel('todos')
-        // .on("postgres_changes", { event: '*', schema: 'public'}, ()=>{
-        //     Alert.alert("New book", "Supabase added new book!")
-        // })
-        // .subscribe()
         
         return () => {
             channel.unsubscribe()
             .then((value) => {
-                // console.log("Unsubscribed from supabase channel: ", value)
             })
             .catch((error) => {
-                // console.error("Error unsubscribing from supabase channel: ", error)
             });
         }
     }, [])
@@ -413,7 +356,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 'postgres_changes',
                 { event: '*', schema: 'public', table },
                 async (payload) => {
-                    // console.log(`${table.toUpperCase()}: `, payload);
                     await syncCallback();
                 }
             );

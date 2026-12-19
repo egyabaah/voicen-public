@@ -39,14 +39,11 @@ export default function TrueBottomSheetView({
     // Present the sheet ✅
     const present = async () => {
         await sheetRef.current?.present()
-        // await sheetRef.current?.snapToPosition("50%")
-        console.log('horray! sheet has been presented 💩')
     }
 
     // Dismiss the sheet ✅
     const dismiss = async () => {
         await sheetRef.current?.dismiss()
-        console.log('Bye bye 👋')
     }
 
     const handlePresent = (event: PresentEvent) => {

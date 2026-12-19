@@ -56,14 +56,10 @@ type TColorModeObject = {
     general: TGeneralColorObject
 };
 
-
-
 const Colors : TColorModeObject = {
     light: {
 
         //OTHER GREENS
-        //rgb(34, 134, 119)
-        // rgb(178, 213, 207)
 
         primaryText: "red",
         // background: "",

@@ -22,7 +22,6 @@ import { generateRange } from "../utils/rangeGenerator";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
 function sanitizeHTML(input: string) {
   if (!input){
     return "";
@@ -30,7 +29,6 @@ function sanitizeHTML(input: string) {
   if (!input.trim()){
     return input.replaceAll(" ", "<br>")
   }
-  // console.log(input)
   return input
       .replaceAll("&", "&amp;")  // Must replace & first to avoid double-escaping
       .replaceAll("<", "&lt;")
@@ -66,8 +64,6 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
   const playbackServiceRef = useRef(ServiceManager.getService("PlaybackService"));
 
   async function loadFileAsync(){
-    // const documentProcessor = documentProcessorRef.current;
-    // const webviewService = webviewServiceRef.current;
 
     documentProcessorRef.current.setWebViewService(webviewServiceRef.current);
     documentProcessorRef.current.setTotalPageCount(pageCount);
@@ -77,12 +73,9 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
       documentProcessorRef.current.setFileType(SupportedMimeTypes.TXT);
     }
     documentProcessorRef.current.setDocumentUrl(uri);
-    // console.log("ABOUT TO EMIT EVENT.....................")
-    // console.log("ABOUT TO EMIT EVENT.....................", uri)
     currentlyDisplayedPagesCount.current = 0;
     chunkEndOffset.current = 0;
     chunkStartOffset.current = 0;
-    // eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
   }
 
   async function loadInitialData() {
@@ -92,17 +85,14 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
         documentProcessorRef.current.getPageText(i).then(() => documentProcessorRef.current.getPageManager(i))
       )
     );
-    // setPagesData(initialPages);
     chunkEndOffset.current = batchSize;
   }
 
   async function fetchPages() {
     for (let i = 0; i < pageCount || 0; i++) {
       if (!documentProcessorRef.current.isPageSavedInStorage(i)){
-          // documentProcessorRef.currentgetPageText(i);
           await documentProcessorRef.current.getPageText(i);
       }
-      // console.log("PAGE: " + i)
     }
     
   }
@@ -116,12 +106,8 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
   }
   useEffect(() => {
     webviewServiceRef.current.setWebViewRef(webviewRef);
-        // webviewRef.current?.clearCache(true);
-        // fetchBookData().then(()=>{});
-        // fetchInitialBookData().then(()=>{});
     webviewRef.current?.clearCache?.(true);
     webviewRef.current?.reload();
-    // documentProcessorRef.currentsetTotalPageCount(pageCount);
     
     loadFileAsync();
     eventEmitter.on(EventEmitterEvents.MPF_SCRIPT_LOADED, onLoad);
@@ -172,7 +158,6 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
 
   async function updateContent(pages: PageManager[], insertAbove = false) {
     try {
-        // const pages = await loadNextBatch();
 
         const newContent = pages
             .filter(page => page !== null) // Ignore null/undefined pages
@@ -188,22 +173,16 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
                         return `<span class="vcnsen${pageNumber}_${sentenceIndex} vcnsentence"  id="vcnsen${pageNumber}_${sentenceIndex}" onclick="MPF.handleSentenceClick(event)">${sanitizedSentence}</span>`;
                     })
                     .join("");
-                // console.log(sentenceHTML)
 
                 return `<div id="page${pageNumber}" class="page"><div class="page-number">Page ${pageDisplayNumber}</div><div class="page-content">${sentenceHTML}</div></div>`;
                 return sentenceHTML;
             })
             .join("");
 
-        // console.log(newContent);
-
         webviewServiceRef.current.appendHtmlContent(newContent, insertAbove);
         isLoadingRef.current = false;
         const renderedPages = generateRange(chunkStartOffset.current, chunkEndOffset.current);
         documentProcessorRef.current.setRenderedPages(renderedPages);
-        // console.log("TXT VIEWER: ", chunkStartOffset.current, chunkEndOffset.current, pageCount);
-        // console.log(renderedPages);
-        // console.log(currentlyDisplayedPagesCount.current);
         setIsLoading(false);
     } catch (error) {
         console.error("Error updating content:", error);
@@ -211,17 +190,13 @@ export default function TxtViewerScreen({ uri, bookId, pageCount, isPdf }: TDocu
 }
 
 async function onGoToPage(pageNumber: number) {
-  // console.log(pageNumber);
   const pageIndex = pageNumber - 1;
   await goToPage(pageIndex);
 }
 async function goToPage(pageIndex: number) {
   try {
     if (pageIndex >= pageCount || pageIndex < 0) return;
-    // console.log("PAGE INDEX: ", pageIndex)
-    // console.log(pageIndex < chunkStartOffset.current, pageIndex >= chunkEndOffset.current)
     if (pageIndex < chunkStartOffset.current || pageIndex >= chunkEndOffset.current){
-      // console.log("PAGE NOT LOADED: ", pageIndex)
       if (pageIndex < chunkStartOffset.current){
         if (chunkStartOffset.current - 5 > pageIndex) {
           // Load pages around index
@@ -229,7 +204,6 @@ async function goToPage(pageIndex: number) {
         }
         else {
           while (chunkStartOffset.current > pageIndex){
-            // console.log("LOOPING FORWARD:", chunkStartOffset.current, pageIndex)
             await loadPreviousPage();
           }
         }
@@ -240,7 +214,6 @@ async function goToPage(pageIndex: number) {
         }
         else {
           while (chunkEndOffset.current <= pageIndex){
-            // console.log("LOOPING FORWARD:", chunkEndOffset.current, pageIndex)
             await loadNextPage();
           }
         }
@@ -248,7 +221,6 @@ async function goToPage(pageIndex: number) {
     } 
     webviewServiceRef.current.scrollPageIntoView(pageIndex);
     // else {
-    //   console.log("PAGE NOT LOADED: ", pageIndex)
     //   // Navigate to the desired page since it is already in webview
 
     // }
@@ -268,9 +240,7 @@ async function loadPagesAroundIndex(pageIndex: number) {
   for (let i = startIndex; i <= endIndex; i++) {
     await loadNextPage();
   }
-  // console.log("LOADING PAGES AROUND INDEX: ", startIndex, endIndex, "CHUNK START: ", chunkStartOffset.current, "CHUNK END: ", chunkEndOffset.current)
 }
-
 
 async function loadPage(pageIndex: number) {
   try {
@@ -287,10 +257,8 @@ async function loadNextPage(){
   if (chunkEndOffset.current < (pageCount || 0) && !isLoadingRef.current) {
       isLoadingRef.current = true;
       setIsLoading(true);
-      // setShowBottomIndicator(true);
 
       const page = await loadPage(chunkEndOffset.current);
-      // console.log("PAGE:", page);
       if (page) {
           chunkEndOffset.current += 1; // Move to next page
           const result = [page];
@@ -330,15 +298,10 @@ async function loadPreviousPage() {
   return [];
 }
 
-
 async function loadNextBatch() {
     if (chunkEndOffset.current < (pageCount || 0) && !isLoadingRef.current) {
         isLoadingRef.current = true;
         setIsLoading(true); 
-
-        // if  
-        // console.log("LOADING NEXT BATCH");
-        // console.log("CHUNK END: ", chunkEndOffset.current)
 
         // Calculate the batch range
         const batchEnd = Math.min(chunkEndOffset.current + BATCH_SIZE, pageCount);
@@ -346,15 +309,12 @@ async function loadNextBatch() {
         // Load all pages in the batch
         const batchPages = await Promise.all(
             Array.from({ length: batchEnd - chunkEndOffset.current }, (_, i) => {
-              // console.log("LOADING PAGE: ", chunkEndOffset.current + i);
               return loadPage(chunkEndOffset.current + i);
             })
         );
-        // console.log("BATCH PAGES: ", batchPages)
 
         // Filter null values in case any pages failed to load
         const validPages = batchPages.filter(page => page);
-        // let pagesHeightIndex = chunkStartOffset.current;
 
         if (validPages.length > 0) {
           // Update offset for the next batch
@@ -365,17 +325,13 @@ async function loadNextBatch() {
     return [];
 }
 
-
-
   async function loadPreviousBatch() {
     if (chunkStartOffset.current > 0 && !isLoadingRef.current) {
         isLoadingRef.current = true;
         setIsLoading(true);
         
-        
         // Calculate the batch start position
         const batchStart = Math.max(chunkStartOffset.current - BATCH_SIZE, 0);
-        console.log(batchStart)
         
         // Load all pages in the batch in reverse order
         const batchPages = await Promise.all(
@@ -388,9 +344,6 @@ async function loadNextBatch() {
         // Filter out any null pages (failed to load)
         const validPages = batchPages.filter(page => page); //[1, 2]
 
-
-        // console.log("validPages: ", batchPages)
-
         if (validPages.length > 0) {
           // Update start offset for the next batch
           chunkStartOffset.current = batchStart;
@@ -400,17 +353,12 @@ async function loadNextBatch() {
     }
   }
 
-
   const [isModalVisible, setModalVisible] = useState(true);
   function handleModalVisible(value: boolean){
       setModalVisible(value);
   }
 
-  // const onLoad = useCallback(async ()=>{
-  //   await updateContent();
-  // }, [])
   const onLoad = async ()=>{
-    // await updateContent();
     await loadNextPage();
     pageLoadedRef.current = true;
     eventEmitter.emit(EventEmitterEvents.PAGE_COUNT_READY)
@@ -419,7 +367,6 @@ async function loadNextBatch() {
   const debouncedOnScroll = debounce(async (event: TWebViewOnScrollNativeEvent) => {
     if (!pageLoadedRef.current) return;
     const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-    // console.log(chunkStartOffset.current)
     if (contentOffset.y + layoutMeasurement.height >= contentSize.height - 50) {
       if (chunkEndOffset.current >= (pageCount || 0)) {
         return;
@@ -439,24 +386,10 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
     debouncedOnScroll({ ...event});
 };
 
-  // const onScroll = async (event: TWebViewOnScrollNativeEvent) => {
-  //   if (!pageLoadedRef.current) return;
-  //   const { contentOffset, contentSize, layoutMeasurement } = event.nativeEvent;
-  //   if ( contentOffset.y + layoutMeasurement.height >= contentSize.height - 50 ) {
-  //       await loadNextPage();
-  //       // await updateContent();
-  //   } else if (contentOffset.y <= 50) {
-  //     await loadPreviousPage();
-  //     // await updateContent();
-  //   }
-  // }
-
   // Wrapping onMessage in useCallback
   const onMessage = useCallback((event: WebViewMessageEvent) => {
-    // console.log("NEW MESSAGE")
     handleMessageEvent(event, documentProcessorRef.current, webviewServiceRef.current)
   }, []);
-  
   
   const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
 
@@ -471,7 +404,6 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
               uri={uri}
               script={script}
               ref={webviewRef}
-              // onLoad={onLoad}
               onScroll={onScroll}
           />
       </View>
@@ -482,10 +414,8 @@ const onScroll = (event: TWebViewOnScrollNativeEvent) => {
         />
       }
       {!isPdf && <View style={styles.playerView}>
-        {/* {isLoading && (<ActivityIndicator size="large" color={Colors.light.primaryColor}/>)} */}
         <MainPlayerView ref={mainPlayerRef} setModalVisible={handleModalVisible} bookId={bookId}/>
       </View>}
-
 
     </View>
   )

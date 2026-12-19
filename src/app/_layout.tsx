@@ -31,8 +31,6 @@ import { renameExistingDatabase } from '../data/wmdb/database';
 import { useEngagement } from '../hooks/useEngagement';
 import AchievementToast from '../components/engagement/AchievementToast';
 
-
-
 // Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
@@ -56,7 +54,6 @@ Sentry.init({
   // enableNativeFramesTracking: true, // Tracks slow and frozen frames in the application
 });
 
-
 function AppContent() : React.JSX.Element {
   const dispatch = useDispatch<AppDispatch>();
   const userSession = useSelector((state: RootState) => state.auth.session);
@@ -72,18 +69,9 @@ function AppContent() : React.JSX.Element {
       
       const { data } = supabase.auth.onAuthStateChange(async (event: AuthChangeEvent, session: Session | null) => {
         dispatch(setAuthState({ user: session ? session.user : null, session}));
-        // console.log("EVENT: ", event, session);
-        // if (session) {
-        //   router.replace(Routes.HOME)
-        //   // setLoggedIn(true);
-        // } else if (!session) {
-        //   router.replace(Routes.AUTH);
-        //   // setLoggedIn(false);
-        // }
       });
 
       return () => {
-        // console.log("UNMOUNTING..........")
         data.subscription.unsubscribe();
       };
       
@@ -100,17 +88,6 @@ function AppContent() : React.JSX.Element {
   // Handle deep links and open intents
   // useEffect(() => {
 
-  //   // This event will be fired when the app is already open and the notification is clicked
-  //   const subscription = Linking.addEventListener('url', deepLinkHandler);
-
-  //   // When you launch the closed app from the notification or any other link
-  //   Linking.getInitialURL().then((url) => {deepLinkHandler({url})});
-
-  //   return () => {
-  //     subscription.remove();
-  //   };
-  // }, []);
-
   async function refreshSession(){
     if (userSession) {
       await supabase.auth.setSession(userSession);
@@ -118,7 +95,6 @@ function AppContent() : React.JSX.Element {
   }
   useEffect(()=>{
     if (isConnected) {
-      // refreshSession();
   }
 
   }, [])
@@ -163,20 +139,13 @@ function RootLayout() {
       ensureI18nReady();
     }, []);
   
-
-  
   useEffect(() => {
     if (loaded && i18nReady) {
       SplashScreen.hideAsync();
       initializeStorage();
-      // initializePlayersAsync();
     }
   }, [loaded, i18nReady]);
 
-  
-
-  
-  
   if (!loaded || !i18nReady) {
     return null;
   }
@@ -207,5 +176,3 @@ function RootLayout() {
 
 // Wrap the Root Layout route component with `Sentry.wrap` to capture gesture info and profiling data.
 export default Sentry.wrap(RootLayout);
-
-

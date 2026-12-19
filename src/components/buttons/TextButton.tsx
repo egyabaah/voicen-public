@@ -13,11 +13,9 @@ export default function TextButton(props: TButtonProps) : React.JSX.Element {
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        // onPressInAnimation();
         setIsPressedIn(true);
     }
     function handlePressOut(){
-        // onPressOutAnimation();
         setIsPressedIn(false);
     }
     return (

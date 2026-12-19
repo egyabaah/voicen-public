@@ -9,7 +9,6 @@ import { AnimatedPressable } from "../animated/AnimatedPressable";
 import { SlideInRight } from "react-native-reanimated";
 import { useTranslation } from "react-i18next";
 
-
 type TSearchBarProps = {
     onFocus?: ()=>{},
     onBlur?: ()=>{},
@@ -38,24 +37,17 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
         }).start()
     }
 
-    // useEffect(()=>{
-    //     if (props.shouldAnimate){
-    //         animateSearchToScreen(0)
-    //     }
-    // }, [])
     const [searchTerm, setSearchTerm] = useState("")
     return (
         <AnimatedPressable 
             onPress={focusOnTextInput} 
             style={[
                 styles.mainView, 
-                // {transform: [{translateX: translateXAnim}]}
             ]}
             entering={props.shouldAnimate ? SlideInRight : undefined}
         >
             <View style={styles.searchIconView}>
                 <MaterialCommunityIcon name="magnify" iconColor={colors.normalIcon}/>
-                {/* <Text style={{color: "#777777"}}>Enter Text here</Text> */}
                 <TextInput
                     ref={textInputRef}
                     onFocus={props.onFocus}
@@ -65,12 +57,10 @@ export default function SearchBar(props: TSearchBarProps): React.JSX.Element {
                     value={searchTerm}
                     onChangeText={text => {
                         setSearchTerm(text);
-                        // setShowSuggestions(text.length > 0);
                     }}
                     enterKeyHint="search"
                 />
             </View>
-            {/* <Text>Enter Text here</Text> */}
 
         </AnimatedPressable>
     )

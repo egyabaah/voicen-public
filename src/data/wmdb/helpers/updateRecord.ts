@@ -2,8 +2,6 @@ import { database } from "../database";
 import { TableNames } from "../enums/TableNames";
 import { Model } from "@nozbe/watermelondb";
 
-
-
 /**
  * Update a record in a specific table.
  * 
@@ -30,7 +28,6 @@ export async function updateTableRecord<T extends Model>(
             });
         })
 
-        // console.log(`Record ${recordId} in table ${tableName} updated successfully`);
     } catch (error) {
         console.error(`Failed to update record ${recordId} in table ${tableName}:`, error);
     }

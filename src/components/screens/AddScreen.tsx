@@ -12,21 +12,18 @@ import { useModal } from "../contexts/ModalContext";
 import AddWebPageDialog from "../modals/AddWebPageDialog";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 
-
 export default function AddScreen() : React.JSX.Element{
   const styles = useThemedStyles(makeStyles);
   const { filePath } = useLocalSearchParams(); // Get filePath param
 
   const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
 
-  // console.log("File Path:", filePath); // Debugging
   const { t } = useTranslation();
   const { enqueueFileUpload } = useSync();
 
   const [addWebPageModalVisible, setAddWebPageModalVisible] = useState(false);
 
   function changeAddWebPageModalVisible(value: boolean) {
-      // console.log("NOTE MODAL PRESSED")
       setAddWebPageModalVisible(value);
   }
   async function openUrl(url: string) {
@@ -44,24 +41,19 @@ export default function AddScreen() : React.JSX.Element{
     hideLoading();
   }
   function onFilePicked(){
-    // setLoadingModalVisible(true);
     showLoadingModal();
   }
     const handlePickFile = async (path?: string) => {
         try {
           if (Platform.OS === "android"){
-            // setLoadingModalVisible(true);
             showLoadingModal();
           }
           const result = await FileService.pickAndMoveDocument(path, onFilePicked);
           if (result) {
-            // console.log('File successfully picked and moved:', result);
-            // console.log(result.path)
             // Add document to book library
             const book = await createDefaultBook(result)
 
             if (book) {
-              // console.log("enqueeFileUp", enqueueFileUpload)
               await enqueueFileUpload(book.id);
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
               hideLoadingModal();
@@ -69,12 +61,11 @@ export default function AddScreen() : React.JSX.Element{
             } else {
               throw new Error("Failed to create book")
             }
-            // Alert.alert('File Picked', `File saved at: ${result.path}`);
           }
           hideLoadingModal();
           
         } catch (error) {
-          console.log('Error picking file:', error);
+          console.error('Error picking file:', error);
           hideLoadingModal();
           showAlert({
             title: t("general.error_text"), 

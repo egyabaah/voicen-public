@@ -87,7 +87,6 @@ const initI18n = async (): Promise<typeof i18n> => {
                     },
                 });
 
-            console.log("i18n initialized successfully with language:", savedLanguage);
             return i18n;
         } catch (error) {
             console.error("Failed to initialize i18n:", error);
@@ -109,7 +108,7 @@ const initI18n = async (): Promise<typeof i18n> => {
                                 useSuspense: false,
                             },
                         });
-                    console.log("i18n initialized with fallback English");
+                    console.error("i18n initialized with fallback English");
                 } catch (fallbackError) {
                     console.error("Failed to initialize i18n even with fallback:", fallbackError);
                 }
@@ -129,4 +128,3 @@ initI18n().catch((error) => {
 
 export { initI18n };
 export default i18n;
-

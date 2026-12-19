@@ -20,22 +20,15 @@ import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
-
 export default function LanguageCardView(props: TLanguageCardViewProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        // console.log("Pressed In");
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
-        // console.log("Pressed Out");
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
 
     const cursor = useRef(0);
@@ -43,12 +36,10 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice = useMemo(() => {
-        // console.log("Stored Voice", storedVoice)
         return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
 
     const [isExpanded, setIsExpanded] = useState(false);
-    // const dataLength = useRef(props.data.length)
     // Define SvgFlag as a component
     const MemoizedFlagSvg = useMemo(() => {
         return (
@@ -70,12 +61,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         await playbackService.stop();
         await playbackService.setVoice(voiceInfo.id);
         await playbackService.play();
-        // if (voiceInfo.offline) {
-        //     await playbackService.stop();
-        //     await playbackService.setEngine("tts");
-        //     await playbackService.setVoice(voiceInfo.id);
-        //     await playbackService.play();
-        // }
 
     }, [props.cc, props.title, props]);
     
@@ -105,10 +90,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                 nestedScrollEnabled
                 extraData={selectedVoice}
                 recycleItems
-                // renderScrollComponent={ScrollView}
-                // estimatedItemSize={50}
-                // nestedScrollEnabled
-                // renderScrollComponent={ScrollView}
 
             />
         )
@@ -118,10 +99,8 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
         setIsExpanded(false);
     }, [props.filter])
 
-
      // Optimize Pressable with useCallback
     const toggleExpand = useCallback(() => {
-        // console.log("TOGGLER PRESSED")
         setIsExpanded((prevState) => !prevState);
     }, []);
 
@@ -130,7 +109,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     .maxDuration(500)
     .runOnJS(true)
     .onStart(() => {
-        // console.log("Tapped
         toggleExpand();
         
     })
@@ -151,7 +129,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
                         minHeight: isExpanded ? props.data.length * 70 : 70
                     }
                 ]}
-                // onPress={toggleExpand}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{
@@ -202,7 +179,6 @@ const makeStyles = (colors: TColorObject) => StyleSheet.create({
         backgroundColor: colors.cardBackground,
         overflow: "hidden",
         justifyContent: "center",
-
 
     },
     pressable: {

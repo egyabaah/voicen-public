@@ -22,7 +22,6 @@ export default function InputTextScreen(): React.JSX.Element {
 
     const { showLoading, hideLoading, showAlert, hideAlert } = useModal();
 
-
     const { t } = useTranslation();
     const { height } = useWindowDimensions();
     const [isKeyboardVisible, setKeyboardVisible] = useState(false);
@@ -31,7 +30,6 @@ export default function InputTextScreen(): React.JSX.Element {
     const { enqueueFileUpload } = useSync();
 
     function changeModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED")
         setAddTitleModalVisible(value)
     }
 
@@ -44,7 +42,6 @@ export default function InputTextScreen(): React.JSX.Element {
     function hideLoadingModal() {
         hideLoading();
     }
-
 
     async function handleTextChange(newText: string) {
         setText(newText.replace(/￼/g, "\n\n"));
@@ -69,17 +66,14 @@ export default function InputTextScreen(): React.JSX.Element {
             const book = await createDefaultBook(result);
 
             if (book) {
-                // console.log("enqueeFileUp", enqueueFileUpload)
                 await enqueueFileUpload(book.id);
                 router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
-                // hideLoadingModal();
                 return;
             } else {
                 throw new Error("Failed to create book");
             }
         } catch (error) {
-            // console.log("err");
-            console.log('Error picking file:', error);
+            console.error('Error picking file:', error);
             hideLoadingModal();
             showAlert({
                 title: t("general.error_text"), 
@@ -89,20 +83,17 @@ export default function InputTextScreen(): React.JSX.Element {
         }
     }
     
-
     useEffect(() => {
         const keyboardDidShowListener = Keyboard.addListener(
             'keyboardDidShow',
             () => {
                 setKeyboardVisible(true);
-                // console.log('Keyboard is shown');
             }
         );
         const keyboardDidHideListener = Keyboard.addListener(
             'keyboardDidHide',
             () => {
                 setKeyboardVisible(false);
-                // console.log('Keyboard is hidden');
             }
         );
 

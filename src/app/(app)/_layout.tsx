@@ -23,7 +23,6 @@ export default function AppLayout() {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const session = useSelector((state: RootState) => state.auth.session);
-    // const { t } = useTranslation();
 
     if (!session) {
         // On web, static rendering will stop here as the user is not authenticated
@@ -31,16 +30,13 @@ export default function AppLayout() {
         return <Redirect href={Routes.AUTH} />;
     }
 
-
     const NavigateToHomeBackButton = () => {
         return <HeaderBackButton 
                 onPress={()=>{
-                        // router.replace(Routes.HOME);
                         router.dismissTo(Routes.HOME);
                 }}
                 tintColor={colors.normalIcon} />
     }
-
 
     // This layout can be deferred because it's not the root layout.
     return (
@@ -121,7 +117,6 @@ export default function AppLayout() {
                                             // color: Colors.light.primaryColor,
                                         },
                                         
-                                        // header: (props)=>{return <StackHeader {...props} shouldShowSearchMenu={false} shouldShowSearchIcon={true} title={t("library.screen_title")}/>}
                                     }}
                                 />
                             </Stack>

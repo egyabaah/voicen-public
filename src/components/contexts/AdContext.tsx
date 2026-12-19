@@ -1,6 +1,5 @@
 import React, { useEffect, useState, useRef, createContext, useContext } from 'react';
 import mobileAds, { AdsConsent, AdsConsentInfo, InterstitialAd, AdEventType, TestIds, RewardedAd, RewardedAdEventType } from 'react-native-google-mobile-ads';
-// import { useTrackingPermissions, PermissionStatus } from 'expo-tracking-transparency';
 import useIsUserInEU from '../utils/checkIfUserInEU';
 import { AdmobIds } from '../others/admobIds';
 import delay from '../utils/delay';
@@ -24,20 +23,12 @@ const AdContext = createContext({
 
 export const useAd = () => useContext(AdContext);
 
-
-
 const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const [mobileAdsReady, setMobileAdsReady] = useState(false);
     const [isMobileAdsStartCalled, setMobileAdsStartCalled] = useState<boolean>(false);
-    // const [permission, requestPermission] = useTrackingPermissions();
     const isInterstitialAdShowing = useRef(false);
     const isEUUser = useIsUserInEU();
     const { isPremium: premium, isNew, isStandard } = useUser();
-    // const isPremium = !shouldShowAds;
-    // const isPremium = false;
-
-    // console.log(isPremium)
-
 
     // Ad states
     const [interstitialAd, setInterstitialAd] = useState<InterstitialAd | null>(null);
@@ -48,9 +39,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const isConnected = useNetInfo().isConnected;
 
     const disableTrackingAndClearData = async (): Promise<void> => {
-        //     // Disable ad-related logic and clear data if user is premium
-        //     await mobileAds().disableSDK();
-            // console.log('Ads and tracking disabled for premium user.');
         setMobileAdsReady(false);
     };
 
@@ -58,10 +46,8 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const startGoogleMobileAdsSDK = async (): Promise<void> => {
         if (isMobileAdsStartCalled || !isStandard) return;
 
-        
         setMobileAdsStartCalled(true);
 
-        
         await mobileAds().setRequestConfiguration({
             // // Update all future requests suitable for parental guidance
             // maxAdContentRating: MaxAdContentRating.PG,
@@ -81,35 +67,8 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         })
 
         await mobileAds().initialize();
-        // const {
-        //     storeAndAccessInformationOnDevice,
-        //     selectBasicAds,
-        //     createAPersonalisedAdsProfile,
-        //     selectPersonalisedAds,
-        //     measureAdPerformance,
-        //     applyMarketResearchToGenerateAudienceInsights,
-        //     developAndImproveProducts,
-        // } = await AdsConsent.getUserChoices();
-        // const {status} = await requestPermission();
         
-        // // Check if all required permissions for personalized ads are granted
-        // const isPersonalizedAdsAllowed = 
-        // storeAndAccessInformationOnDevice &&
-        // selectBasicAds &&
-        // createAPersonalisedAdsProfile &&
-        // selectPersonalisedAds &&
-        // measureAdPerformance &&
-        // applyMarketResearchToGenerateAudienceInsights &&
-        // developAndImproveProducts &&
-        // status === PermissionStatus.GRANTED ;
-
-        // const isPersonalizedAdsAllowed = status === PermissionStatus.GRANTED ;
-        
-        // AdMob requires `requestNonPersonalizedAdsOnly`, so we negate `isPersonalizedAdsAllowed`
-        // const requestNonPersonalizedAdsOnly = !isPersonalizedAdsAllowed;
-
         setMobileAdsReady(true);
-
 
         // Initialize Interstitial Ad
         const interstitial = InterstitialAd.createForAdRequest(INTERSTITIAL_AD_UNIT, {
@@ -124,7 +83,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         });
         interstitial.addAdEventListener(AdEventType.OPENED, () => {
             isInterstitialAdShowing.current = true;
-            // console.log("AD OPENED")
         });
 
         interstitial.load();
@@ -137,16 +95,13 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => setIsRewardedLoaded(true));
         rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) => {
-            // console.log("User earned reward:", reward);
         });
         rewarded.addAdEventListener(AdEventType.CLOSED, () => {
             setIsRewardedLoaded(false);
             rewarded.load(); // Reload for next use
         });
 
-        // rewarded.load();
         setRewardedAd(rewarded);
-        // setAdLoaded(true);
     };
 
     const handleConsent = async (): Promise<void> => {
@@ -155,48 +110,25 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             return;
         }
 
-        // Request transparency tracking
-        // if (permission?.status === PermissionStatus.UNDETERMINED) {
-        //     const {status} = await requestPermission();
-        //     if (status === PermissionStatus.GRANTED){
-
-        //     }
-        // }
         try {
             await AdsConsent.requestInfoUpdate();
 
             const adsConsentInfo: AdsConsentInfo = await AdsConsent.loadAndShowConsentFormIfRequired();
 
-            // Request transparency tracking
-            // if (permission?.status === PermissionStatus.UNDETERMINED) {
-            // const {status} = await requestPermission();
-                // if (status === PermissionStatus.GRANTED){
-
-                // }
-            // }
-
             if (adsConsentInfo.canRequestAds) {
                 await startGoogleMobileAdsSDK();
                 //Delete from mmkv
             } else {
-                // console.log('User denied consent for ads.');
                 //TODO: Display dialog that user needs premium to use app
                 // Store in mmkv
             }
         } catch (error) {
-            // console.error('Error handling ads consent:', error);
             console.error('Ehalac:', error);
         }
-
-        // if (!AdsConsent.lo) {
-        //     startGoogleMobileAdsSDK();
-        //     return;
-        // }
 
     };
 
     useEffect(() => {
-        // console.log("IT'S NOT PREMIUM", premium);
         if (isStandard) {
             handleConsent();
         } else {
@@ -206,14 +138,11 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
     useEffect(()=>{
         if (!mobileAdsReady && isStandard ){
-            // console.log("IT'S NOT PREMIUM");
             handleConsent();
         } else if (!isInterstitialLoaded){
             interstitialAd?.load();
         }
     }, [isConnected])
-
-
 
     const retryShowAd = async (adUnit: MobileAd, maxRetries: number = 3): Promise<void> => {
         let attempt = 0;
@@ -223,20 +152,14 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             try {
                 await delay(delayTime); // Wait before showing
     
-                // console.log(`Attempt ${attempt + 1}: Trying to show ad...`);
                 await adUnit.show();
-                // isInterstitialAdShowing.current = true;
-                // console.log("Ad shown successfully!");
                 return; // Exit function if the ad is shown successfully
             } catch (error) {
-                // console.warn(`Attempt ${attempt + 1} failed:`, error);
                 attempt++;
     
                 if (attempt < maxRetries) {
                     delayTime *= 3; // Exponential backoff (500ms → 1000ms → 2000ms)
-                    // await delay(delayTime);
                 } else {
-                    // console.error("Max retries reached. Failed to show ad.");
                 }
             }
         }
@@ -252,9 +175,7 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                 }
                 if (isInterstitialLoaded && interstitialAd) {
                     await interstitialAd.show();
-                    // isInterstitialAdShowing.current = true;
                 } else {
-                    // console.log("Interstitial ad not loaded yet.");
                     if (interstitialAd){
                         interstitialAd.load();
                         await retryShowAd(interstitialAd);
@@ -263,11 +184,9 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             } catch (error) {
 
             } finally {
-                // console.log(isInterstitialAdShowing.current);
                 do {
                     await delay(1000);
                 } while (isInterstitialAdShowing.current);
-                // console.log(isInterstitialAdShowing.current);
                 resolve();
             }
         });
@@ -277,18 +196,12 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const showRewardedAd = async (onReward?: () => void) => {
         try {
 
-            // if (!isStandard) {
-            //     resolve()
-            //     return;
-            // }
-
             if (isRewardedLoaded && rewardedAd) {
                 await rewardedAd.show();
                 rewardedAd.addAdEventListener(RewardedAdEventType.EARNED_REWARD, () => {
                     onReward?.();
                 });
             } else {
-                // console.log("Rewarded ad not loaded yet.");
                 if (rewardedAd) {
                     rewardedAd.load
                     retryShowAd(rewardedAd);

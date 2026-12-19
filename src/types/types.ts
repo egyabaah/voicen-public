@@ -1,7 +1,6 @@
 import { ColorValue } from "react-native";
 
 export type TLanguageObject = {
-    // code: string; 
     language_name: string; 
     country_code: string; 
     language_local_name: string; 
@@ -40,7 +39,6 @@ export type TTTSVoiceModel = {
 export type TTSVoices = {
     [languageCode: string]: TVoiceObject[];
 };
-
 
 export type TPlatformSpecificVoices = {
     android: TTSVoices;
@@ -138,13 +136,6 @@ export type TTTSError = {
     errorDisplayKey: string;
 }
 
-// export type CustomPlayBackState = {
-//     state: "playing" | "paused" | "buffering"
-// }
-
 // export type TLanguageVoicesObject = {
 
 // }
-
-// export type FinalVoiceObject = TTTSVoiceModel | TVoiceObject;
-

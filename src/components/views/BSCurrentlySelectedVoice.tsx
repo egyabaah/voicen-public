@@ -19,7 +19,6 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
     // Use MMKV to store the selected voice as a string
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
-    // const selectedVoice: TCurrentlySelectedVoiceObject | null = storedVoice ? JSON.parse(storedVoice) : null;
     
     const selectedVoice = useMemo(() => {
         return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
@@ -30,7 +29,6 @@ export default function BSCurrentlySelectedVoice() : React.JSX.Element {
                 <View style={styles.currentlyPlayingVoice}>
                     <View style={{flexDirection: 'row'}}>
                         <PressableIcon 
-                            // pressableStyle={styles.playPressable}
                             iconName="play-circle"
                             iconColor={colors.primaryColor}
                             iconSize={30}

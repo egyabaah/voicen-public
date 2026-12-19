@@ -10,26 +10,19 @@ import { Margins } from "../ui/styles/styles";
 import MaterialIcon from "../icons/DefMaterialIcon";
 import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
-
 
 export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     function handlePress(){
-        // router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
-        console.log("Pressed")
     }
     
     return (
@@ -41,8 +34,6 @@ export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Elem
         >
             <Pressable 
                 style={[styles.pressable,  
-                    // {transform: [{translateX: translateXAnim}]}
-                    // {marginHorizontal: 5, borderRadius: props.borderCorners? 12 : 0}
                 ]} 
                 onPressIn={handlePressIn} 
                 onPressOut={handlePressOut}
@@ -52,10 +43,6 @@ export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Elem
                 }}
             >
                 <View style={styles.listItemView}>
-                    {/* <MemoizedFileIcon 
-                        iconName={props.iconName || "account"} 
-                        iconType={props.iconType || "FA6"}
-                    /> */}
                     <View style={styles.imageView}>
                         {props.iconType === "MaterialIcons" ?
                             <MaterialIcon name={props.iconName} size={25} style={styles.documentIcon} iconColor={props.color ?? colors.iconInactiveTint}/>

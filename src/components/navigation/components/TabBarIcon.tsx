@@ -17,7 +17,6 @@ export default function TabBarIcon (props: TTabIconProps){
                 <MaterialCommunityIcon 
                     name={props.focused ? props.activeName : props.inactiveName || props.activeName} 
                     iconColor={props.focused? colors.primaryColor : colors.inactiveTabLabel}
-                    // style={props.focused? styles.iconFocused : null}
                     size={24}
                 />
             </View>

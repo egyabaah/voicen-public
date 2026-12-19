@@ -19,7 +19,6 @@ export default function MainHeader(props: TMainHeaderProps) : React.JSX.Element 
             <View style={styles.contentView}>
 
                 {shouldShowSearchMenu ? <SearchBar shouldAnimate={!props.shouldShowSearchMenu}/> : <HeaderTitle title={props.title}/>}
-                {/* <SearchView onSelectResult={(result)=>{console.log(result)}}/> */}
                 <MainHeaderRight shouldShowSearchMenu={shouldShowSearchMenu} shouldShowSearchIcon={props.shouldShowSearchIcon} onPressSearchIcon={onPressSearchIcon}/>
             </View>
         </View>

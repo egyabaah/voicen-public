@@ -12,7 +12,6 @@ import { VoicePreferenceFieldTypes } from "../types/types";
 class VoicePreferenceService {
     // Create new voice preference
     static async createVoicePreference(fields: VoicePreferenceFieldTypes) {
-        // return await createTableRecord<VoicePreference>(TableNames.VOICE_PREFERENCE, fields);
         try {
             const id = langToLoc[fields.language].rawId;
             const currentRecord = await this.getVoicePreferenceById(id);
@@ -46,7 +45,6 @@ class VoicePreferenceService {
         try {
             return await getRecordById<VoicePreference>(TableNames.VOICE_PREFERENCE, preferenceId);
         } catch (error) {
-            // console.log(`Voice preference with ID ${preferenceId} not found.`);
             return null;
         }
     }
@@ -65,7 +63,6 @@ class VoicePreferenceService {
         try {
             await deleteTableRecord<VoicePreference>(TableNames.VOICE_PREFERENCE, preferenceId);
         } catch (error) {
-            // console.log(`Failed to delete voice preference with ID ${preferenceId}`);
         }
     }
 

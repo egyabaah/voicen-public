@@ -13,7 +13,6 @@ import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
 export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
@@ -22,19 +21,15 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     const [isPressedIn, setIsPressedIn] = useState(false);
     
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
 
     async function handlePress(){
 
-        // console.log("Here is pressed")
         if (isStandard && props.voiceInfo.premium) {
             await presentPaywall();
             // Check premium status again if for example user subscribed
@@ -51,7 +46,6 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
     .maxDuration(500)
     .runOnJS(true)
     .onStart(() => {
-        // console.log("Tapped
         handlePress();
         
     })
@@ -62,14 +56,12 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
         style={[
             styles.outerContainer,  
             {
-                // transform: [{translateX: translateXAnim}]
             },
             pressableAnimatedStyle
         ]} 
         >
             <Pressable
                 style={styles.pressable}
-                // onPress={handlePress}
                 onPressIn={handlePressIn}
                 onPressOut={handlePressOut}
                 android_ripple={{

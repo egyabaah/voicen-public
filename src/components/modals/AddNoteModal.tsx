@@ -17,14 +17,12 @@ import { useTranslation } from "react-i18next";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BaseDialogModal from "./BaseDialogModal";
 
-
 export default function AddNoteModal({visible, changeVisibility, note, onDismissModal}: TAddNoteModalProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const GeneralStyles = useGeneralStyles();
     const { colors } = useTheme();
     const {t} = useTranslation();
 
-    // const [modalVisible, setModalVisible] = useState(true);
     const [title, setTitle] = useState<string>(note?.title || "");
     const [description, setDescription] = useState<string>(note?.currentText || note?.initialText || "");
     const [selectedColor, setSelectedColor] = useState<ColorValue>(note?.color! || "")
@@ -103,11 +101,9 @@ export default function AddNoteModal({visible, changeVisibility, note, onDismiss
                     <View style={styles.buttonsView}>
                         <TextButton 
                             labelText={t("modal.dismiss_text")} 
-                            // onPress={navigateToResetPassword}
                             onPress={dismissModal}
                             marginTop={0}
                             marginRight={"auto"}
-                            // alignSelf="flex-end"
                             marginBottom={0}
                             textColor={colors.primaryColor}
                         />

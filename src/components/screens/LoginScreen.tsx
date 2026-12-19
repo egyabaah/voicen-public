@@ -30,7 +30,6 @@ export default function LoginScreen () : React.JSX.Element {
     const confirmPasswordTextInputRef = useRef<TextInput>(null);
     const [isLoading, setIsLoading] = useState(false);
 
-
     const validateInputs = (): string | null => {
         if (!email.trim() || email.trim().length < 3) {
             return t("auth.email_required");
@@ -80,7 +79,6 @@ export default function LoginScreen () : React.JSX.Element {
                 password: password 
             });
 
-            // console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }
@@ -97,15 +95,6 @@ export default function LoginScreen () : React.JSX.Element {
         } finally {
             setIsLoading(false);
         }
-        // const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
-        // if (error) {
-        //     console.log(error.message);
-        //     return;
-        // } else {
-        //     // console.log(data.session);
-        // }
-        // dispatch(setAuthState({ user: data.user, session: data.session}));
-        // router.replace(Routes.HOME);
     }
 
     function navigateToSignupScreen(){
@@ -122,7 +111,6 @@ export default function LoginScreen () : React.JSX.Element {
 
     async function getSession(){
         const {data, error} = await supabase.auth.getSession();
-        // console.log("DATA: ", data)
     }
 
     useEffect(()=>{
@@ -136,7 +124,6 @@ export default function LoginScreen () : React.JSX.Element {
                 styles.scrollContentContainer, {minHeight: scrollViewHeight}
             ]}
         >
-            {/* <Text></Text> */}
             <IntroText title={t("auth.login_intro_title")} subtitle={t("auth.login_intro_subtitle")} />
             <FormTextInput 
                 mainLabel={t("auth.email_label")} 
@@ -155,7 +142,6 @@ export default function LoginScreen () : React.JSX.Element {
                 inputValue={password}
                 setInputValue={setPassword}
                 enterKeyHint="done"
-                // onSubmitEditing={()=>moveFocusTo(AuthFieldNames.CONFIRM_PASSWORD)}
                 textInputRef={passwordTextInputRef}
                 nativeID="login_password"
             />
@@ -168,13 +154,6 @@ export default function LoginScreen () : React.JSX.Element {
                 marginBottom={0}
                 disabled={isLoading}
             />
-            {/* <PasswordTextInput
-                mainLabel="Confirm Password" 
-                supportingText="Required*" 
-                inputValue={confirmPassword}
-                setInputValue={setConfirmPassword}
-                textInputRef={confirmPasswordTextInputRef}
-            /> */}
             {isLoading && (
                     <ActivityIndicator color={colors.primaryColor} size={"large"}/>
                 )}

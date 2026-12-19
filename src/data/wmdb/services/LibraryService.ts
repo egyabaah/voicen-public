@@ -27,7 +27,7 @@ class LibraryService {
         try {
             return await getRecordById<Library>(TableNames.LIBRARY, libraryId);
         } catch (error) {
-            console.log(`Library with ID ${libraryId} not found.`);
+            console.error(`Library with ID ${libraryId} not found.`);
             return null;
         }
     }
@@ -58,7 +58,7 @@ class LibraryService {
                     // Finally, soft delete the library
                     await library.markAsDeleted(); // Soft delete for Library
                 } else {
-                    console.log(`Library with ID ${libraryId} not found.`);
+                    console.warn(`Library with ID ${libraryId} not found.`);
                 }
             });
         } catch (error) {
@@ -82,42 +82,11 @@ class LibraryService {
                 if (libraryBook.length > 0) {
                     // Perform a soft delete (mark as deleted)
                     await libraryBook[0].markAsDeleted();
-                    // console.log(`Successfully removed book ${bookId} from library ${libraryId}.`);
-                } else {
-                    // console.log(`No association found between book ${bookId} and library ${libraryId}.`);
                 }
             });
         } catch (error) {
-            // console.error(`Failed to remove book ${bookId} from library ${libraryId}`, error);
-            // throw error;
         }
     }
 }
 
 export default LibraryService;
-
-
-// Delete a library
-// static async deleteLibrary(libraryId: string) {
-//     try {
-//         // Find and soft delete related library_books
-//         const libraryBooks = await database.get(LibraryBook).query(
-//             Q.where('library_id', libraryId)
-//         ).fetch();
-
-//         await database.write(async () => {
-//             for (const libraryBook of libraryBooks) {
-//                 await libraryBook.markAsDeleted();  // Soft delete library_book
-//             }
-
-//             // Soft delete the library
-//             const library = await getLibraryById(libraryId);
-//             if (library) {
-//                 await library.markAsDeleted();
-//             }
-//         });
-//         await deleteTableRecord<Library>(TableNames.LIBRARY, libraryId); // Soft delete
-//     } catch (error) {
-//         console.log(`Failed to delete library with ID ${libraryId}`);
-//     }
-// }

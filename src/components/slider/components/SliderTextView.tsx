@@ -9,8 +9,6 @@ import { TSliderAnimatedTextViewProps } from "../../../types/props";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
-
 export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
@@ -29,9 +27,7 @@ export default function SliderAnimatedTextView(props: TSliderAnimatedTextViewPro
                     rippleColor={colors.cardBackground}
                     shouldUseRNGestureHandler={true}
                     
-                    // materialCommunity={true}
                 />
-
 
                 <AnimatedTextInput
                     text={props.text}

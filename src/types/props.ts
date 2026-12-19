@@ -180,24 +180,11 @@ export type TAuthStackParamList = {
     ResetPassword: undefined;
 };
 
-// export type TOnboardingProps = StackScreenProps<TAuthStackParamList, "Onboarding">
-// export type TSignUpProps = StackScreenProps<TAuthStackParamList, "Signup">
-// export type TLoginProps = StackScreenProps<TAuthStackParamList, "Login">
-// export type TResetPasswordProps = StackScreenProps<TAuthStackParamList, "ResetPassword">
-
 export type TAuthenticatedStackParamList = {
     MainBottomTabNavigator: undefined;
     PDFViewerScreen: undefined;
     TextScreen: undefined;
-    // Onboarding: undefined;
-    // Signup: undefined;
-    // Login: undefined;
 };
-
-// export type TMainBottomTabNavigatorProps = StackScreenProps<TAuthenticatedStackParamList, "MainBottomTabNavigator">
-// export type TPDFViewerScreenProps = StackScreenProps<TAuthenticatedStackParamList, "PDFViewerScreen">
-// export type TTextScreenProps = StackScreenProps<TAuthenticatedStackParamList, "TextScreen">
-
 
 export type TRootBottomTabParamList = {
     Home: undefined;
@@ -366,8 +353,6 @@ export type TBaseBottomSheetProps = {
     children?: ReactNode,
     shouldUseScrollView?: boolean,
     style?: StyleProp<ViewStyle>,
-    // sheetRef: React.RefObject<TrueSheet>,
-    // sheetRef: React.RefObject<OBottomSheetModal>,
     stickyHeaderIndices?: number[],
     snapPoints?: (string | number)[],
 
@@ -378,7 +363,6 @@ export type TBaseTrueBottomSheetProps = {
     shouldUseScrollView?: boolean,
     style?: StyleProp<ViewStyle>,
     sheetRef: React.RefObject<TrueSheet>,
-    // sheetRef: React.RefObject<BottomSheetModal>,
     stickyHeaderIndices?: number[],
     snapPoints?: SheetSize[],
     backgroundColor?: ColorValue,
@@ -429,7 +413,6 @@ export type TDocumentViewerProps = TBaseDocumentViewerProps & {
 }
 
 export type TDefBottomSheetProps = {
-    // sheetRef: React.RefObject<BottomSheetModal>
 }
 
 export type TSliderProps = {
@@ -520,9 +503,6 @@ export type TAlertDialogProps = TDefaultModalProps & {
     onConfirm?: () => void;
     onCancel?: () => void;
 };
-// export type TBaseDialogModalProps = TDefaultModalProps & {
-//     height?: number
-// }
 
 export type TAddNoteModalProps = TDefaultModalProps & {
     note?: Note,

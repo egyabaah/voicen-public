@@ -20,21 +20,16 @@ export async function presentPaywall(): Promise<boolean> {
         default:
             return false;
     }
-    // return false;
 }
 
 export async function presentPaywallIfNeeded() {
     try {
-        // const entitlements = await Purchases.getOfferings();
-        // console.log(entitlements);
 
         // Present paywall for current offering:
         const paywallResult: PAYWALL_RESULT = await RevenueCatUI.presentPaywallIfNeeded({
             requiredEntitlementIdentifier: "Premium"
         });
         await Purchases.getCustomerInfo();
-    
-        // console.log(paywallResult)
     
         switch (paywallResult) {
             case PAYWALL_RESULT.NOT_PRESENTED:
@@ -54,6 +49,6 @@ export async function presentPaywallIfNeeded() {
         //     requiredEntitlementIdentifier: "pro"
         // });
     } catch (e) {
-        console.log(JSON.stringify(e))
+        console.error(JSON.stringify(e))
     }
 }

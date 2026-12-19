@@ -4,8 +4,6 @@ import { forceSignOut, supabase } from '@/src/services/supabase/supabase';
 import { User, Session } from '@supabase/supabase-js';
 import { database } from '@/src/data/wmdb/database';
 import { FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, PDF_VERSION, IS_STORAGE_INITIALIZED_STORAGE_KEY, PDF_VIEWER_VERSION_STORAGE_KEY } from '@/src/components/others/constants';
-// import storage from '@/src/data/rnmmkv/storage';
-// import { useMMKVObject } from 'react-native-mmkv';
 import { hasUnsyncedChanges } from '@nozbe/watermelondb/sync';
 import { Alert } from 'react-native';
 import { isSyncInProgress } from '@/src/data/wmdb/sync';
@@ -30,8 +28,6 @@ const initialState: AuthProps & { isResettingDatabase: boolean } = {
   isLoading: false,
   isResettingDatabase: false,
 }
-
-
 
 // Async thunk for signing in
 export const signIn = createAsyncThunk('auth/signIn', async (credentials: { email: string, password: string }) => {
@@ -61,13 +57,9 @@ export const signOut = createAsyncThunk(
             // 1. First check all conditions
             const idsToBeUploaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY) ?? '[]');
             // Downloads are not needed here
-            // const idsToBeDownloaded: TDownloadQueueItem[] = JSON.parse(storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY) ?? '[]');
 
             const dbUnsynced = await hasUnsyncedChanges({ database });
-            // const hasDownloads = (idsToBeDownloaded?.length > 0) || (idsToBeUploaded?.length > 0);
             const hasUploads = idsToBeUploaded?.length > 0;
-            // console.log("SKIP SYNC: ", skipSync);
-            // console.log(idsToBeUploaded)
 
             if (!skipSync) {
               // 2. Check sync status
@@ -117,19 +109,17 @@ export const signOut = createAsyncThunk(
 
             // 8. Redirect to login screen
             router.dismissTo({pathname: "/auth", params: {shouldReload: "true"}});
-            // location.reload();
 
             try {
               // 6. Reset database first (while we still have auth)
               dispatch(setIsResettingDatabase(true));
               await database.write(async () => {
-                  // console.log("Resetting database...");
                   await database.unsafeResetDatabase();
               });
               dispatch(setIsResettingDatabase(false));
             } catch (error) {
               dispatch(setIsResettingDatabase(false));
-              console.log("SO002:", error);
+              console.error("SO002:", error);
               throw error;
             }
 
@@ -145,9 +135,6 @@ export const signOut = createAsyncThunk(
             }
             dispatch(resetPlayerState());
 
-            // storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, '')
-            // storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, '')
-            
             return true;
         } catch (error: any) {
             // If anything fails, try to restore to a known good state
@@ -190,15 +177,12 @@ const authSlice = createSlice({
         state.session = null;
       })
       .addCase(signOut.pending, (state) => {
-        // state.isLoading = true;
       })
       .addCase(signOut.fulfilled, (state) => {
         state.user = null;
         state.session = null;
-        // state.isLoading = false;
       })
       .addCase(signOut.rejected, (state, action) => {
-        // state.isLoading = false;
         // Handle rejected state if needed
       });
   },

@@ -15,7 +15,6 @@ import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function DownloadProgressItemCard(props : TDownloadProgressItemCardProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
@@ -27,27 +26,15 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
     
     if (!book) {
         return (
-            // <View style={[styles.listItemPressable]}>
-            //     <View style={styles.listItemView}>
-            //         {/* Show error state */}
-            //         <Text>Loading...</Text>
-            //     </View>
-            // </View>
             <></>
         )
     } 
 
-    
     return (
         <View 
             style={[
                 styles.listItemPressable, 
-                // {transform: translateXYAnim.getTranslateTransform()}
             ]} 
-            // onPressIn={handlePressIn} 
-            // onPressOut={handlePressOut}
-            // onPress={props.onPress}
-            // entering={SlideInRight}
         >
             <View style={styles.listItemView}>
                 <View style={styles.imageView}>
@@ -62,7 +49,6 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
                     </ImageBackground>
                 </View> 
                     
-                {/* <View style={styles.imageView}></View> */}
                 <View style={styles.textView}>
                     <Text style={[GeneralStyles.titleText, ]} numberOfLines={1}>{book.title}</Text>
                     {props.type && (<Text style={[GeneralStyles.subtitleText, styles.subtitle]} numberOfLines={1}>{props.isActive? (props.type=== "download"? t("download.progress_bs_downloading_text") : t("download.progress_bs_uploading_text")) : `${t("download.progress_bs_waiting_prefix_text")} ${props.type === "download"? t("download.progress_bs_waiting_download_text") : t("download.progress_bs_waiting_upload_text")}...` }</Text>)}
@@ -77,7 +63,6 @@ export default function DownloadProgressItemCard(props : TDownloadProgressItemCa
                     />
                 </View>
 
-                
             </View>
         </View>
     )

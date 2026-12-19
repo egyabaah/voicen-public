@@ -11,30 +11,20 @@ import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useIsFocused } from "@react-navigation/native";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
 
 export default function SingleItemCard(props : TAddOptionItemCardProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     const isFocused = useIsFocused();
     const [animationKey, setAnimationKey] = useState(0);
 
-    // Retrigger entering animation only when screen becomes focused.
-    // useEffect(() => {
-    //     if (isFocused) {
-    //         setAnimationKey(prev => prev + 1);
-    //     }
-    // }, [isFocused]);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     return (
         <Animated.View
@@ -49,7 +39,6 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
             <Pressable 
                 style={[
                     styles.pressable, 
-                    // {transform: translateXYAnim.getTranslateTransform()}
                 ]} 
                 onPressIn={handlePressIn} 
                 onPressOut={handlePressOut}
@@ -62,23 +51,19 @@ export default function SingleItemCard(props : TAddOptionItemCardProps): React.J
                     {props.noImageBackground ? 
                         <View style={styles.imageView}>
                             <View style={styles.iconView}>
-                                {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
                                 <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </View> 
                         :
                         <ImageBackground contentFit="fill" source={require("../../assets/images/pdf_background.png")} style={styles.imageView} imageStyle={styles.image}>
                             <View style={styles.iconView}>
-                                {/* <FA6Icon name={props.iconName??="file-pdf"} size={30} style={styles.documentIcon} iconColor={Colors.light.primaryColor}/> */}
                                 <MaterialCommunityIcon name={props.iconName??="text-box-outline"} size={30} style={styles.documentIcon} iconColor={colors.primaryColor}/>
                             </View>
                         </ImageBackground>
                     }
-                    {/* <View style={styles.imageView}></View> */}
                     <View style={styles.textView}>
                         <Text style={[GeneralStyles.titleText, ]}>{props.title}</Text>
                         {props.subtitle ? <Text style={[GeneralStyles.subtitleText, styles.subtitle]}>{props.subtitle}</Text> : null}
-
 
                     </View>
                     

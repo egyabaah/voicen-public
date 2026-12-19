@@ -23,7 +23,6 @@ export default function HorizontalSlider(props: HorizontalSliderProps): React.JS
     })
     .onUpdate((event) => {
       translateX.value = clamp(event.translationX + offsetX.value, 0, sliderLength);
-      // if (onValueChange) onValueChange(translateX.value);
     })
     .onEnd(() => {
       isSliding.value = false;
@@ -34,7 +33,6 @@ export default function HorizontalSlider(props: HorizontalSliderProps): React.JS
     .maxDelay(500)
     .maxDistance(10)
     .onStart((event) => {
-        // console.log(event.y);
         translateX.value = event.x
     });
 

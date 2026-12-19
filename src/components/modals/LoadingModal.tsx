@@ -11,7 +11,6 @@ import { useTheme } from "@/src/contexts/ThemeContext";
 export default function LoadingModal({visible, changeVisibility, onDismissModal, disableClosePressable, loadingText}: TLoadingModalProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
-    // const [visible, setVisible] = useState<boolean>(true)
     function dismissModal(){
         onDismissModal?.();
         changeVisibility(false);
@@ -25,7 +24,6 @@ export default function LoadingModal({visible, changeVisibility, onDismissModal,
 
             <Modal
                 visible={visible}
-                // visible={false}
                 onRequestClose={onDismissModal ? dismissModal : undefined}
                 // default(fullscreen) prevents covered screens from running any code in the background
                 presentationStyle="overFullScreen"

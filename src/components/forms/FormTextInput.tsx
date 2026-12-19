@@ -8,7 +8,6 @@ import { LabelTextDirection } from "../../types/Enums";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
 export default function FormTextInput(props: TFormTextInputProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
@@ -19,7 +18,6 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
     const textInputRef = props.textInputRef;
     
     const [textInputFocused, setTextInputFocused] = useState(false);
-
 
     function moveLabelText(direction: string) {
         let value: number;
@@ -82,21 +80,7 @@ export default function FormTextInput(props: TFormTextInputProps): React.JSX.Ele
                         enterKeyHint={props.enterKeyHint}
                         onSubmitEditing={props.onSubmitEditing}
                         nativeID={props.nativeID}
-                        // secureTextEntry={true} // for passwords
-                        // enterKeyHint="enter    done     next    search    send"
                     />
-                    {/* <View style={styles.iconView}>
-
-                        <PressableIcon 
-                            iconName="eye" 
-                            // iconName="eye-off" 
-                            iconSize={25} 
-                            iconColor={Colors.light.subtitleText}
-                            materialCommunity={true} 
-                            pressableStyle={styles.iconPressable}
-                            // onP
-                        />
-                    </View> */}
                 </View>               
                 <Animated.Text style={[styles.labelText, 
                         {

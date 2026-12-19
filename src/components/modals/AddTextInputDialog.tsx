@@ -10,13 +10,11 @@ import { useTheme } from '@/src/contexts/ThemeContext';
 import { FontStyles } from "../ui/styles/styles";
 import BaseDialogModal from "./BaseDialogModal";
 
-
 export default function AddTextInputDialog({visible, changeVisibility, onDismissModal, onSave}: TAddTextInputDialogProps): React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const {t} = useTranslation();
     const { colors } = useTheme();
 
-    // const [modalVisible, setModalVisible] = useState(true);
     const [title, setTitle] = useState<string>("");
     function onTitleChange(value: string){
         setTitle(value)
@@ -36,13 +34,6 @@ export default function AddTextInputDialog({visible, changeVisibility, onDismiss
         }
         await onSave(title);
     }
-    // useEffect(() => {
-    //     if (note) {
-    //         setTitle(note.title)
-    //         setDescription(note.currentText || note.initialText);
-    //         setSelectedColor(note.color!)
-    //     }
-    // }, [note])
     return (
         <BaseDialogModal
             visible={visible}
@@ -50,9 +41,6 @@ export default function AddTextInputDialog({visible, changeVisibility, onDismiss
             dismissModalOnOutsidePress={true}
         >
             <Pressable style={styles.mainView}>
-                {/* <Text 
-                    style={[GeneralStyles.centerAlignedText, GeneralStyles.titleText]} 
-                >{t("modal.edit_note_label_text")}</Text> */}
                 <View style={styles.title}>
                     <Text style={styles.titleText}>{t("modal.title_label")}</Text>
                     <TextInput
@@ -69,11 +57,9 @@ export default function AddTextInputDialog({visible, changeVisibility, onDismiss
                 <View style={styles.buttonsView}>
                     <TextButton 
                         labelText={t("modal.dismiss_text")} 
-                        // onPress={navigateToResetPassword}
                         onPress={dismissModal}
                         marginTop={0}
                         marginRight={"auto"}
-                        // alignSelf="flex-end"
                         marginBottom={0}
                         textColor={colors.primaryColor}
                     />

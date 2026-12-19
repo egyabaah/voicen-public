@@ -24,16 +24,13 @@ export const generateEmptyAudio = async (durationInSeconds: number, outputPath: 
   try {
     const audioFilesDir = await FileService.getAudioFilesDir();
     const path = `${audioFilesDir}${outputPath}`;
-    // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
     const command = `-y -f lavfi -t ${durationInSeconds} -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 32k ${path}`;
     
     const session = await execFFmpeg(command);
     const result = await session.getReturnCode();
 
     // Check the return code for success
-    if (result.isValueSuccess()) {
-      console.log('Empty audio file created successfully:', outputPath);
-    } else {
+    if (!result.isValueSuccess()) {
       console.error('Error generating empty audio file:', result.getValue());
       throw new Error('FFmpeg execution failed');
     }
@@ -53,8 +50,6 @@ export const convertOggToCaf = async (iP: string): Promise<string> => {
     const audioFilesDir = await FileService.getAudioFilesDir();
     const inputPath = `${audioFilesDir}${iP}`;
     const outputPath = `${audioFilesDir}${iP.split('.')[0]}.caf`;
-    // const command = `ffmpeg -f lavfi -t 180 -i anullsrc=r=48000:cl=mono -c:a libopus -b:a 16k ${path}`;
-    // const command = `-y -i ${inputPath} -c:a copy -vbr off ${outputPath}`;
     const command = `-y -i ${inputPath} -c:a libopus -ar 48000 -ac 1 -b:a 32k -vbr off ${outputPath}`;
     
     const session = await execFFmpeg(command);
@@ -62,7 +57,6 @@ export const convertOggToCaf = async (iP: string): Promise<string> => {
 
     // Check the return code for success
     if (result.isValueSuccess()) {
-      console.log('Successfully converted .ogg to .caf:', inputPath, outputPath);
       await RNFS.unlink(inputPath);
       return outputPath
     } else {
@@ -84,15 +78,12 @@ export const convertOggToM4a = async (iP: string): Promise<string> => {
     const inputPath = `${audioFilesDir}${iP}`;
     const outputPath = `${audioFilesDir}${iP.split('.')[0]}.m4a`;
 
-    // Convert Opus (.ogg) to AAC (.m4a) for iOS compatibility
-    // const command = `-y -i ${inputPath} -ac 1 -ar 48000 -c:a aac -b:a 64k ${outputPath}`;
     const command = `-y -i ${inputPath} -c:a aac -b:a 64k -ac 1 -ar 4800 ${outputPath}`;
     
     const session = await execFFmpeg(command);
     const result = await session.getReturnCode();
 
     if (result.isValueSuccess()) {
-      console.log('Successfully converted .ogg to .m4a:', inputPath, outputPath);
       await RNFS.unlink(inputPath);
       return outputPath;
     } else {
@@ -104,4 +95,3 @@ export const convertOggToM4a = async (iP: string): Promise<string> => {
     throw error;
   }
 };
-

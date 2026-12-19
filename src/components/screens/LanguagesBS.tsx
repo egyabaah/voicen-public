@@ -19,7 +19,6 @@ import { IS_IOS } from "../others/constants";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
 export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
@@ -34,22 +33,11 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
 
     const [sheetHeight, setSheetHeight] = useState(0);
 
-    // const insets = useSafeAreaInsets();
-
-    // const bottomPadding = Math.max(insets.bottom, 20);
-
-    // const { height: windowHeight } = useWindowDimensions();
-    
     const sortedFinalVoices = useMemo(()=> {
         return VoiceStore.getInstance().loadVoices();
     }, [])
-    // const sortedFinalVoicesObj = useMemo(()=> {
-    //     return storage.getString(ALL_VOICES_STORAGE_KEY);
-    // }, [])
     
     // const sortedFinalVoices: Record<string, TVoiceObject[]> = sortedFinalVoicesObj? as Record<string, TVoiceObject[]> || [];
-
-    // const languagesData = useMemo(() => {return Object.keys(sortedFinalVoices)}, [sortedFinalVoices]);
 
     const filteredSortedFinalVoices = useMemo(() => {
         switch (filter) {
@@ -88,24 +76,6 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setIsLoading(false);
     }, [])
 
-    
-    // const filteredLanguagesData = useMemo(() => {
-    //     // switch (filter) {
-    //     //     case VoiceFilters.ALL:
-    //     //         return languagesData;
-    //     //     case VoiceFilters.PREMIUM:
-    //     //         return languagesData.filter(language => filteredSortedFinalVoices[language]?.length > 0);
-    //     //     case VoiceFilters.FREE:
-    //     //         return languagesData.filter(language => filteredSortedFinalVoices[language]?.length > 0);
-    //     //     default:
-    //     //         return languagesData;
-    //     // }
-    //         return languagesData;
-    // }, [languagesData, filter, filteredSortedFinalVoices])
-
-    
-    
-
     const handlePresent = () => {
         setIsSheetPresented(true);
     }
@@ -122,23 +92,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
         setFilter(newFilter);
         setTimeout(() => setIsLoading(false), 200);
     }
-    // const handleSheetHeightChange = (height: number) => {
-    //     let newHeight = 0;
-    //     if (sheetHeight <= 0) {
-    //         if (isNaN(height) || height < bottomPadding) {
-    //             newHeight = windowHeight * 0.7;
-    //         } else {
-    //             newHeight = height;
-    //         }
-    //     }
-    //     setSheetHeight(newHeight - bottomPadding);
-    // }
     // Shared value to keep track of scroll position
     const scrollY = useSharedValue(0);
     const handleScroll = useAnimatedScrollHandler({
-        // onScroll: (event) => {
-        //     scrollY.value = event.contentOffset.y;
-        // },
 
     }, []);
 
@@ -188,11 +144,9 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
             backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
-            // onHeightChange={handleSheetHeightChange}
             style={{overflow: "hidden"}}
         >
                     <ScrollView
-                        // onScroll={handleScroll}
                         style={{width: "100%", height: "100%", marginTop: IS_IOS ? 131 : undefined}}
                         contentContainerStyle={{width: "100%", height: "100%"}}
                         // nestedScrollEnabled
@@ -225,10 +179,8 @@ export default function LanguagesBottomSheetView ({sheetRef}: TBaseTrueBottomShe
                                     nestedScrollEnabled={true}
                                     style={{height: "100%", width: "100%"}}
                                     contentContainerStyle={{paddingBottom: 20, paddingTop: IS_IOS ? 20 : undefined}}
-                                    // onBlankArea={}
                                     recycleItems
                                     extraData={filter}
-                                    // drawDistance={100}
                             />
                             )}
                             

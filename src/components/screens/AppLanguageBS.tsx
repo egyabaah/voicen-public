@@ -8,7 +8,6 @@ import AppLanguageListItem from "../list-items/AppLanguageListItem";
 import { TColorObject } from "../ui/colors";
 import { Margins } from "../ui/styles/styles";
 import TrueBottomSheetView from "../views/TrueBottomSheetView";
-// import { FlatList } from "react-native-gesture-handler";
 import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { useMMKV, useMMKVString } from "react-native-mmkv";
 import { useTranslation } from "react-i18next";
@@ -16,7 +15,6 @@ import { LegendList, LegendListRef, LegendListRenderItemProps } from "@legendapp
 import { IS_IOS } from "../others/constants";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
-
 
 export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
@@ -31,7 +29,6 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
         MMKV.delete("user_language");
         setSelectedLanguage(language);
         sheetRef.current?.dismiss();
-        // MMKV.set('user_language', language);
     }
     
     // Is sheetPresented
@@ -85,7 +82,6 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
             shouldUseScrollView={true} 
-            // stickyHeaderIndices={[1]}
             topComponent={TopComponents}
             backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
@@ -102,7 +98,6 @@ export default function AppLanguageBottomSheetView ({sheetRef}: TBaseTrueBottomS
                     contentContainerStyle={{backgroundColor: colors.cardBackground, paddingVertical: IS_IOS ? 20 : undefined}}
                     recycleItems
                     extraData={selectedLanguage}
-                    // onBlankArea={}
                 />
             </ScrollView>
         </TrueBottomSheetView>

@@ -10,22 +10,17 @@ import { useGeneralStyles } from "../ui/styles/generalStyles";
 import { Margins } from "../ui/styles/styles";
 import Animated from "react-native-reanimated";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
-
 
 export default function SettingListItem(props: TSettingListItemProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     
     return (
@@ -44,7 +39,6 @@ export default function SettingListItem(props: TSettingListItemProps) : React.JS
                     color: colors.rippleColor
                 }}
             >
-                {/* {props.isFirstItem ? null : <Divider/>} */}
                 <View style={styles.listItemView}>
                     <View style={styles.imageView}>
                         { props.iconType === "MaterialIcons" ?

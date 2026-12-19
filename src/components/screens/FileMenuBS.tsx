@@ -16,15 +16,12 @@ import MenuListItem from "../list-items/MenuListItem";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
 import { useTheme } from "@/src/contexts/ThemeContext";
 
-
-
 export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomSheetProps) : React.JSX.Element {
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     const GeneralStyles = useGeneralStyles();
     const { t, i18n } = useTranslation();
 
-    
     const [isSheetPresented, setIsSheetPresented] = useState(false);
 
     const handlePresent = () => {
@@ -56,7 +53,6 @@ export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomShee
     const TopComponents = useMemo(() => {
         return(
             <View style={styles.topView}>
-                {/* <Text style={[GeneralStyles.titleText, {marginLeft: Margins.l, color: Colors.light.subtitleText}]}>{t("settings.language").toUpperCase()}</Text> */}
             </View>
         );
     }, [])
@@ -64,44 +60,30 @@ export default function FileMenuBottomSheetView ({sheetRef}: TBaseTrueBottomShee
         <TrueBottomSheetView 
             sheetRef={sheetRef} 
             shouldUseScrollView={true} 
-            // stickyHeaderIndices={[1]}
             topComponent={TopComponents}
             backgroundColor={colors.cardBackground}
             onPresent={handlePresent}
             onDismiss={handleDismiss}
             snapPoints={["medium"]}
-            // snapPoints={[300]}
         >
             <ScrollView 
                 style={styles.menuView} 
                 contentContainerStyle={{paddingBottom: 50}} 
             >
-                    {/* <FlashList 
-                        estimatedItemSize={50}
-                        data={isSheetPresented ? languagesData : []}
-                        renderItem={RenderAppLanguageListItem}
-                        nestedScrollEnabled={fals}
-                        // contentContainerStyle={{paddingBottom: 100}}
-                        // onBlankArea={}
-                    /> */}
                     <MenuListItem
                         name={"Rename"}
-                        // onPress={async () => await setLanguage(item)}
                         iconName="alpha-a"
                     />
                     <MenuListItem
                         name={"Add To Favourites"}
-                        // onPress={async () => await setLanguage(item)}
                         iconName="alpha-a"
                     />
                     <MenuListItem
                         name={"Add To Library"}
-                        // onPress={async () => await setLanguage(item)}
                         iconName="alpha-a"
                     />
                     <MenuListItem
                         name={"Delete"}
-                        // onPress={async () => await setLanguage(item)}
                         iconName="trash-can-outline"
                         color={colors.danger}
                     />

@@ -12,8 +12,6 @@ import { BookFields } from "@/src/data/wmdb/enums/ModelFields";
 import FileService from "../../io/FileService";
 import { MAX_PAGES } from "@/src/components/others/constants";
 
-// const BOOK_ID = "ES512AB23C"
-
 /**
  * Coordinates document page loading, parsing, caching, and highlight preparation.
  */
@@ -56,7 +54,6 @@ export default class DocumentProcessor {
     // Flag to indicate if the initial rendering is done
     isInitialRenderingDone: boolean = false;
 
-
     private wordCountManager : WordCountManager;
 
     public static instance : DocumentProcessor | null = null;
@@ -91,8 +88,6 @@ export default class DocumentProcessor {
         this.pagesData = new Map();
         this.storageService = StorageService.getInstance();
         this.processedPages = new Set();
-        // this.documentUrl = "";
-        // this.bookId = "";
         // Reset ascentCache
         PdfPageManager.ascentCache = new Map<string, number>()
         this.renderedPages = new Set();
@@ -178,13 +173,9 @@ export default class DocumentProcessor {
      * Updates total page count and optionally persists it to the book record.
      */
     setTotalPageCount(totalPageCount: number, shouldUpdateDb: boolean = false){
-        // this.totalPageCount = totalPageCount;
         // shouldUpdateDb will only be true if pageCount is received from PDFViewer
         // In such cases we only update book table if the book's total_pages column 
-        // is not already set else we return;
         if (this.totalPageCount < 0 && shouldUpdateDb) {
-            // console.log("TOTAL PAGES", totalPageCount, shouldUpdateDb);
-            // throw new Error('pagesCount is required to initialize DocumentProcessor');
             BookService.updateBook(this.bookId, { [BookFields.TOTAL_PAGES]: totalPageCount });
         }
         else if (this.totalPageCount > 0 && shouldUpdateDb) {
@@ -198,7 +189,6 @@ export default class DocumentProcessor {
      */
     setRenderedPages(renderedPages: number[]){
         const newRenderedPages = new Set(renderedPages);
-        // const destroyedPages = this.renderedPages.difference(newRenderedPages);
         this.renderedPages = newRenderedPages;
     }
 
@@ -208,7 +198,6 @@ export default class DocumentProcessor {
     reset(totalPageCount?: number){
         this.init(totalPageCount)
     }
-
 
     /**
      * Evicts inactive cached pages when memory cache exceeds configured limits.
@@ -248,7 +237,7 @@ export default class DocumentProcessor {
             // Save page text in mmkv storage
             this.storageService.savePage(this.getBookId(), pageIndex, text);
         }catch (e) {
-            console.log(`DPSRP01: Failed to process pdf page ${e}`)
+            console.error(`DPSRP01: Failed to process pdf page ${e}`)
         }
     }
 
@@ -269,7 +258,6 @@ export default class DocumentProcessor {
         try {
             const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
             const pageIndex = pageNumber - 1;
-            // console.log(pageIndex)
             // Check if the page has already been processed TODO: Also check if page has already been fetched or not;
             if (this.isPageProcessed(pageIndex)) {
                 return;
@@ -291,14 +279,12 @@ export default class DocumentProcessor {
             this.addProcessedPage(pageIndex);
     
             if (this.shouldAddHighlightsToPage(pageIndex)){
-                // console.log("Should Highlight")
-                // eventEmitter.emit("applyHighlights", pageIndex);
                 this.webViewService?.createPageHighlights(pageIndex);
                 this.removePageFromPagesToBeHighlighted(pageIndex);
                 
             }
         } catch(e){
-            console.log(`DPPPP01: Failed to process pdf page ${e}`)
+            console.error(`DPPPP01: Failed to process pdf page ${e}`)
         }
     }
 
@@ -308,7 +294,6 @@ export default class DocumentProcessor {
     async processTxtPage(text: string, pageIndex: number) {
         try {
             if (this.isPageProcessed(pageIndex)) {
-                // console.log(`Page ${pageIndex} already processed.`);
                 return;
             }
             this.storageService.savePage(this.getBookId(), pageIndex, text);
@@ -318,7 +303,6 @@ export default class DocumentProcessor {
             pageManager.processText(text);
             await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
 
-            // console.log(this.pagesData.size);
             this.ensurePageLimitUsingFIFO();
             this.pagesData.set(pageIndex, pageManager);
             
@@ -330,7 +314,7 @@ export default class DocumentProcessor {
                 this.removePageFromPagesToBeHighlighted(pageIndex);
             }
         } catch (e) {
-            console.log(`DPTPP01: Failed to process txt page ${e}`)
+            console.error(`DPTPP01: Failed to process txt page ${e}`)
         }
     }
 
@@ -338,12 +322,6 @@ export default class DocumentProcessor {
      * Routes page processing based on the current document mime type.
      */
     public async processPage(text:string, pageIndex: number=-2, addToPagesData: boolean = true){
-        // if (pageIndex < 0) {
-        //     this.processPdfPage(text);
-        // }
-        // else {
-        //     this.processTxtPage(text, pageIndex);
-        // }
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
                 await this.processPdfPage(text, addToPagesData);
@@ -367,7 +345,6 @@ export default class DocumentProcessor {
      * Returns whether a page has already been processed into page manager cache.
      */
     public isPageProcessed(pageIndex: number): boolean {
-        // return this.processedPages.has(pageIndex);
         return this.pagesData.has(pageIndex);
     }
 
@@ -398,12 +375,10 @@ export default class DocumentProcessor {
         this.pagesToBeHighlighted.delete(pageIndex);
     }
 
-
     /**
      * Returns the PDF page manager for a page index when available.
      */
     public getPdfPageManager(pageIndex: number): PdfPageManager | null {
-        // console.log("GETTING PAGE MANAGER")
         return this.pagesData.get(pageIndex) as PdfPageManager || null;
     }
 
@@ -418,10 +393,8 @@ export default class DocumentProcessor {
      * Ensures a page text is available and processed, loading from source when needed.
      */
     async getPageText(pageIndex: number, isPriority: boolean = false){
-        // console.log("DAE: ", this.getBookId())
         const isPageSaved = this.isPageSavedInStorage(pageIndex);
         if (!isPageSaved){
-            // console.log("PAGE NOT FETCHED")
             switch(this.fileType) {
                 case SupportedMimeTypes.PDF:
                     await this.webViewService?.getPageText(pageIndex+1, isPriority);
@@ -435,12 +408,9 @@ export default class DocumentProcessor {
                 default:
                     break;
             }
-            // this.webViewService?.getPageText(pageIndex+1, isPriority);
             return;
         }
-        // console.log("RETRIEVING FROM MMKV......................")
         const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
-        // console.log(pageText)
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
                 await this.processPdfPage(pageText!);
@@ -454,9 +424,4 @@ export default class DocumentProcessor {
 
     }
 
-    
-
-
 }
-
-

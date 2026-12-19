@@ -12,19 +12,13 @@ const TextUtils = {
             return {sentences: [], wordCount: 0};
         }
         const placeholder = '#§$#$§#SPACE#?§#?§#';
-        // console.log(text);
-
 
         // Add sentence breaks as needed:
 
         // Step 1: Replace spaces within parentheses and quotes with a unique placeholder
-        // text = text.replace(/([(\["'])([^\)\]"']+?)([)\]"'])/g, (match, open, inner, close) => {
-        //     return open + inner.replace(/ /g, placeholder) + close;
-        // });
         text.replace(/(["])([^"]+?)\1|(\()([^\)]+?)(\))|(\[)([^\]]+?)(\])/g, (match, open1, inner1, open2, inner2, open3, inner3) => {
             if (open1) {
                 return open1 + inner1.replace(/ /g, placeholder) + open1;
-                // return open1 + inner1 + open1;
             } else if (open2) {
                 return open2 + inner2.replace(/ /g, placeholder) + ')';
             } else if (open3) {
@@ -46,63 +40,28 @@ const TextUtils = {
         // Add breaks for Chinese punctuation (。, ？, ！, ；) followed by non-quote characters
         text = text.replace(/([。？！।؟]+)([^”’」』\)\]\}])/gu, '$1\n$2');
 
-        // // Add breaks when punctuation is inside quotes or brackets
-        // text = text.replace(/([。？！। ؟ ][”’」』\)\]\}]) +/gu, '$1\n$2'); 
-        
-
-
-
         // Special punctuation cases are covered. Check all remaining periods
         const words = text.split(/ +/gu);
-        // console.log(text);
         let resultText = '';
 
         const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
         const acronymRegexp = /(\.)[\p{Uppercase_Letter}\p{Other_Letter}\-]+$/u
         const ellipsisRegexp = /\.\.\.+/u;
 
-
-
-
         for (let i = 0; i < words.length - 1; i++) {
             // const match = regex.exec(words[i], '([\\w\\.\\-]*)(['\"\\)\\]\\%\\p{Final_Punctuation}]*)(\\.+)$', 'u');
             const match = /([\w\.\-]*)(['"\)\]%\p{Final_Punctuation}]*)([!?\.]+)$/u.exec(words[i]);
-
-            // if (match) {
-            //     const prefix = match[1];
-            //     const startingPunct = match[2];
-
-            //     if (this.isPrefixHonorific(prefix, startingPunct)) {
-            //         //         // continue;
-            //             } else if (acronymRegexp.test(words[i])) {
-            //                 // Not breaking - upper case acronym
-            //                 // continue;
-            //     }
-            //     // Add \n to current word if it  meets fits into the description of end of sentence an is not part of escapePrefixes
-            //     if (!this.isPrefixHonorific(prefix, startingPunct) && (!words[i].match(regex6) || !this.isNumeric(prefix, startingPunct, words[i + 1]))) {
-            //         words[i] += '\n';
-            //     }
-            // }
 
             if (match) {
                 const prefix = match[1];
                 const startingPunct = match[2];
 
-
-
                 if (this.isPrefixHonorific(prefix, startingPunct)) {
-                    // continue;
                 } else if (acronymRegexp.test(words[i])) {
                     // Not breaking - upper case acronym
-                    // continue;
                 } else if (ellipsisRegexp.test(words[i])) {
-                    // continue; // Do not break within ellipses
                 } else if (numericRegexp.test(words[i + 1]) && this.isNumeric(prefix, startingPunct, words[i + 1])) {
 
-
-                    // if (isNumeric(prefix, startingPunct, words[i + 1])) {
-                    //     // continue;
-                    // }
                 } else {
                     words[i] += '\n';
                 }
@@ -118,13 +77,10 @@ const TextUtils = {
         resultText = resultText.trim();
         // Re-add spaces to quotes and parentheses.
         resultText = resultText.replaceAll(placeholder, ' ');
-        // console.log(resultText.split('\n'))
 
-        // const wordCount = resultText.split(/ +/gu).length;
         const wordCount = this.countWords(resultText);
 
         const sentences = this.filterSentences(resultText.split('\n'));
-        // console.log("SENTENCES: ", sentences)
 
         return {sentences, wordCount}
     },
@@ -141,9 +97,6 @@ const TextUtils = {
         if (!text || text == "") {
             return [];
         }
-
-
-        // console.log(`TEXT: ${text}`)
 
         // Non-period end of sentence markers (?!) followed by sentence starters
         const regex1 = /([?!]) +(["'(\[¿¡]*[A-Z])/g;
@@ -183,7 +136,6 @@ const TextUtils = {
         // // Clean up spaces at head and tail of each line as well as any double-spacing
         resultText += words[words.length - 1];
         resultText = resultText.replace(/\n /g, '\n').replace(/ \n/g, '\n').trim();
-        // console.log(resultText.split("\n"))
 
         return resultText.split('\n');
     },
@@ -235,18 +187,6 @@ const TextUtils = {
     countWords(text: string) : number {
         let wordCount = 0;
     
-        // 1️⃣ Match words in space-separated languages (English, Hindi, etc.)
-        // const spaceSeparatedWords = text.match(/[\p{L}\p{N}_]+/gu);
-        // if (spaceSeparatedWords) {
-        //     wordCount += spaceSeparatedWords.length;
-        // }
-    
-        // // 2️⃣ Match characters in Chinese, Japanese, and Thai (which don't use spaces)
-        // const cjkWords = text.match(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu);
-        // if (cjkWords) {
-        //     wordCount += cjkWords.length; // Count each character as a separate word (quick hack)
-        // }
-
         // 1️⃣ Single regex to match both space-separated words & non-space languages
         const matches = text.match(/[\p{L}\p{N}_]+|[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/gu);
         

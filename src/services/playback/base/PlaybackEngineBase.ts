@@ -12,7 +12,6 @@ import { store } from '@/src/state/redux/store';
 import { setAppPlaybackState } from '@/src/state/redux/player/playerSlice';
 import { CustomPlayBackState } from '@/src/types/Enums';
 
-
 /**
  * Base abstraction for playback engines handling sentence queues and reading progress.
  */
@@ -76,7 +75,6 @@ export default abstract class PlaybackEngineBase {
             this.currentUtteranceMarker.pageIndex = book.lastReadPage!;
             this.currentUtteranceMarker.sentenceIndex = book.lastReadSentence!;
             this.bookTitle = book.title!;
-            // this.highlightLastReadSentence();
             if (this.currentUtteranceMarker.pageIndex === 0 && this.currentUtteranceMarker.sentenceIndex === 0){
                 this.reset();
                 return;
@@ -101,7 +99,6 @@ export default abstract class PlaybackEngineBase {
      */
     protected reset(){
         this.utteranceMarkers.clear();
-        // this.currentUtteranceMarker = {utteranceId: -1, sentenceIndex: -1, pageIndex: -1};
         this.uid = 0;
     }
 
@@ -273,7 +270,6 @@ export default abstract class PlaybackEngineBase {
     abstract setSpeechRate(rate: number): Promise<void>;
     abstract setPitch(value: number): Promise<void>;
     abstract setVoice(voiceId: string): Promise<void>;
-    // abstract getVoice(voiceId: string): string | null;
 
     /**
      * Updates global Redux playback state for UI consumers.

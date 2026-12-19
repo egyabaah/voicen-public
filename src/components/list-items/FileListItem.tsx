@@ -17,22 +17,17 @@ import { useSheet } from "../contexts/DefBottomSheetContext";
 import { useTranslation } from "react-i18next";
 import { usePressableOpacity } from "@/src/hooks/usePressableOpacity";
 import { useThemedStyles } from "@/src/hooks/useThemedStyles";
-// import pText from "../pdf/helpers/text_processor/textProcessor";
-
 
 export default function FileListItem(props : TFileListItemProps): React.JSX.Element {
     const [showProgressBar, setShowProgressBar] = useState(false);
     const { fileMenuSheetRef } = useSheet();
     const { t } = useTranslation();
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
-    // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
         onPressInAnimation();
-        // setIsPressedIn(true);
     }
     function handlePressOut(){
         onPressOutAnimation();
-        // setIsPressedIn(false);
     }
     function handlePress(){
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
@@ -42,7 +37,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }
 
     function displayProgressBarCaller() {
-        // console.log(props.position)
         delayDisplayProgressBar()
         
     }
@@ -53,14 +47,11 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
 
     function displayProgressBar(){
         setShowProgressBar(true)
-        // console.log("here")
     }
     const styles = useThemedStyles(makeStyles);
     const GeneralStyles = useGeneralStyles();
 
     useEffect(()=>{
-        // bringViewToScreen();
-        // swipeIn();
         displayProgressBarCaller();
     }, [])
     return (
@@ -91,7 +82,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                         iconName={FileIconNames[props.fileType]} 
                         iconType={props.fileType === SupportedMimeTypes.PDF? "FA6" : "MaterialCommunityIcons"}
                     />
-                    {/* <View style={styles.imageView}></View> */}
                     <View style={styles.textView}>
                         <Text style={[GeneralStyles.titleText, styles.titleText]} numberOfLines={1}>{props.filename}</Text>
                         <Text style={[GeneralStyles.subtitleText, {lineHeight: 16}]}>{formatFileSize(props.fileSize)} • {props.sourceType || MimeTypeLabels[props.fileType]} • {formatDate(props.dateAdded)}</Text>
@@ -99,28 +89,7 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
                         {showProgressBar ? <ProgressBar bookId={props.bookId}/> : null}
                     </View>
 
-                    {/* <PressableIcon
-                        pressableStyle={styles.morePressable}
-                        iconName="dots-vertical"
-                        iconColor={Colors.general.black}
-                        iconSize={24}
-                        materialCommunity={true}
-                        hitSlop={10}
-                        onPress={handleEllipsisPress}
-                        rippleDuration={1}
-                    /> */}
-                    {/* <Pressable style={styles.morePressable}>
-                        <TouchableHighlight 
-                            onPress={()=>{}}
-                            underlayColor={Colors.general.rippleColor}
-                            style={styles.moreTouchableHighlight}
-
-                        >
-                            <MaterialCommunityIcon name="dots-vertical" iconColor={Colors.general.black}/>
-                        </TouchableHighlight>
-                    </Pressable> */}
                 </View>
-                {/* {props.isLastItem ? null : <Divider/>} */}
             </Pressable>
         </Animated.View>
     )

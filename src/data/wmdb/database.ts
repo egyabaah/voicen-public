@@ -15,7 +15,6 @@ import { reloadAppAsync } from 'expo';
 import { secStorage } from '../rnmmkv/storage';
 import { DATABASE_NAME, DATABASE_NAME_STORAGE_KEY } from '@/src/components/others/constants';
 
-
 export const renameExistingDatabase = async () => {
     try {
         if (secStorage.getString(DATABASE_NAME_STORAGE_KEY) != DATABASE_NAME) {
@@ -50,12 +49,9 @@ export const renameExistingDatabase = async () => {
                         await RNFS.unlink(newPath);
                     }
                     await RNFS.moveFile(oldPath, newPath)
-                    console.log(`Renamed: ${file.old} ➜ ${file.new}`)
                     if (file.isMain) {
                         wasRenamed = true
                     }
-                } else {
-                    console.log(`Not found (skipped): ${file.old}`)
                 }
             }
             secStorage.set(DATABASE_NAME_STORAGE_KEY, DATABASE_NAME);
@@ -67,7 +63,6 @@ export const renameExistingDatabase = async () => {
         console.warn("Could not rename database files:", error)
     }
 }
-
 
 // Rename existing database before creating new adapter
 // renameExistingDatabase().
