@@ -2,6 +2,7 @@
   "name": "voicen",
   "main": "./entry",
   "version": "1.2.0",
+  "license": "UNLICENSED",
   "scripts": {
     "start": "expo start",
     "android": "expo run:android",
