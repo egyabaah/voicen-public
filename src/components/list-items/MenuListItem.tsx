@@ -29,7 +29,6 @@ export default function MenuListItem(props: TMenuListItemProps) : React.JSX.Elem
     }
     function handlePress(){
         // router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${props.bookId}`);
-        console.log("Pressed")
     }
     
     return (

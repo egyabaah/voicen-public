@@ -54,7 +54,6 @@ const CustomWebView = forwardRef<WebView, TCustomWebViewProps>(({
     const conditionalProps = getSecurityConfig(source, source.uri ?? source.uri)
     // Wrapping onMessage in useCallback
     const defaultOnMessage = useCallback((event: WebViewMessageEvent) => {
-        // console.log("NEW MESSAGE")
         handleMessageEvent(event, documentProcessor, webviewService)
     }, [documentProcessor, webviewService, script]);
     const defaultOnOpenWindow = useCallback((event: WebViewOpenWindowEvent) => {

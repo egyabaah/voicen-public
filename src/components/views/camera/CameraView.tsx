@@ -92,7 +92,6 @@ const CameraView: React.FC<CameraViewProps> = ({
                     quality: 0.8
                 });
 
-                // console.log('Captured photo:', photo.orientation);
                 if (!photo) {
                     throw new Error("Failed to capture photo")
                 }

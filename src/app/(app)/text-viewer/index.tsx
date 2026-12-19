@@ -15,7 +15,6 @@ export default function TextViewer({ bookId, uri, totalPageCount }: TBaseDocumen
     try {
       // Expo  File System
       // const fileInfo = await FileSystem.getInfoAsync(uri);
-      // console.log(fileInfo);
       // if (fileInfo.exists) {
       //   const pagesCount = Math.ceil(fileInfo.size / TXT_CHUNK_SIZE);
       //   // setFileSize(pagesCount); // Get file size

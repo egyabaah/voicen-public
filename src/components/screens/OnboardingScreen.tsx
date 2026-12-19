@@ -40,14 +40,12 @@ export default function OnboardingScreen(): React.JSX.Element {
             ...state,
             routes: state.routes.map((route: any) => ({ ...route, state: undefined }))
         });
-        // console.log(state.routes.length);
         const shouldReloadM = Array.isArray(shouldReload) ? shouldReload[0] : shouldReload;
         if (shouldReloadM) {
             location.reload();
         }
     }
     useEffect(() => {
-        // console.log("ONBOARDING SCREEN");
         clearHistory();
     }, []);
 
@@ -73,7 +71,6 @@ export default function OnboardingScreen(): React.JSX.Element {
                 }
             });
 
-            // console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }

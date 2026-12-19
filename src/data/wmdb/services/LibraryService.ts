@@ -27,7 +27,7 @@ class LibraryService {
         try {
             return await getRecordById<Library>(TableNames.LIBRARY, libraryId);
         } catch (error) {
-            console.log(`Library with ID ${libraryId} not found.`);
+            console.error(`Library with ID ${libraryId} not found.`);
             return null;
         }
     }
@@ -58,7 +58,7 @@ class LibraryService {
                     // Finally, soft delete the library
                     await library.markAsDeleted(); // Soft delete for Library
                 } else {
-                    console.log(`Library with ID ${libraryId} not found.`);
+                    console.warn(`Library with ID ${libraryId} not found.`);
                 }
             });
         } catch (error) {
@@ -82,9 +82,6 @@ class LibraryService {
                 if (libraryBook.length > 0) {
                     // Perform a soft delete (mark as deleted)
                     await libraryBook[0].markAsDeleted();
-                    // console.log(`Successfully removed book ${bookId} from library ${libraryId}.`);
-                } else {
-                    // console.log(`No association found between book ${bookId} and library ${libraryId}.`);
                 }
             });
         } catch (error) {
@@ -118,6 +115,5 @@ export default LibraryService;
 //         });
 //         await deleteTableRecord<Library>(TableNames.LIBRARY, libraryId); // Soft delete
 //     } catch (error) {
-//         console.log(`Failed to delete library with ID ${libraryId}`);
 //     }
 // }

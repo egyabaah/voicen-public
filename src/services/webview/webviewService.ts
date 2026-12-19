@@ -77,7 +77,6 @@ class WebViewService {
      * Fetches and processes a page batch from the WebView bridge.
      */
     async getBatchPages(start: number, end: number, requester: string = "") {
-        // console.log("ID: ", start, end)
         const { id, promise } = requestResponseManager.createRequest(`${start}_${end}_${requester}`);
         this.getBatchPageText(start, end, requester);
         // Wait for the promise to resolve or catch errors
@@ -88,7 +87,6 @@ class WebViewService {
             await Promise.all(
                 pagesTexts.map((text) => this.documentProcessor.processPage(text, -2, false))
             );
-            // console.log(`Batch ${start}-${end} result:`, "DONE");
 
             // Process the batch result
             // documentProcessor.processBatch(batchResult);
@@ -101,7 +99,6 @@ class WebViewService {
      * Injects arbitrary JavaScript into the WebView context.
      */
     injectJavaScript(script: string) {
-        // console.log(script)
         this.webViewRef?.current?.injectJavaScript(script);
     }
 
@@ -176,7 +173,6 @@ class WebViewService {
      */
     highlightCurrentSentence(marker: TUtteranceMarker) {
 
-        // console.log("PAGE NUMBER: ", marker)
         const pageNumber = marker.pageIndex+1;
         if (this.currentPage !== pageNumber) {
             this.goToPage(pageNumber);
@@ -193,7 +189,6 @@ class WebViewService {
             const {pageIndex} = utteranceMarker;
             const pageManager = this.documentProcessor.getPageManager(pageIndex);
             let wordMarker: TWordMarker;
-            // console.log("HIGHLIGHT WORD: ", this.documentProcessor.getReadingMode())
             if (pageManager && pageManager instanceof PdfPageManager && this.documentProcessor.getReadingMode() !== DocumentReadingMode.REFLOWED) {
                 wordMarker = pageManager.getWordMarker(utteranceMarker.sentenceIndex, wordBoundary.start, wordBoundary.end);
                 // return;
@@ -205,9 +200,7 @@ class WebViewService {
             /** MPF.highlightWord */
             this.injectJavaScript(`MPF.hw('${wordMarker.startSpanId}', '${wordMarker.startSpanOffset}', '${wordMarker.endSpanId}', '${wordMarker.endSpanOffset}', ${pageIndex})`)
             // this.injectJavaScript(`MPF.highlightWordBridge('${JSON.stringify(wordMarker)}', '${pageIndex}')`)
-            // console.log("wordMarker: ", wordMarker)
         } catch (e) {
-            // console.log(e);
         }
     }
 
@@ -231,7 +224,6 @@ class WebViewService {
      * Navigates viewer to a page and emits navigation events.
      */
     goToPage(pageNumber: number){
-        // console.log(pageNumber)
         /** MPF.currentPage */
         /** MPF.setCurrentPage */
         this.injectJavaScript(`MPF.scp(${pageNumber})`);
@@ -291,7 +283,6 @@ class WebViewService {
      */
     enableAutoScroll(){
         /** MPF.eas */
-        // console.log("Enable Auto Scroll")
         this.injectJavaScript(`MPF.eas();`)
     }
 }

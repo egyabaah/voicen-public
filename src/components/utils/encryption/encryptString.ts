@@ -23,14 +23,11 @@ export async function encryptHtml() {
     const {cipher, iv} = await encryptData(PDF_HTML, key, isIos ? "d85f3a62c197b4e8a25c0d9f78e4b3c1" : "f3a27c9b4d85e1f6c9b58e23ad7c01b2");
     const offset = 628;
     const array = Array.from(key + iv, s => s.codePointAt(0)! + offset);
-    console.log(key.length)
 
     //IV = 32, Key = 64
 
     let finalArray = array.toString() + "," + offset;
     let b64 = btoa(finalArray)
-    console.log(cipher)
-    console.log("ENCRYPTED_KEY: ", b64);
     
 
 }

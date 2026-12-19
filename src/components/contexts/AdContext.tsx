@@ -36,7 +36,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     // const isPremium = !shouldShowAds;
     // const isPremium = false;
 
-    // console.log(isPremium)
 
 
     // Ad states
@@ -50,7 +49,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     const disableTrackingAndClearData = async (): Promise<void> => {
         //     // Disable ad-related logic and clear data if user is premium
         //     await mobileAds().disableSDK();
-            // console.log('Ads and tracking disabled for premium user.');
         setMobileAdsReady(false);
     };
 
@@ -124,7 +122,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
         });
         interstitial.addAdEventListener(AdEventType.OPENED, () => {
             isInterstitialAdShowing.current = true;
-            // console.log("AD OPENED")
         });
 
         interstitial.load();
@@ -137,7 +134,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
         rewarded.addAdEventListener(RewardedAdEventType.LOADED, () => setIsRewardedLoaded(true));
         rewarded.addAdEventListener(RewardedAdEventType.EARNED_REWARD, (reward) => {
-            // console.log("User earned reward:", reward);
         });
         rewarded.addAdEventListener(AdEventType.CLOSED, () => {
             setIsRewardedLoaded(false);
@@ -179,7 +175,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                 await startGoogleMobileAdsSDK();
                 //Delete from mmkv
             } else {
-                // console.log('User denied consent for ads.');
                 //TODO: Display dialog that user needs premium to use app
                 // Store in mmkv
             }
@@ -196,7 +191,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
     };
 
     useEffect(() => {
-        // console.log("IT'S NOT PREMIUM", premium);
         if (isStandard) {
             handleConsent();
         } else {
@@ -206,7 +200,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
 
     useEffect(()=>{
         if (!mobileAdsReady && isStandard ){
-            // console.log("IT'S NOT PREMIUM");
             handleConsent();
         } else if (!isInterstitialLoaded){
             interstitialAd?.load();
@@ -223,10 +216,8 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             try {
                 await delay(delayTime); // Wait before showing
     
-                // console.log(`Attempt ${attempt + 1}: Trying to show ad...`);
                 await adUnit.show();
                 // isInterstitialAdShowing.current = true;
-                // console.log("Ad shown successfully!");
                 return; // Exit function if the ad is shown successfully
             } catch (error) {
                 // console.warn(`Attempt ${attempt + 1} failed:`, error);
@@ -254,7 +245,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                     await interstitialAd.show();
                     // isInterstitialAdShowing.current = true;
                 } else {
-                    // console.log("Interstitial ad not loaded yet.");
                     if (interstitialAd){
                         interstitialAd.load();
                         await retryShowAd(interstitialAd);
@@ -263,11 +253,9 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
             } catch (error) {
 
             } finally {
-                // console.log(isInterstitialAdShowing.current);
                 do {
                     await delay(1000);
                 } while (isInterstitialAdShowing.current);
-                // console.log(isInterstitialAdShowing.current);
                 resolve();
             }
         });
@@ -288,7 +276,6 @@ const AdProvider: React.FC<TAdProviderProps> = ({children}) => {
                     onReward?.();
                 });
             } else {
-                // console.log("Rewarded ad not loaded yet.");
                 if (rewardedAd) {
                     rewardedAd.load
                     retryShowAd(rewardedAd);

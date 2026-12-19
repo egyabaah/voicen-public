@@ -31,7 +31,6 @@ const FileService = {
             // TODO: Check if mimeType is in acceptable list 
 
             if (result.canceled || !result.assets?.length) {
-                console.log('User canceled or no file selected');
                 return null;
             }
 
@@ -44,7 +43,6 @@ const FileService = {
             const destinationUri = `${filesDir}${name}`;
 
             await FileSystem.moveAsync({ from: uri, to: destinationUri });
-            console.log(`File moved to: ${destinationUri}`);
 
             return { 
                 path: destinationUri, 
@@ -65,7 +63,6 @@ const FileService = {
     deleteDocument: async (fileUri: string): Promise<void> => {
         try {
             await FileSystem.deleteAsync(fileUri);
-            console.log(`File deleted: ${fileUri}`);
         } catch (error) {
             console.error('Error deleting file:', error);
             throw new Error(`FSDD01: ${error}`);

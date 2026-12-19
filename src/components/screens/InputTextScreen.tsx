@@ -31,7 +31,6 @@ export default function InputTextScreen(): React.JSX.Element {
     const { enqueueFileUpload } = useSync();
 
     function changeModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED")
         setAddTitleModalVisible(value)
     }
 
@@ -69,7 +68,6 @@ export default function InputTextScreen(): React.JSX.Element {
             const book = await createDefaultBook(result);
 
             if (book) {
-                // console.log("enqueeFileUp", enqueueFileUpload)
                 await enqueueFileUpload(book.id);
                 router.replace(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
                 // hideLoadingModal();
@@ -78,8 +76,7 @@ export default function InputTextScreen(): React.JSX.Element {
                 throw new Error("Failed to create book");
             }
         } catch (error) {
-            // console.log("err");
-            console.log('Error picking file:', error);
+            console.error('Error picking file:', error);
             hideLoadingModal();
             showAlert({
                 title: t("general.error_text"), 
@@ -95,14 +92,12 @@ export default function InputTextScreen(): React.JSX.Element {
             'keyboardDidShow',
             () => {
                 setKeyboardVisible(true);
-                // console.log('Keyboard is shown');
             }
         );
         const keyboardDidHideListener = Keyboard.addListener(
             'keyboardDidHide',
             () => {
                 setKeyboardVisible(false);
-                // console.log('Keyboard is hidden');
             }
         );
 

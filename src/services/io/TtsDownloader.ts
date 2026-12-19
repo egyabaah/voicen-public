@@ -51,7 +51,6 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         // },
       });
 
-      // console.log("DATA: ", data)
 
       if (isJson) {
         const jsonContent = typeof data === 'string' ? JSON.parse(data) : data;
@@ -70,7 +69,6 @@ export async function downloadTtsFromSupabase({ remoteFilepath, isJson = false, 
         await enforceAudioStorageLimit(AUDIO_CACHE_MAX_BYTES, AUDIO_CACHE_MIN_FREE_BYTES);
         const base64Content = base64Data.split(',')[1];
         await writeFile(localPath, base64Content, B64_ENCODING);
-        // console.log("Downloaded file:", localPath);
         if (Platform.OS === "ios") {
           localPath = await convertOggToCaf(filename);
           // localPath = await convertOggToM4a(filename);

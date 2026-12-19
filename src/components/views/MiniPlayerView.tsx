@@ -158,11 +158,8 @@ export default function MiniPlayerView(): React.JSX.Element {
         if(!currentBook?.id){
             return;
         }
-        // console.log("CURRENT BOOK ID: ", currentBook?.id)
         if (!playbackServiceRef.current.getBookId()){
-            // console.log("SETTING BOOKID: ..................");
             await playbackServiceRef.current.setBookId(currentBook?.id);
-            // console.log("DONE SETTING BOOKID: ..................", playbackServiceRef.current.getBookId());
         }
         if (currentBook?.totalPages === null || currentBook?.totalPages === undefined){
             goToDocument();
@@ -179,16 +176,12 @@ export default function MiniPlayerView(): React.JSX.Element {
             });
         }
         // TODO: Handle if file does not exist
-        // console.log("DONE SETTING BOOKID: ..................");
-        // console.log("STARTING PLAYER")
         await playbackServiceRef.current.play();
     }
 
     function goToDocument(){
-        // console.log("HERE")
         router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${currentBook?.id!}`)
     }
-    // console.log("EMPTY IS: ", hasDownloads, idsToBeDownloaded, idsToBeUploaded);
     
     return (
         <View style={styles.mainView}>

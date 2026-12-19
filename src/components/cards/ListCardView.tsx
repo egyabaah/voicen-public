@@ -53,7 +53,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
         if (shouldReset){
             cursor.current = 0;
             lastIndexToBeAdded = Math.min(currentItemsLength.current, fileListLength);
-            // console.log(lastIndexToBeAdded)
         } else {
             lastIndexToBeAdded = cursor.current + BATCH_SIZE < fileListLength ? cursor.current + BATCH_SIZE : fileListLength;
         }
@@ -65,7 +64,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             cursor.current = lastIndexToBeAdded;
             let oldDataLength = 0;
             if (shouldReset) {
-                // console.log("Rerender...............................")
                 setData([...newFilesToBeDisplayed]);
             } else {
                 oldDataLength = data.length;
@@ -77,7 +75,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
     }
 
     function handleMoreTextPress() {
-        // console.log("MORE PRESSED")
         addFiles();
     }
 
@@ -85,7 +82,6 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
         // Automatically add first 3 items to data to be displayed on first render
         // cursor.current = 0;
         // addFiles(true);
-        // console.log(props.data.length)
         if (!props.data || props.data.length === 0) return;
 
         if (prevfileListLength.current === fileListLength) {
@@ -93,10 +89,7 @@ export default function ListCardView(props: TListCardViewProps): React.JSX.Eleme
             // Convert WatermelonDB Model to a plain array of objects
             const newData = JSON.stringify(props.data.slice(0, data.length).map((item) => item[props.columnToObserve]));
             const oldData = JSON.stringify(data.map((item) => item[props.columnToObserve])) 
-            // console.log("LISTCARD data changed", newData === oldData);
             if (newData === oldData) return;
-            // console.log(newData);
-            // console.log(oldData);
         }
         
         addFiles(true);

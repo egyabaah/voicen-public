@@ -82,4 +82,3 @@ export enum DocumentSourceType {
 // const fileMimeType: MimeTypes = MimeTypes.DOCX;
 // const uiLabel = MimeTypeLabels[fileMimeType]; // Returns "Word Document (DOCX)"
 
-// console.log(uiLabel); // Outputs: Word Document (DOCX)

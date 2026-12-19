@@ -89,7 +89,6 @@ export default function SpeedPitchBS({sheetRef}: TBaseTrueBottomSheetProps): Rea
         eventEmitter.emit(EventEmitterEvents.SPEED_CHANGED);
     }
     function handlePitchChange(value: number) {
-        // console.log("PITCH :", value)
         setInitialPitch(value);
         playbackService.setPitch(value);
     }

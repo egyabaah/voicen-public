@@ -11,11 +11,8 @@ export default async function recognizeTextFromImage(filePath: string) {
         return result;
         // for (let i = 0; i < result.blocks.length; i++) {
         //     for (let k = 0; k < result.blocks[i].lines.length; k++) {
-        //         console.log(result.blocks[i].lines[k].cornerPoints);
-        //         console.log(result.blocks[i].lines[k].angle);
         //     }
         //     // console.log(result.blocks[i].lines);
         // }
-        // console.log(result.blocks[0])
     // }
 }

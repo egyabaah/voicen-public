@@ -46,7 +46,6 @@ export const TrackPlayerPlaybackService = async function (){
         // Tts.speak("Hello world, how are you doing. Hello world, how are you doing. Hello world, how are you doing. ");
         await playbackService.seekForward();
     }
-    // console.log("Herer////,a,mkdnanjdkdnjkjdfkhjhdkjhdhj")
     
     
 
@@ -82,7 +81,6 @@ export async function setupTrackPlayer(){
             autoUpdateMetadata: true
         });
         // const nm = await TrackPlayer.getPlaybackState()
-        // console.log(`######################################\n${nm}\n##############################################################`)
         await TrackPlayer.updateOptions({
             android: {
                 appKilledPlaybackBehavior: AppKilledPlaybackBehavior.StopPlaybackAndRemoveNotification,
@@ -129,6 +127,6 @@ export async function setupTrackPlayer(){
         });
         isPlayerSetup = true;
     } catch (error) {
-        console.log(error)
+        console.error(error)
     }
 }

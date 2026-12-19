@@ -24,9 +24,8 @@ export default function UnAuthenticatedLayout() {
         }
         const {data, error: err}  = await supabase.auth.getSession()
         if (err) {
-            console.log(err);
+            console.error(err);
         } else {
-            console.log("SESS::....", data);
             if (!data){
                 await supabase.auth.setSession({
                     access_token: session?.access_token!,
@@ -37,7 +36,6 @@ export default function UnAuthenticatedLayout() {
 
     }
     useEffect(()=>{
-        // console.log("SESSION: ", session);
         if (session) {
             // restoreSession();
             router.replace({pathname: Routes.HOME})
@@ -45,7 +43,6 @@ export default function UnAuthenticatedLayout() {
     }, [session])
     async function getSession() {
         const localSession = await getOfflineSession();
-        // console.log("LOCAL SESSION: ", localSession);
         if (localSession) {
             // setSession(localSession);
             // const {data, error} = await supabase.auth.setSession({
@@ -54,7 +51,6 @@ export default function UnAuthenticatedLayout() {
             //     refresh_token: localSession?.refresh_token
             //   });
             // if (error) {
-            //     console.log("GETTING SESSION ERROR: ", JSON.stringify(error))
             // }
             dispatch(setAuthState({ user: localSession.user, session: localSession }));
         }

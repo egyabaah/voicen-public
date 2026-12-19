@@ -31,9 +31,7 @@ export const generateEmptyAudio = async (durationInSeconds: number, outputPath: 
     const result = await session.getReturnCode();
 
     // Check the return code for success
-    if (result.isValueSuccess()) {
-      console.log('Empty audio file created successfully:', outputPath);
-    } else {
+    if (!result.isValueSuccess()) {
       console.error('Error generating empty audio file:', result.getValue());
       throw new Error('FFmpeg execution failed');
     }
@@ -62,7 +60,6 @@ export const convertOggToCaf = async (iP: string): Promise<string> => {
 
     // Check the return code for success
     if (result.isValueSuccess()) {
-      console.log('Successfully converted .ogg to .caf:', inputPath, outputPath);
       await RNFS.unlink(inputPath);
       return outputPath
     } else {
@@ -92,7 +89,6 @@ export const convertOggToM4a = async (iP: string): Promise<string> => {
     const result = await session.getReturnCode();
 
     if (result.isValueSuccess()) {
-      console.log('Successfully converted .ogg to .m4a:', inputPath, outputPath);
       await RNFS.unlink(inputPath);
       return outputPath;
     } else {

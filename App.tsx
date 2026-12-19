@@ -38,7 +38,6 @@ function AppContent(): React.JSX.Element {
       // setSession(session)
       // setUser(session ? session.user : null)
       // setInitialized(true)
-      // console.log("SESSION: ", session)
       if (session){
         setLoggedIn(true);
       }
@@ -55,7 +54,6 @@ function AppContent(): React.JSX.Element {
   async function getOfflineLogin(){
     
   const isLoggedIn = await supabase.auth.getSession();
-  console.log(isLoggedIn)
     setLoggedIn(isLoggedIn != null)
   }
   useEffect(()=>{

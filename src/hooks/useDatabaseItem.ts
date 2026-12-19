@@ -30,8 +30,6 @@ export const useDatabaseItem = <T extends Model>(
                 subscription = database.get<T>(tableName)
                     .findAndObserve(itemId)
                     .subscribe((updatedItem) => {
-                        // console.log("Item updated:", updatedItem);
-                        // console.log("Item updated:............................");
                         
                         setData(Object.assign(Object.create(Object.getPrototypeOf(updatedItem)), updatedItem));
                         // updatedItem.

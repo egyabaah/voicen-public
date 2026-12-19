@@ -10,7 +10,6 @@ import { View } from "react-native";
 export default function CurrentlyReadingCard({data}: TFileListCardProps) : React.JSX.Element {
     const { t } = useTranslation();
     const MemoizedListCardView = useMemo(() : React.JSX.Element=>{
-        console.log("Re-rendered", data.length)
         return (
             <View>
                 <ListCardView
@@ -22,7 +21,6 @@ export default function CurrentlyReadingCard({data}: TFileListCardProps) : React
             </View>
         )
     }, [data, t])
-    // console.log("Created")
 
     return (
         <View>

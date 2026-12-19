@@ -7,7 +7,6 @@ import FileService from "./FileService";
  * Downloads a document from Supabase storage and saves it to local storage.
  */
 export default async function downloadFileFromSupabase(remoteUrl: string, userId: string, onProgress?: (progress: number) => void) {
-    // console.log("DOWNLOADING FILE FROM SUPABASE.......", remoteUrl)
 
     try {
         const filesDir = await FileService.ensureFilesDirectoryExists();
@@ -22,14 +21,12 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
         // const { data } = await supabase.storage
         // .from('documents')
         // .createSignedUrl(path, 2000)
-        // console.log(data2)
         
         const downloadUrl = `/${SUPABASE_STORAGE_URL}/${DOCUMENTS_BUCKET}/${userId}/${remoteUrl}`
 
         const { data } = await supabaseApi.get(downloadUrl, {
             responseType: 'blob',
             onDownloadProgress(progressEvent) {
-                // console.log("Progress: ", progressEvent)
                 if (onProgress && progressEvent.progress) {
                     onProgress(progressEvent.progress); // Call this during download
                 }
@@ -51,7 +48,6 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
             reader.onerror = reject;
             reader.readAsDataURL(blob);
         });
-        // console.log("DATA: ", base64Data)
 
         // Remove data URL prefix to get just the base64 string
         const base64Content = base64Data.split(',')[1];
@@ -59,11 +55,9 @@ export default async function downloadFileFromSupabase(remoteUrl: string, userId
         // Write to local file
         await writeFile(localPath, base64Content, B64_ENCODING);
         
-        // console.log('File downloaded successfully:', localPath);
         return localPath;
 
     } catch (err) {
-        // console.log(err.response)
         console.error('File upload failed:', err);
         throw err;
     }

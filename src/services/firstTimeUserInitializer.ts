@@ -170,7 +170,6 @@ export async function initializeSampleBookForNewUser(
             book => book.title === `${SAMPLE_TITLE}.pdf` || book.title === `${SAMPLE_TITLE}.txt`
         );
         if (sampleBookExists) {
-            // console.log("Sample book already exists for this user");
             return;
         }
 
@@ -187,7 +186,6 @@ export async function initializeSampleBookForNewUser(
             if (enqueueUpload) {
                 await enqueueUpload(book.id);
             }
-            console.log(`Sample '${SAMPLE_TITLE}' book created successfully for new user in ${format.toUpperCase()} format`);
         } else {
             console.warn("Failed to create sample book for new user");
         }

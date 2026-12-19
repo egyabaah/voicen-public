@@ -88,7 +88,6 @@ export class TTSEngine extends PlaybackEngineBase {
      */
     protected async addSentenceToUtteranceMarkers(sentenceDetail: TSentenceDetail){
         try{
-            // console.log(sentenceDetail)
             if(sentenceDetail.sentence || sentenceDetail.pageIndex === Infinity){
                 super.enqueueUtteranceMarker(sentenceDetail);
                 let utteranceId = Tts.speak(sentenceDetail.sentence);
@@ -153,7 +152,6 @@ export class TTSEngine extends PlaybackEngineBase {
             await this.stop();
             await this.play();
         }
-        // console.log("CLAMPED RATE: ", clampedRate);
         // throw new Error('Method not implemented.');
     }
 
@@ -162,7 +160,6 @@ export class TTSEngine extends PlaybackEngineBase {
      */
     async setPitch(value: number): Promise<void> {
         await Tts.setDefaultPitch(value);
-        // console.log("ISPLAYING PITCH: ", this.isPlaying)
         if (this.isPlaying){
             await this.stop();
             await this.play();
@@ -174,7 +171,6 @@ export class TTSEngine extends PlaybackEngineBase {
      * Handles TTS utterance start events and advances marker state.
      */
     async handleTtsStart(event: TtsEvent) {
-        // console.log("START: "+ event)
         if(this.utteranceMarkers.isEmpty()){
             return;
         }

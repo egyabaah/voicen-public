@@ -30,7 +30,6 @@ export async function updateTableRecord<T extends Model>(
             });
         })
 
-        // console.log(`Record ${recordId} in table ${tableName} updated successfully`);
     } catch (error) {
         console.error(`Failed to update record ${recordId} in table ${tableName}:`, error);
     }

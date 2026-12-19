@@ -82,7 +82,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     async function _sync() {
         try {
             if (isResettingDatabase) return;
-            // console.log("CALLING SYNC................")
             await syncDB(); // Perform the actual sync
             await processFileUploads();
             await ProcessFileDownloads();
@@ -107,19 +106,16 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     async function sync() {
-        // console.log("Syncing...", isSyncingRef.current);
         if (isSyncingRef.current === false) {
             uploadDownloadQueue.current = [];
             try {
                 // Do not sync anonymous user's files
                 if (user && user.is_anonymous){
-                    // console.log("NOT SYNCING")
                     setIdsToBeDownloaded([]);
                     setIdsToBeUploaded([]);
                     // return;
                 }
                 isSyncingRef.current = true;
-                // console.log("Syncing...");
                 if (!user?.id){
                     return;
                 }
@@ -147,7 +143,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
 
     // Queue operations
     const enqueueId = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
-        // console.log("Adding to queue: ", fileId);
         try {
             const newItem = { id: fileId, type: type};
             let newList: TDownloadQueueItem[] = [];
@@ -167,7 +162,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 }
             }
         } catch (error) {
-            console.log("EID ERRROR: ", error);
+            console.error("EID ERRROR: ", error);
             throw error
         }
     };
@@ -198,9 +193,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         // uploadQueueRef.current = []; // Clear the queue
         if (!idsToBeUploaded) return;
 
-        // console.log("Uploading...");
-        // console.log(idsToBeUploaded);
-        // console.log("Uploading...");
         const currentUploadIds = [...(idsToBeUploaded || [])];
         isProcessingUploadRef.current = true;
         for (const item of currentUploadIds) {
@@ -216,13 +208,11 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                     // setIdsToBeUploaded(prev=> prev?.filter(id => id !== fileId));
                     // Only remove from queue after successful upload
                     await removeFileFromUploadQueue(fileId);
-                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                 }
 
             } catch (error: any) {
                 if (error?.statusCode && error?.statusCode === "409"){
                     await removeFileFromUploadQueue(fileId);
-                    // console.log("IDS to be uploaded: ", idsToBeUploaded);
                     continue;
                 }
                 console.error('Upload exception:', error);
@@ -247,7 +237,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             try {
                 const book = await BookService.getBookById(fileId);
                 if (book && user){
-                    // console.log(book)
 
                     // setCurrentTransferId(fileId);
                     storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
@@ -284,7 +273,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     async function callSync() {
-        // console.log("Calling Sync..........................................")
         await sync();
     }
 
@@ -367,7 +355,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         // Trigger sync on network reachability
         const unsubscribe = addEventListener(async (state) => {
             if (state.isInternetReachable) {
-                // console.log("Internet reachable, triggering sync.");
                 setTimeout(async () =>{
                     try {
                         await sync();
@@ -399,7 +386,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         return () => {
             channel.unsubscribe()
             .then((value) => {
-                // console.log("Unsubscribed from supabase channel: ", value)
             })
             .catch((error) => {
                 // console.error("Error unsubscribing from supabase channel: ", error)
@@ -413,7 +399,6 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 'postgres_changes',
                 { event: '*', schema: 'public', table },
                 async (payload) => {
-                    // console.log(`${table.toUpperCase()}: `, payload);
                     await syncCallback();
                 }
             );

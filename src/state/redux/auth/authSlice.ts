@@ -66,8 +66,6 @@ export const signOut = createAsyncThunk(
             const dbUnsynced = await hasUnsyncedChanges({ database });
             // const hasDownloads = (idsToBeDownloaded?.length > 0) || (idsToBeUploaded?.length > 0);
             const hasUploads = idsToBeUploaded?.length > 0;
-            // console.log("SKIP SYNC: ", skipSync);
-            // console.log(idsToBeUploaded)
 
             if (!skipSync) {
               // 2. Check sync status
@@ -123,13 +121,12 @@ export const signOut = createAsyncThunk(
               // 6. Reset database first (while we still have auth)
               dispatch(setIsResettingDatabase(true));
               await database.write(async () => {
-                  // console.log("Resetting database...");
                   await database.unsafeResetDatabase();
               });
               dispatch(setIsResettingDatabase(false));
             } catch (error) {
               dispatch(setIsResettingDatabase(false));
-              console.log("SO002:", error);
+              console.error("SO002:", error);
               throw error;
             }
 

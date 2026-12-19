@@ -28,12 +28,10 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const { onPressInAnimation, onPressOutAnimation, pressableAnimatedStyle } = usePressableOpacity();
     // const [isPressedIn, setIsPressedIn] = useState(false);
     function handlePressIn(){
-        // console.log("Pressed In");
         onPressInAnimation();
         // setIsPressedIn(true);
     }
     function handlePressOut(){
-        // console.log("Pressed Out");
         onPressOutAnimation();
         // setIsPressedIn(false);
     }
@@ -43,7 +41,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
     const [storedVoice, setStoredVoice] = useMMKVString(SELECTED_VOICE_STORAGE_KEY, storage);
     // Parse the stored voice from MMKV
     const selectedVoice = useMemo(() => {
-        // console.log("Stored Voice", storedVoice)
         return storedVoice ? JSON.parse(storedVoice) as TCurrentlySelectedVoiceObject : null;
     }, [storedVoice]);
 
@@ -121,7 +118,6 @@ export default function LanguageCardView(props: TLanguageCardViewProps): React.J
 
      // Optimize Pressable with useCallback
     const toggleExpand = useCallback(() => {
-        // console.log("TOGGLER PRESSED")
         setIsExpanded((prevState) => !prevState);
     }, []);
 

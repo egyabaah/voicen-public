@@ -23,13 +23,10 @@ class VoiceStore {
      * Loads cached voices from MMKV and memoizes them in memory.
      */
     public loadVoices(): Record<string, TVoiceObject[]> {
-        // console.log("LOADING VOICES......");
         if (!this.sortedFinalVoices) {
             const storedVoices = storage.getString(ALL_VOICES_STORAGE_KEY);
-            // console.log(storedVoices);
             this.sortedFinalVoices = storedVoices ? JSON.parse(storedVoices) as Record<string, TVoiceObject[]>  : {};
         }
-        // console.log(Object.keys(this.sortedFinalVoices).length);
         // Alert.alert("FULL VOICES LEN: ", "" + Object.keys(this.sortedFinalVoices).length)
 
         return this.sortedFinalVoices || {};

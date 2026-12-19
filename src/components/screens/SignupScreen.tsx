@@ -100,7 +100,7 @@ export default function SignUpScreen () : React.JSX.Element {
             await initializeSampleBookForNewUser("pdf", enqueueFileUpload);
             
         } catch (error: any) {
-            console.log(error.code)
+            console.error(error.code)
             showAlert({ 
                 title: t("auth.sign_up_error_title"), 
                 message: error.message || t("auth.unexpected_error_text"),

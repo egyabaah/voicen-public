@@ -34,7 +34,6 @@ export default function VoiceListItem(props : TVoiceListItemProps): React.JSX.El
 
     async function handlePress(){
 
-        // console.log("Here is pressed")
         if (isStandard && props.voiceInfo.premium) {
             await presentPaywall();
             // Check premium status again if for example user subscribed

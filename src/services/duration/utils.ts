@@ -14,7 +14,6 @@ export function computeReadingDuration(wordCount: number): number {
     const storedSpeed = storage.getNumber(INITIAL_SPEED_STORAGE_KEY) ?? DEFAULT_SPEED;
     const normalizedSpeed = normalizeTtsRate(storedSpeed) || 1;
     // const normalizedSpeed = storedSpeed;
-    // console.log("STORED: ", normalizedSpeed);
     
     const readingTimeMinutes = wordCount / (normalizedSpeed * (DEFAULT_WPM * 2));
     return (readingTimeMinutes * 60); // Convert to seconds

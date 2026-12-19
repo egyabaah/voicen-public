@@ -21,7 +21,7 @@ class LibraryBookService {
         try {
             await deleteTableRecord<LibraryBook>(TableNames.LIBRARY_BOOKS, libraryBookId);
         } catch (error) {
-            console.log(`Failed to delete LibraryBook with ID ${libraryBookId}`);
+            console.error(`Failed to delete LibraryBook with ID ${libraryBookId}`);
         }
     }
 }

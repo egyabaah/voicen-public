@@ -98,9 +98,7 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
 
         {item &&
           (<Text  onLayout={(event) => {
-            // console.log(event.nativeEvent.layout); 
             // pagesHeight.current[index] = event.nativeEvent.layout.height;
-            // console.log("PAGESHEIGHT: ",pagesHeight);
           }}
           selectable
           // style={{backgroundColor: "red", width: "100%", flexDirection: "row", flexWrap: "wrap" }}
@@ -164,7 +162,6 @@ export default function TxtViewerScreen({ uri, bookId, pageCount }: TDocumentVie
     documentProcessor.setDocumentUrl(uri);
     loadInitialData();
     // await documentProcessor.getPageText(chunkEndOffset.current)
-    // console.log(documentProcessor.getPageManager(chunkEndOffset.current))
     // setData(documentProcessor.getPageManager(chunkEndOffset.current)?.getSentences() || [])
   }
   async function loadInitialData() {
@@ -239,9 +236,7 @@ async function loadNextBatch() {
                         const oldPageIndex = chunkStartOffset.current++;
                         updatedPages[oldPageIndex] = null; // Free memory
                         currentlyDisplayedPagesCount.current--;
-                        console.log("OLD PAGE HEIGHT: ", pagesHeight.current[oldPageIndex])
                         newSH -= pagesHeight.current[oldPageIndex];
-                        console.log("CURRENT SCROLL: ", newSH)
                         newScrollOffset.current -= pagesHeight.current[oldPageIndex] || 0; // Adjust scroll if needed
                     }
                     currentlyDisplayedPagesCount.current++;
@@ -252,7 +247,6 @@ async function loadNextBatch() {
 
                 newScrollOffset.current = newSH;
                 // setIsLoading(false);
-                console.log("UPDATED PAGES: ", updatedPages)
                 return updatedPages;
             });
         }
@@ -269,7 +263,6 @@ async function loadNextBatch() {
         
         // Calculate the batch start position
         const batchStart = Math.max(chunkStartOffset.current - BATCH_SIZE, 0);
-        console.log(batchStart)
         
         // Load all pages in the batch in reverse order
         const batchPages = await Promise.all(
@@ -284,7 +277,6 @@ async function loadNextBatch() {
         const validPages = batchPages.filter(page => page); //[1, 2]
 
 
-        // console.log("validPages: ", batchPages)
 
         if (validPages.length > 0) {
             setPagesData(prev => {
@@ -318,12 +310,9 @@ async function loadNextBatch() {
     if (chunkStartOffset.current > 0 && !isLoadingRef.current) {
       isLoadingRef.current = true;
       setIsLoading(true);
-      console.log("slicing")
-      console.log(chunkStartOffset.current)
 
       chunkStartOffset.current -= 1;
       await documentProcessor.getPageText(chunkStartOffset.current)
-      // console.log(documentProcessor.getPageManager(chunkStartOffset.current))
       // const newData = documentProcessor.getPageManager(chunkStartOffset.current)?.getSentences() || [];
       const page = documentProcessor.getPageManager(chunkStartOffset.current);
       if (!page){
@@ -336,13 +325,11 @@ async function loadNextBatch() {
           chunkEndOffset.current -= 1;
           // currentInitialIndex.current = MAX_PAGES - 2;
         }
-        console.log("CHUNK START: ", chunkStartOffset.current)
         // Update pages array
         const oldChunkEndIndex = chunkEndOffset.current + 1;
         const newPageIndex = chunkStartOffset.current;
         // const nam = [...prev];
         const updatedPages = prev.map((oldPage, index) => {
-          // console.log(oldChunkStartIndex, index, newPageIndex)
           if (index === oldChunkEndIndex) {
             currentlyDisplayedPagesCount.current -= 1;
             contentHeight.current -= pagesHeight.current[index] || 0;
@@ -358,7 +345,6 @@ async function loadNextBatch() {
             return oldPage; // Keep the rest of the pages as they are
           }
         });
-        // console.log(updatedPages);
         setIsLoading(false);
         return updatedPages;
       })
@@ -410,7 +396,6 @@ async function loadNextBatch() {
           }
        }
  
-       console.log("SCROLLING: ", scrollDirection.current);
        flashListContentOffset.current = contentOffsetY;
     }
   }
@@ -418,13 +403,11 @@ async function loadNextBatch() {
   const debounceHandleScrollEnd = debounce(handleScrollEnd, 200)
 
   function handleScroll(event: NativeSyntheticEvent<NativeScrollEvent>){
-    console.log(event.nativeEvent)
     if (event.nativeEvent.velocity &&event.nativeEvent.velocity?.y < 0) {
       scrollDirection.current = "up";
     } else if (event.nativeEvent.velocity &&event.nativeEvent.velocity?.y > 0) {
       scrollDirection.current = "down";
     }
-    console.log("SCROLLING: ", scrollDirection.current)
   }
 
   function setLoadingState(value: boolean){
@@ -491,7 +474,6 @@ async function loadNextBatch() {
             onEndReached={async () => await withLoadingState(loadNextBatch)}
             // onScrollEndDrag={handleScrollEnd}
             onScrollEndDrag={(event)=>{
-              console.log("ON SCROLL END DRAG")
               event.persist()
               // debounceHandleScrollEnd(event)
             }}
@@ -506,12 +488,9 @@ async function loadNextBatch() {
             }}
             style={{flex:1}}
             onLayout={(event: LayoutChangeEvent) => {
-              console.log("FLASHLIST LAYOUT", event.nativeEvent.layout.height);
               flashListHeight.current = event.nativeEvent.layout.height;
             }}
             onContentSizeChange={(w, h) => {
-              // console.log("FLASHLIST CONTENTSIZECHANGE", w, h);
-              // console.log("NEW SCROLL OFFSET: ", scrollDirection.current)
               // if ((chunkStartOffset.current === 0 && chunkEndOffset.current >= MAX_PAGES || chunkStartOffset.current > 0) && scrollDirection.current === "up") {
               //   const offSet = (pagesHeight.current[chunkStartOffset.current] || 0) - flashListHeight.current;
               //   // flashListRef.current?.scrollToIndex({index: chunkStartOffset.current + BATCH_SIZE, animated: false, viewOffset: offSet > 0 ? offSet : undefined});
@@ -520,7 +499,6 @@ async function loadNextBatch() {
               // else if ((chunkStartOffset.current === 0 && chunkEndOffset.current >= MAX_PAGES || chunkStartOffset.current > 0) && scrollDirection.current === "down"){
               //   const adjustedBatchSize = chunkEndOffset.current % BATCH_SIZE === 0 ? BATCH_SIZE : chunkEndOffset.current % BATCH_SIZE;
               //   const offSet = (pagesHeight.current[chunkEndOffset.current - BATCH_SIZE - 1] || 0) - flashListHeight.current;
-              //   console.log("INDEX: ", chunkEndOffset.current - adjustedBatchSize - 1)
               //   flashListRef.current?.scrollToIndex({index: chunkEndOffset.current - adjustedBatchSize - 1, animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});
               //   // flashListRef.current?.scrollToIndex({index: chunkEndOffset.current - BATCH_SIZE - 1, animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});
               //   // flashListRef.current?.scrollToIndex({index: Math.min((chunkStartOffset.current + BATCH_SIZE), fileSize.current - 1), animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});
@@ -568,8 +546,6 @@ async function loadNextBatch() {
               flashListHeight.current = event.nativeEvent.layout.height;
             }}
             onContentSizeChange={(w, h) => {
-              // console.log("FLASHLIST CONTENTSIZECHANGE", w, h);
-              // console.log("NEW SCROLL OFFSET: ", scrollDirection.current)
               // if ((chunkStartOffset.current === 0 && chunkEndOffset.current >= MAX_PAGES || chunkStartOffset.current > 0) && scrollDirection.current === "up") {
               //   const offSet = (pagesHeight.current[chunkStartOffset.current] || 0) - flashListHeight.current;
               //   // flashListRef.current?.scrollToIndex({index: chunkStartOffset.current + BATCH_SIZE, animated: false, viewOffset: offSet > 0 ? offSet : undefined});
@@ -578,7 +554,6 @@ async function loadNextBatch() {
               // else if ((chunkStartOffset.current === 0 && chunkEndOffset.current >= MAX_PAGES || chunkStartOffset.current > 0) && scrollDirection.current === "down"){
               //   const adjustedBatchSize = chunkEndOffset.current % BATCH_SIZE === 0 ? BATCH_SIZE : chunkEndOffset.current % BATCH_SIZE;
               //   const offSet = (pagesHeight.current[chunkEndOffset.current - BATCH_SIZE - 1] || 0) - flashListHeight.current;
-              //   console.log("INDEX: ", chunkEndOffset.current - adjustedBatchSize - 1)
               //   flashListRef.current?.scrollToIndex({index: chunkEndOffset.current - adjustedBatchSize - 1, animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});
               //   // flashListRef.current?.scrollToIndex({index: chunkEndOffset.current - BATCH_SIZE - 1, animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});
               //   // flashListRef.current?.scrollToIndex({index: Math.min((chunkStartOffset.current + BATCH_SIZE), fileSize.current - 1), animated: false, viewOffset: offSet > 0 ? -offSet-20 : undefined});

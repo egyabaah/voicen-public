@@ -72,7 +72,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     // }
 
     const animatedProgressStyle = useAnimatedStyle(() => {
-        // console.log("MANS: ", progressValue.value)
         if (Math.abs(progressValue.value) === Infinity || isNaN(progressValue.value)) {
             progressValue.value = 1;
         }
@@ -88,7 +87,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     async function getTotalDuration(){
         const wordCount = book?.[BookFields.WORD_COUNT] || 0;
         const duration = computeReadingDuration(wordCount)
-        // console.log("DURATION: ", duration);
         totalDuration.current = duration;
         totalTimeStampValueAnim.value = formatTimestamp(totalDuration.current)
         currentTotalWordCount.current = wordCount;
@@ -135,7 +133,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }
 
     async function callGetTotalDuration(){
-        // console.log("CURRENT SPEED: ", currentSpeed)
         await getTotalDuration();
     }
 
@@ -164,10 +161,7 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     }, [currentSpeed])
 
     useEffect(()=>{
-        // console.log("WORD COUNT: ", book)
         if (book && book?.id !== fetchedBookId.current){
-            // console.log("New book")
-            // console.log("WORD COUNT 23: ", book?.[BookFields.WORD_COUNT])
             if (book?.[BookFields.WORD_COUNT]) {
                 // getTotalDuration();
                 callGetTotalDuration();
@@ -176,17 +170,14 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                 // totalDuration.current = 100;
             }
         } else if((book && book[BookFields.WORD_COUNT] && book[BookFields.WORD_COUNT] !== currentTotalWordCount.current)){
-            // console.log("WORD COUNT 23: ", book?.[BookFields.WORD_COUNT])
             if (book?.[BookFields.WORD_COUNT]) {
                 // getTotalDuration();
                 callGetTotalDuration();
             }
         } else if (book && book[BookFields.LAST_READ_PAGE] !== currentPage.current && ((book[BookFields.LAST_READ_PAGE] || 0) - currentPage.current !== 1)){
         // } else {
-            // console.log("HERE IS CALLED")
             computeCurrentTimeStamp()
         } else if (book && (book[BookFields.LAST_READ_SENTENCE] || 0) !== currentSentence.current && (book[BookFields.LAST_READ_SENTENCE] || 0) - currentSentence.current !== 1) {
-            // console.log("THIRD CALLED", (book[BookFields.LAST_READ_SENTENCE] || 0) - currentSentence.current)
             computeCurrentTimeStamp();
 
         } else if (book && book[BookFields.LAST_READ_SENTENCE]  !== currentSentence.current) {
@@ -201,7 +192,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
     //     // if (currentTimestamp.current < totalDuration.current) {
     //     //     currentTimestamp.current += 1;
     //     // }
-    //     console.log("Effect ran, seconds:", seconds.seconds);
     //     const percentage = (currentTimestamp.current ?? 1)/(totalDuration.current ?? 100) * 100;
     //     // updateProgress(percentage);
     //     progressValue.value = percentage;
@@ -217,7 +207,6 @@ export default function BoxProgressBar({ bookId, shouldShowTimer }: TProgressBar
                     currentTimestamp.current += 1;
                 }
     
-                // console.log("Effect ran, seconds:", currentTimestamp.current);
                 const percentage = (currentTimestamp.current / (totalDuration.current || 100)) * 100;
     
                 progressValue.value = percentage;

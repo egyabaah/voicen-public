@@ -23,7 +23,6 @@ const ReAnimatedTextInput = Animated.createAnimatedComponent(TextInput);
 const AnimatedTextInput = ({ style, text, ...rest }: AnimatedTextProps) => {
   // const { style, text, ...rest } = props;
   // useEffect(()=>{
-  //   console.log("TEXT: ", text.value)
   // }, [text.value])
   // const animatedProps = useAnimatedProps(() => {
   //   return {

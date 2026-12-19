@@ -234,7 +234,6 @@ async function dispatchBrowserAction(actionName: string, payload: string, contex
             return;
         }
         case "error":
-            console.log("error", payload);
             return;
         default:
             return;
@@ -255,7 +254,7 @@ export const handleMessageEvent = async (event: WebViewMessageEvent, documentPro
     try {
         await dispatchViewerAction(parsed.actionName, parsed.payload, { documentProcessor, webViewService });
     } catch (error) {
-        console.log(`WVH:${parsed.actionName}:` + error);
+        console.error(`WVH:${parsed.actionName}:` + error);
     }
 };
 

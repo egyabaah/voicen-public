@@ -115,7 +115,6 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
                 continue; // Skip this image if embedding fails
             }
 
-            // console.log("PDF IMAGE: ", image.width, image.height)
             
             // Add a new page with standardized dimensions
             const page = pdfDoc.addPage([PAGE_CONFIG.size.width, PAGE_CONFIG.size.height]);
@@ -165,7 +164,6 @@ export async function convertImagesToPDF(images: ScannedImage[]): Promise<string
                             
                             // Calculate font size based on scaled line height
                             const fontSize = computeFontSizeToFitBox(line.text, scaledLineWidth, scaledLineHeight, line.angle || 0, font);
-                            // console.log("LINE HEIGHT: ", scaledLineHeight, "FONT SIZE: ", fontSize, "ANGLE: ", line.angle, "LINE TEXT: ", line.text, "LINE WIDTH: ", scaledLineWidth)
                             
                             // Transform coordinates to match scaled and centered image
                             // Note: PDF coordinates start from bottom-left, while our frame is top-left

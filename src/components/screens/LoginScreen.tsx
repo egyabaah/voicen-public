@@ -80,7 +80,6 @@ export default function LoginScreen () : React.JSX.Element {
                 password: password 
             });
 
-            // console.log("SS: ", data.session?.expires_in)
             if (error) {
                 throw error;
             }
@@ -99,7 +98,6 @@ export default function LoginScreen () : React.JSX.Element {
         }
         // const {data, error} = await supabase.auth.signInWithPassword({ email: email, password: password });
         // if (error) {
-        //     console.log(error.message);
         //     return;
         // } else {
         //     // console.log(data.session);
@@ -122,7 +120,6 @@ export default function LoginScreen () : React.JSX.Element {
 
     async function getSession(){
         const {data, error} = await supabase.auth.getSession();
-        // console.log("DATA: ", data)
     }
 
     useEffect(()=>{

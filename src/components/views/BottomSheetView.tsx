@@ -19,7 +19,6 @@ export default function DefBottomSheetModalView({children, shouldUseScrollView, 
     // callbacks
 
     const handleSheetChange = useCallback((index: number) => {
-        // console.log("handleSheetChange", index);
         if (snapPoints[index]==="100%"){
             // sheetRef.current?.forceClose()
             setIsFullscreen(true);

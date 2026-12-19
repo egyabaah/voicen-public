@@ -12,7 +12,6 @@ const TextUtils = {
             return {sentences: [], wordCount: 0};
         }
         const placeholder = '#§$#$§#SPACE#?§#?§#';
-        // console.log(text);
 
 
         // Add sentence breaks as needed:
@@ -54,7 +53,6 @@ const TextUtils = {
 
         // Special punctuation cases are covered. Check all remaining periods
         const words = text.split(/ +/gu);
-        // console.log(text);
         let resultText = '';
 
         const numericRegexp = /^([ ]*[\u00bf\u00A1\p{Initial_Punctuation}]*[\s]*[\p{Uppercase_Letter}\p{Other_Letter}0-9])/u;
@@ -118,13 +116,11 @@ const TextUtils = {
         resultText = resultText.trim();
         // Re-add spaces to quotes and parentheses.
         resultText = resultText.replaceAll(placeholder, ' ');
-        // console.log(resultText.split('\n'))
 
         // const wordCount = resultText.split(/ +/gu).length;
         const wordCount = this.countWords(resultText);
 
         const sentences = this.filterSentences(resultText.split('\n'));
-        // console.log("SENTENCES: ", sentences)
 
         return {sentences, wordCount}
     },
@@ -143,7 +139,6 @@ const TextUtils = {
         }
 
 
-        // console.log(`TEXT: ${text}`)
 
         // Non-period end of sentence markers (?!) followed by sentence starters
         const regex1 = /([?!]) +(["'(\[¿¡]*[A-Z])/g;
@@ -183,7 +178,6 @@ const TextUtils = {
         // // Clean up spaces at head and tail of each line as well as any double-spacing
         resultText += words[words.length - 1];
         resultText = resultText.replace(/\n /g, '\n').replace(/ \n/g, '\n').trim();
-        // console.log(resultText.split("\n"))
 
         return resultText.split('\n');
     },

@@ -2,14 +2,12 @@
 export function formatSliderTranslateValue(value: number, minValue: number, maxValue: number, sliderLength: number, decimalPlaces: number = 0, step: number = 1) : number {
     'worklet';
     // Scale the slider value directly to the desired range
-    // console.log("OLD VALUE: ", minValue)
     // // let result = ((value / sliderLength) * maxValue) / maxValue * sliderLength;
     // // if (decimalPlaces === 0) {
     // //     result = Math.round(result)
     // // } else {
     // //     result = parseFloat(result.toFixed(decimalPlaces))
     // // }
-    // console.log("MID VALUE: ",(sliderLength - value)/step * step )
     // // (value/step < step && (sliderLength - value)/step*step < step)
 
     let result: number;
@@ -22,7 +20,6 @@ export function formatSliderTranslateValue(value: number, minValue: number, maxV
     } else {
         result = parseFloat((Math.round(value / step) * step).toFixed(2));
     }
-    // console.log("RESULT: ", result)
 
     return result;
 }
@@ -38,7 +35,6 @@ export function convertSliderValueToValue(value: number, minValue: number, maxVa
     } else {
         result = parseFloat(result.toFixed(2));
     }
-    // console.log("CONVERTED RESULT: ", result)
     // if (decimalPlaces === 0) {
     //     result = Math.round(result)
     // } else {
@@ -49,7 +45,6 @@ export function convertSliderValueToValue(value: number, minValue: number, maxVa
 
     //     result = Math.round(result / step) * step;
     // }
-    // console.log("RESULT: ", result)
 
     return result;
 }

@@ -50,12 +50,9 @@ export const renameExistingDatabase = async () => {
                         await RNFS.unlink(newPath);
                     }
                     await RNFS.moveFile(oldPath, newPath)
-                    console.log(`Renamed: ${file.old} ➜ ${file.new}`)
                     if (file.isMain) {
                         wasRenamed = true
                     }
-                } else {
-                    console.log(`Not found (skipped): ${file.old}`)
                 }
             }
             secStorage.set(DATABASE_NAME_STORAGE_KEY, DATABASE_NAME);

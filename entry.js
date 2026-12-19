@@ -17,5 +17,5 @@ renderRootComponent(App);
 try {
     TrackPlayer.registerPlaybackService(() => TrackPlayerPlaybackService);
 } catch (error) {
-    console.log('error From App entry : ', error.message)
+    console.error('error From App entry : ', error.message)
 }

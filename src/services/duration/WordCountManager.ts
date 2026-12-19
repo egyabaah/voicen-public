@@ -60,7 +60,6 @@ export default class WordCountManager {
      */
     private loadWordCounts(): WordCounts {
         const key = this.createKey();
-        // console.log("KEY: ", key)
         const savedWordCounts = storage.getString(key);
         return savedWordCounts ? JSON.parse(savedWordCounts) as WordCounts : {};
     }
@@ -88,7 +87,6 @@ export default class WordCountManager {
      */
     public async saveWordCount(pageIndex: number, wordCount: number): Promise<void> {
         this.wordCounts[pageIndex] = wordCount;
-        // console.log(this.wordCounts);
         await this.saveWordCounts(); // Persist the changes
         if (!this.debounceAlreadyCalled) {
             this.debounceAlreadyCalled = true;
@@ -102,7 +100,6 @@ export default class WordCountManager {
     private scheduleUpdate() {
         if (this.updateTimeout) clearTimeout(this.updateTimeout);
         
-        // console.log("ABOUT TO WAIT")
         this.updateTimeout = setTimeout(async () => {
             await this.updateBookWordCount();
             this.updateTimeout = null;
@@ -116,7 +113,6 @@ export default class WordCountManager {
         // this.debouncedUpdateBook.cancel();
         const totalPageCount = this.getTotalWordCount();
         this.debounceAlreadyCalled = false;
-        // console.log("UPDATE BOOK WORD COUNT");
         await BookService.updateBook(this.bookId, { [BookFields.WORD_COUNT]: totalPageCount });
     }
 
@@ -143,7 +139,6 @@ export default class WordCountManager {
      * Returns the sum of all tracked page word counts.
      */
     public getTotalWordCount() {
-        // console.log("WORD COUNTS: ", this.wordCounts);
         return Object.values(this.wordCounts).reduce((sum, count) => sum + count, 0);
     }
 

@@ -183,7 +183,6 @@ export default class DocumentProcessor {
         // In such cases we only update book table if the book's total_pages column 
         // is not already set else we return;
         if (this.totalPageCount < 0 && shouldUpdateDb) {
-            // console.log("TOTAL PAGES", totalPageCount, shouldUpdateDb);
             // throw new Error('pagesCount is required to initialize DocumentProcessor');
             BookService.updateBook(this.bookId, { [BookFields.TOTAL_PAGES]: totalPageCount });
         }
@@ -248,7 +247,7 @@ export default class DocumentProcessor {
             // Save page text in mmkv storage
             this.storageService.savePage(this.getBookId(), pageIndex, text);
         }catch (e) {
-            console.log(`DPSRP01: Failed to process pdf page ${e}`)
+            console.error(`DPSRP01: Failed to process pdf page ${e}`)
         }
     }
 
@@ -269,7 +268,6 @@ export default class DocumentProcessor {
         try {
             const pageNumber = parseInt(text.split("=vxmt$%!§§pageNumber")[0]);
             const pageIndex = pageNumber - 1;
-            // console.log(pageIndex)
             // Check if the page has already been processed TODO: Also check if page has already been fetched or not;
             if (this.isPageProcessed(pageIndex)) {
                 return;
@@ -291,14 +289,13 @@ export default class DocumentProcessor {
             this.addProcessedPage(pageIndex);
     
             if (this.shouldAddHighlightsToPage(pageIndex)){
-                // console.log("Should Highlight")
                 // eventEmitter.emit("applyHighlights", pageIndex);
                 this.webViewService?.createPageHighlights(pageIndex);
                 this.removePageFromPagesToBeHighlighted(pageIndex);
                 
             }
         } catch(e){
-            console.log(`DPPPP01: Failed to process pdf page ${e}`)
+            console.error(`DPPPP01: Failed to process pdf page ${e}`)
         }
     }
 
@@ -308,7 +305,6 @@ export default class DocumentProcessor {
     async processTxtPage(text: string, pageIndex: number) {
         try {
             if (this.isPageProcessed(pageIndex)) {
-                // console.log(`Page ${pageIndex} already processed.`);
                 return;
             }
             this.storageService.savePage(this.getBookId(), pageIndex, text);
@@ -318,7 +314,6 @@ export default class DocumentProcessor {
             pageManager.processText(text);
             await this.wordCountManager.saveWordCount(pageIndex, pageManager.getWordCount());
 
-            // console.log(this.pagesData.size);
             this.ensurePageLimitUsingFIFO();
             this.pagesData.set(pageIndex, pageManager);
             
@@ -330,7 +325,7 @@ export default class DocumentProcessor {
                 this.removePageFromPagesToBeHighlighted(pageIndex);
             }
         } catch (e) {
-            console.log(`DPTPP01: Failed to process txt page ${e}`)
+            console.error(`DPTPP01: Failed to process txt page ${e}`)
         }
     }
 
@@ -403,7 +398,6 @@ export default class DocumentProcessor {
      * Returns the PDF page manager for a page index when available.
      */
     public getPdfPageManager(pageIndex: number): PdfPageManager | null {
-        // console.log("GETTING PAGE MANAGER")
         return this.pagesData.get(pageIndex) as PdfPageManager || null;
     }
 
@@ -418,10 +412,8 @@ export default class DocumentProcessor {
      * Ensures a page text is available and processed, loading from source when needed.
      */
     async getPageText(pageIndex: number, isPriority: boolean = false){
-        // console.log("DAE: ", this.getBookId())
         const isPageSaved = this.isPageSavedInStorage(pageIndex);
         if (!isPageSaved){
-            // console.log("PAGE NOT FETCHED")
             switch(this.fileType) {
                 case SupportedMimeTypes.PDF:
                     await this.webViewService?.getPageText(pageIndex+1, isPriority);
@@ -438,9 +430,7 @@ export default class DocumentProcessor {
             // this.webViewService?.getPageText(pageIndex+1, isPriority);
             return;
         }
-        // console.log("RETRIEVING FROM MMKV......................")
         const pageText = this.storageService.getPage(this.getBookId(), pageIndex);
-        // console.log(pageText)
         switch(this.fileType) {
             case SupportedMimeTypes.PDF:
                 await this.processPdfPage(pageText!);

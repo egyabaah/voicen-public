@@ -10,7 +10,6 @@ export async function decryptString(cipher: string) {
         const results = secStorage.getString(PDF_KEY_STORAGE_KEY);
         if (!results || !cipher) throw new Error("Something went wrong. Please try again");
         const decryptedData = await decryptData(cipher, results.substring(64), results.substring(0, 64));
-        // console.log(decryptedData);
         storage.delete(HAS_PDF_TEXT_STORAGE_KEY)
         // secStorage.delete(PDF_TEXT_STORAGE_KEY);
         secStorage.delete(PDF_TEXT_STORAGE_KEY);

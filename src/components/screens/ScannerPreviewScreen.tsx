@@ -44,7 +44,6 @@ const ScannerPreviewScreen: React.FC = () => {
         let systemBarEntry: SystemBarsEntry | undefined;
         
         if (isFocused) {
-            // console.log("Preview capturing focus");
             // Hide system bars when component mounts
             systemBarEntry = SystemBars.pushStackEntry({
                 hidden: false
@@ -55,7 +54,6 @@ const ScannerPreviewScreen: React.FC = () => {
         // Show system bars when component unmounts
         return () => {
             if (systemBarEntry !== undefined) {
-                // console.log("Preview losing focus");
                 SystemBars.popStackEntry(systemBarEntry);
             }
         };
@@ -166,7 +164,6 @@ const ScannerPreviewScreen: React.FC = () => {
                         const uriParts = cameraImage.uri.split('/');
                         const fileName = uriParts.pop(); // Remove the filename
                         const directoryPath = uriParts.join('/');
-                        console.log("Directory path: ", directoryPath);
                         
                         // Delete the entire directory
                         await FileService.deleteFile(directoryPath + "/");

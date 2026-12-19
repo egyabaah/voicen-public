@@ -27,7 +27,6 @@ export default function HomeScreen2(): React.JSX.Element {
     //     let result1 = await RNCustomMediaStore.getDeviceModel();
     //     setResult(result1??null)
     //     let storagePermission = await RNCustomMediaStore.checkAndGrantStoragePermission();
-    //     console.log("STORAGE PERMISSION: ", storagePermission)
     //     if (storagePermission){
     //         let a = performance.now();
     //         // let files = await RNCustomMediaStore.getFiles("");
@@ -36,12 +35,9 @@ export default function HomeScreen2(): React.JSX.Element {
     //         // let gf = await RNCustomMediaStore.getFiles("pdf")
     //         // let storageVersion = await RNCustomMediaStore.getStorageVersion();
     //         // console.log("Storage Version: ", storageVersion)
-    //         console.log(`Call to doSomething took ${b - a} milliseconds.`);
     //         let subdir = files.filter(directory=>directory.subdirectories?.filter(subd=>subd.directoryName?.includes("Telegram")))
-    //         console.log(files)
     //         if (subdir){
     //             let teldir = subdir[0].subdirectories.filter(subd=>subd.directoryName?.includes("Telegram"))
-    //             console.log(teldir[0].subdirectories.filter(sud=>sud.directoryName == "Telegram Documents")[0].files.filter(fil=>fil.mimeType == "application/pdf").length)
     //             // console.log(subdir[0].subdirectories.filter(subd=>subd.directoryName?.includes("Telegram")))
     //         }
     //         // for (let dir in files){
@@ -57,7 +53,6 @@ export default function HomeScreen2(): React.JSX.Element {
     //         // lfilesName.forEach(file=>{if (!nameList.includes(file.name)) {console.log(file)}})
     //     }
     //     }catch(e){
-    //         console.log(e)
     //     }
     // }
     useEffect(()=>{

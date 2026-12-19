@@ -63,13 +63,11 @@ export default function SettingScreen(): React.JSX.Element {
         // Callback should be wrapped in `React.useCallback` to avoid running the effect too often.
         useCallback(() => {
           // Invoked whenever the route is focused.
-        //   console.log("Hello, I'm focused!");
             setShowLanguageSheet(true);
             setShowThemeSheet(true);
         
             // Return function is invoked whenever the route gets out of focus.
             return () => {
-                // console.log('This route is now unfocused.');
             };
         }, [])
     );
@@ -94,10 +92,9 @@ export default function SettingScreen(): React.JSX.Element {
     async function handleShare(){
         try {
             await Share.open(shareOptions);
-            // console.log("HERE")
             
         } catch (error) {
-            console.log(error)
+            console.error(error)
         }
     }
 
@@ -118,7 +115,7 @@ export default function SettingScreen(): React.JSX.Element {
 
             
         } catch (error) {
-            console.log(error)
+            console.error(error)
         }
     }
     
@@ -184,7 +181,6 @@ export default function SettingScreen(): React.JSX.Element {
             await dispatchSignOut(true);
             
         } catch (error) {
-            // console.log("Error thrown", error)
             // Alert.alert('Error', 'Failed to delete the account. Please try again later.');
             showAlert({ 
                 title: t("general.error_text"), 
@@ -235,7 +231,6 @@ export default function SettingScreen(): React.JSX.Element {
         loadingModalTextRef.current = t("settings.modal_restoring_purchases_text");
         showLoadingModal();
         try{
-            // console.log("Here")
             const restore = await Purchases.restorePurchases();
             if (restore.activeSubscriptions.length < 1) {
                 showAlert({ 
@@ -252,7 +247,6 @@ export default function SettingScreen(): React.JSX.Element {
                 });
             }
         } catch (error) {
-            // console.log("ERR: ", error);
             // Alert.alert("ERROR", "Failed to restore purchases. Please try again later.");
             showAlert({ 
                 title: t("general.error_text").toUpperCase(), 

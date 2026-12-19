@@ -46,7 +46,6 @@ class VoicePreferenceService {
         try {
             return await getRecordById<VoicePreference>(TableNames.VOICE_PREFERENCE, preferenceId);
         } catch (error) {
-            // console.log(`Voice preference with ID ${preferenceId} not found.`);
             return null;
         }
     }
@@ -65,7 +64,6 @@ class VoicePreferenceService {
         try {
             await deleteTableRecord<VoicePreference>(TableNames.VOICE_PREFERENCE, preferenceId);
         } catch (error) {
-            // console.log(`Failed to delete voice preference with ID ${preferenceId}`);
         }
     }
 

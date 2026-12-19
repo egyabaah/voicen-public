@@ -49,7 +49,6 @@ export default function NoteDetailScreen({noteId}: TNoteDetailScreen): React.JSX
     }, [navigation])
 
     function changeNoteModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED")
         setNoteModalVisible(value)
     }
 

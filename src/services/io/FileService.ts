@@ -27,18 +27,14 @@ const FileService = {
 
                 // const fileInfo = await FileSystem.getInfoAsync(filePath);
                 const fileInfo = await RNFS.stat(filePath);
-                // console.log(rs)
-                // console.log("File info", fileInfo)
 
     
                 if (!fileInfo) {
-                // console.log("File does not exist");
                 return null;
                 }
                 // NB: originalFilePath is not available on ios
                 let realFilePath = Platform.OS === "android" ? fileInfo.originalFilepath : fileInfo.path;
                 // const { originalFilepath } = fileInfo; 
-                // console.log(fileInfo)
 
                 const name = realFilePath.split('/').pop() || "Untitled"; // Extracts filename
                 const mimeType = MimeType.lookup(realFilePath || '') || 'application/octet-stream'; // Guess MIME type
@@ -51,7 +47,6 @@ const FileService = {
                     multiple: false,
                 });
                 if (pickerResult.canceled || !pickerResult.assets?.length) {
-                    // console.log('User canceled or no file selected');
                     return null;
                 }
                 result = {...pickerResult.assets[0]}
@@ -73,7 +68,6 @@ const FileService = {
             const fileInfo = await RNFS.stat(destinationUri);
             const { size, mtime } = fileInfo;
 
-            // console.log(`File copied to: ${destinationUri}`);
 
             return {
                 path: Platform.OS === "ios" ? `file://${destinationUri}` : destinationUri,
@@ -94,7 +88,6 @@ const FileService = {
     deleteFile: async (fileUri: string): Promise<void> => {
         try {
             await RNFS.unlink(fileUri);
-            // console.log(`File deleted: ${fileUri}`);
         } catch (error) {
             // console.error('Error deleting file:', error);
             throw new Error(`FSDD01: ${error}`);
@@ -167,19 +160,14 @@ const FileService = {
      */
     loadPDFFileChunk: async (fileUri: string, start: number, end: number) => {
         try {
-            // console.log("FILE EXISTS: ", fileUri)
             const fileExists = await RNFS.exists(fileUri);
             // let file = await RNFS.pickFile({mimeTypes: Object.values(SupportedMimeTypes)})
             // // const results = await RNFS.copyFile(file[0], RNFS.DocumentDirectoryPath)
             // // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath)
             // let folder = await RNFS.readdir(RNFS.DocumentDirectoryPath);
-            // console.log("file: ", file)
-            // console.log("FILE EXISTS: ", fileUri)
-            // console.log("FILE FOLDER ", folder)
             //   const fileSize = await RNFS.stat(fileUri).then(stats => stats.size);
 
             const length = end - start;
-            // console.log("START: ", start);
 
             // RNFS
             const chunk = await RNFS.read(
@@ -196,7 +184,6 @@ const FileService = {
             //   length: CHUNK_SIZE,
             // });
 
-            //   console.log('File chunk:', chunk);
 
             // Manage memory by keeping only a limited number of chunks
             //   setFileContentChunks((prevChunks) => {
@@ -257,7 +244,6 @@ const FileService = {
                 cacheFiles.map(file => RNFS.unlink(file.path))
             );
     
-            console.log('Successfully cleared all local files and cache');
         } catch (error) {
             console.error('Error clearing local files:', error);
             throw error;
@@ -282,7 +268,6 @@ const FileService = {
     async readJsonFile(filePath: string) : Promise<TWordBoundary[] | null> {
         try {
             const jsonString = await RNFS.readFile(filePath, "utf8")
-            // console.log(jsonString)
             const json: TWordBoundary[] = JSON.parse(jsonString);
             return json;
         } catch (error) {
@@ -311,7 +296,6 @@ const FileService = {
 
             // Move the file
             await RNFS.moveFile(sourcePath, destinationPath);
-            console.log(`File moved from ${sourcePath} to ${destinationPath}`);
         } catch (error) {
             console.error('Error moving file:', error);
             throw new Error(`FSMF02: ${error}`);
@@ -342,7 +326,6 @@ const FileService = {
 
             // Rename the file
             await RNFS.moveFile(oldPath, newPath);
-            console.log(`File renamed from ${oldPath} to ${newPath}`);
             return newPath;
         } catch (error) {
             console.error('Error renaming file:', error);
@@ -366,7 +349,6 @@ export async function enforceAudioStorageLimit(maxBytes: number = 50 * 1024 * 10
         f.isFile() && (f.path.endsWith('.ogg') || f.path.endsWith('.caf'))
     );
     let totalSize = audioFiles.reduce((sum, f) => sum + (f.size || 0), 0);
-    console.log("TOTAL SIZE: ", totalSize)
     if (totalSize <= maxBytes) return;
     // Sort by last modified (oldest first)
     const sorted = audioFiles.sort((a, b) => (a.mtime?.getTime() || 0) - (b.mtime?.getTime() || 0));

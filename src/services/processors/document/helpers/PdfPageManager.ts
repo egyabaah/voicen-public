@@ -118,7 +118,6 @@ export default class PdfPageManager extends PageManager {
     processText(rawText: string, pageIndex: number){
         try {
             // this.rawText = rawText;
-            // console.log("RAWTEXT", rawText)
             const [originalText, normalizedText] = this.extractText(rawText);
             const splittedSentences = TextUtils.splitTextIntoSentences(normalizedText);
             this.setWordCount(splittedSentences.wordCount);
@@ -131,7 +130,6 @@ export default class PdfPageManager extends PageManager {
             }
             this.groupSpansBySentence(normalizedText);
             const sentenceMarkers = this.getSentenceMarkers();
-            // console.log(sentenceMarkers)
             this.createAllSentencesRectForAPage(sentenceMarkers!);
         } catch(e) {
             throw(`PMPCT01: Failed to process page ${pageIndex}: ${e}`)
@@ -158,7 +156,6 @@ export default class PdfPageManager extends PageManager {
         // Stores text like pageText but includes my inserted custom breaks
         let tempText = ""
         let pageContents = text.split("=vxmt$%!§§pageRect");
-        // console.log(pageContents)
         // let pageRect = pageContents[0].split(',').map(Number);
         // Holds the rect of page [x, y, width, height]
         let pageRect = pageContents[0].split("=vxmt$%!§§fontAscent")[1].split(',').map(Number);
@@ -168,7 +165,6 @@ export default class PdfPageManager extends PageManager {
         if (fontAscentArr.length > 1) {
             for (let i = 0; i < fontAscentArr.length; i += 2) {
                 PdfPageManager.ascentCache.set(fontAscentArr[i], parseFloat(fontAscentArr[i + 1]))
-                // console.log(PdfPageManager.ascentCache)
             }
             PdfPageManager.storageService.saveAscentCache(PdfPageManager.bookId, PdfPageManager.ascentCache)
         }
@@ -177,7 +173,6 @@ export default class PdfPageManager extends PageManager {
         let pageTransform: number[] = [1, 0, 0, -1, -pageRect[0], pageRect[1] + pageRect[3]];
         let lastAngle = 0;
 
-        // console.log(this.pageIndex)
 
         if (pageContents[1] === "") {
             this.setDimensions(pageDimension);
@@ -193,7 +188,6 @@ export default class PdfPageManager extends PageManager {
         */
         pageContents[1].split("vxmt$%!§§endObj").forEach((obj, index) => {
             let startParagraph = obj.startsWith("vxmt$%!§§Paragraph=")
-            // console.log(obj)
             // if (obj == ""){
             //     continue;
             // }
@@ -256,8 +250,6 @@ export default class PdfPageManager extends PageManager {
                 fontName,
                 charLength: rawText.length
             }
-            // console.log("RAW TEXT:", rawText);
-            // console.log(spanDetail)
 
             // Add current span to list of spans
             spanRanges.push(spanDetail);
@@ -491,10 +483,6 @@ export default class PdfPageManager extends PageManager {
         normalized = normalized.replaceAll(SPACE_MARKER, " ");
         let originalText = text.replaceAll("\n", "")
         // Output debug information (optional)
-        // console.log(normalized);
-        // console.log(positions);
-        // console.log(hasDiacritics);
-        // console.log(replacements);
         return [originalText, normalized]
     }
 
@@ -508,7 +496,6 @@ export default class PdfPageManager extends PageManager {
             return normalizedIndex;
         }
         let left = 0, right = positions.length - 1;
-        // console.log(positions)
 
 
         while (left <= right) {
@@ -516,7 +503,6 @@ export default class PdfPageManager extends PageManager {
             if (positions[mid][0] <= normalizedIndex) left = mid + 1;
             else right = mid - 1;
         }
-        // console.log(positions)
         return normalizedIndex + positions[right][1];
     }
 
@@ -571,7 +557,6 @@ export default class PdfPageManager extends PageManager {
                 endIndex,
                 normalizedStartIndex: startIndex0
             }
-            // console.log(sentenceMarker)
     
     
             //
@@ -590,7 +575,6 @@ export default class PdfPageManager extends PageManager {
             // updateSentenceMarkerMap(i, sentenceMarker);
         });
         this.setSentenceMarkers(sentenceMarkers);
-        // console.log(this.getSentenceMarkers());
         // return sentenceMarkers;
         // }
     }
@@ -686,7 +670,6 @@ export default class PdfPageManager extends PageManager {
                     // const fontAscentHeight = PdfPageManager.ascentCache.get(fontName) || 0.77 * tm[3];
                     const fontAscentHeight = fontAscent * tm[3];
                     x = x + fontAscentHeight * Math.sin(angle);
-                    // console.log(angle);
                 }
         
                 // Convert values to percentages
@@ -704,7 +687,6 @@ export default class PdfPageManager extends PageManager {
                 sentenceRects.push({ left, top, width, height, angle: degree });
                 // highlightSentence(rect, highlightLayer, false, id);
             }
-            // console.log(sentenceRects)
             return sentenceRects;
         }
         catch(e) {
@@ -724,7 +706,6 @@ export default class PdfPageManager extends PageManager {
         }
         this.setSentenceRects(sentencesSpanRect);
         // this.pagesSentencesSpanRect[pageIndex] = sentencesSpanRect;
-        // console.log(this.getSentenceRects())
     }
 
     /**
@@ -736,10 +717,8 @@ export default class PdfPageManager extends PageManager {
             const PageSpanRanges = this.getSpanRanges();
             if (sentenceMarkers === null || PageSpanRanges === null) throw("HW01: SentenceMarkers/PageSpanRanges is null")
             const sentenceMarker = sentenceMarkers[sentenceIndex];
-            // console.log(sentenceMarker)
             // const cursor = 0
             const wordMarker = this.computeWordMarker(start, end, sentenceMarker, PageSpanRanges);
-            // console.log(wordMarker)
             return wordMarker;
         } catch(e){
             throw(`HW: ${e}`)
@@ -837,8 +816,6 @@ export default class PdfPageManager extends PageManager {
      */
     private calculateY(tm: number[], fontName: string, angle: number) {
         const fontAscent = PdfPageManager.ascentCache.get(fontName) || 0.77;
-        // console.log(PdfPageManager.ascentCache)
-        // console.log(fontName);
         const fontAscentHeight = fontAscent * tm[3];
         if (angle){
             return tm[1] - fontAscentHeight * Math.cos(angle);

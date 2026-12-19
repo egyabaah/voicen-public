@@ -26,7 +26,6 @@ export default function AddScreen() : React.JSX.Element{
   const [addWebPageModalVisible, setAddWebPageModalVisible] = useState(false);
 
   function changeAddWebPageModalVisible(value: boolean) {
-      // console.log("NOTE MODAL PRESSED")
       setAddWebPageModalVisible(value);
   }
   async function openUrl(url: string) {
@@ -55,13 +54,10 @@ export default function AddScreen() : React.JSX.Element{
           }
           const result = await FileService.pickAndMoveDocument(path, onFilePicked);
           if (result) {
-            // console.log('File successfully picked and moved:', result);
-            // console.log(result.path)
             // Add document to book library
             const book = await createDefaultBook(result)
 
             if (book) {
-              // console.log("enqueeFileUp", enqueueFileUpload)
               await enqueueFileUpload(book.id);
               router.push(`${Routes.DOCUMENT_VIEWER_PREFIX}${book.id}`);
               hideLoadingModal();
@@ -74,7 +70,7 @@ export default function AddScreen() : React.JSX.Element{
           hideLoadingModal();
           
         } catch (error) {
-          console.log('Error picking file:', error);
+          console.error('Error picking file:', error);
           hideLoadingModal();
           showAlert({
             title: t("general.error_text"), 

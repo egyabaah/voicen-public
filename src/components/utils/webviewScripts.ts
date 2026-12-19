@@ -162,7 +162,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                             let _window$ReactNativeWe4;
 //                             await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:batchMessage=" + \`\${start}_\${end}_\${requester}=vxmt$%!§§batchId\` + batchMessage);
 //                         } catch (e) {
-//                             console.log("MPQ01: ", e);
 //                         }
 //                     };
     
@@ -279,7 +278,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                             range.surroundContents(highlight);
 //                         }
 //                         } catch (_unused2) {
-//                             console.log(_unused2);
 //                         }
 //                     }
                     
@@ -530,7 +528,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //             highlight.id = \`vcnword-\${i}\`;
 //             range.surroundContents(highlight);
 //         } catch (_unused2) {
-//             console.log(_unused2);
 //         }
 //     }
 
@@ -861,7 +858,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                             let _window$ReactNativeWe4;
 //                             await (_window$ReactNativeWe4 = window.ReactNativeWebView) === null || _window$ReactNativeWe4 === void 0 || _window$ReactNativeWe4.postMessage("vcnact¬:batchMessage=" + \`\${start}_\${end}_\${requester}=vxmt$%!§§batchId\` + batchMessage);
 //                         } catch (e) {
-//                             console.log("MPQ01: ", e);
 //                         }
 //                     };
     
@@ -978,7 +974,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //                             range.surroundContents(highlight);
 //                         }
 //                         } catch (_unused2) {
-//                             console.log(_unused2);
 //                         }
 //                     }
                     
@@ -1138,7 +1133,6 @@ export const webToPdfScript = `function _0x276a(a,e){var t=_0x1476();return(_0x2
 //           highlight.id = \`vcnword-\${i}\`;
 //           range.surroundContents(highlight);
 //       } catch (_unused2) {
-//           console.log(_unused2);
 //       }
 //   }
 

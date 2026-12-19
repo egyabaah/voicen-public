@@ -35,7 +35,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
     const styles = useThemedStyles(makeStyles);
     const { colors } = useTheme();
     
-    // console.log(uri)
     const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : './external/assets.bundle';
     // const baseUrl = Platform.OS === "android" ? 'file:///android_asset/fonts/assets.bundle' : `file://${RNFS.MainBundlePath}/external/assets.bundle`;
 
@@ -111,7 +110,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         const documentProcessor = documentProcessorRef.current;
         const webviewService = webviewServiceRef.current;
         fetchViewerHtmlAsync();
-        // console.log(secStorage.getString(PDF_TEXT_STORAGE_KEY))
     
         documentProcessor.setWebViewService(webviewService);
         documentProcessor.setBookId(bookId);
@@ -126,7 +124,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         const file = await RNFS.stat(uri);
         // file.then((f)=>{
 
-            // console.log("FILE: ", file)
         // })/
         if (Platform.OS === 'ios'){
             // Fetch the book data using the bookId (from your BookService)
@@ -134,7 +131,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
             const byteArray = toByteArray(b64);
             pdfData.current = byteArray;
             setDataLoaded(true);
-            // console.log("DATA", b64);
             // return byteArray;
         }
     }
@@ -147,7 +143,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
         }
         // // file.then((f)=>{
 
-        //     console.log("FILE: ", file)
         // })
         if (Platform.OS === 'ios' && file){
             // Fetch the book data using the bookId (from your BookService)
@@ -158,7 +153,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
                 pdfData.current = byteArray;
                 setDataLoaded(true);
             }
-            // console.log("DATA", b64);
             // return byteArray;
         }
     }
@@ -169,7 +163,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
     useEffect(()=>{
         if (dataLoaded && scriptLoaded) {
-            // console.log("DATA", pdfData.current);
             
             webviewServiceRef.current.injectInitialPdfData(fileLength.current!, pdfData.current!);
 
@@ -218,7 +211,6 @@ export default function PDFViewerScreen({ bookId, uri, pageCount, language }: TD
 
     // Wrapping onMessage in useCallback
     const onMessage = useCallback((event: WebViewMessageEvent) => {
-        // console.log("NEW MESSAGE")
         handleMessageEvent(event, documentProcessorRef.current, webviewServiceRef.current)
     }, [documentProcessorRef.current, webviewServiceRef.current]);
 

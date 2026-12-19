@@ -19,8 +19,6 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
 
   // Exported functions
   function increaseValue(){
-    // console.log("HERE")
-    // console.log("OFFSET: ", textOffset);
     translateY.value = translateY.value + step;
   }
   function decreaseValue(){
@@ -52,7 +50,6 @@ import { TSliderProps, TSliderRef } from "../../../types/props";
     .maxDelay(500)
     .maxDistance(10)
     .onStart((event) => {
-        // console.log(event.y);
         translateY.value = sliderLength - event.y
         translateY.value = formatSliderTranslateValue(translateY.value, minValue??0, maxValue??sliderLength, sliderLength, decimalPlaces, step);
     });

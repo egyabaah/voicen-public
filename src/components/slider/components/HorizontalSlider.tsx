@@ -34,7 +34,6 @@ export default function HorizontalSlider(props: HorizontalSliderProps): React.JS
     .maxDelay(500)
     .maxDistance(10)
     .onStart((event) => {
-        // console.log(event.y);
         translateX.value = event.x
     });
 

@@ -42,7 +42,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
     }
 
     function displayProgressBarCaller() {
-        // console.log(props.position)
         delayDisplayProgressBar()
         
     }
@@ -53,7 +52,6 @@ export default function FileListItem(props : TFileListItemProps): React.JSX.Elem
 
     function displayProgressBar(){
         setShowProgressBar(true)
-        // console.log("here")
     }
     const styles = useThemedStyles(makeStyles);
     const GeneralStyles = useGeneralStyles();

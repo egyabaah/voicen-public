@@ -79,18 +79,14 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
             const sentences = await textServiceRef.current.fetchSentenceBatch(0, 0, 10);
             let sentence: string;
             let lang: string;
-            // console.log("SENTENCES: ", sentences)
             if (!sentences){
-                // console.log("SENTENCES EMPTY")
                 lang = "en";
             } else {
-                // console.log(sentences.length)
                 // sentence = sentences.reduce((acc, current)=>{
                 //     acc += " " + current.sentence;
                 //     return acc;
                 // }, "");
                 sentence = sentences.map(s => s.sentence).join(" ");
-                // console.log(sentence);
                 lang = await IdentifyLanguages.identify(sentence);
                 if (lang === "und"){
                     lang = "en"
@@ -100,7 +96,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
 
                     const langLocCode = langToLoc[lang]?.loc;
                     if (langLocCode && langLocCode in sortedFinalVoices) {
-                        // console.log("langLocCode exists in sortedFinalVoices!", langLocCode);
                         // lang = langLocCode;
                     } else {
                         lang = "en"
@@ -115,7 +110,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 // TODO: Display alert that language is unsupported hence user should manually select a voice else select the default voice for the supported language
             }
 
-            // console.log("LANGUAGE: ", lang);
         }
         try {
             await selectAndSetVoiceForBook({
@@ -149,12 +143,10 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
         await delay(500);
         // await showInterstitialAd();
         await delay(500);
-        // console.log("FUNCTION DONE");
         setShouldShowloadingModal(false);
     }
 
     function changeNoteModalVisible(value: boolean) {
-        // console.log("NOTE MODAL PRESSED", value);
         setNoteModalVisible(value)
     }
     function changeLoadingModalVisible(value: boolean) {
@@ -168,7 +160,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     useEffect(() => {
         eventEmitter.on(EventEmitterEvents.PAGE_COUNT_READY, handlePageCountReady);
         showLoadingModal();
-        // console.log(playbackService)
         // playbackServiceRef.current.setBookId(props.bookId)
         setPlaybackBookId();
         return  ()=>{
@@ -228,14 +219,12 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
     }
 
     async function handleAddNoteFABPress() {
-        // console.log(playbackServiceRef.current.getCurrentUtteranceMarker())
         const note = await createNote();
         if (!note){
             // TODO: Dispay no sentence current read toast error;
             return;
         }
         setNote(note);
-        // console.log(note);
         Snackbar.show({
             text: t("snackbar.note_added_text"),
             duration: Snackbar.LENGTH_LONG,
@@ -244,7 +233,6 @@ const MainPlayerView = forwardRef<TMainPlayerRef, TMainPlayerProps>((props, ref)
                 text: t("snackbar.note_added_action_text"),
                 textColor: colors.primaryColor as string,
                 onPress: () => { 
-                    // console.log("sNACKBAR PRESSED................")
                     changeNoteModalVisible(true) 
                 },
             },

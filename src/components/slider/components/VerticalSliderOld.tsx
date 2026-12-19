@@ -25,7 +25,6 @@ export default function VerticalSlider() : React.JSX.Element {
                             offsetY.value = translateY.value;
                         })
                         .onUpdate((event)=>{
-                            // console.log(event.translationY)
                             translateY.value = clamp(
                                 (event.translationY * - 1) + offsetY.value,
                                 0,
@@ -43,7 +42,6 @@ export default function VerticalSlider() : React.JSX.Element {
                 .maxDelay(500)
                 .maxDistance(10)
                 .onStart((event) => {
-                    // console.log(event.y);
                     translateY.value = SLIDER_HEIGHT - event.y
                 });
 
@@ -69,8 +67,6 @@ export default function VerticalSlider() : React.JSX.Element {
 
       // Event listeners 
       useDerivedValue(()=>{
-        //   console.log("VALUE: ", Math.round((translateY.value/SLIDER_HEIGHT) * 20))
-        //   console.log("VALUE: ", translateY.value, SLIDER_HEIGHT, 20)
       }, [translateY])
     return (
         // <View style={[styles.slider, {width: SLIDER_WIDTH, height: SLIDER_HEIGHT}]}>

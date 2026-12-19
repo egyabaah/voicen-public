@@ -44,11 +44,9 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
     function setActiveEvent(){
         runOnUI(()=>{
 
-            console.log("HERE: MAKW WORKING WELL")
             isActiveRef.value = withTiming(90, {
                 duration: 10,
             })
-            console.log(isActiveRef.value)
         })()
     }
 
@@ -90,7 +88,6 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
         // })
         // return (eventEmitter.removeListener("highlightWordTxt", (event: TProgressEvent&{pageIndex: number, sentenceIndex: number}) => {
         //     if (event.pageIndex === props.pageIndex && event.sentenceIndex === props.sentenceIndex){
-        //         console.log(event)
         //         // console.log("EVENT: ", event);
         //         updateProgress({start: event.start, end: event.end});
         //     }
@@ -117,12 +114,9 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
     //     // }
 
     //     // const isActive = isCurrentPage && isCurrentSentence;
-    //     console.log("Changes")
-    //     console.log("Highlight marker changed:", currentBook?.lastReadSentence);
     // }, [th, currentBook, currentBook?.lastReadSentence])
 
     // useEffect(()=>{
-    //     console.log("ACTIVE CHANGED")
     // }, [props.isActive])
 
     const setActiveSentence = React.useCallback(() => {
@@ -145,9 +139,6 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
             // setBeforeHighlight(props.text.slice(0, event.start));
             // setHighlight(props.text.slice(event.start, event.end));
             // setAfterHighlight(props.text.slice(event.end));
-            // console.log(props.text.slice(0, event.start));
-            // console.log(props.text.slice(event.start, event.end));
-            // console.log(props.text.slice(event.end));
             setHighlightState({
                 beforeHighlight: textString.slice(0, event.start),
                 highlight: textString.slice(event.start, event.end+1),
@@ -156,7 +147,6 @@ const ReadAlongText = React.memo(function (props: TReadAlongTextProps): React.JS
         }
     }
     useEffect(()=>{
-        // console.log("PROPS: ", props.isActive)
         updateProgress({start: -1, end: -1})
     }, [])
 

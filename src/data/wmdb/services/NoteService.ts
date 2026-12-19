@@ -54,7 +54,7 @@ class NoteService {
         try {
             return await getRecordById<Note>(TableNames.NOTES, noteId);
         } catch (error) {
-            console.log(`Note with ID ${noteId} not found.`);
+            console.error(`Note with ID ${noteId} not found.`);
             return null;
         }
     }
@@ -73,7 +73,7 @@ class NoteService {
         try {
             await deleteTableRecord<Note>(TableNames.NOTES, noteId); // Soft delete
         } catch (error) {
-            console.log(`Failed to delete note with ID ${noteId}`);
+            console.error(`Failed to delete note with ID ${noteId}`);
         }
     }
 }
