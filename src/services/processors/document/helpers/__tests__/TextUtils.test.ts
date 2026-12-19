@@ -63,3 +63,54 @@ describe('TextUtils', () => {
         expect(TextUtils.isLetter('.')).toBe(false);
     });
 });
+
+describe('TextUtils sentence boundaries', () => {
+    const split = (text: string) => TextUtils.splitTextIntoSentences(text).sentences;
+
+    it('splits on CJK full stops, question and exclamation marks', () => {
+        expect(split('他来了。我走了！你好吗？')).toEqual(['他来了。', '我走了！', '你好吗？']);
+    });
+
+    it('splits on the Devanagari danda', () => {
+        expect(split('हम आए। तुम गए।')).toEqual(['हम आए।', 'तुम गए।']);
+    });
+
+    it('splits after an ellipsis followed by a capitalised word', () => {
+        expect(split('Wait... What happened? Nothing.')).toEqual(['Wait...', 'What happened?', 'Nothing.']);
+    });
+
+    it('keeps combined end punctuation together', () => {
+        expect(split('Really?! Yes.')).toEqual(['Really?!', 'Yes.']);
+    });
+
+    it('does not split inside decimal numbers', () => {
+        expect(split('It costs 3.50 dollars. That is cheap.')).toEqual(['It costs 3.50 dollars.', 'That is cheap.']);
+        expect(split('Version 2.0 shipped. Done.')).toEqual(['Version 2.0 shipped.', 'Done.']);
+    });
+
+    it('splits after a sentence that ends inside a closing parenthesis', () => {
+        expect(split('She wrote (see page 4.) Then stopped.')).toEqual(['She wrote (see page 4.)', 'Then stopped.']);
+    });
+
+    it('splits before Spanish inverted question and exclamation marks', () => {
+        expect(split('¿Qué tal? ¡Muy bien! Gracias.')).toEqual(['¿Qué tal?', '¡Muy bien!', 'Gracias.']);
+    });
+});
+
+describe('TextUtils helpers', () => {
+    it('detects punctuation-only strings', () => {
+        expect(TextUtils.isOnlyPunctuation('...!?')).toBe(true);
+        expect(TextUtils.isOnlyPunctuation('— “ ”')).toBe(true);
+        expect(TextUtils.isOnlyPunctuation('a.')).toBe(false);
+    });
+
+    it('drops blank and punctuation-only sentences', () => {
+        expect(TextUtils.filterSentences(['First.', '   ', '...', 'Second!', '”'])).toEqual(['First.', 'Second!']);
+    });
+
+    it('counts words and numbers in space-separated text', () => {
+        expect(TextUtils.countWords('Hello world 42')).toBe(3);
+        expect(TextUtils.countWords('snake_case counts once')).toBe(3);
+        expect(TextUtils.countWords('')).toBe(0);
+    });
+});
