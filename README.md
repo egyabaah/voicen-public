@@ -81,7 +81,9 @@ npx jest --watchAll=false
 
 ## License
 
-Released under the [MIT License](LICENSE). Prebuilt `ffmpeg-kit` binaries in `repo/` and `vendor/` remain subject to their upstream LGPL license terms (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-third-party-native-binaries-notice-lgpl)).
+Copyright (c) 2024-2026 Emmanuel Gyabaah. All rights reserved. The source is public so it can be read and evaluated; it is not licensed for reuse or redistribution (see [LICENSE](LICENSE)).
+
+Prebuilt `ffmpeg-kit` binaries in `repo/` and `vendor/` remain subject to their upstream LGPL license terms (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-third-party-native-binaries-notice-lgpl)).
 
 The PDF viewer in `src/components/pdf/viewer/pdf_source/` is built on [PDF.js](https://github.com/mozilla/pdf.js), Copyright Mozilla Foundation, licensed under the [Apache License 2.0](LICENSES/Apache-2.0.txt). The CMap and standard font files in `custom-assets/assets.bundle/` keep the licences included alongside them.
 
