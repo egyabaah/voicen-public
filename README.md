@@ -84,3 +84,9 @@ npx jest --watchAll=false
 Released under the [MIT License](LICENSE). Prebuilt `ffmpeg-kit` binaries in `repo/` and `vendor/` remain subject to their upstream LGPL license terms (see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md#3-third-party-native-binaries-notice-lgpl)).
 
 The PDF viewer in `src/components/pdf/viewer/pdf_source/` is built on [PDF.js](https://github.com/mozilla/pdf.js), Copyright Mozilla Foundation, licensed under the [Apache License 2.0](LICENSES/Apache-2.0.txt). The CMap and standard font files in `custom-assets/assets.bundle/` keep the licences included alongside them.
+
+Other third-party material in this repository:
+
+- The Poppins and Space Mono fonts in `src/assets/fonts/` are licensed under the [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt).
+- `src/services/utils/LZString.js` is adapted from [lz-string](https://github.com/pieroxy/lz-string), Copyright Pieroxy, under the [MIT License](LICENSES/lz-string-MIT.txt).
+- The `smart-exception` jars in `repo/`, used by the bundled `ffmpeg-kit` Android library, are from [smart-exception](https://github.com/tanersener/smart-exception), Copyright Taner Sener, under the [BSD 3-Clause License](LICENSES/smart-exception-BSD-3-Clause.txt).

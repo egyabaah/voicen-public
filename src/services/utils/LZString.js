@@ -1,3 +1,7 @@
+/*
+ * Adapted from lz-string (https://github.com/pieroxy/lz-string).
+ * Copyright (c) 2013 Pieroxy <pieroxy@pieroxy.net>. MIT License; see LICENSES/lz-string-MIT.txt.
+ */
 /**
  * Utility implementing LZ-based string compression/decompression codecs.
  */
