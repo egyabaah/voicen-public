@@ -7,6 +7,7 @@ export default async function syncDB() {
     if (isSyncing) {
         return;
     }
+    isSyncing = true;
     try {
 
         await synchronize({
