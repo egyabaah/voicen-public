@@ -51,6 +51,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     const isProcessingUploadRef = useRef(false);
     const isProcessingDownloadRef = useRef(false);
     const retryCountRef = useRef(0);
+    const latestSyncRef = useRef<() => Promise<void>>(() => Promise.resolve());
     const uploadDownloadQueue = useRef<number[]>([]);
     const user = useSelector((state: RootState) => state.auth.session?.user);
     const isUploading = useRef(false);
@@ -96,12 +97,13 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         console.warn(`Retrying sync in ${delay / 1000} seconds... (Attempt ${retryCountRef.current}/${MAX_RETRIES})`);
         
         await new Promise(resolve => setTimeout(resolve, delay)); // Delay before retrying
-        await sync(); // 🔹 Await sync to ensure retries happen sequentially
+        await latestSyncRef.current(); // 🔹 Await sync to ensure retries happen sequentially
     }
 
     async function sync() {
         if (isSyncingRef.current === false) {
             uploadDownloadQueue.current = [];
+            let failed = false;
             try {
                 // Do not sync anonymous user's files
                 if (user && user.is_anonymous){
@@ -118,7 +120,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 retryCountRef.current = 0;
             } catch (error) {
                 console.error("Sync failed:", error);
-                await retrySync();
+                failed = true;
             } 
             finally {
                 isProcessingDownloadRef.current = false;
@@ -126,8 +128,14 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 isSyncingRef.current = false;
                 setIsSyncing(false);
             }
+            // Retry only after the flags above are released: sync() returns at once while one is running.
+            if (failed) {
+                await retrySync();
+            }
         }
     }
+    // A retry runs seconds later, so it must use the user and queues of the latest render.
+    latestSyncRef.current = sync;
 
     function onProgress(progress: number) {
         storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, progress);
