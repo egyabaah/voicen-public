@@ -10,7 +10,7 @@ import { RootState } from "@/src/state/redux/store";
 import { MimeTypes } from "@/src/types/mimeTypes";
 import { addEventListener, useNetInfo } from "@react-native-community/netinfo";
 import { RealtimeChannel } from "@supabase/supabase-js";
-import React, { createContext, Dispatch, SetStateAction, useContext, useEffect, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import { useMMKV, useMMKVNumber, useMMKVObject, useMMKVString } from "react-native-mmkv";
 import { useSelector } from "react-redux";
 import { debounceTime, filter, skip } from "rxjs";
@@ -69,6 +69,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         }
         return [];
     });
+    const queuesRef = useRef({ upload: idsToBeUploaded, download: idsToBeDownloaded });
     const isSyncing1Ref = useRef(false);
     const isResettingDatabase = useSelector(selectIsResettingDatabase);
 
@@ -107,8 +108,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             try {
                 // Do not sync anonymous user's files
                 if (user && user.is_anonymous){
-                    setIdsToBeDownloaded([]);
-                    setIdsToBeUploaded([]);
+                    setQueue('download', []);
+                    setQueue('upload', []);
                 }
                 isSyncingRef.current = true;
                 if (!user?.id){
@@ -134,7 +135,8 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             }
         }
     }
-    // A retry runs seconds later, so it must use the user and queues of the latest render.
+    // Retries and the listeners below outlive the render that started them, so they must use
+    // the user, queues and reset flag of the latest render.
     latestSyncRef.current = sync;
 
     function onProgress(progress: number) {
@@ -142,47 +144,35 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
     }
 
     // Queue operations
-    const enqueueId = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>)=> {
-        try {
-            const newItem = { id: fileId, type: type};
-            let newList: TDownloadQueueItem[] = [];
-            setList(prev => {
-                // Avoid duplicates
-                if (prev?.some(item=>item.id === fileId)) return prev;
-                newList = [...(prev || []), newItem];
-                return newList;
-            });
-            if (newList.length > 0) {
-                if (type === 'upload'){
-                    storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                } else {
-                    storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-                }
-            }
-        } catch (error) {
-            console.error("EID ERRROR: ", error);
-            throw error
-        }
+    const setQueue = (type: TDownloadQueueItem['type'], items: TDownloadQueueItem[]) => {
+        queuesRef.current[type] = items;
+        (type === 'upload' ? setIdsToBeUploaded : setIdsToBeDownloaded)(items);
     };
 
-    const removeFromList = async (fileId: string, type: 'upload' | 'download', setList: Dispatch<SetStateAction<TDownloadQueueItem[]>>) => {
-        let newList: TDownloadQueueItem[] = [];
-        setList(prev => {
-            newList = prev?.filter(item => item.id !== fileId)
-            return newList;
-        });
-        if (type === 'upload'){
-            storage.set(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-        } else {
-            storage.set(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY, JSON.stringify(newList || []));
-
-        }
+    // React may run a state updater later, so the list to save comes from the ref, not from the updater.
+    const saveQueue = (type: TDownloadQueueItem['type'], items: TDownloadQueueItem[]) => {
+        setQueue(type, items);
+        storage.set(
+            type === 'upload' ? FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY : FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY,
+            JSON.stringify(items),
+        );
     };
 
-    const enqueueFileUpload = async (fileId: string) => await enqueueId(fileId, "upload", setIdsToBeUploaded);
-    const enqueueFileDownload = async (fileId: string) => await enqueueId(fileId, "download", setIdsToBeDownloaded);
-    const removeFileFromUploadQueue = async (fileId: string) => await removeFromList(fileId, "upload", setIdsToBeUploaded);
-    const removeFileFromDownloadQueue = async (fileId: string) => await removeFromList(fileId, "download", setIdsToBeDownloaded);
+    const addToQueue = (fileId: string, type: TDownloadQueueItem['type']) => {
+        const queue = queuesRef.current[type];
+        // Avoid duplicates
+        if (queue.some(item => item.id === fileId)) return;
+        saveQueue(type, [...queue, { id: fileId, type }]);
+    };
+
+    const removeFromQueue = (fileId: string, type: TDownloadQueueItem['type']) => {
+        saveQueue(type, queuesRef.current[type].filter(item => item.id !== fileId));
+    };
+
+    const enqueueFileUpload = async (fileId: string) => addToQueue(fileId, 'upload');
+    const enqueueFileDownload = async (fileId: string) => addToQueue(fileId, 'download');
+    const removeFileFromUploadQueue = async (fileId: string) => removeFromQueue(fileId, 'upload');
+    const removeFileFromDownloadQueue = async (fileId: string) => removeFromQueue(fileId, 'download');
 
     async function processFileUploads() {
         if (!idsToBeUploaded) return;
@@ -193,7 +183,12 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             const fileId = item.id;
             try {
                 const book = await BookService.getBookById(fileId);
-                if (book && user){
+                if (!book) {
+                    // The book was deleted while its file waited. A leftover entry would block signing out.
+                    await removeFileFromUploadQueue(fileId);
+                    continue;
+                }
+                if (user){
 
                     storage.set(CURRENT_TRANSFER_ID_STORAGE_KEY, fileId);
                     storage.set(CURRENT_TRANSFER_PROGRESS_STORAGE_KEY, 0);
@@ -265,7 +260,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         try {
             const uploadedStr = storage.getString(FILES_TO_BE_UPLOADED_IDS_STORAGE_KEY);
             if (uploadedStr) {
-                setIdsToBeUploaded(JSON.parse(uploadedStr) as TDownloadQueueItem[]);
+                setQueue('upload', JSON.parse(uploadedStr) as TDownloadQueueItem[]);
             }
         } catch (e) {
             console.warn('Failed to parse uploaded queue from MMKV:', e);
@@ -273,7 +268,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         try {
             const downloadedStr = storage.getString(FILES_TO_BE_DOWNLOADED_IDS_STORAGE_KEY);
             if (downloadedStr) {
-                setIdsToBeDownloaded(JSON.parse(downloadedStr) as TDownloadQueueItem[]);
+                setQueue('download', JSON.parse(downloadedStr) as TDownloadQueueItem[]);
             }
         } catch (e) {
             console.warn('Failed to parse downloaded queue from MMKV:', e);
@@ -318,9 +313,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
                 debounceTime(3000),
             )
             .subscribe(async () => {
-                if (!isResettingDatabase) {
-                    await sync();
-                }
+                await latestSyncRef.current();
             });
         return () => subscription.unsubscribe();
     }, []);
@@ -331,7 +324,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
             if (state.isInternetReachable) {
                 setTimeout(async () =>{
                     try {
-                        await sync();
+                        await latestSyncRef.current();
                     } catch (error) {
                         console.error("Error syncing on network reachability:", error);
                     }
@@ -346,7 +339,7 @@ function SyncProvider({ children }: { children: React.ReactNode }) {
         
         const tables = ['user_changes'];
         const channel = supabase.channel('db-changes')
-        setupSupabaseChannel(channel, tables, sync);
+        setupSupabaseChannel(channel, tables, () => latestSyncRef.current());
         channel.subscribe();
         
         return () => {
